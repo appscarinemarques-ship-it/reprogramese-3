@@ -1,0 +1,1 @@
+Build React não executado: npm ci falhou (exit 1).

@@ -1,0 +1,62 @@
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @typescript-eslint/utils@5.62.0
+npm warn Found: eslint@9.23.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"9.23.0" from the root project
+npm warn   8 more (@babel/eslint-parser, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.31.0
+npm warn node_modules/eslint-plugin-import
+npm warn   dev eslint-plugin-import@"2.31.0" from the root project
+npm warn   1 more (eslint-config-react-app)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @typescript-eslint/utils@5.62.0
+npm warn Found: eslint@9.23.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"9.23.0" from the root project
+npm warn   8 more (@babel/eslint-parser, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn node_modules/eslint-plugin-jsx-a11y
+npm warn   dev eslint-plugin-jsx-a11y@"6.10.2" from the root project
+npm warn   1 more (eslint-config-react-app)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @typescript-eslint/utils@5.62.0
+npm warn Found: eslint@9.23.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"9.23.0" from the root project
+npm warn   8 more (@babel/eslint-parser, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.4
+npm warn node_modules/eslint-plugin-react
+npm warn   dev eslint-plugin-react@"7.37.4" from the root project
+npm warn   1 more (eslint-config-react-app)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @typescript-eslint/utils@5.62.0
+npm warn Found: eslint@9.23.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"9.23.0" from the root project
+npm warn   8 more (@babel/eslint-parser, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0-0 || ^9.0.0" from eslint-plugin-react-hooks@5.2.0
+npm warn node_modules/eslint-plugin-react-hooks
+npm warn   dev eslint-plugin-react-hooks@"5.2.0" from the root project
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @typescript-eslint/utils@5.62.0
+npm warn Found: eslint@undefined
+npm warn node_modules/eslint
+npm warn   dev eslint@"9.23.0" from the root project
+npm warn   1 more (@typescript-eslint/type-utils)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^6.0.0 || ^7.0.0 || ^8.0.0" from @typescript-eslint/utils@5.62.0
+npm warn node_modules/@typescript-eslint/type-utils/node_modules/@typescript-eslint/utils
+npm warn   @typescript-eslint/utils@"5.62.0" from @typescript-eslint/type-utils@5.62.0
+npm warn   node_modules/@typescript-eslint/type-utils
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/eslint failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: /home/oai/.npm/_logs/2026-12-13T13_46_08_844Z-debug-0.log

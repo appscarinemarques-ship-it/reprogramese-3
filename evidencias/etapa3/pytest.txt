@@ -1,0 +1,18 @@
+
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_commercial_unit.py ________________
+ImportError while importing test module '/mnt/data/etapa3/backend/tests/test_commercial_unit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_commercial_unit.py:2: in <module>
+    from routes.commercial import add_months, PLANS
+routes/commercial.py:8: in <module>
+    from pymongo.errors import DuplicateKeyError
+E   ModuleNotFoundError: No module named 'pymongo'
+=========================== short test summary info ============================
+ERROR tests/test_commercial_unit.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.47s

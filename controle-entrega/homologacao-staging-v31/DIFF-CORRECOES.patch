@@ -1,0 +1,48 @@
+--- /tmp/v31/x/frontend/src/components/DashboardResumoHoje.jsx	2026-12-14 00:51:38.000000000 +0000
++++ frontend/src/components/DashboardResumoHoje.jsx	2026-12-14 01:15:07.656602659 +0000
+@@ -63,7 +63,7 @@
+   const nome = formatarNome(accountStorage.getItem('nome_preferido') || '');
+   const title = complete ? 'Jornada concluída · Minha continuidade' : dayAvailable ? `Sua atividade de hoje · Dia ${day} de 7` : waiting ? 'Por hoje, está feito' : 'Reveja sua jornada';
+   const hour = new Date().getHours();
+-  const greeting = hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite";
++  const greeting = hour >= 5 && hour < 12 ? "Bom dia" : hour >= 12 && hour < 18 ? "Boa tarde" : "Boa noite";
+ 
+   const saveSymptom = value => {
+     const next = { ...symptoms, [new Date().toLocaleDateString('sv-SE', {timeZone:'America/Sao_Paulo'})]: value };
+--- /tmp/v31/x/frontend/craco.config.js	2026-12-06 10:15:24.000000000 +0000
++++ frontend/craco.config.js	2026-12-14 01:16:45.460603985 +0000
+@@ -63,6 +63,9 @@
+       moduleNameMapper: {
+         '^@/(.*)$': '<rootDir>/src/$1',
+         '^react-router/dom$': '<rootDir>/node_modules/react-router/dist/development/dom-export.js',
++        // Jest 27 (CRA 5) ignores package "exports"; map @radix-ui/utils subpaths (test-only, no runtime effect).
++        '^@radix-ui/utils/is-development$': '<rootDir>/node_modules/@radix-ui/utils/dist/conditional/is-development.true.js',
++        '^@radix-ui/utils/(aria-hidden|dom|math|react|warning)$': '<rootDir>/node_modules/@radix-ui/utils/dist/$1.js',
+       },
+     },
+   },
+--- /tmp/v31/x/frontend/package.json	2026-12-13 22:10:12.000000000 +0000
++++ frontend/package.json	2026-12-14 01:05:27.792732718 +0000
+@@ -67,6 +67,7 @@
+     "start": "craco start",
+     "build": "craco build",
+     "test": "craco test",
++    "dev": "node scripts/staging-gateway.mjs",
+     "check:daily-preview": "node scripts/generate-daily-preview.mjs --check",
+     "generate:daily-preview": "node scripts/generate-daily-preview.mjs",
+     "prebuild": "npm run check:daily-preview",
+@@ -104,6 +105,5 @@
+     "postcss": "^8.4.49",
+     "tailwindcss": "^3.4.17",
+     "acorn": "8.19.2"
+-  },
+-  "packageManager": "npm@11.21.3"
++  }
+ }
+--- /tmp/v31/x/frontend/.gitignore	2026-12-06 10:15:24.000000000 +0000
++++ frontend/.gitignore	2026-12-14 01:04:48.541732403 +0000
+@@ -21,3 +21,4 @@
+ npm-debug.log*
+ yarn-debug.log*
+ yarn-error.log*
++.env.staging-gateway

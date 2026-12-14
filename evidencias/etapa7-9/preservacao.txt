@@ -1,0 +1,36 @@
+Arquivos anteriores inalterados: 1223
+Alterados: 12
+Adicionados: 15
+Removidos: 0
+HTMLs semanais idênticos: 12/12
+
+Alterados:
+LEIA-PRIMEIRO.md
+frontend/public/index.html
+frontend/public/release.json
+frontend/public/reprograme-tokens.css
+frontend/public/semana-1-diaria.css
+frontend/public/semana-navegacao.js
+frontend/public/sw.js
+frontend/src/components/GlobalNavigation.css
+frontend/src/components/RecipeImage.jsx
+frontend/src/index.css
+frontend/src/pages/Biblioteca.jsx
+frontend/src/pages/SemanaConteudo.jsx
+
+Adicionados:
+ETAPA-7-9.md
+evidencias/etapa7-9/build.txt
+evidencias/etapa7-9/consulta.txt
+evidencias/etapa7-9/contraste-1280.json
+evidencias/etapa7-9/contraste-320.json
+evidencias/etapa7-9/contraste-768.json
+evidencias/etapa7-9/preservacao.txt
+evidencias/etapa7-9/regressao.txt
+evidencias/etapa7-9/semana11-claro.png
+evidencias/etapa7-9/semana11-escuro.png
+evidencias/etapa7-9/semana12.txt
+evidencias/etapa7-9/visual-1280.txt
+evidencias/etapa7-9/visual-320.txt
+evidencias/etapa7-9/visual-768.txt
+frontend/tests/visual-accessibility-browser.py

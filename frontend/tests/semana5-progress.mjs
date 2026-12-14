@@ -1,0 +1,24 @@
+// Test the actual projection using real account and editorial modules; stub only NutriScan history.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const url=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const src=n=>readFileSync(new URL('../src/utils/'+n+'.js',import.meta.url),'utf8');
+const account=url(src('accountStorage'));
+const editorial=url(src('editorialProgress').replace('@/utils/accountStorage',account));
+const journey=url(src('journeyProgress').replace('./editorialProgress',editorial));
+const history=url('export const readNutriScanHistory=()=>[];');
+const progress=url(src('progress').replace('./accountStorage',account).replace('./editorialProgress',editorial).replace('./journeyProgress',journey).replace('./nutriscanStorage',history));
+const data=new Map();globalThis.localStorage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v))};
+const {bindAccount,accountStorage}=await import(account);const {localSources,combine}=await import(progress);
+const date='2026-12-13';localStorage.setItem('menopausa_user_id','A');bindAccount('A');
+accountStorage.setItem('rpa_s1',JSON.stringify({dn:[1],completedOn:[date],e:[4],i:[2]}));
+accountStorage.setItem('rpa_s2',JSON.stringify({dn:[0,0],checkDates:[date,''],g:[4,3]}));
+accountStorage.setItem('rpa_s3_stress',JSON.stringify({dn:[0,0],checkDates:[date,''],st:[4,3],em:[2,5]}));
+accountStorage.setItem('reprograme-se-semana4-glicemia-v1',JSON.stringify({done:[false,false],checkDates:[date,''],energy:[5,2],sweet:[3,4]}));
+accountStorage.setItem('reprograme-se-semana5-saciedade-v1',JSON.stringify({done:[false,false],checkDates:[date,''],hunger:[4,3],satisfaction:[2,5]}));
+let local=localSources('A');assert.deepEqual(local.weeklyCheckins,{[date]:{energy:4,bloating:2,digestion:4,stress:4,emotionalUrge:2,lunchEnergy:5,sweetUrge:3,hunger:4,satisfaction:2}});
+assert.deepEqual(combine({today:date,entries:[]},local),[{date,energy:4,bloating:2,digestion:4,stress:4,emotionalUrge:2,lunchEnergy:5,sweetUrge:3,hunger:4,satisfaction:2,actions:1}]);
+for(const key of ['rpa_s1','rpa_s2','rpa_s3_stress','reprograme-se-semana4-glicemia-v1','reprograme-se-semana5-saciedade-v1'])accountStorage.setItem(key,'{}');
+accountStorage.setItem('reprograme-se-semana4-v1',JSON.stringify({done:[true],completedOn:[date],hunger:[3],satisfaction:[4]}));local=localSources('A');assert.deepEqual(combine({today:date,entries:[]},local),[{date,hunger:3,satisfaction:4,actions:1}]);
+localStorage.setItem('menopausa_user_id','B');bindAccount('B');assert.deepEqual(localSources('B').weeklyCheckins,{});assert.throws(()=>localSources('A'));
+console.log('PASS: week 5 hunger and satisfaction metrics, preceding weeks, omission of undated records, legacy reading and account isolation.');

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html data-jornada-fase="1" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Semana 3 · Estresse, cortisol e mente — ReprogrAme-se</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#f8f5fb;--card:#fff;--tx:#2a1f3a;--mut:#6b6278;--line:#ece5f3;--pl:#6b3a8f;--pd:#4a2a66;--lav:#f1eaf8;--mint:#2a8a60;--mintbg:#e6f4ec;--warm:#faf6ef;--bar:#e4dcee;--red:#b0462f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 18px 64px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,7vw,2.8rem);color:var(--pd);margin:14px 0 10px}
+h2{font-size:1.55rem;color:var(--pd);margin-bottom:6px}
+h3{font-size:1.1rem}
+p{margin:0 0 10px}
+.back{color:var(--pl);font-size:.9rem;text-decoration:none;font-weight:600}
+.lede{font-size:1.08rem;color:var(--mut);max-width:60ch}
+section{margin-top:44px}
+.sub{color:var(--mut);margin-bottom:18px;max-width:60ch}
+.note{background:var(--warm);border-radius:10px;padding:10px 14px;font-size:.88rem;color:var(--mut);margin-top:14px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+.res{background:var(--pd);color:#fff;border-radius:16px;padding:18px}
+.hk{margin:0 0 4px;font-size:.88rem;opacity:.8}
+.res .ht{color:#fff;font-size:1.7rem;margin-bottom:10px}
+.hn{background:rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:12px}
+.hl{color:#fff;margin-left:14px;font-size:.92rem}
+.acc{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:10px;color:var(--tx)}
+.acc b{font-family:"Playfair Display",Georgia,serif;font-size:1.08rem;color:var(--pd);font-weight:600}
+.acc .v{display:none;margin-top:8px}
+.acc[aria-expanded=true] .v{display:block}
+.bc{background:var(--card);border-left:5px solid var(--mint);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.bc.x{border-color:var(--red)}
+.bc p{margin:4px 0;font-size:.93rem}
+.bc i{font-family:"Playfair Display",Georgia,serif;font-size:1.05rem;font-weight:600;color:var(--pd)}
+.bc small{display:block;color:var(--mut);font-size:.86rem}
+.gh{font-weight:700;margin:18px 0 8px;color:var(--mint)}.gh.x{color:var(--red)}
+.ch{list-style:none;margin:0;padding:0}
+.ch li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:10px 14px;margin-bottom:22px;position:relative}
+.ch li::after{content:"↓";position:absolute;left:50%;bottom:-23px;color:var(--mut)}
+.ch li:last-child{margin-bottom:0}.ch li:last-child::after{content:none}
+.tg{display:inline-block;margin-top:4px;font-size:.78rem;font-weight:700;background:var(--mintbg);color:var(--mint);border-radius:99px;padding:2px 10px}
+.st{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.st b{font-family:"Playfair Display",serif;font-size:3rem;color:var(--pl);line-height:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.relax-grid{display:grid;gap:12px}
+.relax-video{padding:16px}
+.relax-video h3{color:var(--pd)}
+.relax-video .relax-meta{color:var(--mut);font-size:.88rem;margin:4px 0 10px}
+.relax-video video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#211d26;border-radius:10px}
+.relax-video .note{margin-top:10px}
+.card ul{margin:8px 0 0;padding-left:20px}.card li{margin-bottom:6px}
+.prog{height:10px;background:var(--bar);border-radius:5px;margin:8px 0 12px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--mint);transition:width .4s}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;margin:0 6px 6px 0;font-size:.9rem;color:var(--tx)}
+.chip.on{background:var(--mintbg);border-color:var(--mint);color:var(--mint);font-weight:600}
+.add{display:flex;gap:8px;margin:12px 0}
+.add input{flex:1;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;min-width:0}
+.go{background:var(--pl);color:#fff;border:0;border-radius:12px;padding:10px 20px;font-weight:600}
+.go:disabled{opacity:.5}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{list-style:none;padding:14px 16px;cursor:pointer;display:flex;gap:12px;align-items:center;font-weight:600}
+summary::-webkit-details-marker{display:none}
+.dn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lav);color:var(--pd);display:grid;place-items:center;font-family:"Playfair Display",serif}
+.dn.ok{background:var(--mint);color:#fff}
+.body{padding:0 16px 16px 62px}
+.body dt{font-weight:700;font-size:.85rem;color:var(--pl);margin-top:10px}
+.body dd{margin:2px 0 0}
+.warn{background:var(--warm);border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:10px}
+.done{margin-top:14px;display:inline-flex;background:var(--lav);border:0;border-radius:10px;padding:9px 14px;color:var(--pd);font-weight:600}
+.res .done{background:#fff;margin-top:6px}
+.lk{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--bar);border-radius:14px;margin-bottom:10px;color:var(--mut);font-weight:600}
+.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:8px 0 22px}
+.col{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.78rem;color:var(--mut)}
+.bar{width:100%;height:84px;background:var(--bar);border:0;border-radius:8px;position:relative;overflow:hidden;padding:0}
+.bar i{position:absolute;left:0;right:0;bottom:0;background:var(--pl);transition:height .25s}
+.bar.e i{background:var(--mint)}
+.bar em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;mix-blend-mode:difference}
+.orbw{display:grid;place-items:center;height:210px}
+.orb{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b99ad6,var(--pl));transform:scale(.55)}
+.plans{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.plans a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--tx);text-decoration:none}
+.plans a b{color:var(--pd);display:block}
+.foot{margin-top:14px;font-size:.85rem;color:var(--mut)}
+.lt{margin:0 0 10px;font-size:.9rem;opacity:.92}.acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.act{display:inline-block;background:var(--lav);color:var(--pd);border-radius:99px;padding:6px 14px;font-size:.88rem;font-weight:600;text-decoration:none}.res .act{background:rgba(255,255,255,.18);color:#fff}.phase{color:var(--pl);font-weight:600;font-size:.9rem;margin:14px 0 0}.glpsw{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--mut);margin:14px 0 0}.glp{border-left:5px solid var(--pl)}.glp ul{margin:8px 0 0;padding-left:20px}.glp li{margin-bottom:6px}
+@media(max-width:520px){.plans{grid-template-columns:1fr}.body{padding-left:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+h1{font-size:clamp(1.8rem,6vw,2.4rem);margin:8px 0}
+.lede{font-size:1rem}
+#hoje{margin-top:18px}
+.res{background:#4a2a66}
+.hoje{position:relative;overflow:hidden;color:#fff;border-radius:28px;padding:22px 22px 18px;background:radial-gradient(120% 90% at 100% 0%,rgba(143,224,184,.3),transparent 55%),linear-gradient(150deg,#4a2a66 0%,#6b3a8f 70%,#7d4fa0 100%);box-shadow:0 22px 44px -22px rgba(74,42,102,.7)}
+.hh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.hp{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px}
+.hc{font-size:.85rem;opacity:.85}
+.hs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:20px}
+.hs i{height:5px;border-radius:3px;background:rgba(255,255,255,.22)}
+.hs i.d{background:#8fe0b8}.hs i.c{background:#fff}
+.hoje .ht{color:#fff;font:600 clamp(1.7rem,6.5vw,2.1rem)/1.15 "Playfair Display",Georgia,serif;margin:0 0 10px}
+.hr{margin:0 0 16px;font-size:1.02rem;line-height:1.55;color:rgba(255,255,255,.9)}
+.hoje .hn{background:rgba(255,255,255,.14);border-radius:12px;padding:9px 12px;font-size:.9rem;margin-bottom:14px}
+.hlt{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px;margin-bottom:12px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hlt b{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.hlt span{font-size:.95rem;color:rgba(255,255,255,.92)}
+.hoje .acts{margin:0 0 14px}.hoje .act{background:rgba(255,255,255,.16);color:#fff}
+.hoje .done{display:flex;width:100%;justify-content:center;min-height:54px;margin:0;border-radius:16px;background:#fff;color:#4a2a66;font-size:1.02rem;font-weight:700;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.hoje .done.ok{background:#8fe0b8;color:#0f2a1d}
+.hoje .hl{display:block;text-align:center;margin:6px 0 0;font-size:.92rem;line-height:44px;color:#fff;opacity:.9}
+.sec{border-radius:20px;margin:0 0 12px}
+.sec>summary{padding:18px 20px;font:600 1.15rem/1.25 "Playfair Display",Georgia,serif;color:var(--pd);min-height:58px}
+.sec>summary::after,.mq>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--pl);border-bottom:2px solid var(--pl);transform:rotate(45deg);transition:transform .2s;flex:none}
+.sec[open]>summary::after,.mq[open]>summary::after{transform:rotate(-135deg)}
+.secb{padding:0 20px 22px}
+.secb details{background:var(--bg)}
+.mq>summary{padding:15px 16px;min-height:52px}.mq .v{margin:0;padding:0 16px 16px}
+.chart{margin:8px 0 12px}
+.pick{display:flex;align-items:center;gap:8px;margin:0 0 24px;flex-wrap:wrap}
+.pick span{font-size:.85rem;font-weight:600;color:var(--mut);min-width:48px}
+.pick button{flex:1;min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--tx);font-weight:600;font-size:1rem;font-family:inherit}
+.pick button[aria-pressed=true]{background:var(--pl);border-color:var(--pl);color:var(--card)}
+.pick .clr{flex:none;color:var(--mut)}
+.bar.sel{outline:3px solid var(--pl);outline-offset:2px}
+.alert{background:var(--warm);border-left:4px solid #c97a1a;border-radius:10px;padding:10px 12px;font-size:.9rem;margin:8px 0 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.go{min-height:46px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16111e;--card:#211a2d;--tx:#f1ebf8;--mut:#a99fba;--line:#322940;--pl:#c4a0ea;--pd:#e0cdf5;--lav:#2c2140;--mint:#5fcf9d;--mintbg:#1b3328;--warm:#272030;--bar:#352b45;color-scheme:dark}:root:not([data-theme="light"]) .go{background:#8a54b5}:root:not([data-theme="light"]) .times input{background:var(--card)}:root:not([data-theme="light"]) .chip{background:var(--card)}:root:not([data-theme="light"]) .dn.ok{color:#0f2a1d}:root:not([data-theme="light"]) .tag.d{color:#e6c36a}:root:not([data-theme="light"]) .tag.m{background:#3a1f1c;color:#ff9d8a}:root:not([data-theme="light"]) .orb{background:radial-gradient(circle at 35% 30%,#d9c2f2,#8a54b5)}}
+:root[data-theme="dark"]{--bg:#16111e;--card:#211a2d;--tx:#f1ebf8;--mut:#a99fba;--line:#322940;--pl:#c4a0ea;--pd:#e0cdf5;--lav:#2c2140;--mint:#5fcf9d;--mintbg:#1b3328;--warm:#272030;--bar:#352b45;color-scheme:dark}:root[data-theme="dark"] .go{background:#8a54b5}:root[data-theme="dark"] .times input{background:var(--card)}:root[data-theme="dark"] .chip{background:var(--card)}:root[data-theme="dark"] .dn.ok{color:#0f2a1d}:root[data-theme="dark"] .tag.d{color:#e6c36a}:root[data-theme="dark"] .tag.m{background:#3a1f1c;color:#ff9d8a}:root[data-theme="dark"] .orb{background:radial-gradient(circle at 35% 30%,#d9c2f2,#8a54b5)}
+.pk3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.cb{position:relative;overflow:hidden;text-align:left;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--tx);padding:12px;min-height:104px;font-family:inherit;font-size:.95rem}
+.cb b{display:block}.cb small{color:var(--mut);font-size:.78rem}
+.cb .cn{display:block;font:600 1.9rem "Playfair Display",Georgia,serif;color:var(--pd);margin-top:4px}
+.cb i{position:absolute;left:0;bottom:0;height:4px;background:var(--mint);transition:width .3s}
+.go.ghost{background:none;border:1.5px solid var(--pl);color:var(--pl)}
+.wt{text-align:center;font:600 3.2rem "Playfair Display",Georgia,serif;color:var(--pd);margin:10px 0}
+
+main>section:not(#hoje):not(#glpbox){background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 22px;margin:0 0 14px}
+main>section>h2{margin-bottom:6px}
+.mq{background:var(--bg);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:14px 16px}
+.mq h3{font:600 1rem/1.35 Inter,system-ui,sans-serif;color:var(--pd);margin:0 0 6px}
+.mq .v{margin:0;padding:0}
+.dcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.dcard.rec{border-color:var(--mint);box-shadow:0 0 0 2px var(--mintbg)}
+.dh{display:flex;gap:12px;align-items:center;padding:14px 16px;font-weight:600}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--tx);padding:12px;font:inherit;resize:vertical;min-height:72px}
+.pp{text-align:center;color:var(--tx);min-height:48px;margin:0 0 8px;font-size:1.02rem}
+.balr{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 0;border-bottom:1px solid var(--line)}
+.balr input{width:22px;height:22px;margin-top:2px;accent-color:var(--pl);flex:none}
+.pk3 .cb b{font-size:.88rem;line-height:1.25}
+.qopts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.qopts button{flex:1 1 40%;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
+.qopts button[aria-pressed=true]{background:var(--pl);border-color:var(--pl);color:var(--card)}
+.qz b{display:block;margin-top:6px}
+.fld{display:block;margin:0 0 16px}.fld span{display:block;font-weight:600;color:var(--pd);margin-bottom:6px}
+.bl{text-align:center;font:600 1.2rem "Playfair Display",Georgia,serif;color:var(--pd);min-height:30px;margin:8px 0}
+.orbwrap{display:grid;place-items:center;height:150px}
+.orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--mintbg),var(--pl));transform:scale(.55)}
+.qcard{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:20px}
+.qh{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--mut);margin-bottom:14px}
+.qd{display:flex;gap:6px}.qd i{width:22px;height:5px;border-radius:3px;background:var(--bar)}.qd i.on{background:var(--pl)}
+.qq{font:600 1.35rem/1.3 "Playfair Display",Georgia,serif;color:var(--pd);margin:0 0 16px;outline:none}
+.qo{display:grid;gap:10px}
+.qo button{min-height:52px;text-align:left;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
+.qo button:hover,.qo button:focus-visible{border-color:var(--pl);background:var(--lav)}
+.qbk{background:none;border:0;color:var(--pl);font:inherit;font-weight:600;min-height:44px;margin-top:6px;cursor:pointer}
+.qk{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pl);margin:0 0 6px}
+.qt{font:600 1.4rem/1.25 "Playfair Display",Georgia,serif;color:var(--pd);margin:0 0 16px}
+.gauge{height:10px;border-radius:6px;background:linear-gradient(90deg,#8fe0b8,#f1d27a,#e58f7a);position:relative;margin-top:8px}
+.gauge i{position:absolute;top:-5px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--pd);transform:translateX(-50%)}
+.gl{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mut);margin:8px 0 14px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0}
+.dir b{display:block;margin-bottom:6px;color:var(--pd)}.dir ol{margin:0;padding-left:20px}.dir li{margin:6px 0}
+.qf{background:var(--warm);border-left:4px solid #c97a1a;border-radius:10px;padding:10px 12px;font-size:.92rem;margin:10px 0}
+.qbtns{display:grid;gap:8px;margin-top:6px}
+.lk{display:flex;gap:12px;align-items:center}.lk b{display:block;color:var(--pd);line-height:1.3}.lk small{color:var(--mut)}
+
+/* Alinhamento visual com o padrão aprovado da Semana 2 */
+:root{--bg:#f8f5fb;--card:#fff;--tx:#2a1f3a;--mut:#70677c;--line:#e9e1ef;--pl:#68408a;--pd:#492b64;--lav:#f1eaf8;--mint:#287b59;--mintbg:#e8f4ed;--warm:#fbf3e6;--bar:#e9e1ef;--radius:20px}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx)}
+main{width:min(100% - 32px,760px);margin:auto;padding:22px 0 64px}
+h1,h2,h3{font-family:Georgia,serif;color:var(--pd)}
+h1{font-size:clamp(2rem,7vw,2.8rem);line-height:1.1}
+h2{font-size:1.55rem;line-height:1.2}
+.lede,.sub{color:var(--mut)}
+section{margin:16px 0}
+.card,.qcard,.glp,.plans a,.res,.hoje{border-radius:20px}
+</style>
+<style>
+[hidden]{display:none!important}
+.chart-legend{display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0;font-size:.85rem}
+.swatch{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.3rem}
+.series0{background:#316653}.series1{background:#93652c}
+.chart-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.22rem}
+.chart-day{text-align:center;min-width:0;font-size:.72rem;border-bottom:1px solid #cad7cf}
+.chart-bars{display:flex;justify-content:center;gap:3px;height:86px;margin-top:1.05rem}.chart-label{position:absolute;top:-1rem;width:100%;text-align:center;font-size:.67rem}
+.chart-value{position:relative;align-self:stretch;width:42%;max-width:24px;display:flex;align-items:flex-end}
+.chart-value i{width:100%;border-radius:3px 3px 0 0}
+.chart-value span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.chart-value .missing{border-bottom:2px dashed #b4bdb7}
+.week-read{border-left:4px solid #607868;background:#eef3f0;padding:.65rem .8rem;margin:.8rem 0;border-radius:.3rem}
+.week-read[data-tone=good]{background:#e6f3e9;border-color:#38724b}
+.week-read[data-tone=warn]{background:#fff3d9;border-color:#975b17}
+.week-read[data-tone=alert]{background:#fae8e5;border-color:#982f28}
+.check-label{display:block;margin:.65rem 0 .25rem}.week-day{margin:.5rem 0}.week-table{font-size:.87rem;overflow-wrap:anywhere}
+.consult-report,#report{white-space:pre-wrap;overflow-wrap:anywhere}
+.reward-confetti{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:hidden}
+.reward-confetti i{position:absolute;top:-12px;width:8px;height:11px;animation:week-drop 1.65s ease-in both}
+@keyframes week-drop{to{transform:translateY(105vh) rotate(540deg)}}
+
+.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.check-grid label{display:grid;gap:.3rem;font-size:.9rem}
+.check-grid select{width:100%;min-height:44px;border:1px solid #b4bdb7;border-radius:10px;background:white;color:inherit;padding:.45rem;font:inherit}
+details.day-card,.day-card{margin:.55rem 0;border:1px solid #ccd8cf;border-radius:14px;background:white;overflow:hidden}
+.day-head{display:flex;gap:.65rem;align-items:center;padding:.7rem .85rem;font-weight:700}
+summary.day-head{cursor:pointer}.day-head .dn{flex:none}.day-head small{margin-left:auto;font-size:.75rem}
+.day-content{padding:0 .85rem .8rem}.day-content h4{margin:.85rem 0 .25rem}.day-content p{margin:.2rem 0}
+.detail-extra{margin-top:.75rem}.detail-extra summary{cursor:pointer}.completion-wrap{text-align:center;margin:1.2rem 0}
+.weekly-finish,.consult-action{min-height:44px;background:#e5eee8;color:#193d2c;border:1px solid #849c8c;border-radius:10px;padding:.55rem .8rem;font:inherit;font-weight:700}
+.quiz-card button[aria-pressed=true]{background:#285842;color:white}
+</style><link href="shared-design-system.css" rel="stylesheet"/><link rel="stylesheet" href="/semana-editorial-v22.css?v=2026.12.01.8-foodfix-hml" data-phase="1"/><link rel="stylesheet" href="/semana-navegacao.css">
+<script src="/semana-navegacao.js"></script>
+<link rel="stylesheet" href="/reprograme-tokens.css?v=2026.12.01.8-foodfix-hml"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"/>
+<script src="/weekly-storage.js?v=20261213"></script><link rel="stylesheet" href="/semana-1-diaria.css"><link rel="stylesheet" href="/semana-3-diaria.css"><script src="/semana-1-motor.js"></script><script src="/semana-3-diaria.js"></script></head>
+<body>
+<main>
+<a class="back" href="/fluxo-4d?section=home&amp;semana=3" data-journey-action="index">‹ Voltar ao Método 4R</a><p class="phase">Fase 1 · Desinflamar</p><h1>Estresse e regulação do corpo</h1><p class="lede"><strong>Desarmar o alarme</strong><br/>O estresse mexe com sono, fome e escolhas, mas não é um vilão único, e ninguém “baixa o cortisol” com atalho. Esta semana é ciência do comportamento: reconhecer o estresse, regular o corpo com pausas curtas e treinar respostas pequenas e possíveis, sem culpa. O app não promete resultados iguais para todas.</p><section id="hoje"><div class="hoje" id="hj"></div></section><label class="glpsw"><input id="glp" type="checkbox"/> Uso GLP-1 com prescrição (mostrar a área opcional)</label><section hidden="" id="glpbox"><div class="card glp"><h2>Se você usa GLP-1</h2><ul>
+<li><b>Se você percebeu que a fome ou os pensamentos sobre comida diminuíram com o tratamento, </b>observe também o que acontece com o estresse, o sono e as emoções. Essas respostas podem continuar existindo mesmo quando a fome mudou.</li>
+<li><b>O estresse e o humor continuam existindo.</b> Se notar tristeza persistente, ansiedade que atrapalha o dia a dia ou mudanças de humor, avise a equipe que acompanha o seu tratamento.</li>
+<li><b>Comer pouco demais</b> também pesa no corpo. Mantenha proteína e hidratação, como na Semana 4.</li>
+</ul>
+<p class="foot">O app não orienta dose, horário da aplicação, início ou interrupção do medicamento. Isso é conversa com o profissional que acompanha você.</p></div></section><section><h2>O que o estresse faz com a fome e o sono</h2><p class="sub">Três ideias que a pesquisa vem mostrando.</p><div id="mec"></div>
+<p class="note">Não prometemos baixar o cortisol: nenhum suplemento ou detox faz isso com segurança, e “fadiga adrenal” não é um diagnóstico reconhecido. Cansaço que não passa merece avaliação médica. Se ansiedade, tristeza ou estresse atrapalham o seu dia a dia há semanas, procure um psicólogo ou médico. Se pensar em se machucar, procure ajuda agora: no Brasil, ligue 188 (CVV, 24 horas) ou 192 (SAMU).</p></section><section id="termometro"><h2>Termômetro de estresse e comida</h2><p class="sub">Cinco perguntas, um minuto. No final, você recebe uma direção para a semana.</p><div class="qcard" id="qz"></div></section><section id="pratica"><h2>Respiração guiada</h2><p class="sub">Quatro ciclos, sentada, no seu ritmo. Pare se sentir tontura.</p>
+<div class="qopts" id="brp"><button aria-pressed="true" data-pat="a" type="button">Inspire 4 · segure 7 · solte 8</button><button aria-pressed="false" data-pat="b" type="button">Inspire 4 · solte 6</button></div>
+<div class="orbwrap"><div class="orb" id="orb"></div></div><p class="bl" id="lb">Pronta?</p><p style="text-align:center"><button class="go" id="go" type="button">Começar</button></p></section><section id="aprofundar-relaxamento"><h2>Aprofundar o relaxamento</h2><p class="sub">Escolha uma prática por vez e acompanhe no seu ritmo. Os vídeos são opcionais; faça apenas o que for confortável para você.</p><div class="relax-grid"><article class="card relax-video"><h3>Teste de respiração</h3><p class="relax-meta">2–3 min · Primeiro contato com a respiração consciente</p><video controls playsinline preload="none" aria-label="Vídeo Teste de Respiração"><source src="https://customer-assets.emergentagent.com/job_menopausa-bem-estar/artifacts/6mw5oobt_Teste%20de%20respira%C3%A7%C3%A3o%20%23ansiedade%20%23medita%C3%A7%C3%A3o%20%23respire%20%23relaxe.mp4" type="video/mp4"/>Seu navegador não conseguiu reproduzir o vídeo. <a href="https://customer-assets.emergentagent.com/job_menopausa-bem-estar/artifacts/6mw5oobt_Teste%20de%20respira%C3%A7%C3%A3o%20%23ansiedade%20%23medita%C3%A7%C3%A3o%20%23respire%20%23relaxe.mp4" target="_blank" rel="noopener noreferrer">Abrir o vídeo em outra aba</a></video></article><article class="card relax-video"><h3>Respiração 4–7–8</h3><p class="relax-meta">5 min · Uma pausa guiada para desacelerar</p><video controls playsinline preload="none" aria-label="Vídeo Respiração 4-7-8"><source src="https://customer-assets.emergentagent.com/job_menopausa-bem-estar/artifacts/975bnb0z_Breathwork%20para%20acalmar%20e%20relaxar.mp4" type="video/mp4"/>Seu navegador não conseguiu reproduzir o vídeo. <a href="https://customer-assets.emergentagent.com/job_menopausa-bem-estar/artifacts/975bnb0z_Breathwork%20para%20acalmar%20e%20relaxar.mp4" target="_blank" rel="noopener noreferrer">Abrir o vídeo em outra aba</a></video></article><article class="card relax-video"><h3>Respiração completa</h3><p class="relax-meta">10 min · Relaxamento profundo, especialmente antes de dormir</p><video controls playsinline preload="none" aria-label="Vídeo Respiração Completa"><source src="https://customer-assets.emergentagent.com/job_menopausa-bem-estar/artifacts/jf7hzw6t_Exerc%C3%ADcio%20de%20Relaxamento_%20Respira%C3%A7%C3%A3o%20Completa.mp4" type="video/mp4"/>Seu navegador não conseguiu reproduzir o vídeo. <a href="https://customer-assets.emergentagent.com/job_menopausa-bem-estar/artifacts/jf7hzw6t_Exerc%C3%ADcio%20de%20Relaxamento_%20Respira%C3%A7%C3%A3o%20Completa.mp4" target="_blank" rel="noopener noreferrer">Abrir o vídeo em outra aba</a></video></article></div><p class="note">Se sentir tontura, falta de ar ou mal-estar, pare e retome sua respiração natural. Esta prática educativa não substitui acompanhamento profissional.</p></section><section id="mudancas"><h2>Sete práticas, uma por dia</h2><p class="sub">Faça só o de hoje. Os anteriores continuam valendo, sem pressão para ser perfeita. As notas ficam em “Meça o que mudou”.</p><div class="prog"><i id="pg"></i></div><div id="days"></div></section><section id="medir"><h2>Como foi seu dia?</h2><p class="sub">Faça um check-in no fim do dia, quando puder olhar para as duas experiências.</p><p class="week-day" id="check-day"></p><div class="check-grid"><label>Estresse do dia<select id="check-st"><option value="0">Sem registro</option><option value="1">1 · Calma</option><option value="2">2 · Leve</option><option value="3">3 · Moderado</option><option value="4">4 · Alto</option><option value="5">5 · Muito alto</option></select></label><label>Vontade de comer por emoção<select id="check-em"><option value="0">Sem registro</option><option value="1">1 · Nenhuma</option><option value="2">2 · Leve</option><option value="3">3 · Moderada</option><option value="4">4 · Alta</option><option value="5">5 · Muito alta</option></select></label></div><p class="small" id="check-status" role="status"></p>
+<h3>Sua evolução na semana</h3><div aria-label="Gráfico dos registros" id="week-chart" role="group"></div><div id="week-compare"></div><p class="week-read" id="week-reading"></p>
+<div hidden="" id="consult-area"><button class="consult-action" id="consult-generate" type="button">Ver resumo para a consulta</button> <button class="consult-action" hidden="" id="consult-copy" type="button">Copiar resumo</button><pre class="consult-report" hidden="" id="consult-report"></pre><p id="copy-status" role="status"></p></div></section><section id="mitos"><h2>Verdade, mito ou depende?</h2><p class="sub">O que a evidência diz sobre o que você provavelmente já ouviu.</p><div id="myths"></div></section><section aria-label="Conclusão do dia" class="completion-wrap"><button class="weekly-finish" id="t-done" type="button"></button><p id="day-confirmation" role="status"></p></section><section id="comer"><h2>Sua alimentação da semana</h2><p class="sub">Escolha como quer organizar as refeições. Você pode mudar quando quiser.</p>
+<div class="plans"><a class="tool-link" href="/semana-3?conteudos=1&amp;alimentacao=guiada" data-journey-action="guiada"><b>Alimentação Guiada</b><span class="small">Sugestões por dia e opções de substituição.</span></a><a class="tool-link" href="/semana-3?conteudos=1&amp;alimentacao=livre" data-journey-action="livre"><b>Alimentação Livre</b><span class="small">Abra seu planejamento e organize as refeições da semana.</span></a></div>
+<p class="foot">Conteúdo educativo, que não substitui orientação de psicólogo, nutricionista ou profissional de saúde.</p></section><section id="minhas"><h2>Minhas anotações da semana</h2><p class="sub">Ficam salvas só neste navegador.</p>
+<label class="fld"><span>Minha lista de amanhã (3 coisas, antes de dormir)</span><textarea id="f-todo" maxlength="300" rows="3"></textarea></label>
+<label class="fld"><span>A frase que eu diria a uma amiga na minha situação</span><textarea id="f-amiga" maxlength="200" placeholder="Hoje foi difícil, e amanhã eu recomeço." rows="2"></textarea></label>
+<label class="fld"><span>Minha regra reescrita: em vez de “não posso…”, hoje eu escolho…</span><textarea id="f-regra" maxlength="200" rows="2"></textarea></label>
+<label class="fld"><span>Minha versão mínima para dias ruins e em quanto tempo eu recomeço</span><textarea id="f-minima" maxlength="200" placeholder="3 respirações lentas. Recomeço no dia seguinte." rows="2"></textarea></label></section><nav class="journey-week-links" aria-label="Continuar a jornada"><a class="primary" href="/semana-3?conteudos=1&amp;fechamento=1" data-journey-action="closing">Fazer meu fechamento</a><a class="primary" href="/semana-4?conteudos=1" data-journey-action="next" data-next-week="4">Consultar a Semana 4</a></nav>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+var D=[{"k": "Seu termômetro de estresse", "t": "Seu termômetro de estresse", "r": "Ao fim do dia, dê uma nota de 1 a 5 para o estresse e para a vontade de comer por emoção. Sem mudar nada.", "d": "Ao final do dia, anote em “Meça o que mudou” o seu nível de estresse (1 = calma, 5 = muito estressada) e a vontade de comer por emoção (1 = nenhuma, 5 = muita). Esse é o seu ponto de partida.", "y": "O estresse é difícil de enxergar quando não é medido. Com uma nota simples por dia, você vê quando ele pesa mais e quais práticas ajudam.", "s": "Em que horas do dia o estresse costuma subir."}, {"k": "O recado que o seu corpo recebe em 4 respirações", "t": "Respiração lenta, 4 ciclos", "a": [["Abrir a respiração guiada", "#pratica"]], "r": "Faça 4 ciclos de respiração lenta, com a expiração mais longa, na hora em que o estresse costuma subir.", "d": "Sentada, abra a respiração guiada e faça 4 ciclos: inspire pelo nariz por 4, segure por 7 e solte devagar por 8. Se segurar o ar incomodar, use a opção “inspire 4, solte 6”. Pare se sentir tontura. Anote o estresse no fim do dia.", "y": "Respirar devagar, com a expiração mais longa, tende a diminuir a sensação de tensão em muitas pessoas. O efeito é modesto e curto, por isso funciona como pausa, não como cura.", "s": "Se a tensão no corpo diminuiu depois dos 4 ciclos."}, {"k": "Antes de abrir a geladeira: o que 10 minutos de movimento revelam", "t": "Pausa em movimento", "r": "Quando o estresse subir, ande ou alongue por 5 a 10 minutos antes de decidir se quer comer.", "d": "Na próxima vez que sentir o estresse subir, ande 5 a 10 minutos, de preferência ao ar livre, ou alongue ombros e pescoço. Só depois decida se ainda quer comer. No fim do dia, anote o estresse e a vontade de comer por emoção.", "y": "O movimento leve costuma reduzir a tensão e dá tempo para a vontade passar ou ficar mais clara. A caminhada também ajuda o sono.", "s": "Se, depois do movimento, a vontade de comer mudou."}, {"k": "A lista que faz a cabeça desligar antes de dormir", "t": "A lista de amanhã antes de dormir", "a": [["Abrir minhas anotações", "#minhas"]], "r": "Cinco minutos antes de dormir, escreva o que fará amanhã. Depois, largue o assunto.", "d": "Antes de dormir, escreva em “Minhas anotações” o que está na sua cabeça e o que vai fazer amanhã, em uma lista curta. Depois, feche. Pela manhã, observe como foi o sono.", "y": "Em um estudo com adultos, escrever a lista de tarefas de amanhã nos minutos antes de deitar ajudou a adormecer mais rápido. Sono ruim aumenta a fome no dia seguinte.", "s": "Se você adormeceu mais rápido ou com menos pensamentos."}, {"k": "O que você diria a uma amiga que escorregou?", "t": "Fale com você como falaria com uma amiga", "a": [["Abrir minhas anotações", "#minhas"]], "r": "Se algo sair do plano, escreva para você a frase que diria a uma amiga querida.", "d": "Quando algo sair do plano, em vez de se cobrar, escreva em “Minhas anotações” a frase que diria a uma amiga na mesma situação. Escolha uma frase em que você acredite, como “Hoje foi difícil, e amanhã eu recomeço” ou “Cada escolha é uma nova chance”.", "y": "Em estudos, pessoas que reagem a um deslize com autocompaixão tendem a se recuperar melhor do que as que se cobram. Frases positivas em que você não acredita podem até piorar o humor, por isso a frase precisa ser crível.", "s": "Se a frase mudou o jeito como você se sentiu depois do deslize."}, {"k": "Por que “não posso” pesa tanto, e o que usar no lugar", "t": "Troque “não posso” por “hoje eu escolho”", "a": [["Abrir minhas anotações", "#minhas"]], "r": "Escolha um “não posso” da sua cabeça e reescreva como uma escolha flexível.", "d": "Pense em uma regra do tipo “não posso comer doce”. Reescreva como escolha: “Hoje eu escolho comer um doce depois do almoço e aproveitar.” Escreva a sua versão em “Minhas anotações”.", "y": "Tentar não pensar em algo costuma trazer o pensamento de volta, e regras de tudo ou nada aumentam a preocupação com comida em muitas pessoas. Uma direção clara costuma pesar menos.", "s": "Se a vontade ficou mais leve ao reescrever a regra."}, {"k": "Seu balanço: o que realmente funcionou em você", "t": "Dia do balanço e versão mínima", "a": [["Abrir minhas anotações", "#minhas"]], "r": "Veja seus gráficos, escolha a prática que mais ajudou e defina a sua versão mínima para dias ruins.", "d": "Abra “Meça o que mudou” e compare os dias. Escolha a prática que mais ajudou e defina a sua versão mínima para dias ruins: o menor passo possível, como 3 respirações ou 5 minutos de caminhada. Escreva também em quanto tempo vai recomeçar depois de um dia em que ficou de fora.", "y": "Retomar depressa vale mais do que manter a sequência perfeita. Um dia perdido não desfaz o progresso, e um hábito leva em média cerca de 2 meses para se firmar, com muita variação entre pessoas.", "s": "Compare o estresse dos dias 2 a 6 com o do dia 1."}];
+var MEC=[["O que o estresse faz com a fome e o sono", "Diante de uma ameaça, o corpo libera adrenalina e cortisol. Em um estresse curto, isso pode até tirar a fome. Quando o estresse se prolonga, em muitas pessoas ele se associa a mais vontade de alimentos saborosos e calóricos, a sono pior e, com o tempo, a mais gordura na região da barriga. Sono ruim, por sua vez, aumenta a fome no dia seguinte. O cortisol não é vilão: é um hormônio necessário. O que pesa é o estresse que não tem pausa."], ["Direção pesa mais do que proibição", "Tentar não pensar em algo costuma trazer o pensamento de volta. Por isso, regras do tipo “não posso” tendem a aumentar a preocupação com comida em muitas pessoas. Frases de escolha, como “hoje eu escolho”, e planos concretos costumam pesar menos. É ciência do comportamento, e não existe prazo mágico para mudar crenças."], ["O ambiente decide mais do que a força de vontade", "Boa parte das escolhas alimentares é automática e depende do ambiente: o que está à vista, o tamanho da porção servida e a distração na hora de comer. Deixar frutas e opções simples à vista e servir a porção no prato costuma exigir menos esforço do que depender da força de vontade. Esses efeitos são modestos e variam entre pessoas."]];
+var M=[["Cortisol alto é a causa de eu não emagrecer.", "d", "Depende", "O estresse prolongado pode pesar no sono, na fome e nas escolhas, e isso influencia o peso. Mas “cortisol alto” só se confirma com exames e é raro como causa isolada. Suplementos que prometem baixar o cortisol não têm evidência sólida."], ["Fadiga adrenal explica o meu cansaço.", "m", "Mito", "“Fadiga adrenal” não é um diagnóstico reconhecido. Cansaço que não passa pode ter várias causas, como sono, anemia, tireoide e humor, e merece avaliação médica."], ["Pensar positivo resolve.", "d", "Depende", "Frases positivas ajudam quando você acredita nelas e pioram o humor quando soam falsas. Funcionam melhor combinadas com ações pequenas e com um tom gentil."], ["Em 21 dias eu mudo minhas crenças e hábitos.", "m", "Mito", "O prazo de 21 dias é popular, mas um estudo com adultos mostrou que formar um hábito levou em média cerca de 2 meses, com variação grande entre pessoas."], ["Respirar fundo é frescura.", "d", "Depende", "A respiração lenta reduz a sensação de tensão em muitas pessoas, com efeito modesto e curto. Ajuda como pausa, e não substitui cuidado profissional quando o estresse é intenso."], ["Se perdi um dia, perdi o progresso.", "m", "Mito", "Um dia fora não desfaz o que você já fez. O que conta é o tempo que você leva para recomeçar, e a versão mínima existe para isso."]];
+var S={dn:[0,0,0,0,0,0,0],st:[0,0,0,0,0,0,0],em:[0,0,0,0,0,0,0],q:[null,null,null,null,null],todo:"",amiga:"",regra:"",minima:"",pat:"a"};
+const stressKey="rpa_s3_stress";
+try{
+ const own=window.weeklyStorage.getItem(stressKey);
+ if(own)Object.assign(S,JSON.parse(own));
+ else {
+  const old=JSON.parse(window.weeklyStorage.getItem("rpa_s6")||"null");
+  if(old&&Array.isArray(old.st)&&Array.isArray(old.em)){
+   for(const k of ["dn","st","em","q","todo","amiga","regra","minima","pat","start","glp","completedOn"]){
+    if(Object.hasOwn(old,k))S[k]=old[k];
+   }
+  }
+ }
+}catch(e){}
+function save(){try{window.weeklyStorage.setItem(stressKey,JSON.stringify(S));return true}catch(e){return false}}
+if(!S.start){S.start=new Date().toLocaleDateString("sv-SE");save()}
+function today(){var d=Math.round((new Date(new Date().toDateString())-new Date(S.start+"T00:00"))/864e5);return Math.max(0,Math.min(6,d))}
+function acts(x){return x.a?'<div class="acts">'+x.a.map(function(a){return '<a class="act" href="'+a[1]+'">'+a[0]+'</a>'}).join("")+'</div>':''}
+
+const localDay=()=>new Date().toLocaleDateString("sv-SE");
+if(!Array.isArray(S.completedOn))S.completedOn=Array(7).fill("");
+S.dailyOrder=WeekOneEngine.order(S);
+if(!Array.isArray(S.checkDates))S.checkDates=Array(7).fill("");
+let renderDaily=()=>{};
+function activity(i){return D[S.dailyOrder[i]];}
+function unl(i){return WeekOneEngine.available(S,i,localDay());}
+function personalize(){
+ if(!S.q.every(v=>Number.isInteger(v)&&v>=0&&v<=3))return true;
+ const score=S.q.reduce((a,v)=>a+v,0),task=score<=5?2:1;
+ const previous=S.dailyOrder.slice(),signature=S.recommendationSignature;
+ if(!WeekOneEngine.apply(S,task,S.q.join(',')))return true;
+ if(save())return true;
+ S.dailyOrder=previous;S.recommendationSignature=signature;return false;
+}
+function cur(){const next=S.dn.findIndex(v=>!v);return next<0?6:next;}
+function hoje(){
+ const i=cur(), active=activeDay(), finished=S.dn.every(Boolean), locked=!unl(i);
+ $("hj").innerHTML='<div class="hh">Dia '+(active+1)+' de 7 · '+S.dn.filter(Boolean).length+' de 7 concluídos</div><h2 class="ht">'+(finished?"Semana concluída":locked?"Por hoje, está feito.":activity(i).t)+'</h2><p class="hr">'+(finished?"Confira seu registro da semana.":locked?"O próximo desafio abre amanhã.":activity(i).r)+'</p><button class="consult-action" id="why-day" type="button">'+(finished?"Rever o último dia":locked?"Rever o dia anterior":"Por que funciona")+'</button>';
+ $("why-day").onclick=openLesson;
+ const finish=$("t-done");
+ finish.hidden=locked||finished;finish.textContent="Marcar como feito · Dia "+(i+1);
+ $("day-confirmation").textContent=finished?"Você concluiu a semana.":locked?"O Dia "+(i+1)+" abre amanhã.":"";
+ finish.onclick=()=>{
+  if(!unl(i)||S.dn[i])return;
+  const previous=S.completedOn[i];S.dn[i]=1;S.completedOn[i]=localDay();
+  if(!save()){S.dn[i]=0;S.completedOn[i]=previous;$("day-confirmation").textContent="O navegador bloqueou o salvamento. Tente novamente.";return;}
+  days();if(S.dn.every(Boolean))celebrateWeek();
+ };
+}
+
+function activeDay(){
+ const next=cur();
+ if(S.dn.every(Boolean))return 6;
+ return unl(next)?next:Math.max(0,next-1);
+}
+function days(){
+ const old=new Map(Array.from($("days").querySelectorAll("details"), el=>[el.dataset.day,el.open]));
+ const active=activeDay();
+ $("pg").style.width=(S.dn.filter(Boolean).length/7*100)+"%";
+ hoje();
+ $("days").innerHTML=S.dailyOrder.map((task,i)=>{const x=D[task];
+  const title="Dia "+(i+1)+" · "+x.t;
+  if(!unl(i))return '<div class="day-card"><div class="day-head"><span class="dn" aria-hidden="true">🔒</span><span>'+title+'</span><small>Bloqueado</small></div></div>';
+  const opened=old.get(String(i))??(i===active&&!S.dn[i]);
+  return '<details class="day-card" id="lesson-'+i+'" data-day="'+i+'" '+(opened?"open":"")+'><summary class="day-head"><span class="dn">'+(S.dn[i]?"✓":i+1)+'</span>'+title+'<small>'+(S.dn[i]?"Concluído":"Abrir")+'</small></summary><div class="day-content"><h4>O que fazer</h4><p>'+x.d+'</p><h4>Por que vale experimentar</h4><p>'+x.y+'</p><h4>O que observar</h4><p>'+x.s+'</p>'+extraDay(x)+'</div></details>';
+ }).join("");
+ charts();renderDaily();
+}
+function openLesson(){
+ const lesson=$("lesson-"+activeDay());
+ if(lesson){lesson.open=true;lesson.scrollIntoView({block:"center"});}
+}
+function extraDay(x){return acts(x);}
+$("mec").innerHTML=MEC.map(m=>'<div class="mq"><h3>'+m[0]+'</h3><p class="v">'+m[1]+'</p></div>').join("");
+const quizData=M.map(([question,,answer,explanation])=>[question,answer,explanation]);
+ $("myths").innerHTML=quizData.map(([title],i)=>'<details class="accordion quiz-card"><summary>'+title+'</summary><div class="accordion-body">'+["Verdade","Mito","Depende"].map(label=>'<button type="button" class="consult-action" data-choice="'+label+'" aria-pressed="false">'+label+'</button> ').join("")+'<p role="status"></p></div></details>').join("");
+ if(!Array.isArray(S.themeQuiz))S.themeQuiz=[];
+ document.querySelectorAll(".quiz-card").forEach((card,i)=>{
+  const buttons=Array.from(card.querySelectorAll("button")), feedback=card.querySelector("p");
+  function show(choice){
+   const [,answer,explanation]=quizData[i];
+   buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.choice===choice)));
+   feedback.textContent=(choice===answer?"Você acertou. ":"Resposta: "+answer+". ")+explanation;
+  }
+  buttons.forEach(button=>button.onclick=()=>{S.themeQuiz[i]=button.dataset.choice;save();show(button.dataset.choice)});
+  if(S.themeQuiz[i])show(S.themeQuiz[i]);
+ });
+
+let lastDay=localDay();
+function refreshDay(){
+ const date=localDay();
+ if(date!==lastDay){lastDay=date;days();}
+}
+window.addEventListener("pageshow",refreshDay);
+document.addEventListener("visibilitychange",refreshDay);
+setInterval(refreshDay,15000);
+var QZ=["Sinto vontade de comer quando estou ansiosa ou estressada.","Tenho dificuldade para dormir ou acordo cansada.","Sinto o corpo tenso durante o dia (ombros, mandíbula, respiração curta).","Sinto culpa depois de comer.","Faço escolhas impulsivas quando estou emocionalmente abalada."],QO=["Nunca","Às vezes","Frequentemente","Quase sempre"];
+var RT=[{t:"O estresse pesa pouco nas suas escolhas agora",m:"Você já lida razoavelmente com a tensão do dia. A semana serve para criar uma prática curta antes que ele aumente.",d:["Use a pausa em movimento (Dia 3) quando sentir a tensão subir.","Faça a respiração lenta (Dia 2) como pausa de 1 minuto.","Anote o termômetro todo dia para notar quando ele muda."]},
+{t:"O estresse influencia algumas das suas escolhas",m:"Em alguns momentos a tensão vira vontade de comer ou piora o sono. Dá para agir cedo, com práticas pequenas.",d:["Comece pela respiração lenta (Dia 2), no horário em que a tensão costuma subir.","Use a pausa em movimento (Dia 3) antes de decidir se ainda quer comer.","Se o sono estiver curto, escreva a lista de amanhã (Dia 4)."]},
+{t:"O estresse pesa bastante nas suas escolhas e no seu sono",m:"É hora de simplificar: poucas práticas, bem pequenas, todos os dias. Não é preciso fazer tudo.",d:["Comece só pela respiração lenta (Dia 2), uma vez por dia.","À noite, escreva a lista de amanhã (Dia 4).","Se isso dura semanas, converse com um psicólogo ou médico."]}];
+function quiz(){
+ var i=S.q.findIndex(function(v){return v==null}),box=$("qz");
+ if(i>-1){
+  box.innerHTML='<div class="qh"><span>Pergunta '+(i+1)+' de 5</span><div class="qd" aria-hidden="true">'+QZ.map(function(_,k){return '<i class="'+(k<=i?'on':'')+'"></i>'}).join("")+'</div></div><p class="qq" id="qq" tabindex="-1">'+QZ[i]+'</p><div class="qo" role="group" aria-label="Respostas">'+QO.map(function(o,j){return '<button type="button" data-v="'+j+'">'+o+'</button>'}).join("")+'</div>'+(i>0?'<button type="button" class="qbk" id="qbk">‹ Voltar</button>':'');
+  return}
+ var n=S.q.reduce(function(a,v){return a+v},0),L=n<=5?0:n<=10?1:2,r=RT[L],pos=Math.max(4,Math.min(96,n/15*100));
+ box.innerHTML='<p class="qk">Seu resultado</p><h3 class="qt">'+r.t+'</h3><div class="gauge"><i style="left:'+pos+'%"></i></div><div class="gl"><span>Pouco</span><span>Moderado</span><span>Bastante</span></div><p>'+r.m+'</p><div class="dir"><b>Sua direção para esta semana</b><ol>'+r.d.map(function(x){return '<li>'+x.replace(/Dia ([234])/g,(_,day)=>'Dia '+(S.dailyOrder.indexOf(Number(day)-1)+1))+'</li>'}).join("")+'</ol></div>'+((S.q[3]>=2||S.q[4]>=2)?'<p class="qf">Culpa depois de comer ou escolhas impulsivas frequentes merecem uma conversa com um psicólogo ou psiquiatra. Você não precisa resolver isso sozinha.</p>':'')+'<div class="qbtns"><button type="button" class="go" id="qgo">'+(S.dn.every(Boolean)?'Rever minha prática':unl(cur())?'Começar pela prática de hoje':'Rever hoje · próxima prática amanhã')+'</button><button type="button" class="go ghost" id="qre">Refazer</button></div><p class="foot">Este termômetro não é um diagnóstico. Ele só ajuda a escolher por onde começar.</p>';
+}
+$("qz").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;var i=S.q.findIndex(function(v){return v==null});
+ if(b.dataset.v!==undefined&&i>-1){const previous=S.q[i];S.q[i]=+b.dataset.v;if(!save()){S.q[i]=previous;alert("Não foi possível salvar a resposta. Tente novamente.");return;}const ok=personalize();days();quiz();if(!ok)$("qz").insertAdjacentHTML("beforeend",'<p role="alert">Não foi possível salvar a ordem personalizada. Use o botão abaixo para tentar novamente.</p>');var q=$("qq");if(q)q.focus()}
+ else if(b.id==="qbk"&&i>0){S.q[i-1]=null;save();quiz()}
+ else if(b.id==="qre"){S.q=[null,null,null,null,null];save();quiz();renderDaily()}
+ else if(b.id==="qgo"){if(!personalize()){alert("Não foi possível salvar a recomendação. Tente novamente.");return;}days();quiz();($("daily-learning")||$("hoje")).scrollIntoView({behavior:"smooth"})}};
+[["todo","f-todo"],["amiga","f-amiga"],["regra","f-regra"],["minima","f-minima"]].forEach(function(p){var e=$(p[1]);e.value=S[p[0]]||"";e.oninput=function(){S[p[0]]=this.value;save()}});
+var PAT={a:[["Inspire pelo nariz",4,1],["Segure",7,1],["Solte devagar",8,.55]],b:[["Inspire pelo nariz",4,1],["Solte devagar",6,.55]]},run=false,tk=null,RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);
+function pats(){Array.prototype.forEach.call($("brp").children,function(b){b.setAttribute("aria-pressed",String(b.dataset.pat===S.pat))})}
+$("brp").onclick=function(ev){var b=ev.target.closest("button");if(!b||run)return;S.pat=b.dataset.pat;save();pats()};
+$("lb").setAttribute("aria-hidden","true");$("lb").insertAdjacentHTML("afterend",'<p id="sr" class="vh" role="status"></p>');
+function stopB(msg){run=false;clearTimeout(tk);var o=$("orb");o.style.transition="transform .4s";o.style.transform="scale(.55)";$("lb").textContent=msg||"Pronta?";$("sr").textContent=msg||"";$("go").textContent="Começar"}
+$("go").onclick=function(){
+ if(run){stopB("Pausa feita. Quando quiser, recomece.");return}
+ run=true;this.textContent="Parar";var st=PAT[S.pat]||PAT.a,c=0,i=0,left=0,s;
+ (function step(){
+  if(!run)return;
+  if(i===st.length){i=0;c++}
+  if(c>=4){stopB("Pronto. Fique mais um instante em silêncio.");return}
+  s=st[i];left=s[1];var o=$("orb");o.style.transition=RM?"none":"transform "+s[1]+"s ease-in-out";o.style.transform="scale("+s[2]+")";
+  $("sr").textContent=s[0]+", ciclo "+(c+1)+" de 4";
+  (function tick(){if(!run)return;if(left===0){i++;step();return}$("lb").textContent=s[0]+" · "+left+" s · ciclo "+(c+1)+"/4";left--;tk=setTimeout(tick,1000)})();
+ })();
+};
+var GLP=window.RPA&&window.RPA.glp!==undefined?!!window.RPA.glp:!!S.glp;
+function glp(){$("glp").checked=GLP;$("glpbox").hidden=!GLP}
+$("glp").onchange=function(){GLP=this.checked;S.glp=GLP?1:0;save();glp()};
+function weekBars(container, series) {
+ const legend = series.map(({label}, i) => '<span><i class="swatch series'+i+'"></i>'+label+'</span>').join("");
+ container.innerHTML='<div class="chart-legend">'+legend+' <span>· sem registro</span></div><div class="chart-grid">'+Array.from({length:7}, (_, day) => {
+  const bars=series.map(({label, read, max, format}, i) => {
+   const value=read(day);
+   const caption=value===null?"Sem registro":format(value);
+   const short=value===null?"·":typeof caption==="string"&&caption.endsWith("/5")?String(value):caption==="Sim"?"✓":caption==="Não"?"0":String(value);
+   return '<div class="chart-value" title="'+label+': '+caption+'"><span class="vh">'+label+': '+caption+'</span><b aria-hidden="true" class="chart-label">'+short+'</b><i aria-hidden="true" class="series'+i+(value===null?' missing':'')+'" style="height:'+ (value===null?0:Math.max(3,100*value/max))+'%"></i></div>';
+  }).join("");
+  return '<div class="chart-day"><b>Dia '+(day+1)+'</b><div class="chart-bars">'+bars+'</div></div>';
+ }).join("")+'</div>';
+}
+function readWeek(box, reading) {
+ box.dataset.tone=reading[0];
+ box.textContent=reading[1]+ " · "+reading[2];
+}
+async function copyConsult(report, status) {
+ try {
+  await navigator.clipboard.writeText(report.textContent);
+  status.textContent="Resumo copiado.";
+ } catch {
+  const range=document.createRange();
+  range.selectNodeContents(report);
+  const selected=window.getSelection();
+  selected.removeAllRanges();
+  selected.addRange(range);
+  if(document.execCommand && document.execCommand("copy"))status.textContent="Resumo copiado.";
+  else status.textContent="Resumo selecionado. Use a opção Copiar do seu dispositivo.";
+ }
+}
+function celebrateWeek() {
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const layer=document.createElement("div");
+ layer.className="reward-confetti";
+ layer.setAttribute("aria-hidden","true");
+ const colors=["#478551","#d19a3e","#a46596"];
+ for(let i=0;i<28;i++){
+  const piece=document.createElement("i");
+  piece.style.left=Math.random()*100+"%";
+  piece.style.animationDelay=Math.random()*.45+"s";
+  piece.style.background=colors[i%colors.length];
+  layer.append(piece);
+ }
+ document.body.append(layer);
+ setTimeout(()=>layer.remove(),2200);
+}
+
+const reportTitle="Semana 3 · Resumo para a consulta";
+const weekMetrics=[{"key": "st", "label": "Estresse do dia", "labels": ["Calma", "Leve", "Moderado", "Alto", "Muito alto"], "direction": -1}, {"key": "em", "label": "Vontade de comer por emoção", "labels": ["Nenhuma", "Leve", "Moderada", "Alta", "Muito alta"], "direction": -1}];
+
+function recordedDays(){
+ return Array.from({length:activeDay()+1},(_,i)=>i).filter(i=>weekMetrics.some(m=>S[m.key][i]));
+}
+function comparisonRows(){
+ return weekMetrics.map(metric=>{
+  const days=recordedDays().filter(i=>S[metric.key][i]);
+  return {metric,first:days.length?days[0]:null,last:days.length>=2?days.at(-1):null};
+ });
+}
+function weekReading(){
+ const repeated=recordedDays().filter(i=>S.st[i]===5).length;
+ if(repeated>=3)return ["alert","Alerta","Você marcou o nível mais alto de estresse em "+repeated+" dias. Se isso persistir ou afetar sua rotina, vale contar na consulta."];
+ const changes=comparisonRows().filter(row=>row.last!==null).map(({metric,first,last})=>
+  (S[metric.key][last]-S[metric.key][first])*metric.direction);
+ if(changes.some(n=>n<0))return ["warn","Atenção","Pelo menos um sinal ficou menos favorável entre os registros. Veja qual mudou e observe se isso se repete."];
+ if(changes.some(n=>n>0))return ["good","Direção","Pelo menos um sinal ficou mais favorável. Relembre o que estava acontecendo nos dias comparados."];
+ if(changes.length)return ["info","Direção","Os sinais comparáveis ficaram no mesmo nível entre o primeiro e o último registro."];
+ return ["info","Direção","A comparação aparece com dois registros do mesmo sinal."];
+}
+function charts(){
+ const day=activeDay();
+ $("check-day").textContent="Dia "+(day+1)+" · selecionado automaticamente";
+ for(const metric of weekMetrics) $("check-"+metric.key).value=S[metric.key][day]||0;
+ weekBars($("week-chart"),weekMetrics.map(m=>({label:m.label+" · 1 a 5",read:i=>i<=day&&S[m.key][i]?S[m.key][i]:null,max:5,format:n=>n+"/5"})));
+ const rows=comparisonRows().map(({metric,first,last})=>{
+  const cell=index=>index===null?"—":metric.labels[S[metric.key][index]-1]+" · Dia "+(index+1);
+  return "<tr><th scope=row>"+metric.label+"</th><td>"+cell(first)+"</td><td>"+cell(last)+"</td></tr>";
+ });
+ $("week-compare").innerHTML=recordedDays().length?'<table class="week-table"><caption>Início e agora por indicador</caption><thead><tr><th>Indicador</th><th>Primeiro registro</th><th>Último registro</th></tr></thead><tbody>'+rows.join("")+'</tbody></table>':"";
+ readWeek($("week-reading"),weekReading());
+ $("consult-area").hidden=day<2;
+ if(!$("consult-report").hidden)writeReport();
+}
+function writeReport(){
+ const lines=[reportTitle,weekReading().slice(1).join(" · ")];
+ for(const day of recordedDays()){
+  const measures=weekMetrics.filter(m=>S[m.key][day]).map(m=>m.label+" · "+m.labels[S[m.key][day]-1]);
+  lines.push("Dia "+(day+1)+" · "+measures.join(" | "));
+ }
+ if(!recordedDays().length)lines.push("Ainda não há check-ins preenchidos.");
+ $("consult-report").textContent=lines.join("\n");
+}
+for(const metric of weekMetrics){
+ $("check-"+metric.key).onchange=event=>{
+  const index=activeDay(),old=S[metric.key][index],stamp=S.checkDates[index];
+  S[metric.key][index]=Number(event.target.value);S.checkDates[index]=S.completedOn[index]||localDay();
+  const saved=save();if(!saved){S[metric.key][index]=old;S.checkDates[index]=stamp;}charts();
+  $("check-status").textContent=saved?"Check-in salvo neste navegador.":"O navegador bloqueou o salvamento.";
+ };
+}
+$("consult-generate").onclick=()=>{
+ if(activeDay()<2)return;
+ writeReport();$("consult-report").hidden=false;$("consult-copy").hidden=false;
+};
+$("consult-copy").onclick=()=>copyConsult($("consult-report"),$("copy-status"));
+glp();personalize();days();quiz();pats();
+renderDaily=window.mountWeekThreeDaily({$,S,D,cur,activeDay,unl,activity,localDay,acts,stopB});renderDaily();
+</script>
+
+</body>
+</html>

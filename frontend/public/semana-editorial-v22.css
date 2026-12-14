@@ -1,0 +1,32 @@
+/* Camada exclusivamente visual das 12 semanas; não afeta NutriScan ou nutrição. */
+:root[data-jornada-fase="1"] { --j-tint:var(--rp-t1); --j-line:var(--rp-line); }
+:root[data-jornada-fase="2"] { --j-tint:var(--rp-t2); --j-line:var(--rp-line); }
+:root[data-jornada-fase="3"] { --j-tint:var(--rp-t3); --j-line:var(--rp-line); }
+:root[data-jornada-fase="4"] { --j-tint:var(--rp-t4); --j-line:var(--rp-line); }
+ :root[data-jornada-fase] {
+ --app-bg:var(--rp-bg); --app-primary:var(--rp-plum); --app-primary-strong:var(--rp-plum);
+ --app-foreground:var(--rp-ink); --app-muted:var(--rp-muted); --app-border:var(--rp-line); --app-surface:var(--rp-surface); --app-surface-muted:var(--j-tint);
+ --bg:var(--rp-bg); --ink:var(--rp-ink); --tx:var(--rp-ink); --mut:var(--rp-muted); --muted:var(--rp-muted);
+ --line:var(--rp-line); --purple:var(--rp-plum); --purple-dark:var(--rp-plum); --pl:var(--rp-plum); --pd:var(--rp-plum);
+ --lav:var(--j-tint); --surface-2:var(--j-tint);
+}
+:root[data-jornada-fase] body { font-family:var(--rp-font-body); }
+:root[data-jornada-fase] h1 { font-family:var(--rp-font-heading); }
+:root[data-jornada-fase] h2 { font-family:var(--rp-font-body); }
+:root[data-jornada-fase] h1 { letter-spacing:-.025em; }
+:root[data-jornada-fase] :is(button,a,input,textarea,select,summary):focus-visible { outline:3px solid #3d9c73; outline-offset:3px; }
+@media print { :root[data-jornada-fase] body { background:white; } }
+
+:root[data-jornada-fase] { --surface:var(--rp-surface); --card:var(--rp-surface); --app-font-display:var(--rp-font-heading); --app-font-body:var(--rp-font-body); --app-shadow-card:var(--rp-shadow); --app-shadow-hero:var(--rp-shadow); }
+
+/* Etapa 03 — preservar conteúdo e eventos; ajustar apenas apresentação. */
+:root[data-jornada-fase] { color-scheme:light dark; --bar:var(--rp-line); --mint:var(--rp-sage); --mintbg:var(--rp-t2); --warm:var(--rp-t4); }
+:root[data-jornada-fase] body { background:var(--rp-bg); color:var(--rp-ink); }
+:root[data-jornada-fase] main { padding-bottom:32px; }
+:root[data-jornada-fase] :is(h2,h3) { font-family:var(--rp-font-body); }
+:root[data-jornada-fase] :is(.card,details,.opt) { background:var(--rp-surface); border-color:var(--rp-line); border-radius:12px; box-shadow:none; }
+:root[data-jornada-fase] .opt[aria-pressed=true] { background:var(--j-tint); border-color:var(--rp-plum); }
+:root[data-jornada-fase] :is(input:not([type=checkbox]):not([type=radio]),textarea,select) { background:var(--rp-surface); color:var(--rp-ink); border-color:var(--rp-line); }
+:root[data-jornada-fase] .res { background:var(--rp-plum); color:var(--rp-on); }
+:root[data-jornada-fase] .res h3 { color:var(--rp-on); }
+:root[data-jornada-fase] .phase { color:var(--rp-plum); }

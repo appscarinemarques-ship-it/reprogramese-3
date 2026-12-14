@@ -81,8 +81,23 @@ memory/test_credentials.md
 # Mobile development
 android-sdk/
 
-# Testing workspace artifacts
-/tests/test-results/
-
 # overlay black-box crash/user-report dumps — session data, never history
 **/.emergent/recordings/
+aplicativo/node_modules/.cache/default-development/0.pack
+aplicativo/node_modules/.cache/default-development/1.pack
+aplicativo/node_modules/.cache/default-development/3.pack
+aplicativo/node_modules/.cache/default-development/4.pack
+aplicativo/node_modules/.cache/default-development/2.pack
+aplicativo/node_modules/.cache/default-development/6.pack
+aplicativo/node_modules/.cache/default-development/10.pack
+aplicativo/node_modules/.cache/default-development/5.pack
+.env
+.env.*
+*.env
+credentials.json
+*.key
+.credentials
+
+# Artefatos gerados na implantação (não publicar os arquivos privados)
+/frontend/build/
+/backend/data/private_weekly/

@@ -1,0 +1,27 @@
+.journey-week-links {
+  border-top: 1px solid #e9e1ef;
+  margin-top: 24px;
+  padding: 20px 0;
+}
+
+.journey-week-links a {
+  align-items: center;
+  display: inline-flex;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.journey-week-links a + a {
+  margin-inline-start: 8px;
+}
+
+@media (max-width: 520px) {
+  .journey-week-links a {
+    display: flex;
+    width: fit-content;
+  }
+
+  .journey-week-links a + a {
+    margin: 8px 0 0;
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "name": "ReprogrAme-se",
+  "short_name": "ReprogrAme-se",
+  "description": "Seu app de bem-estar para o processo de emagrecimento - receitas, planejamento e acompanhamento",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f4f1",
+  "theme_color": "#5b2a4f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "categories": [
+    "health",
+    "lifestyle",
+    "food"
+  ],
+  "shortcuts": [
+    {
+      "name": "Receitas",
+      "short_name": "Receitas",
+      "description": "Ver todas as receitas",
+      "url": "/fluxo-4d?section=alimentacao-funcional&view=alimentacao",
+      "icons": [
+        {
+          "src": "/icons/icon-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Planejador",
+      "short_name": "Planejar",
+      "description": "Planejar refeições da semana",
+      "url": "/fluxo-4d?section=alimentacao-funcional&view=planning",
+      "icons": [
+        {
+          "src": "/icons/icon-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

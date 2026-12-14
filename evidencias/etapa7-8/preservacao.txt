@@ -1,0 +1,24 @@
+Inalterados SHA-256: 1219
+Alterados: 8
+Removidos: 0
+HTMLs semanais inalterados: 12
+Novos (antes deste relatório): 7
+
+Alterados:
+LEIA-PRIMEIRO.md
+frontend/public/index.html
+frontend/public/release.json
+frontend/public/sw.js
+frontend/src/components/DashboardResumoHoje.jsx
+frontend/src/components/Jornada12Semanas.jsx
+frontend/src/components/Jornada12Semanas.test.jsx
+frontend/src/components/SistemaNotificacoes.jsx
+
+Novos:
+ETAPA-7-8.md
+evidencias/etapa7-8/build.txt
+evidencias/etapa7-8/regressao.txt
+evidencias/etapa7-8/semana12-browser.txt
+evidencias/etapa7-8/sintaxe.txt
+frontend/src/utils/continuityStatus.js
+frontend/tests/continuity-status.mjs

@@ -1,0 +1,11 @@
+PASS 320x568 light: guided + AI fixture, bounds, overflow, controls, Escape, focus, composer
+PASS 320x568 dark: guided + AI fixture, bounds, overflow, controls, Escape, focus, composer
+PASS 390x844 light: guided + AI fixture, bounds, overflow, controls, Escape, focus, composer
+PASS 390x844 dark: guided + AI fixture, bounds, overflow, controls, Escape, focus, composer
+PASS 768x1024 light: guided + AI fixture, bounds, overflow, controls, Escape, focus, composer
+PASS 768x1024 dark: guided + AI fixture, bounds, overflow, controls, Escape, focus, composer
+PASS 1280x800 light: guided + AI fixture, bounds, overflow, controls, Escape, focus, composer
+PASS 1280x800 dark: guided + AI fixture, bounds, overflow, controls, Escape, focus, composer
+PASS 844x390 light: guided + AI fixture, bounds, overflow, controls, Escape, focus, composer
+PASS 844x390 dark: guided + AI fixture, bounds, overflow, controls, Escape, focus, composer
+PASS 20 isolated layout states. React rendering not executed.

@@ -1,0 +1,1 @@
+PASS: weekly cookie, no anonymous/unpaid access, missing file, logout, password change, deleted account, wrong-purpose/expired grants; audio ranges and revocation.

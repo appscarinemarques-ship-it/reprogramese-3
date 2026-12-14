@@ -1,0 +1,68 @@
+/* ReprogrAme-se — camada visual partilhada.
+   Mantém o comportamento específico de cada semana e uniformiza apenas a apresentação. */
+:root {
+  --app-bg: var(--rp-bg);
+  --app-surface: var(--rp-surface);
+  --app-surface-muted: var(--rp-t1);
+  --app-foreground: var(--rp-ink);
+  --app-muted: var(--rp-muted);
+  --app-primary: var(--rp-plum);
+  --app-primary-strong: var(--rp-plum);
+  --app-border: var(--rp-line);
+  --app-focus: var(--rp-sage);
+  --app-success: var(--rp-ok);
+  --app-success-bg: var(--rp-okbg);
+  --app-warning: var(--rp-warn);
+  --app-warning-bg: var(--rp-warnbg);
+  --app-radius-sm: var(--rp-radius-sm);
+  --app-radius-md: var(--rp-radius-md);
+  --app-radius-lg: var(--rp-radius-lg);
+  --app-shadow-card: var(--rp-shadow);
+  --app-shadow-hero: var(--rp-shadow);
+  --app-space-section: 44px;
+  --app-font-body: var(--rp-font-body);
+  --app-font-display: var(--rp-font-heading);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { background: var(--app-bg); color: var(--app-foreground); font-family: var(--app-font-body); }
+main { width: min(100% - 32px, 760px); max-width: 760px; margin-inline: auto; padding-top: 22px; }
+h1, h2, h3, h4 { font-family: var(--app-font-display); color: var(--app-primary-strong); }
+h1 { font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.1; }
+h2 { font-size: 1.55rem; line-height: 1.2; }
+.lede { max-width: 65ch; color: var(--app-muted); }
+.phase, .eyebrow { color: var(--app-primary); }
+.back, a { color: var(--app-primary); }
+.back { display: inline-block; min-height: 44px; padding-block: 8px; font-weight: 650; }
+section { margin-top: var(--app-space-section); }
+
+/* Normalização de superfícies equivalentes entre as versões antigas. */
+.card, .panel { background: var(--app-surface); border-color: var(--app-border); border-radius: var(--app-radius-lg); box-shadow: var(--app-shadow-card); }
+.today, .hoje, .res { border-radius: var(--app-radius-lg); }
+.today { box-shadow: var(--app-shadow-hero); }
+.progress, .prog { border-radius: 999px; }
+.primary, .secondary, .ghost, .linkbtn, .tool-link, .timer-btn { min-height: 44px; }
+
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--app-focus);
+  outline-offset: 3px;
+}
+button, input, textarea, select { font: inherit; }
+button { touch-action: manipulation; }
+
+/* Mantém o conteúdo compreensível quando o utilizador reduz movimento. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (max-width: 520px) {
+  main { width: min(100% - 28px, 760px); padding-top: 18px; }
+  section { margin-top: 36px; }
+  .panel, .card { padding: 16px; }
+}

@@ -1,0 +1,24 @@
+Arquivos inalterados: 1174
+Arquivos alterados: 8
+Arquivos removidos: 0
+HTMLs semanais inalterados: 12/12
+Alterados:
+LEIA-PRIMEIRO.md
+backend/routes/cora.py
+frontend/public/index.html
+frontend/public/release.json
+frontend/public/sw.js
+frontend/scripts/generate-daily-preview.mjs
+frontend/src/components/CoraChat.jsx
+frontend/src/pages/Home.jsx
+Novos até este ponto:
+backend/data/daily_preview.generated.json
+backend/routes/cora_context.py
+backend/tests/test_cora_context_unit.py
+evidencias/etapa7-3/backend-transicoes.txt
+evidencias/etapa7-3/catalogo.txt
+evidencias/etapa7-3/cora-backend.txt
+evidencias/etapa7-3/regressao.txt
+evidencias/etapa7-3/sintaxe.txt
+frontend/src/utils/coraContext.js
+frontend/tests/cora-context.mjs

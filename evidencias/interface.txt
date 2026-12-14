@@ -1,0 +1,22 @@
+PASS src/pages/CatalogoAlimentacaoFuncional.test.jsx (16.295 s)
+PASS src/pages/NutritionFlow.test.jsx (10.803 s)
+PASS src/pages/NutricaoDashboardReturn.test.jsx
+PASS src/validacaoPrePublicacao.test.jsx
+PASS src/components/MealCard.test.jsx
+PASS src/components/Fluxo4DPlanner.test.jsx
+PASS src/components/Jornada12Semanas.test.jsx
+PASS src/components/GLP1Tracking.test.jsx
+PASS src/components/SistemaNotificacoes.test.jsx
+PASS src/utils/progress.test.js
+PASS src/components/ReceitaMetodo4R.test.jsx
+PASS src/utils/recipeAdviceEmbargo.test.js
+PASS src/utils/releaseGate.test.js
+PASS src/utils/accountStorage.test.js
+PASS src/utils/weeklyReflection.test.js
+PASS src/utils/releaseUpdates.test.js
+
+Test Suites: 16 passed, 16 total
+Tests:       71 passed, 71 total
+Snapshots:   0 total
+Time:        28.528 s, estimated 29 s
+Ran all test suites.

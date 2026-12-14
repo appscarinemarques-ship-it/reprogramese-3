@@ -1,0 +1,8 @@
+=== tests/checkout-navigation.mjs
+12 verificações aprovadas
+=== tests/jejum-regression.mjs
+PASS: triagem (28 casos de risco + entradas inválidas), encerramento, formatação, armazenamento segregado/opt-in, privacidade, aulas, referências e rotas/release.
+=== tests/meu-momento-regression.mjs
+PASS: dados do protótipo, prioridades/deduplicação, respostas omitidas, fome e segurança, retorno interno, 12 âncoras diárias, 4 âncoras temáticas, privacidade do componente e release.
+=== tests/shopping-regression.mjs
+5 assertions passed

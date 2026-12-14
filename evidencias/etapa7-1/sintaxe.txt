@@ -1,0 +1,7 @@
+PASS syntax: src/components/DashboardResumoHoje.jsx
+PASS syntax: src/components/Jornada12Semanas.jsx
+PASS syntax: src/components/Jornada12Semanas.test.jsx
+PASS syntax: src/components/CoraChat.jsx
+PASS syntax: src/pages/Home.jsx
+PASS syntax: src/utils/dailyHome.js
+PASS syntax: src/utils/editorialProgress.js

@@ -1,0 +1,69 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { BookOpen, ArrowLeft, Search, Lock, Headphones } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { getValidToken } from '../utils/sanitize';
+import books from './bibliotecaCatalog.json';
+import './Biblioteca.css';
+import AudiobookPlayer, { audioDuration } from './AudiobookPlayer';
+
+const api = process.env.REACT_APP_BACKEND_URL || '';
+const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+export default function Biblioteca() {
+  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
+  const [access, setAccess] = useState(null);
+  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(null);
+  const [reader, setReader] = useState(null);
+  const [listening, setListening] = useState(null);
+  const readerRef = useRef(null);
+  const token = getValidToken();
+  useEffect(() => {
+    const controller = new AbortController();
+    setAccess(null); setListening(null);
+    if (token) fetch(`${api}/api/biblioteca/acesso`, {headers:{Authorization:`Bearer ${token}`}, cache:'no-store',signal:controller.signal})
+      .then(r=>{if(!r.ok) throw Error(); return r.json();}).then(setAccess)
+      .catch(e=>{if(e.name!=='AbortError') setAccess({enabled:false,unavailable:true});});
+    return ()=>controller.abort();
+  }, [token]);
+  useEffect(() => () => { if(readerRef.current) URL.revokeObjectURL(readerRef.current); }, []);
+  useEffect(() => { if(reader) document.getElementById("rp-reader-heading")?.focus(); }, [reader]);
+  function closeReader(){if(readerRef.current) URL.revokeObjectURL(readerRef.current); readerRef.current=null; setReader(null);}
+  async function read(book){
+    setMessage(''); setListening(null); setLoading(book.id);
+    try {
+      const response = await fetch(`${api}/api/biblioteca/livros/${book.id}`, {headers:{Authorization:`Bearer ${getValidToken()}`},cache:'no-store'});
+      if(!response.ok || !response.headers.get('content-type')?.includes('application/pdf')) throw Error();
+      const blob=await response.blob(); closeReader(); const url=URL.createObjectURL(blob); readerRef.current=url; setReader({url,title:book.title});
+    } catch {setMessage('Não foi possível abrir o livro. Verifique sua conexão e tente novamente.');}
+    finally {setLoading(null);}
+  }
+  const featured=books.find(b=>b.featured);
+  const visible=books.filter(b=>!b.featured && normalize(`${b.title} ${b.description} ${b.category}`).includes(normalize(query.trim())));
+  function action(book){
+    const locked=book.release_policy==='end_of_program' && !access?.journey_complete;
+    const audio = access?.audiobooks?.[book.id];
+    return <div className="rp-book-actions"><button type="button" className="rp-book-action" disabled={!token || !access?.enabled || locked || !!loading} onClick={()=>read(book)}>
+      {locked?<Lock size={15} aria-hidden="true"/>:<BookOpen size={15} aria-hidden="true"/>}
+      {locked?'Ao concluir a jornada':loading===book.id?'Abrindo…':'Ler livro'}
+    </button>{audio && !locked && access?.enabled && <button type="button" className="rp-book-action rp-audio-action" disabled={!!loading} onClick={()=>{closeReader();setListening(book);}}><Headphones size={16} aria-hidden="true"/> Ouvir livro · {audioDuration(audio.duration)}</button>}</div>;
+  }
+  return (
+    <main className="rp-page rp-library-page" aria-label="Biblioteca">
+      <button className="rp-page-back" type="button" onClick={() => navigate('/fluxo-4d?section=home')}><ArrowLeft size={18} aria-hidden="true" /> Voltar ao Método 4R</button>
+      {(!token || !access?.enabled) && <p className="rp-library-notice" role="status">{!token?'Entre na sua conta para acessar os livros.':!access?'Verificando acesso ao acervo…':access.unavailable?'Não foi possível verificar o acesso ao acervo.':'Acervo ainda não liberado para sua conta.'}</p>}
+      {message && <p role="alert" className="rp-library-notice">{message}</p>}
+      <section className="rp-page-card rp-founder" aria-labelledby="founder-title">
+        <img src={featured.cover} alt="Capa de ReprogrAme-se" />
+        <div><p className="rp-eyebrow">Comece por aqui · Obra fundadora</p><h2 id="founder-title">ReprogrAme-se</h2><p className="rp-founder-subtitle">A ciência de emagrecer. A inteligência de sustentar.</p><p>{featured.description}</p><p className="rp-book-meta">Carine Marques · {featured.pages} páginas</p>{action(featured)}</div>
+      </section>
+      <section className="rp-page-card" aria-labelledby="colecao-title"><div className="rp-section-heading"><div><h2 id="colecao-title">Coleção Além do Óbvio</h2><p>Explore os assuntos que complementam sua jornada.</p></div></div>
+      <label className="rp-book-search"><Search size={19} aria-hidden="true"/><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar por título ou assunto" aria-label="Buscar livros"/></label>
+      <div className="rp-books-grid">{visible.map(book=><article key={book.id} className="rp-book-card"><img src={book.cover} alt={`Capa de ${book.title}`} loading="lazy" decoding="async"/><div className="rp-book-copy"><p className="rp-book-category">{book.category}</p><h3>{book.title}</h3><p>{book.description}</p><p className="rp-book-meta">Carine Marques · {book.pages} páginas</p></div>{action(book)}</article>)}</div>
+      {visible.length===0 && <p role="status">Nenhum livro encontrado. Experimente outro assunto.</p>}</section>
+      {listening && access?.audiobooks?.[listening.id] && <AudiobookPlayer key={listening.id} book={listening} audio={access.audiobooks[listening.id]} scope={access.progress_scope} onClose={()=>setListening(null)}/> }
+      {reader && <section className="rp-page-card rp-book-reader" aria-label={`Leitura de ${reader.title}`}><h2 id="rp-reader-heading" tabIndex={-1}>{reader.title}</h2><div className="rp-reader-actions"><button className="rp-book-action" onClick={closeReader}>Fechar leitura</button><a href={reader.url} target="_blank" rel="noopener noreferrer">Abrir PDF em outra aba</a></div><iframe src={reader.url} title={`PDF de ${reader.title}`} /></section>}
+    </main>
+  );
+}

@@ -1,0 +1,106 @@
+/* Design System Global CSS */
+:root {
+  /* Cores Primárias */
+  --color-primary: var(--rp-plum);
+  --color-primary-light: var(--rp-soft);
+  --color-accent: var(--rp-sage);
+  
+  /* Backgrounds */
+  --bg-primary: var(--rp-bg);
+  --bg-light: var(--rp-surface);
+  --bg-card: var(--rp-surface);
+  --bg-card-hover: var(--rp-t1);
+  
+  /* Textos */
+  --text-primary: var(--rp-ink);
+  --text-secondary: var(--rp-muted);
+  --text-light: var(--rp-muted);
+  --text-white: var(--rp-on);
+  
+  /* Gradientes */
+  --gradient-primary: var(--rp-plum);
+  --gradient-bg: var(--rp-surface);
+  --gradient-card: var(--rp-surface);
+  
+  /* Espaçamento */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  
+  /* Bordas */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  
+  /* Sombras */
+  --shadow-sm: var(--rp-shadow);
+  --shadow-md: var(--rp-shadow);
+  --shadow-lg: var(--rp-shadow);
+}
+
+/* Aplicação calma e elegante */
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Classes utilitárias */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--rp-line);
+}
+
+.card-hover {
+  transition: all 0.2s;
+}
+
+.card-hover:hover {
+  box-shadow: var(--shadow-lg);
+  background: var(--bg-card-hover);
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: var(--text-white);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: all 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+  background: var(--bg-light);
+  color: var(--color-primary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.title-section {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.subtitle-section {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}

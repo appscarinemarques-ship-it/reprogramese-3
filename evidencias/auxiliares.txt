@@ -1,0 +1,5 @@
+PASS: triagem (28 casos de risco + entradas inválidas), encerramento, formatação, armazenamento segregado/opt-in, privacidade, aulas, referências e rotas/release.
+PASS: dados do protótipo, prioridades/deduplicação, respostas omitidas, fome e segurança, retorno interno, 12 âncoras diárias, 4 âncoras temáticas, privacidade do componente e release.
+5 assertions passed
+PASS: acesso autenticado independente de plano durante homologação, sem cache.
+PASS: acesso autenticado independente de plano durante homologação, sem cache.

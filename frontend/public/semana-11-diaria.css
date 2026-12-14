@@ -1,0 +1,18 @@
+/* Reuse the approved shared daily shell; scope all additions to week 11. */
+body.week-eleven-daily > main{width:100%;max-width:none;padding:0;margin:0}
+body.week-eleven-daily > main > :not(#daily-shell){display:none!important}
+.week-eleven-daily #daily-shell section{margin:0;padding:0;border:0;background:transparent;box-shadow:none;min-width:0}
+.week-eleven-daily #daily-shell section h2{font:600 1rem/1.4 Inter,system-ui,sans-serif;margin:0 0 8px}
+.week-eleven-daily #daily-shell .grid{grid-template-columns:minmax(0,1fr)}
+.week-eleven-daily #daily-shell select,.week-eleven-daily #daily-shell textarea{width:100%;max-width:100%;min-width:0;min-height:44px}
+.week-eleven-daily #daily-shell .daily-card details,.week-eleven-daily #daily-shell .accordion-body{min-width:0;overflow-wrap:anywhere}
+.week-eleven-daily #daily-shell .consult-report{white-space:pre-wrap;overflow-wrap:anywhere}
+.week-eleven-daily #daily-shell .daily-card .quiz-card button{margin-bottom:4px}
+.week-eleven-daily #daily-shell #next-field{border:0;padding:0;margin:0}
+.week-eleven-daily #daily-save-status:empty{display:none}
+
+.week-eleven-daily #daily-shell .check-grid{grid-template-columns:minmax(0,1fr)}
+.week-eleven-daily #daily-shell .scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.week-eleven-daily #daily-shell .scale button{min-width:0;padding:8px 0}
+.week-eleven-daily #daily-shell #week-compare{overflow-x:auto}
+.week-eleven-daily #daily-shell #daily-journal label,.week-eleven-daily #daily-shell #daily-previous-fields label{display:block;margin-top:8px}

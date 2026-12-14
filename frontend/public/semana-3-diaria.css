@@ -1,0 +1,10 @@
+/* Same design as weeks 1–2, scoped to week 3. */
+body.week-three-daily > main{max-width:none;padding:0;margin:0}
+body.week-three-daily > main > :not(#daily-shell){display:none!important}
+.week-three-daily #daily-shell section{margin:0;padding:0;border:0;background:transparent;box-shadow:none;min-width:0}
+.week-three-daily #daily-shell section h2{font:600 1rem/1.4 Inter,system-ui,sans-serif;margin:0 0 8px}
+.week-three-daily #daily-shell .check-grid,.week-three-daily #daily-shell .relax-grid{grid-template-columns:minmax(0,1fr)}
+.week-three-daily #daily-shell .fld textarea,.week-three-daily #daily-shell select,.week-three-daily #daily-shell video{max-width:100%;min-width:0;width:100%}
+.week-three-daily #daily-shell .daily-task .act{color:#394d31;background:transparent;border:1px solid #b9c5ae;min-height:44px;display:inline-flex;align-items:center}
+.week-three-daily #daily-shell .daily-card details{min-width:0}
+.week-three-daily #daily-shell #daily-safety .note{margin:0;font-size:.8rem}

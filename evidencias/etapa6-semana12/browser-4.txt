@@ -1,0 +1,1 @@
+PASS: 7 days, baseline sequence, check-ins and corrections, practices, quiz, GLP-1, timer, craving map, reflection/report, rollback, same-day lock, resumption, shared weekly state, account isolation.

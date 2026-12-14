@@ -1,0 +1,12 @@
+PASS src/utils/movement.js
+PASS src/components/MeuMovimento.jsx
+PASS src/pages/MeuProgresso.jsx
+PASS src/pages/Home.jsx
+PASS src/pages/SemanaConteudo.jsx
+PASS src/components/DashboardResumoHoje.jsx
+PASS src/components/Jornada12Semanas.jsx
+PASS src/utils/coraMentor.js
+PASS src/utils/coraLocalSnapshot.js
+PASS src/utils/coraPresentation.js
+PASS src/components/CoraMentorPanel.jsx
+PASS src/components/CoraHomeCard.jsx

@@ -1,0 +1,68 @@
+=== tests/checkout-navigation.mjs ===
+12 verificações aprovadas
+(node:8213) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/v30/frontend/src/utils/checkoutNavigation.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /mnt/data/v30/frontend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+=== tests/continuity-status.mjs ===
+PASS: complete-only transition, 29/30 days, historical completion, review saved, missing/invalid dates, account isolation, no private text or writes, reminders and existing routes.
+=== tests/cora-context.mjs ===
+PASS: 84 day contexts, canonical matching, personalization 1/3, waiting, complete, denied consent, owner isolation, minimized payload and authenticated request wiring (static).
+=== tests/cora-mentor.mjs ===
+PASS: consent, local-only scenarios, recurrence thresholds, future/invalid/missing dates, progress, return, waiting, review, no forced unlock, guided replies, account separation, storage failures, zero network calls in pure engine; UI wiring checked statically.
+=== tests/cora-presentation.mjs ===
+PASS: explicit home opt-in, account isolation, privacy-safe copy, date rotation, suppression of duplicate return, seven-day pause and early resume, storage failures, zero network calls, modal and route wiring (static).
+=== tests/daily-home.mjs ===
+PASS: all 84 original previews, 12 daily routes, personalized weeks 1/3, wait and resume, invalid order, 84 completion, incomplete history, account isolation.
+=== tests/jejum-regression.mjs ===
+PASS: triagem (28 casos de risco + entradas inválidas), encerramento, formatação, armazenamento segregado/opt-in, privacidade, aulas, referências e rotas/release.
+=== tests/journey-reminders.mjs ===
+PASS: opt-in, horário local, janela de 2h, pausa/expiração, dias disponíveis, ausência, marcos reais, revisão de 30 dias, deduplicação, isolamento, falha de armazenamento e integração estática.
+=== tests/journey-transitions.mjs ===
+PASS: 4096 completion combinations, 49152 week-access decisions, 84 legacy day links and support returns, all 11 transitions including phase boundaries, local/remote gaps, consultation write guard and account isolation.
+=== tests/meu-momento-regression.mjs ===
+PASS: dados do protótipo, prioridades/deduplicação, respostas omitidas, fome e segurança, retorno interno, 12 âncoras diárias, 4 âncoras temáticas, privacidade do componente e release.
+=== tests/nutrition-ai30.mjs ===
+PASS: photo draft, explicit confirmation boundary, validation, confirmed days, consent, priority, no health scoring
+=== tests/phase-recognition.mjs ===
+PASS: 4096 completion combinations, 16384 phase decisions, duplicates/invalid weeks, gaps, local progress, isolated accounts, remote/history completion, read-only input, component wiring.
+=== tests/progress-highlights.mjs ===
+PASS: seven read-only groups, missing and invalid data, dates, neutral scales, private text excluded, account isolation, authenticated GET/PUT/DELETE and stale response.
+=== tests/pwa-shortcuts.mjs ===
+PASS: manifesto sem ativos inexistentes; 24 destinos de atalhos, fallback e navegação canônica verificados.
+(node:8356) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/v30/frontend/src/utils/nutricaoMode.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /mnt/data/v30/frontend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+=== tests/return-visit.mjs ===
+PASS: first visit, 5-day threshold, 15-day absence, future/malformed timestamps, pending across reload, acknowledgment, later absence, account isolation, storage failure, unchanged progress, visibility and routing wiring (static).
+=== tests/semana1-engine.mjs ===
+11 cenários de regressão aprovados (ordem, personalização, legado, ausência, fechamento e limites).
+=== tests/semana10-progress.mjs ===
+PASS: Week 10 completion counts and history, private text excluded, account isolation.
+=== tests/semana11-progress.mjs ===
+PASS: Week 11 completion counts and history, private text excluded, account isolation.
+=== tests/semana12-progress.mjs ===
+PASS: Week 12 editorial completion, 84 total with eleven prior completed weeks, dates without duplicates, private text excluded, account isolation.
+=== tests/semana2-progress.mjs ===
+PASS: actual progress projection, legacy undated omission, week 1 preservation, digestion-only history, account isolation; NutriScan mocked.
+=== tests/semana3-progress.mjs ===
+PASS: week 3 actual projection, undated omission, earlier weeks, legacy migration reading, account isolation; NutriScan mocked.
+=== tests/semana4-progress.mjs ===
+PASS: week 4 separate lunch metrics, preceding weeks, omission of undated records, legacy reading and account isolation.
+=== tests/semana5-progress.mjs ===
+PASS: week 5 hunger and satisfaction metrics, preceding weeks, omission of undated records, legacy reading and account isolation.
+=== tests/semana6-progress.mjs ===
+PASS: week 6 categorical history, earlier weeks, omitted undated/opt-out records, legacy completion dates and account isolation.
+=== tests/semana7-progress.mjs ===
+PASS: Week 7 qualitative history, original dates, legacy fallback, undated/opt-out exclusion, earlier weeks, account isolation.
+=== tests/semana8-progress.mjs ===
+PASS: Week 8 completion counts and history, private text excluded, account isolation.
+=== tests/semana9-progress.mjs ===
+PASS: Week 9 completion counts and history, private text excluded, account isolation.
+=== tests/shopping-regression.mjs ===
+5 assertions passed
+(node:8510) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/v30/frontend/src/utils/shoppingList.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /mnt/data/v30/frontend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

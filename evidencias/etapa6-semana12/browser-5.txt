@@ -1,0 +1,1 @@
+PASS: 7 days, baseline sequence, hunger and satisfaction, context, previous day correction, quizzes, GLP-1, timer, reflection/report, rollback, same-day lock, resumption, shared weekly state, account isolation.

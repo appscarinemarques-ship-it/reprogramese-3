@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "week": 10,
+  "phase": "Sustentar",
+  "theme": "Comer fora, festas e imprevistos",
+  "contentStatus": "template",
+  "editorialGuidance": "As opções apoiam autonomia e adaptação à vida real. Não são prescrição de porções nem prometem emagrecimento.",
+  "recipeSchema": {
+    "id": "string-unico",
+    "name": "Nome da receita",
+    "description": "Descrição curta e contextual",
+    "ingredients": [
+      {
+        "name": "Nome do ingrediente",
+        "quantity": "Quantidade opcional",
+        "category": "hortifruti|proteina|cereal|leguminosa|despensa|bebida|outros",
+        "optional": false
+      }
+    ],
+    "instructions": ["Etapa de preparo"],
+    "prepTimeMinutes": 15,
+    "servings": "1–2",
+    "image": "/caminho-ou-url-da-imagem",
+    "tags": ["prática", "comer-fora", "retomada"],
+    "allergens": [],
+    "adaptations": ["Adaptação possível"],
+    "source": "editorial|catalogo|revisao"
+  },
+  "recipes": [
+    {
+      "id": "s10-prato-base-montavel",
+      "name": "Prato-base montável",
+      "description": "Uma combinação flexível para montar em casa ou adaptar ao que estiver disponível.",
+      "ingredients": [
+        { "name": "Folhas verdes", "quantity": "2 xícaras", "category": "hortifruti", "optional": false },
+        { "name": "Proteína à escolha", "quantity": "1 porção", "category": "proteina", "optional": false },
+        { "name": "Arroz integral ou batata", "quantity": "1 porção", "category": "cereal", "optional": false },
+        { "name": "Azeite", "quantity": "a gosto", "category": "despensa", "optional": true }
+      ],
+      "instructions": [
+        "Escolha uma base de carboidrato, uma proteína e vegetais disponíveis.",
+        "Monte o prato sem exigir combinações perfeitas.",
+        "Ajuste temperos e quantidade à sua fome e ao contexto."
+      ],
+      "prepTimeMinutes": 15,
+      "servings": "1",
+      "image": "/receitas-semana-10/prato-base-montavel.webp",
+      "tags": ["prática", "autonomia", "imprevistos"],
+      "allergens": [],
+      "adaptations": ["Trocar a proteína por ovos, tofu ou leguminosa conforme preferência."],
+      "source": "editorial"
+    },
+    {
+      "id": "s10-lanche-portatil",
+      "name": "Lanche portátil de apoio",
+      "description": "Uma opção simples para reduzir decisões quando o dia sair do planejado.",
+      "ingredients": [
+        { "name": "Fruta da estação", "quantity": "1 unidade", "category": "hortifruti", "optional": false },
+        { "name": "Castanhas ou sementes", "quantity": "1 porção", "category": "despensa", "optional": false },
+        { "name": "Água", "quantity": "1 garrafa", "category": "bebida", "optional": false }
+      ],
+      "instructions": [
+        "Separe a fruta e as castanhas para levar consigo.",
+        "Mantenha água disponível e ajuste a escolha ao contexto."
+      ],
+      "prepTimeMinutes": 5,
+      "servings": "1",
+      "image": "/receitas-semana-10/lanche-portatil.webp",
+      "tags": ["portátil", "festa", "imprevistos"],
+      "allergens": ["oleaginosas se aplicável"],
+      "adaptations": ["Substituir castanhas por iogurte ou outra opção tolerada."],
+      "source": "editorial"
+    }
+  ],
+  "plan": {
+    "days": [
+      {
+        "day": 1,
+        "title": "Dia 1 - Montar o possível",
+        "focus": "Praticar uma escolha possível quando o dia estiver cheio.",
+        "meals": {
+          "morning": { "options": ["s10-d1-morning-1", "s10-d1-morning-2", "s10-d1-morning-3"] },
+          "breakfast": { "options": ["s10-d1-breakfast-1", "s10-d1-breakfast-2", "s10-d1-breakfast-3"] },
+          "lunch": { "options": ["s10-prato-base-montavel", "s10-d1-lunch-2", "s10-d1-lunch-3"] },
+          "snack": { "options": ["s10-lanche-portatil", "s10-d1-snack-2", "s10-d1-snack-3"] },
+          "dinner": { "options": ["s10-d1-dinner-1", "s10-d1-dinner-2", "s10-d1-dinner-3"] }
+        }
+      },
+      {
+        "day": 2,
+        "title": "Dia 2 - Comer fora com flexibilidade",
+        "focus": "Escolher uma refeição fora sem transformar o contexto em tudo ou nada.",
+        "meals": {
+          "morning": { "options": ["s10-d2-morning-1", "s10-d2-morning-2", "s10-d2-morning-3"] },
+          "breakfast": { "options": ["s10-d2-breakfast-1", "s10-d2-breakfast-2", "s10-d2-breakfast-3"] },
+          "lunch": { "options": ["s10-d2-lunch-1", "s10-d2-lunch-2", "s10-d2-lunch-3"] },
+          "snack": { "options": ["s10-lanche-portatil", "s10-d2-snack-2", "s10-d2-snack-3"] },
+          "dinner": { "options": ["s10-d2-dinner-1", "s10-d2-dinner-2", "s10-d2-dinner-3"] }
+        }
+      },
+      {
+        "day": 3,
+        "title": "Dia 3 - Planejar uma saída",
+        "focus": "Levar uma alternativa de apoio para uma agenda imprevisível.",
+        "meals": {
+          "morning": { "options": ["s10-d3-morning-1", "s10-d3-morning-2", "s10-d3-morning-3"] },
+          "breakfast": { "options": ["s10-d3-breakfast-1", "s10-d3-breakfast-2", "s10-d3-breakfast-3"] },
+          "lunch": { "options": ["s10-d3-lunch-1", "s10-d3-lunch-2", "s10-d3-lunch-3"] },
+          "snack": { "options": ["s10-lanche-portatil", "s10-d3-snack-2", "s10-d3-snack-3"] },
+          "dinner": { "options": ["s10-d3-dinner-1", "s10-d3-dinner-2", "s10-d3-dinner-3"] }
+        }
+      },
+      {
+        "day": 4,
+        "title": "Dia 4 - Festa e convivência",
+        "focus": "Participar de uma situação social preservando prazer e autonomia.",
+        "meals": {
+          "morning": { "options": ["s10-d4-morning-1", "s10-d4-morning-2", "s10-d4-morning-3"] },
+          "breakfast": { "options": ["s10-d4-breakfast-1", "s10-d4-breakfast-2", "s10-d4-breakfast-3"] },
+          "lunch": { "options": ["s10-d4-lunch-1", "s10-d4-lunch-2", "s10-d4-lunch-3"] },
+          "snack": { "options": ["s10-lanche-portatil", "s10-d4-snack-2", "s10-d4-snack-3"] },
+          "dinner": { "options": ["s10-d4-dinner-1", "s10-d4-dinner-2", "s10-d4-dinner-3"] }
+        }
+      },
+      {
+        "day": 5,
+        "title": "Dia 5 - Retomar sem compensar",
+        "focus": "Retomar a rotina seguinte sem punição ou compensação.",
+        "meals": {
+          "morning": { "options": ["s10-d5-morning-1", "s10-d5-morning-2", "s10-d5-morning-3"] },
+          "breakfast": { "options": ["s10-d5-breakfast-1", "s10-d5-breakfast-2", "s10-d5-breakfast-3"] },
+          "lunch": { "options": ["s10-d5-lunch-1", "s10-d5-lunch-2", "s10-d5-lunch-3"] },
+          "snack": { "options": ["s10-lanche-portatil", "s10-d5-snack-2", "s10-d5-snack-3"] },
+          "dinner": { "options": ["s10-d5-dinner-1", "s10-d5-dinner-2", "s10-d5-dinner-3"] }
+        }
+      },
+      {
+        "day": 6,
+        "title": "Dia 6 - Escolher no restaurante",
+        "focus": "Observar o contexto e escolher com flexibilidade.",
+        "meals": {
+          "morning": { "options": ["s10-d6-morning-1", "s10-d6-morning-2", "s10-d6-morning-3"] },
+          "breakfast": { "options": ["s10-d6-breakfast-1", "s10-d6-breakfast-2", "s10-d6-breakfast-3"] },
+          "lunch": { "options": ["s10-d6-lunch-1", "s10-d6-lunch-2", "s10-d6-lunch-3"] },
+          "snack": { "options": ["s10-lanche-portatil", "s10-d6-snack-2", "s10-d6-snack-3"] },
+          "dinner": { "options": ["s10-d6-dinner-1", "s10-d6-dinner-2", "s10-d6-dinner-3"] }
+        }
+      },
+      {
+        "day": 7,
+        "title": "Dia 7 - Minha estratégia possível",
+        "focus": "Registrar uma estratégia que você deseja repetir em dias reais.",
+        "meals": {
+          "morning": { "options": ["s10-d7-morning-1", "s10-d7-morning-2", "s10-d7-morning-3"] },
+          "breakfast": { "options": ["s10-d7-breakfast-1", "s10-d7-breakfast-2", "s10-d7-breakfast-3"] },
+          "lunch": { "options": ["s10-d7-lunch-1", "s10-d7-lunch-2", "s10-d7-lunch-3"] },
+          "snack": { "options": ["s10-lanche-portatil", "s10-d7-snack-2", "s10-d7-snack-3"] },
+          "dinner": { "options": ["s10-d7-dinner-1", "s10-d7-dinner-2", "s10-d7-dinner-3"] }
+        }
+      }
+    ]
+  },
+  "shoppingSupport": [
+    { "name": "Folhas verdes", "category": "hortifruti", "optional": true },
+    { "name": "Frutas da estação", "category": "hortifruti", "optional": true },
+    { "name": "Azeite", "category": "despensa", "optional": true },
+    { "name": "Castanhas ou sementes", "category": "despensa", "optional": true },
+    { "name": "Água", "category": "bebida", "optional": false }
+  ],
+  "validation": {
+    "requiredRecipeFields": ["id", "name", "ingredients", "instructions", "source"],
+    "requiredIngredientFields": ["name", "category", "optional"],
+    "eachMealMustHaveOptionCountAtLeast": 3,
+    "allOptionIdsMustExistInRecipes": true,
+    "listMustSeparateChosenIngredientsFromSupportItems": true
+  }
+}

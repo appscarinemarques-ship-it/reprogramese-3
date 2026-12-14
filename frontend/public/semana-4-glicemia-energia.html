@@ -1,0 +1,649 @@
+<!doctype html>
+<html data-jornada-fase="2" lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f5fb">
+<title>Semana 4 · Glicemia e energia — ReprogrAme-se</title>
+<style>
+:root{
+  --bg:#f8f5fb;--surface:#fff;--surface-2:#f1eaf8;--ink:#2a1f3a;
+  --muted:#70677c;--line:#e9e1ef;--purple:#68408a;--purple-dark:#492b64;
+  --green:#287b59;--green-bg:#e8f4ed;--amber:#98601c;--amber-bg:#fbf3e6;
+  --shadow:0 12px 30px rgba(54,35,73,.07);--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3d9c73;outline-offset:3px}
+main{width:min(100% - 32px,760px);margin:auto;padding:22px 0 64px}
+a{color:var(--purple)}
+.back{display:inline-block;text-decoration:none;font-weight:650;font-size:.9rem;margin-bottom:12px}
+.phase{color:var(--purple);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 5px}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:Georgia,serif;color:var(--purple-dark);font-size:clamp(2rem,7vw,2.8rem);line-height:1.1;margin-bottom:10px}
+h2{font-family:Georgia,serif;color:var(--purple-dark);font-size:1.55rem;line-height:1.2;margin-bottom:7px}
+h3{font-size:1rem;line-height:1.35;margin-bottom:7px}
+.lede{color:var(--muted);font-size:1.02rem;max-width:65ch;margin-bottom:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px;margin:14px 0;box-shadow:var(--shadow)}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.today{background:linear-gradient(145deg,#492b64,#704695);color:white;border-radius:24px;padding:21px;box-shadow:0 18px 34px rgba(73,43,100,.2)}
+.today h2{color:white;font-size:1.65rem;margin:10px 0}
+.today p{color:rgba(255,255,255,.9)}
+.today-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;font-size:.75rem;font-weight:750;background:rgba(255,255,255,.16)}
+.progress{height:7px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin:14px 0}
+.progress span{display:block;height:100%;width:0;background:#9ce0bd;transition:width .25s}
+.today-task{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);border-radius:14px;padding:13px;margin:13px 0}
+.today-task b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;opacity:.8}
+.primary,.secondary,.ghost{border:0;border-radius:13px;padding:12px 16px;font-weight:750;min-height:46px}
+.primary{background:var(--purple);color:#fff}
+.today .primary{background:#fff;color:var(--purple-dark);width:100%}
+.secondary{background:var(--green-bg);color:var(--green)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--purple)}
+.small{font-size:.84rem;color:var(--muted)}
+.section-head{margin-bottom:13px}
+.section-head p{color:var(--muted);margin:0}
+details.accordion{background:var(--surface);border:1px solid var(--line);border-radius:15px;margin:9px 0;overflow:hidden}
+details.accordion>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 16px;font-weight:750;cursor:pointer}
+details.accordion>summary::-webkit-details-marker{display:none}
+details.accordion>summary:after{content:"";width:9px;height:9px;border-right:2px solid var(--purple);border-bottom:2px solid var(--purple);transform:rotate(45deg);margin-left:auto;transition:transform .2s;flex:none}
+details.accordion[open]>summary:after{transform:rotate(225deg)}
+.summary-icon{width:34px;height:34px;border-radius:11px;background:var(--surface-2);display:grid;place-items:center;color:var(--purple);flex:none}
+.accordion-body{padding:0 17px 17px 62px;color:#51485e}
+.accordion-body p:last-child{margin-bottom:0}
+.callout{background:var(--amber-bg);border-left:4px solid #c58b39;border-radius:10px;padding:12px 14px;font-size:.9rem;margin-top:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tool-link{display:block;text-decoration:none;color:var(--ink);background:var(--surface-2);border-radius:14px;padding:14px}
+.tool-link b{display:block;color:var(--purple-dark);margin-bottom:3px}
+.day-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);margin:10px 0;overflow:hidden}
+.day-card[aria-current="step"]{border-color:#9a7ab5;box-shadow:0 0 0 2px #eee5f5}
+.day-head{display:flex;align-items:center;gap:12px;padding:14px 15px}
+.day-number{width:36px;height:36px;border-radius:50%;background:var(--surface-2);color:var(--purple-dark);display:grid;place-items:center;font-weight:800;flex:none}
+.day-number.done{background:var(--green);color:white}
+.day-title{font-weight:800;flex:1}
+.day-status{font-size:.76rem;color:var(--muted)}
+.day-content{padding:0 15px 16px 63px}
+.day-content p{margin-bottom:9px}
+.day-content h4{font-size:.78rem;color:var(--purple);letter-spacing:.06em;text-transform:uppercase;margin:14px 0 3px}
+.day-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.day-actions button{min-height:42px}
+.record-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:12px 0}
+.day-pick{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:8px 2px;color:var(--ink);font-weight:700}
+.day-pick[aria-pressed="true"]{background:var(--purple);color:white;border-color:var(--purple)}
+.scale{display:flex;gap:8px;margin:8px 0 16px}
+.scale button{flex:1;min-height:43px;border:1px solid var(--line);background:var(--surface);border-radius:10px;font-weight:750;color:var(--ink)}
+.scale button[aria-pressed="true"]{background:var(--purple);color:white;border-color:var(--purple)}
+.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-items:end;height:105px;margin:10px 0 5px}
+.chart-col{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.72rem;color:var(--muted);height:100%}
+.chart-bar{width:100%;height:78px;background:var(--surface-2);border-radius:7px;position:relative;overflow:hidden}
+.chart-bar span{position:absolute;bottom:0;left:0;right:0;background:#8b68a8;border-radius:7px 7px 0 0}
+.chart-col.energy .chart-bar span{background:#4b9b75}
+.chart-label{font-weight:700}
+.myth-label{display:inline-block;background:var(--green-bg);color:var(--green);font-size:.72rem;font-weight:800;border-radius:99px;padding:3px 9px;margin:2px 0 7px}
+.timer{text-align:center;font-family:Georgia,serif;font-size:3rem;color:var(--purple-dark);margin:5px 0}
+.inline-note{font-size:.82rem;color:var(--muted)}
+footer{font-size:.82rem;color:var(--muted);padding:10px 2px}
+.hidden{display:none!important}
+@media(max-width:520px){main{width:min(100% - 24px,760px);padding-top:16px}.panel{padding:16px}.grid{grid-template-columns:1fr}.accordion-body{padding-left:17px}.day-content{padding-left:15px}.today{padding:18px}.record-grid{gap:4px}.day-pick{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.sw{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted);margin:14px 0}
+.panel.glp{border-left:5px solid var(--purple)}
+.panel ul{padding-left:20px;margin:6px 0}.panel li{margin-bottom:6px}
+.glpnote{background:var(--surface-2);border-left:4px solid var(--purple);border-radius:10px;padding:10px 14px;margin-top:12px}.glpnote b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--purple)}.glpnote p{margin:3px 0 0!important}
+.today .linkbtn{display:block;width:100%;background:none;border:0;color:#fff;font-weight:750;text-decoration:underline;min-height:46px;margin-top:4px}
+.plan-box{background:var(--surface-2);border-radius:16px;padding:16px;margin-top:12px}
+.plan-box select,.plan-box textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);margin:6px 0 10px;max-width:100%}
+.plan-box textarea{width:100%}
+.tool-link[aria-expanded=true]{outline:2px solid var(--purple)}
+
+.scale.lab button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 2px;min-height:62px;font-size:.68rem;line-height:1.15;font-weight:700}
+.scale.lab button b{font-size:1.05rem}
+.day-pick.has:after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--green);margin:3px auto 0}
+.day-pick[aria-pressed="true"].has:after{background:#fff}
+
+.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:6px 0}
+.lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}.lg.e{background:#4b9b75}.lg.s{background:#8b68a8}
+.cc{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0}
+.cc-col{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;color:var(--muted);min-width:0}
+.cc-bars{display:flex;align-items:flex-end;gap:3px;width:100%;height:104px;padding:16px 3px 0;background:var(--surface-2);border-radius:8px}
+.cc-bars i{position:relative;flex:1;border-radius:4px 4px 0 0}.cc-bars i.e{background:#4b9b75}.cc-bars i.s{background:#8b68a8}
+.cc-bars i em{position:absolute;top:-15px;left:0;right:0;text-align:center;font-style:normal;font-size:.7rem;font-weight:800;color:var(--ink)}
+.cc-col.sel .cc-bars{outline:2px solid var(--purple)}
+
+.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:6px 0}
+.lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.cc{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0}
+.cc-col{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;color:var(--muted);min-width:0}
+.cc-bars{display:flex;align-items:flex-end;gap:2px;width:100%;height:104px;padding:16px 3px 0;background:var(--surface-2);border-radius:8px}
+.cc-bars i{position:relative;flex:1;border-radius:4px 4px 0 0}
+.cc-bars i em{position:absolute;top:-15px;left:-4px;right:-4px;text-align:center;font-style:normal;font-size:.68rem;font-weight:800;color:var(--ink)}
+.cc-col.sel .cc-bars{outline:2px solid var(--purple)}
+.tbl{overflow-x:auto;margin-bottom:12px}.tbl table{border-collapse:collapse;width:100%;font-size:.88rem}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 3px;text-align:center}.tbl th:first-child,.tbl td:first-child{text-align:left}
+
+.vd{border-radius:14px;padding:14px 16px;margin:14px 0;border-left:6px solid var(--purple);background:var(--surface-2)}
+.vd small{display:block;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem;color:var(--purple);margin-bottom:4px}
+.vd h3{margin:0 0 6px;font-size:1.05rem}.vd p{margin:0}
+.vd.good{border-color:var(--green);background:var(--green-bg)}.vd.good small{color:var(--green)}
+.vd.warn{border-color:#d9a441;background:#fbf3df}.vd.warn small{color:#8a6414}
+.vd.alert{border-color:#c0583f;background:#fbe9e7}.vd.alert small{color:#a3361f}
+</style>
+<style>[hidden]{display:none!important}.completion-wrap{text-align:center;margin:1.1rem 0}.practice-field{border:1px solid var(--line);border-radius:12px;margin:1rem 0}.practice-field label{display:inline-flex;align-items:center;gap:.35rem;margin:.2rem .6rem .2rem 0}.practice-field input{margin:0}.day-visual{padding:.65rem .85rem;border-radius:10px;background:var(--bg);margin:.65rem 0}.day-visual ol{margin:0;padding-left:1.25rem}.day-visual li{margin:.25rem 0}.day-visual .visual-grid,.day-visual .visual-flow{display:grid;gap:.4rem;padding:0;list-style:none}.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.visual-grid li,.visual-flow li{background:var(--surface,#fff);border:1px solid var(--line);border-radius:8px;padding:.35rem;overflow-wrap:anywhere}@media(max-width:400px){.visual-flow{grid-template-columns:1fr}}.consult-report{white-space:pre-wrap;overflow-wrap:anywhere}.quiz-card button[aria-pressed=true]{background:#285842;color:white}.reward-confetti{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:hidden}.reward-confetti i{position:absolute;top:-12px;width:8px;height:11px;animation:week-drop 1.65s ease-in both}@keyframes week-drop{to{transform:translateY(105vh) rotate(540deg)}}.cc-col:disabled{opacity:.55;cursor:default}</style><link rel="stylesheet" href="/semana-editorial-v22.css?v=2026.12.01.8-foodfix-hml" data-phase="2"/><link rel="stylesheet" href="/semana-navegacao.css">
+<script src="/semana-navegacao.js"></script>
+<link rel="stylesheet" href="/reprograme-tokens.css?v=2026.12.01.8-foodfix-hml"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"/>
+<script src="/weekly-storage.js?v=20261213"></script><link rel="stylesheet" href="/semana-1-diaria.css"><link rel="stylesheet" href="/semana-4-diaria.css"><script src="/semana-4-diaria.js"></script></head>
+<body>
+<main>
+  <a class="back" href="/fluxo-4d?section=home&amp;semana=4" data-journey-action="index">‹ Voltar ao Método 4R</a>
+  <p class="phase">Fase 2 · Reequilibrar</p>
+  <h1>Semana 4 · Glicemia e energia</h1>
+  <p class="lede"><em>Menos montanha-russa</em></p><p class="lede">Observe como você se sente depois do almoço e teste uma mudança de cada vez.</p>
+
+    <section class="today" aria-labelledby="today-title">
+    <div class="today-top"><span class="pill">Hoje</span><span id="today-count" class="small" style="color:#fff">Dia 1 de 7</span></div>
+    <div class="progress" aria-label="Progresso da semana"><span id="progress-fill"></span></div>
+    <div class="eyebrow">Desafio do dia</div>
+    <h2 id="today-title">Como você se sente duas horas depois do almoço?</h2>
+    <p id="today-short">Observe como você se sente cerca de duas horas depois do almoço, sem mudar sua rotina de propósito.</p>
+        
+<button class="linkbtn" id="today-why" type="button">Por que funciona</button>
+      </section>
+
+  <label class="sw"><input type="checkbox" id="glp"> Uso GLP-1 com prescrição (mostrar a área opcional)</label>
+<section class="panel glp" id="glpbox" hidden aria-labelledby="glp-h">
+<div class="section-head"><h2 id="glp-h">Um cuidado especial para quem utiliza GLP-1</h2></div>
+<p>Se também usa insulina ou medicamentos como gliclazida, combine com a equipe que acompanha você como adaptar a alimentação e a atividade física. Tremor, suor frio e confusão podem ser sinais de hipoglicemia. Se surgirem durante uma caminhada, interrompa e siga o plano de cuidado combinado com sua equipe.</p>
+<p>Se o apetite ou a vontade de doce mudou, anote uma situação concreta para a consulta. Conte o horário, o que conseguiu comer e como se sentiu depois.</p>
+</section>
+  <section class="panel" aria-labelledby="learn-title">
+    <div class="section-head"><h2 id="learn-title">Por que a glicose merece atenção</h2><p>Três ideias para interpretar o que você percebe depois do almoço.</p></div>
+    <details class="accordion">
+      <summary><span class="summary-icon">01</span>O que acontece depois de comer?</summary>
+      <div class="accordion-body">
+        <p>Os carboidratos dos alimentos são digeridos e parte deles chega à circulação na forma de glicose. A insulina ajuda a transportar essa glicose para as células. A velocidade e a intensidade dessa resposta dependem da refeição, da quantidade, do contexto e das características de cada pessoa.</p>
+        <p>Fome, sonolência e vontade de doce podem ter várias causas. Não é correto atribuir automaticamente essas sensações a uma “queda de açúcar”.</p>
+      </div>
+    </details>
+    <details class="accordion">
+      <summary><span class="summary-icon">02</span>A mesma comida pode gerar respostas diferentes?</summary>
+      <div class="accordion-body">
+        <p>Sim. A resposta glicêmica varia entre pessoas e também pode variar na mesma pessoa conforme a refeição, o sono, a atividade física, o horário e outros fatores. Um estudo publicado em 2015 por Zeevi e colaboradores observou diferenças individuais importantes nas respostas a alimentos.</p>
+        <p>Isso não significa que um registro caseiro consiga medir sua glicemia ou identificar sozinho qual alimento é melhor para você. Ele serve para observar rotina e percepção, não para fazer diagnóstico.</p>
+      </div>
+    </details>
+    <details class="accordion">
+      <summary><span class="summary-icon">03</span>Onde entram fibras, proteínas e movimento?</summary>
+      <div class="accordion-body">
+        <p>Fibras, proteínas e gorduras podem influenciar a digestão, a saciedade e a resposta da glicose à refeição. A atividade muscular também aumenta a utilização de glicose pelo corpo.</p>
+        <p>Esses efeitos dependem da pessoa e do contexto. Não existe uma ordem alimentar ou estratégia única que sirva para todo mundo.</p>
+      </div>
+    </details>
+    <div class="callout"><b>Atenção:</b> esta semana é educativa e não diagnostica nem trata alterações da glicemia. Sede intensa, urina frequente, visão embaçada ou cansaço persistente merecem avaliação de um profissional de saúde. Se você tem diabetes, combine mudanças na alimentação e na atividade física com sua equipe de cuidado.</div>
+  </section>
+
+  <section class="panel" id="myths">
+    <div class="section-head"><h2>Verdade, mito ou depende?</h2><p>Escolha uma resposta para ver a explicação.</p></div>
+    <div id="myth-list"></div>
+  </section>
+
+  <section class="panel" id="map">
+    <div class="section-head"><h2>Mapa da vontade de doce</h2><p>Registre quando a vontade aparecer. O objetivo é perceber contextos, não controlar ou julgar o que você come.</p></div>
+    <div class="grid" id="craving-periods">
+      <button class="tool-link" data-period="manhã" type="button"><b>Manhã</b><span class="small">Até 12h · <strong id="count-manha">0</strong> registros</span></button>
+      <button class="tool-link" data-period="tarde" type="button"><b>Tarde</b><span class="small">12h às 18h · <strong id="count-tarde">0</strong> registros</span></button>
+      <button class="tool-link" data-period="noite" type="button"><b>Noite</b><span class="small">Depois das 18h · <strong id="count-noite">0</strong> registros</span></button>
+    </div>
+    <div id="craving-followup" class="callout hidden">
+      <b>O que estava acontecendo?</b>
+      <p class="small">Se quiser, registre o contexto desta ocorrência.</p>
+      <div class="day-actions">
+        <button class="ghost context-choice" data-context="Fome física" type="button">Fome física</button>
+        <button class="ghost context-choice" data-context="Cansaço" type="button">Cansaço</button>
+        <button class="ghost context-choice" data-context="Estresse ou emoção" type="button">Estresse / emoção</button>
+        <button class="ghost context-choice" data-context="Hábito ou vontade específica" type="button">Hábito / vontade</button>
+        <button class="ghost context-choice" data-context="Não sei identificar" type="button">Não sei identificar</button>
+      </div>
+      <p id="context-feedback" class="small" aria-live="polite"></p>
+    </div>
+    <p class="inline-note">Os registros são pistas sobre sua rotina, não uma avaliação clínica. Você pode registrar mais de uma ocorrência no mesmo período.</p><p class="small" id="map-insight" role="status"></p>
+  </section>
+
+  <section class="panel" id="challenges">
+    <div class="section-head"><h2>Sete experiências práticas</h2><p>O desafio do dia fica em destaque. Os demais aparecem abaixo para consulta e são liberados progressivamente.</p></div>
+    <div id="day-list"></div>
+  </section>
+
+  <section class="panel" id="measure">
+    <div class="section-head"><h2>Registro do laboratório</h2><p>Registre sua percepção de energia e vontade de doce cerca de duas horas após o almoço. Use a mesma referência sempre que possível.</p></div>
+    <div class="callout" id="rec-day" aria-live="polite"></div>
+    <h3>Como estava sua energia?</h3><p class="small">Toque na opção que mais se parece com a sua percepção. Toque de novo para limpar.</p>
+    <div class="scale lab" id="energy-scale" role="group" aria-label="Nota de energia"></div>
+    <h3>Como estava sua vontade de doce?</h3><p class="small">Toque na opção que mais se parece com a sua percepção. Toque de novo para limpar.</p>
+    <div class="scale lab" id="sweet-scale" role="group" aria-label="Nota de vontade de doce"></div>
+    <fieldset id="practice" class="practice-field"><legend><strong>O que você experimentou nesse almoço?</strong></legend><p class="small">Marque o que fez. Se não testou uma prática, escolha “Rotina de sempre”.</p><div id="practice-options"></div></fieldset>
+    <div class="callout" id="measure-feedback" aria-live="polite">Registre suas percepções do dia. Não existe nota certa ou errada.</div>
+    <h3 style="margin-top:20px">Sua evolução na semana</h3>
+    <p class="small">O gráfico vai se revelando conforme você registra. Toque em uma coluna para corrigir aquele dia. As barras mostram a sua percepção e não medem a glicose.</p>
+    <div class="legend" id="legend"></div>
+    <div id="measure-chart" class="cc" role="group" aria-label="Gráfico da semana"></div>
+    <p class="small" id="measure-empty">Seu gráfico aparece aqui, dia a dia, a partir do primeiro registro.</p>
+    <div id="verdict" aria-live="polite"></div>
+<div id="compare"></div>
+    <div class="callout" id="measure-insight" hidden></div>
+<div id="consult-area" hidden><button class="secondary" type="button" id="consult-generate">Gerar resumo para a consulta</button> <button class="ghost" type="button" id="consult-copy" hidden>Copiar resumo</button><pre class="consult-report" id="consult-report" hidden></pre><p class="small" id="copy-status" role="status"></p></div>
+<button class="ghost" id="reset-rec" type="button">Zerar registros desta semana</button>
+<p class="small" id="reset-msg" aria-live="polite"></p>
+  </section>
+
+<section class="panel" aria-labelledby="more-title"><h2 id="more-title">Para saber mais</h2>
+<details class="accordion"><summary>Quando conversar sobre sinais de hipoglicemia?</summary><div class="accordion-body"><p>Se você usa medicamento com risco de hipoglicemia, pergunte à sua equipe como medir a glicose e agir diante dos sintomas durante ou após atividade física.</p><p><a href="https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia">Leia a orientação do NIDDK sobre hipoglicemia</a></p></div></details>
+<details class="accordion"><summary>O que o estudo de 2015 observou?</summary><div class="accordion-body"><p>Pessoas diferentes apresentaram respostas glicêmicas diferentes a refeições semelhantes. Os autores mediram glicose. Nesta atividade, você registra percepções e procura perguntas que possa investigar na sua rotina.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/26590418/">Leia o estudo de Zeevi e colaboradores</a></p></div></details>
+<details class="accordion"><summary>O que já se estudou sobre caminhar depois de comer?</summary><div class="accordion-body"><p>Estudos com medidas de glicose observaram que, em alguns contextos, se movimentar perto da refeição pode influenciar a resposta após comer. Na sua caminhada, observe conforto e energia.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/36715875/">Leia a revisão sobre movimento após refeições</a></p></div></details>
+</section>
+  <section class="panel" id="walk">
+    <div class="section-head"><h2>Pausa para caminhar</h2><p>Se for adequado para você, experimente uma caminhada leve depois de uma refeição. Dez minutos são uma possibilidade, não uma obrigação.</p></div>
+    <div class="timer" id="timer" aria-live="off">10:00</div>
+    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+      <button class="primary" id="timer-start" type="button">Começar</button>
+      <button class="ghost" id="timer-reset" type="button">Reiniciar</button>
+    </div>
+    <p class="inline-note" style="margin-top:12px">Se sentir tontura, fraqueza, dor ou mal-estar, interrompa. Pessoas com diabetes que usam insulina ou medicamentos com risco de hipoglicemia devem seguir as orientações individualizadas da equipe de saúde.</p>
+  </section>
+
+  <section class="completion-wrap"><button class="primary" id="today-done" type="button">Concluir o Dia 1</button><p id="day-confirmation" role="status"></p></section>
+<section class="panel" id="comer" aria-labelledby="com-h">
+<div class="section-head"><h2 id="com-h">Organize sua alimentação</h2><p>Escolha como quer organizar as refeições. Você pode mudar quando quiser.</p></div>
+<div class="grid">
+<a class="tool-link" href="/semana-4?conteudos=1&amp;alimentacao=guiada" data-journey-action="guiada"><b>Alimentação Guiada</b><span class="small">Sugestões por dia e opções de substituição.</span></a>
+<a class="tool-link" href="/semana-4?conteudos=1&amp;alimentacao=livre" data-journey-action="livre"><b>Alimentação Livre</b><span class="small">Abra seu planejamento e organize as refeições da semana.</span></a>
+</div>
+<div id="plano-guiado" class="plan-box" hidden><h3>Plano guiado</h3><label for="menuDay">Escolha o dia</label><br><select id="menuDay"><option value="0">Dia 1</option><option value="1">Dia 2</option><option value="2">Dia 3</option><option value="3">Dia 4</option><option value="4">Dia 5</option><option value="5">Dia 6</option><option value="6">Dia 7</option></select><div id="menu"></div><p class="small">Para adaptar ao que tem em casa, experimente trocas simples, como arroz por mandioca ou frango por ovos, conforme a sua orientação alimentar.</p></div>
+<div id="plano-livre" class="plan-box" hidden><h3>Plano livre</h3><label for="meal">Escolha uma receita funcional do catálogo. O que consegue preparar mesmo num dia corrido?</label><textarea id="meal" rows="3" placeholder="Ex.: omelete com arroz e vegetais"></textarea></div>
+</section>
+
+  <section class="panel" id="fechamento">
+    <div class="section-head"><h2>Fechamento da semana</h2><p>Ao concluir as experiências, escolha uma observação que vale levar para a próxima semana.</p></div>
+    <label for="weekly-reflection"><b>O que você percebeu sobre sua rotina?</b></label>
+    <textarea id="weekly-reflection" rows="4" style="display:block;width:100%;margin:9px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit" placeholder="Uma descoberta, uma dificuldade ou algo que deseja continuar observando..."></textarea>
+    <button class="secondary" id="save-reflection" type="button">Salvar minha reflexão</button>
+    <p id="reflection-status" class="small" aria-live="polite"></p>
+  </section>
+
+  <footer>Conteúdo educativo. Não substitui avaliação, diagnóstico ou acompanhamento médico e nutricional. Se você tem diabetes, está grávida, apresenta sintomas ou utiliza medicamentos que alteram a glicose, procure orientação individualizada antes de mudar alimentação ou atividade física.</footer>
+<nav class="journey-week-links" aria-label="Continuar a jornada"><a class="primary" href="/semana-4?conteudos=1&amp;fechamento=1" data-journey-action="closing">Fazer meu fechamento</a><a class="primary" href="/semana-5?conteudos=1" data-journey-action="next" data-next-week="5">Consultar a Semana 5</a></nav>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const KEY = "reprograme-se-semana4-glicemia-v1";
+  const days = [
+  {
+    "title": "Como você se sente duas horas depois do almoço?",
+    "short": "Almoce como de costume e observe como se sente cerca de duas horas depois.",
+    "action": "Escolha um almoço comum. Cerca de duas horas depois, registre energia e vontade de doce. Se foi sua rotina de sempre, marque essa opção no laboratório.",
+    "why": "Esse primeiro almoço dá uma referência para comparar experiências feitas em dias parecidos. O horário, a fome de antes e a noite de sono também podem ajudar a entender o que você sentiu.",
+    "observe": "Como estavam sua disposição e vontade de doce antes de mudar a refeição?",
+    "glp": "Registre se conseguiu terminar o almoço e como se sentiu depois.",
+    "visual": [
+      "Almoço habitual",
+      "Cerca de 2 horas",
+      "Registro"
+    ]
+  },
+  {
+    "title": "Por onde começar o prato muda alguma coisa?",
+    "short": "Se já houver salada ou legumes no almoço, experimente começar por eles.",
+    "action": "Use o prato que faria de costume. Comece por algumas garfadas de salada ou legumes e siga com o restante.",
+    "why": "Alguns estudos observaram diferenças na glicose medida após a refeição quando vegetais vinham antes de alimentos ricos em carboidratos. O efeito pode variar. Aqui você pode observar como esse jeito de comer se encaixa na rotina.",
+    "observe": "Mudou algo no conforto ou na satisfação? E como se sentiu duas horas depois?",
+    "glp": "Se uma textura ou um volume incomodar, registre isso para conversar com sua equipe.",
+    "visual": [
+      "Vegetais primeiro",
+      "Proteína do prato",
+      "Carboidrato do prato"
+    ]
+  },
+  {
+    "title": "O carboidrato anda melhor acompanhado?",
+    "short": "Experimente uma combinação que já cabe no seu almoço.",
+    "action": "Combine o carboidrato do prato com uma fonte de proteína ou fibra. Se quiser comparar com o primeiro dia, escolha um almoço parecido e guarde o que você mudou.",
+    "why": "O que acompanha o carboidrato também participa da digestão e da saciedade. O almoço já é uma combinação. Vale observar qual delas sustenta você e faz sentido na sua rotina.",
+    "observe": "O almoço sustentou você até o próximo intervalo? Como ficou o conforto?",
+    "glp": "Se for difícil terminar a refeição, anote o que conseguiu comer e como se sentiu.",
+    "visual": [
+      "Arroz + feijão",
+      "Mandioca + ovo",
+      "Batata + frango",
+      "Macarrão + lentilha"
+    ]
+  },
+  {
+    "title": "Dez minutos depois de comer podem mudar o que você sente?",
+    "short": "Se for adequado para você, experimente uma caminhada leve após o almoço.",
+    "action": "Escolha um ritmo confortável. Pode começar com dois a cinco minutos e, se quiser, usar o cronômetro de dez minutos.",
+    "why": "Durante o movimento, os músculos usam glicose. Estudos com medidas de glicemia investigam como caminhar depois da refeição influencia essa resposta. Neste laboratório, a observação é sua energia e sua vontade de doce.",
+    "observe": "Quanto tempo coube no dia? Como você se sentiu durante e depois?",
+    "glp": "Se usa insulina ou medicamento com risco de hipoglicemia, siga o plano de atividade e monitoramento combinado com sua equipe.",
+    "visual": [
+      "Refeição",
+      "Caminhada leve",
+      "Observe como se sente"
+    ]
+  },
+  {
+    "title": "A vontade de doce é fome, cansaço ou hábito?",
+    "short": "Quando a vontade aparecer, olhe para o que aconteceu antes.",
+    "action": "Use o mapa para registrar o período. Se quiser, acrescente o contexto. Fome e vontade de um sabor específico podem aparecer juntas.",
+    "why": "É fácil interpretar uma tarde de sono ou vontade de doce como queda de açúcar. Essas sensações, por si sós, não confirmam hipoglicemia. O contexto ajuda a formular uma pergunta melhor para o próximo dia.",
+    "observe": "Quanto tempo fazia desde que comeu? Foi depois de uma noite curta ou de um almoço que deixou você com fome?",
+    "glp": "Se a vontade mudou durante o tratamento, anote uma ocasião para levar à consulta.",
+    "visual": [
+      "Fome",
+      "Cansaço",
+      "Horário ou hábito",
+      "Sabor que eu queria"
+    ]
+  },
+  {
+    "title": "Existe um horário em que a vontade aparece?",
+    "short": "Veja o que se repete no mapa da vontade de doce.",
+    "action": "Revise os períodos e escolha uma ocorrência para relembrar. Se tiver vários registros no mesmo horário, compare o que estava acontecendo nesses dias.",
+    "why": "Uma concentração de registros pode indicar uma ocasião para investigar. Repare se é também o período em que você está mais disponível para anotar.",
+    "observe": "O que se repete além do horário? Lembre do contexto antes de decidir o que vai testar.",
+    "glp": "Se quiser, conte à equipe em que momentos percebeu mudança no apetite.",
+    "visual": [
+      "Manhã",
+      "Tarde",
+      "Noite"
+    ]
+  },
+  {
+    "title": "Qual mudança combinou mais com você?",
+    "short": "Escolha um teste que vale repetir numa semana comum.",
+    "action": "Veja quais práticas caberam na rotina e como se sentiu. Se tiver dados de dias com e sem a prática, compare a leitura do laboratório. Anote uma escolha para levar à Semana 5.",
+    "why": "Os dias podem ter sido diferentes em sono, trabalho ou no próprio almoço. Uma associação nos registros serve como ponto de partida para outra experiência.",
+    "observe": "Se repetir o teste, o que você manteria parecido para entender melhor o que aconteceu?",
+    "glp": "A partir do Dia 3, o resumo pode ajudar você a levar suas observações à consulta.",
+    "visual": [
+      "O que testei",
+      "O que senti",
+      "O que coube",
+      "O que quero repetir"
+    ]
+  }
+];
+  const myths = [
+ ["Sentir vontade de doce confirma que minha glicose caiu.","Mito","A vontade pode aparecer por vários motivos. Um autorrelato descreve o que você sentiu, sem medir sua glicose."],
+ ["Pessoas diferentes podem responder de modo diferente à mesma refeição.","Verdade","Pesquisas com medidas de glicose encontraram diferenças individuais. O contexto também pode mudar de um dia para outro."],
+ ["Mudar a ordem dos alimentos muda minha resposta ao almoço.","Depende","Estudos observaram diferenças em alguns grupos e refeições. Observe como o teste cabe no seu almoço e converse com a equipe se monitora glicose."],
+ ["Uma caminhada leve depois de comer pode influenciar a glicose.","Verdade","Há estudos que observaram esse efeito. Se você usa medicamentos com risco de hipoglicemia, siga a orientação da equipe sobre atividade e monitoramento."]
+ ];
+  const blank = () => ({plan:"",meal:"",glp:false,done:Array(7).fill(false),energy:Array(7).fill(0),sweet:Array(7).fill(0),cravings:{manhã:0,tarde:0,noite:0},contexts:[],reflection:"",completedOn:Array(7).fill(""),practices:Array.from({length:7},()=>[]),quiz:[],checkDates:Array(7).fill("")});
+  let GLP=false;
+  let state = blank(), selectedDay = 0, pendingPeriod = null, seconds = 600, timerId = null;
+  try { const saved = JSON.parse(window.weeklyStorage.getItem(KEY)||window.weeklyStorage.getItem("reprograme-se-semana3-v2")||"null"); if(saved && Array.isArray(saved.done)) state = {...blank(),...saved}; if(!Array.isArray(state.checkDates))state.checkDates=Array(7).fill(""); } catch(e) {}
+  const $ = id => document.getElementById(id);
+  const save = () => { try { window.weeklyStorage.setItem(KEY,JSON.stringify(state)); return true; } catch(e) {return false;} };
+  let renderDaily=()=>{};
+  const completed = () => state.done.filter(Boolean).length;
+  const currentDay = () => {
+    const first = state.done.findIndex(v=>!v);
+    return first < 0 ? 6 : first;
+  };
+  const stamp=()=>new Date().toLocaleDateString("sv-SE");
+  let calendarDay=stamp();
+  const ready=i=>i===0||Boolean(state.done[i-1]&&(!state.completedOn[i-1]||state.completedOn[i-1]<stamp()));
+  const activeDay=()=>completed()===7?6:ready(currentDay())?currentDay():currentDay()-1;
+  const isUnlocked=i=>i>=0&&i<=activeDay();
+  function refreshCalendar(){
+    const date=stamp();
+    if(date!==calendarDay){calendarDay=date;OV=null;renderAll();}
+  }
+  function renderToday(){
+    const i=currentDay(),finished=completed()===7, waiting=!finished&&!ready(i), d=days[i];
+    $("today-count").textContent="Dia "+(activeDay()+1)+" de 7 · "+completed()+" de 7 concluídos";
+    $("today-title").textContent=finished?"Semana concluída":waiting?"Por hoje, está feito.":d.title;
+    $("today-short").textContent=finished?"Escolha uma observação para levar à Semana 5.":waiting?"O Dia "+(i+1)+" abre amanhã.":d.short;
+    $("progress-fill").style.width=(completed()/7*100)+"%";
+    $("today-done").hidden=finished||waiting;
+    $("today-done").textContent="Concluir o Dia "+(i+1);
+    $("day-confirmation").textContent=finished?"✓ Você concluiu a Semana 4.":waiting?"✓ Dia "+i+" concluído. O Dia "+(i+1)+" abre amanhã.":"";
+    $("today-why").textContent=finished?"Ir para o fechamento":waiting?"Rever o dia anterior":"Por que funciona";
+    $("today-why").onclick=()=>finished?$("fechamento").scrollIntoView({block:"start"}):openDay(activeDay());
+    $("today-done").onclick=()=>{
+      if(finished||waiting||!ready(i)||state.done[i])return;
+      const old=state.completedOn[i];state.done[i]=true;state.completedOn[i]=stamp();if(!save()){state.done[i]=false;state.completedOn[i]=old;$("day-confirmation").textContent="O navegador bloqueou o salvamento. Tente novamente.";return;}OV=null;renderAll();
+      if(completed()===7)celebrateWeek();
+    };
+  }
+  function openDay(i){
+    const el=document.querySelector('[data-day="'+i+'"]');
+    if(el){el.open=true;el.scrollIntoView({block:"center"});el.querySelector("summary")?.focus({preventScroll:true});}
+  }
+  function visualFor(d,i){
+    const items=d.visual.map((label,j)=>{
+      if(i!==5)return '<li>'+label+'</li>';
+      return '<li>'+label+' · '+(state.cravings[["manhã","tarde","noite"][j]]||0)+' registros</li>';
+    }).join("");
+    const caption=i===5?"Seu mapa por período":i===6?"Quatro pontos para seu balanço":d.visual.length===3?"Como fazer o teste":"Exemplos para observar";
+    return '<div class="day-visual"><b>'+caption+'</b><ol class="visual-'+(d.visual.length===4?'grid':'flow')+'">'+items+'</ol></div>';
+  }
+  function renderDays(){
+    const list=$("day-list");
+    const opened=new Map(Array.from(list.querySelectorAll("details"),el=>[Number(el.dataset.day),el.open]));
+    list.innerHTML=days.map((d,i)=>{
+      const title="Dia "+(i+1)+" · "+d.title;
+      if(!isUnlocked(i))return '<div class="day-card"><div class="day-head"><span class="day-number" aria-hidden="true">🔒</span><span class="day-title">'+title+'</span><span class="day-status">Bloqueado</span></div></div>';
+      return '<details class="day-card" data-day="'+i+'" '+((opened.get(i)??(i===activeDay()&&!state.done[i]))?"open":"")+'><summary class="day-head"><span class="day-number">'+(state.done[i]?"✓":i+1)+'</span><span class="day-title">'+title+'</span><span class="day-status">'+(state.done[i]?"Concluído":"Abrir")+'</span></summary><div class="day-content"><h4>O que fazer</h4><p>'+d.action+'</p>'+visualFor(d,i)+'<h4>Por que vale experimentar</h4><p>'+d.why+'</p><h4>O que observar</h4><p>'+d.observe+'</p>'+(GLP?'<div class="glpnote"><b>Se você usa GLP-1</b><p>'+d.glp+'</p></div>':'')+'</div></details>';
+    }).join("");
+  }
+  function renderCravings(){
+    const ordered=Object.entries(state.cravings).filter(([,count])=>count>0).sort((a,b)=>b[1]-a[1]);
+    const peak=ordered[0];
+    const matches=peak?state.contexts.filter(x=>x.period===peak[0]).map(x=>x.context):[];
+    const contextCounts=matches.reduce((map,name)=>map.set(name,(map.get(name)||0)+1),new Map());
+    const common=[...contextCounts].filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1])[0];
+    const unique=peak&&(!ordered[1]||peak[1]>ordered[1][1]);
+    $("map-insight").textContent=unique&&peak[1]>=2?"Seu período com mais registros é "+peak[0]+" ("+peak[1]+")."+(common?" Nesse período, você marcou “"+common[0]+"” em "+common[1]+" ocasiões.":""):ordered.length?"As ocorrências aparecem acima. Repare em quais contextos se repetem.":"";
+
+    ["manhã","tarde","noite"].forEach(p=>$("count-"+(p==="manhã"?"manha":p)).textContent=state.cravings[p]||0);
+    $("craving-periods").querySelectorAll("[data-period]").forEach(b=>b.onclick=()=>{
+      const period=b.dataset.period,old=state.cravings[period]||0;state.cravings[period]=old+1;if(!save()){state.cravings[period]=old;$("map-insight").textContent="O navegador bloqueou o salvamento.";return;}pendingPeriod=period;renderCravings();if(isUnlocked(5))renderDays();renderDaily();
+      $("craving-followup").classList.remove("hidden");$("context-feedback").textContent=`Registro adicionado: ${pendingPeriod}. Se quiser, indique o contexto.`;
+    });
+  }
+  document.querySelectorAll(".context-choice").forEach(b=>b.addEventListener("click",()=>{
+    if(!pendingPeriod)return;
+    state.contexts.push({period:pendingPeriod,context:b.dataset.context,at:new Date().toISOString()});if(!save()){state.contexts.pop();$("context-feedback").textContent="O navegador bloqueou o salvamento.";return;}pendingPeriod=null;renderCravings();
+    $("context-feedback").textContent=`Contexto registrado: ${b.dataset.context}. Obrigada por observar sem julgamento.`;
+  }));
+  let OV=null;
+  const SCALE={energy:["Muito baixa","Baixa","Média","Boa","Muito boa"],sweet:["Nenhuma","Leve","Média","Forte","Muito intensa"]};
+  const avg=a=>Math.round(a.reduce((s,v)=>s+v,0)/a.length*10)/10;
+  const fmt=n=>String(n).replace(".",",");
+
+
+
+function verdict(v){$("verdict").innerHTML=v?`<div class="vd ${v.k}"><small>${v.tag}</small><h3>${v.t}</h3><p>${v.p}</p></div>`:""}
+
+function leitura(){
+ const rec=[0,1,2,3,4,5,6].filter(i=>isUnlocked(i)&&(state.energy[i]||state.sweet[i]));
+ if(!rec.length)return {k:"info",tag:"Incentivo",t:"O primeiro almoço dá a referência.",p:"Registre o que sentiu cerca de duas horas depois."};
+ if(rec.length<2)return {k:"info",tag:"Incentivo",t:"Seu primeiro registro está no gráfico.",p:"Uma segunda anotação permite comparar como se sentiu."};
+ const both=rec.filter(i=>state.energy[i]>0&&state.energy[i]<=2&&state.sweet[i]>=4).length;
+ if(both>=2)return {k:"warn",tag:"Atenção",t:"Em "+both+" dias, energia baixa e vontade forte apareceram juntas.",p:"Compare o que foi parecido nesses dias: horário, sono ou almoço. Essas notas descrevem como você se sentiu."};
+ const e=rec.filter(i=>state.energy[i]),v=rec.filter(i=>state.sweet[i]);
+ const moves=[];
+ if(e.length>=2)moves.push("Energia: "+state.energy[e[0]]+"/5 no primeiro registro e "+state.energy[e.at(-1)]+"/5 no mais recente.");
+ if(v.length>=2)moves.push("Vontade de doce: "+state.sweet[v[0]]+"/5 no primeiro registro e "+state.sweet[v.at(-1)]+"/5 no mais recente.");
+ return {k:"info",tag:"Direção",t:"Compare dias parecidos.",p:moves.join(" ")||"Você tem registros de indicadores diferentes. Repita uma nota para poder compará-la."};
+}
+$("reset-rec").onclick=()=>{
+ if(!confirm("Zerar as notas e as práticas do laboratório desta semana?"))return;
+ const previous={energy:state.energy,sweet:state.sweet,practices:state.practices,checkDates:state.checkDates};
+ state.energy=Array(7).fill(0);state.sweet=Array(7).fill(0);state.practices=Array.from({length:7},()=>[]);
+ state.checkDates=Array(7).fill("");OV=null;if(!save()) {Object.assign(state,previous);$("reset-msg").textContent="O navegador bloqueou o salvamento.";return;}renderMeasures();$("reset-msg").textContent="Registros do laboratório zerados.";
+};
+function recBox(sel,auto,auto0,reset){$("rec-day").innerHTML=auto?`Registrando o <b>Dia ${sel+1}</b> automaticamente. Para corrigir outro dia, toque na coluna dele no gráfico.`:`Você está editando o <b>Dia ${sel+1}</b>. <button type="button" class="ghost" id="rec-reset" style="min-height:36px;padding:6px 12px">Voltar para o Dia ${auto0+1}</button>`;const r=$("rec-reset");if(r)r.onclick=reset}
+  function drawLegend(id,M){$(id).innerHTML=M.map(m=>`<span><span class="lg" style="background:${m.c}"></span>${m.l}</span>`).join("")}
+  function drawChart(id,M,sel,pick){
+    $(id).innerHTML=[0,1,2,3,4,5,6].map(i=>`<button type="button" class="cc-col${i===sel?" sel":""}" ${isUnlocked(i)?"":"disabled"} data-i="${i}" aria-label="Dia ${i+1}: ${M.map(m=>m.l.toLowerCase()+" "+(m.a[i]||"sem registro")).join(", ")}"><span class="cc-bars">${M.map(m=>`<i style="height:${m.a[i]*20}%;background:${m.c}">${m.a[i]?`<em>${m.a[i]}</em>`:""}</i>`).join("")}</span><span class="chart-label">D${i+1}</span></button>`).join("");
+    $(id).querySelectorAll(".cc-col").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+  }
+  function drawCompare(id,M,note){
+    const el=$(id),days=[0,1,2,3,4,5,6],rec=days.filter(i=>M.some(m=>m.a[i]));
+    const rows=M.map(m=>{const idx=days.filter(i=>isUnlocked(i)&&m.a[i]);if(idx.length<2)return null;const n=Math.min(2,Math.floor(idx.length/2)),a=avg(idx.slice(0,n).map(i=>m.a[i])),b=avg(idx.slice(-n).map(i=>m.a[i])),d=Math.round((b-a)*10)/10;return `<tr><td><span class="lg" style="background:${m.c}"></span>${m.l}</td><td>${fmt(a)}</td><td>${fmt(b)}</td><td>${Math.abs(d)<0.5?"= estável":d>0?"▲ +"+fmt(d):"▼ "+fmt(d)}</td></tr>`}).filter(Boolean);
+    if(!rows.length){el.innerHTML=rec.length?'<p class="small">Com 2 ou mais dias registrados, o app compara o início e o fim da semana.</p>':"";return}
+    el.innerHTML=`<h3 style="margin-top:18px">Comparando o início e o agora</h3><div class="tbl"><table><thead><tr><th>Nota</th><th>Início</th><th>Agora</th><th>Mudança</th></tr></thead><tbody>${rows.join("")}</tbody></table></div><p class="small">Início é a média dos primeiros registros e Agora, a dos últimos. ${note}</p>`;
+  }
+  function renderScale(id,key){
+    $(id).innerHTML=SCALE[key].map((l,i)=>`<button type="button" data-value="${i+1}" aria-pressed="${state[key][selectedDay]===i+1}"><b>${i+1}</b><span>${l}</span></button>`).join("");
+    $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{const v=Number(b.dataset.value);const old=state[key][selectedDay],date=state.checkDates[selectedDay];state[key][selectedDay]=old===v?0:v;state.checkDates[selectedDay]=date||state.completedOn[selectedDay]||stamp();const ok=save();if(!ok){state[key][selectedDay]=old;state.checkDates[selectedDay]=date;}renderMeasures();if(!ok)$("measure-feedback").textContent="O navegador bloqueou o salvamento.";});
+  }
+  function renderMeasures(){
+    selectedDay=OV===null||!isUnlocked(OV)?activeDay():OV;
+    recBox(selectedDay,OV===null,activeDay(),()=>{OV=null;renderMeasures();});
+    renderScale("energy-scale","energy");renderScale("sweet-scale","sweet");
+    const M=[{l:"Energia",c:"#4b9b75",a:state.energy.map((v,i)=>isUnlocked(i)?v:0)},{l:"Vontade de doce",c:"#8b68a8",a:state.sweet.map((v,i)=>isUnlocked(i)?v:0)}];
+    drawLegend("legend",M);drawChart("measure-chart",M,selectedDay,i=>{if(!isUnlocked(i))return;OV=i===activeDay()?null:i;renderMeasures();});
+    $("measure-empty").hidden=M.some(m=>m.a.some(Boolean));
+    drawCompare("compare",M,"Vontade de doce: 1 é nenhuma e 5 é muito intensa. Energia: 5 é muito boa. Não existe resultado certo ou errado."); verdict(leitura());
+    const e=state.energy[selectedDay],s=state.sweet[selectedDay];
+    $("measure-feedback").textContent=e&&s?`Dia ${selectedDay+1}: energia ${e}/5 e vontade de doce ${s}/5. Esse registro descreve sua percepção, não mede sua glicose.`:e||s?`Dia ${selectedDay+1}: energia ${e||"sem nota"}, vontade de doce ${s||"sem nota"}. Falta uma das notas.`:"Escolha as notas que melhor representam sua percepção. Não existe nota certa ou errada.";
+    renderPractices(selectedDay);
+    const insights=practiceReading();
+    $("measure-insight").hidden=!insights;
+    $("measure-insight").textContent=insights;
+    $("consult-area").hidden=activeDay()<2;
+    if(!$("consult-report").hidden)writeReport();
+  }
+  const practices=[["veg","Vegetais primeiro","começou pelos vegetais"],["combo","Combinei com proteína ou fibra","combinou com proteína ou fibra"],["walk","Caminhei depois","caminhou após o almoço"],["usual","Rotina de sempre","manteve a rotina"]];
+  const practiceLabels=Object.fromEntries(practices.map(([key,label])=>[key,label]));
+  function renderPractices(day){
+    const box=$("practice-options");
+    box.innerHTML=practices.map(([key,label])=>'<label><input type="checkbox" value="'+key+'" '+(state.practices[day].includes(key)?"checked":"")+'> '+label+'</label>').join("");
+    box.onchange=event=>{
+      if(!isUnlocked(day))return;
+      const key=event.target.value,checked=event.target.checked;
+      const set=new Set(state.practices[day]);
+      if(checked&&key==="usual"){set.clear();set.add(key);}
+      else if(checked){set.delete("usual");set.add(key);}
+      else set.delete(key);
+      const old=state.practices[day];state.practices[day]=[...set];const ok=save();if(!ok)state.practices[day]=old;renderMeasures();if(!ok)$("measure-feedback").textContent="O navegador bloqueou o salvamento.";
+      box.querySelector('[value="'+key+'"]')?.focus();
+    };
+  }
+  function practiceReading(){
+    const eligible=state.practices.map((_,i)=>i).filter(i=>isUnlocked(i)&&state.practices[i].length&&(state.energy[i]||state.sweet[i]));
+    if(eligible.length<4)return "";
+    const measures=[["energy","energia"],["sweet","vontade de doce"]];
+    const comparisons=practices.filter(([key])=>key!=="usual").flatMap(([key,,verb])=>{
+      return measures.flatMap(([metric,label])=>{
+        const include=eligible.filter(i=>state.practices[i].includes(key)&&state[metric][i]);
+        const exclude=eligible.filter(i=>!state.practices[i].includes(key)&&state[metric][i]);
+        if(include.length<2||exclude.length<2)return [];
+        return ["Quando "+verb+", a média de "+label+" foi "+fmt(avg(include.map(i=>state[metric][i])))+"/5 ("+include.length+" dias). Nos dias sem essa prática, "+fmt(avg(exclude.map(i=>state[metric][i])))+"/5 ("+exclude.length+" dias)."];
+      });
+    });
+    return comparisons.length?comparisons.join(" ")+" Sono, horário e outras práticas também podem ter mudado nesses dias. Use essa comparação como pista para o próximo teste.":"Você já tem quatro registros. A comparação usa pelo menos dois dias com e dois dias sem a mesma prática, com a nota preenchida.";
+  }
+  function writeReport(){
+    const reading=leitura(),rows=["Semana 4 · Glicemia e energia",reading.t,reading.p];
+    for(let i=0;i<=activeDay();i++){
+      const values=[state.energy[i]&&"Energia "+state.energy[i]+"/5",state.sweet[i]&&"Vontade de doce "+state.sweet[i]+"/5",...state.practices[i].map(k=>practiceLabels[k])].filter(Boolean);
+      if(values.length)rows.push("Dia "+(i+1)+" · "+values.join(" | "));
+    }
+    if($("map-insight").textContent)rows.push($("map-insight").textContent);
+    const comparison=practiceReading();
+    if(comparison)rows.push(comparison);
+    if(state.reflection)rows.push("Anotação · "+state.reflection);
+    $("consult-report").textContent=rows.join("\n");
+  }
+  $("consult-generate").onclick=()=>{
+    if(activeDay()<2)return;
+    writeReport();$("consult-report").hidden=false;$("consult-copy").hidden=false;
+  };
+  $("consult-copy").onclick=()=>copyConsult($("consult-report"),$("copy-status"));
+  function renderMyths(){
+    $("myth-list").innerHTML=myths.map(([title],i)=>'<details class="accordion quiz-card"><summary>'+title+'</summary><div class="accordion-body">'+["Verdade","Mito","Depende"].map(label=>'<button type="button" class="ghost" data-answer="'+label+'" aria-pressed="false">'+label+'</button> ').join("")+'<p role="status"></p></div></details>').join("");
+    $("myth-list").querySelectorAll("details").forEach((card,i)=>{
+      const buttons=Array.from(card.querySelectorAll("button"));
+      function show(choice){
+        buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.answer===choice)));
+        card.querySelector("p").textContent="Resposta: "+myths[i][1]+". "+myths[i][2];
+      }
+      buttons.forEach(b=>b.onclick=()=>{const old=state.quiz[i];state.quiz[i]=b.dataset.answer;if(!save()){state.quiz[i]=old;card.querySelector("p").textContent="O navegador bloqueou o salvamento.";return;}show(b.dataset.answer);});
+      if(state.quiz[i])show(state.quiz[i]);
+    });
+  }
+async function copyConsult(report, status) {
+ try {
+  await navigator.clipboard.writeText(report.textContent);
+  status.textContent="Resumo copiado.";
+ } catch {
+  const range=document.createRange();
+  range.selectNodeContents(report);
+  const selected=window.getSelection();
+  selected.removeAllRanges();
+  selected.addRange(range);
+  if(document.execCommand && document.execCommand("copy"))status.textContent="Resumo copiado.";
+  else status.textContent="Resumo selecionado. Use a opção Copiar do seu dispositivo.";
+ }
+}
+function celebrateWeek() {
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const layer=document.createElement("div");
+ layer.className="reward-confetti";
+ layer.setAttribute("aria-hidden","true");
+ const colors=["#478551","#d19a3e","#a46596"];
+ for(let i=0;i<28;i++){
+  const piece=document.createElement("i");
+  piece.style.left=Math.random()*100+"%";
+  piece.style.animationDelay=Math.random()*.45+"s";
+  piece.style.background=colors[i%colors.length];
+  layer.append(piece);
+ }
+ document.body.append(layer);
+ setTimeout(()=>layer.remove(),2200);
+}
+
+  function renderAll(){renderToday();renderDays();renderCravings();renderMeasures();renderDaily();}
+  $("save-reflection").onclick=()=>{
+    const old=state.reflection;state.reflection=$("weekly-reflection").value.trim();if(!save()){state.reflection=old;$("reflection-status").textContent="O navegador bloqueou o salvamento.";return;}if(!$("consult-report").hidden)writeReport();
+    $("reflection-status").textContent=state.reflection?"Sua reflexão foi salva neste dispositivo.":"Escreva uma observação antes de salvar.";
+  };
+  $("weekly-reflection").value=state.reflection||"";
+  let timerSeconds=seconds;
+  function updateTimer(){const m=Math.floor(timerSeconds/60),s=timerSeconds%60;$("timer").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;}
+  $("timer-start").onclick=()=>{
+    if(timerId){clearInterval(timerId);timerId=null;$("timer-start").textContent="Retomar";return;}
+    if(timerSeconds<=0){timerSeconds=seconds;}
+    $("timer-start").textContent="Pausar";
+    timerId=setInterval(()=>{timerSeconds--;updateTimer();if(timerSeconds<=0){clearInterval(timerId);timerId=null;$("timer-start").textContent="Começar novamente";}},1000);
+  };
+  $("timer-reset").onclick=()=>{if(timerId)clearInterval(timerId);timerId=null;timerSeconds=seconds;updateTimer();$("timer-start").textContent="Começar";};
+  GLP=window.RPA&&window.RPA.glp!==undefined?!!window.RPA.glp:!!state.glp;
+  const glpSync=()=>{$("glp").checked=GLP;$("glpbox").hidden=!GLP;};
+  $("glp").onchange=function(){GLP=this.checked;state.glp=GLP;save();glpSync();renderDays();renderDaily();};
+  glpSync();
+  const MENUS=[["Omelete, pão integral e fruta","Frango, arroz, feijão e brócolis","Iogurte e aveia","Peixe, batata e cenoura"],["Cuscuz com ovos e mamão","Carne magra, arroz e lentilha","Sanduíche de queijo","Sopa de frango e legumes"],["Iogurte, banana e sementes","Peixe, mandioca e salada","Ovo cozido e fruta","Omelete com arroz e vegetais"],["Pão com ricota e ovos","Frango, macarrão e legumes","Iogurte com fruta","Lentilha, arroz e abóbora"],["Vitamina de leite, aveia e fruta","Carne, arroz, feijão e couve","Pão com pasta de grão-de-bico","Peixe e purê de batata"],["Tapioca com queijo e ovo","Frango, batata-doce e brócolis","Iogurte e castanhas","Sopa de feijão com legumes"],["Ovos, pão e laranja","Peixe, arroz, feijão e salada","Fruta e queijo","Frango desfiado, mandioca e legumes"]];
+const MEALS=["Café da manhã","Almoço","Lanche","Jantar"];
+const updMenu=()=>{$("menu").innerHTML=MENUS[+$("menuDay").value].map((f,i)=>`<p><b>${MEALS[i]}</b> · ${f}</p>`).join("")};
+function showPlan(id){document.querySelectorAll("[data-plan]").forEach(a=>{const on=a.dataset.plan===id;a.setAttribute("aria-expanded",on);$(a.dataset.plan).hidden=!on});state.plan=id;save()}
+$("menuDay").onchange=updMenu;updMenu();
+$("meal").value=state.meal||"";$("meal").oninput=()=>{state.meal=$("meal").value;save()};
+document.querySelectorAll("[data-plan]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();showPlan(a.dataset.plan);$(a.dataset.plan).scrollIntoView({behavior:"smooth",block:"nearest"})},true));
+if(state.plan)showPlan(state.plan);
+  selectedDay=currentDay();
+  renderMyths();renderAll();updateTimer();
+  renderDaily=window.mountWeekFourDaily({$,days,state,activeDay,currentDay,completed,ready,visualFor});renderDaily();
+  setInterval(refreshCalendar,15000);window.addEventListener("pageshow",refreshCalendar);document.addEventListener("visibilitychange",refreshCalendar);
+})();
+</script>
+</body>
+</html>

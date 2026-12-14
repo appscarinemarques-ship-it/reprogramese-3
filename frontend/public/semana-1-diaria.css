@@ -1,0 +1,68 @@
+/* Scoped exclusively to the new daily presentation of Week 1. */
+#daily-shell{max-width:680px;margin:auto;background:var(--rp-bg);color:var(--rp-ink);font-family:Inter,system-ui,sans-serif}
+#daily-shell .daily-header{background:#48324f;color:#fff;padding:24px 20px;border-radius:0 0 24px 24px}
+#daily-shell .daily-header h1{color:#fff;font-family:Fraunces,Georgia,serif;font-size:clamp(1.8rem,6vw,2.5rem);margin:10px 0}
+#daily-shell .daily-header p{color:#f0e6f1;font-size:.9rem;margin:0 0 10px}
+#daily-shell .daily-eyebrow{font-size:.72rem;letter-spacing:.10em;font-weight:700;text-transform:uppercase}
+#daily-shell .daily-header .daily-eyebrow{color:#e5d6e9}
+#daily-shell .daily-progress-label{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;margin:15px 0 8px}
+#daily-shell .daily-progress{background:#775e80;height:6px;border-radius:999px;overflow:hidden}
+#daily-shell .daily-progress i{display:block;height:100%;background:#bec9ac;border-radius:999px}
+#daily-shell .daily-body{padding:20px 16px;display:grid;gap:16px}
+#daily-shell .daily-body h2{font-family:Fraunces,Georgia,serif;font-size:clamp(1.5rem,5vw,2rem);line-height:1.22;margin:0}
+#daily-shell .daily-card{margin:0;padding:16px;border-radius:14px;background:var(--rp-surface);border:1px solid var(--rp-line);min-width:0}
+#daily-shell .daily-card h3{font-family:Inter,system-ui,sans-serif;font-size:1rem;margin:0 0 10px;color:var(--rp-plum)}
+#daily-shell .daily-card p:last-child{margin-bottom:0}
+#daily-shell .daily-task{background:#e7ecdf;border-color:#d3ddc9;color:#394d31}
+#daily-shell .daily-task h3,#daily-shell .daily-task summary{color:#394d31}
+#daily-shell .daily-task details{background:transparent;color:#394d31;border-color:#c9d5bf}
+#daily-shell .daily-hero{width:100%;height:clamp(130px,38vw,230px);object-fit:cover;border-radius:12px;display:block}
+#daily-shell .daily-link{color:var(--rp-plum);font-weight:600;text-decoration:underline;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}
+#daily-shell .daily-finish{width:100%;border:0;border-radius:12px;background:#48324f;color:#fff;font-size:1rem;font-weight:700;min-height:48px;padding:12px}
+#daily-shell .daily-finish:disabled{opacity:.75;cursor:default}
+#daily-shell .daily-card summary{padding:10px 0;color:var(--rp-plum);font-size:.9rem}
+#daily-shell .daily-card details{margin:10px 0 0;padding:0 10px;}
+#daily-shell .daily-card .quiz-card{border:0;padding:0;background:transparent}
+#daily-shell .daily-card .accordion-body{padding:0}
+#daily-shell .daily-note{font-size:.88rem;color:var(--rp-muted)}
+#daily-shell .daily-tools{display:grid;gap:10px}
+#daily-shell #perfil,#daily-shell #dia,#daily-shell #resp,#daily-shell #medir,#daily-shell #mitos,#daily-shell #glpbox{margin:0;min-width:0}
+#daily-shell #perfil h2,#daily-shell #dia h2,#daily-shell #resp h2,#daily-shell #medir h2,#daily-shell #mitos h2{font:600 1rem/1.4 Inter,system-ui,sans-serif;margin:0 0 8px}
+#daily-shell .daily-icons{display:inline-block;margin-right:6px;font-size:1.1em}
+#daily-shell .daily-status{min-height:1.3em;text-align:center;font-size:.9rem}
+#daily-shell .daily-bottom{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rp-line);padding:10px 4px;gap:4px}
+#daily-shell .daily-bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--rp-plum);font-size:.72rem;min-height:44px}
+#daily-shell .daily-bottom svg{width:20px;height:20px;margin-bottom:4px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+body.week-one-daily > main{max-width:none;padding:0;margin:0}
+body.week-one-daily > main > :not(#daily-shell){display:none!important}
+#daily-shell [hidden]{display:none!important}
+@media(min-width:720px){#daily-shell .daily-header{padding:30px 28px}#daily-shell .daily-body{padding:24px 24px}}
+
+/* Etapa 7.9 — acessibilidade compartilhada. Cores originais de destaque preservadas. */
+:root[data-jornada-fase] .day-locked .day-number { color:#65546b; }
+:root[data-jornada-fase] video { color:#fff; }
+:root[data-jornada-fase] :is(button,summary,a,input,textarea,select):focus-visible { outline:3px solid var(--rp-sage); outline-offset:2px; }
+:root[data-jornada-fase] #daily-shell .daily-body { grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere; }
+:root[data-jornada-fase] #daily-shell :is(textarea,select,input:not([type=checkbox]):not([type=radio]):not([type=range])) { max-width:100%; min-width:0; font-size:1rem; }
+:root[data-jornada-fase] #daily-shell :is(button:not(.day-pick),summary) { min-height:44px; }
+:root[data-jornada-fase] #daily-shell .daily-card summary { display:list-item; }
+@media screen {
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] :is(.accordion-body,.day-content) { color:var(--rp-ink); }
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] :is(.day-card,.day-card[open] .day-head,.day-locked,.tool-link,.plans a,.chart,.accordion,.context-choice,.day-pick,.scale button) { background:var(--rp-surface); color:var(--rp-ink); border-color:var(--rp-line); }
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] .day-locked .day-number { background:var(--rp-t1); color:var(--rp-muted); }
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] :is(.week-read,.callout,.note) { background:var(--rp-t2); color:var(--rp-ink); }
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] .week-read[data-tone=warn] { background:var(--rp-warnbg); }
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] .week-read[data-tone=alert] { background:var(--rp-badbg); }
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] :is(.primary,.linkbtn) { background:var(--rp-plum); color:var(--rp-on); }
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] :is(.day-pick,.scale button,.context-choice)[aria-pressed=true] { background:var(--rp-plum); color:var(--rp-on); }
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] #daily-shell .daily-task { background:var(--rp-t2); border-color:var(--rp-line); color:var(--rp-ink); }
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] #daily-shell .daily-task :is(h3,summary,details) { color:var(--rp-ink); }
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] :is(.quiz-card button,.opt):not([aria-pressed=true]) { background:var(--rp-surface); color:var(--rp-ink); }
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] :is(.quiz-card button,.qopts button,.opt)[aria-pressed=true] { background:var(--rp-plum); color:var(--rp-on); border-color:var(--rp-plum); }
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] #daily-shell :is(#daily-food-link,.daily-task .ghost,#daily-task-links .act) { color:var(--rp-ink); }
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] #daily-shell a.primary { color:var(--rp-on); }
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] button.linkbtn { background:var(--rp-surface); color:var(--rp-plum); }
+ :root[data-rp-resolved-theme=dark][data-jornada-fase] #why.linkbtn { background:var(--rp-surface); color:var(--rp-plum); }
+}
+@media (prefers-reduced-motion:reduce) { :root[data-jornada-fase] *, :root[data-jornada-fase] *::before, :root[data-jornada-fase] *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+@media print { :root[data-jornada-fase] #continuity, :root[data-jornada-fase] #continuity * { color:#111!important; background:transparent!important; } }

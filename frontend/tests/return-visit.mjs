@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const src=n=>readFileSync(new URL('../src/'+n,import.meta.url),'utf8');
+const url=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const account=url(src('utils/accountStorage.js'));
+const {bindAccount,accountStorage}=await import(account);
+const {visitState,recordVisit,ABSENCE_MS,RETURN_VISIT_KEY}=await import(url(src('utils/returnVisit.js').replace('./accountStorage',account)));
+const now=Date.UTC(2026,11,13,12);
+for(const [prior,expected] of [[null,false],[{},false],[{lastSeen:now-ABSENCE_MS+1},false],[{lastSeen:now-ABSENCE_MS},true],[{lastSeen:now-15*864e5},true],[{lastSeen:now+100},false],[{lastSeen:'123'},false],[{lastSeen:0,pending:true},false],[{lastSeen:now,pending:true},true],[{lastSeen:now,pending:'true'},false]]) assert.equal(visitState(prior,now).pending,expected);
+const map=new Map();globalThis.localStorage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v))};
+const login=id=>{localStorage.setItem('menopausa_user_id',id);bindAccount(id)};
+login('A');accountStorage.setItem('rpa_s1',JSON.stringify({dn:[true,false,false,false,false,false,false],dailyOrder:[4,1,2,3,0,5,6]}));const progress=accountStorage.getItem('rpa_s1');
+assert.equal(recordVisit('A',{now:now-ABSENCE_MS}),false);
+assert.equal(recordVisit('A',{now}),true);
+assert.equal(recordVisit('A',{now:now+100}),true); // reload / different product route
+assert.equal(recordVisit('A',{now:now+200,acknowledge:true}),false);
+assert.equal(recordVisit('A',{now:now+300}),false);
+assert.equal(accountStorage.getItem('rpa_s1'),progress);
+assert.equal(recordVisit('A',{now:now+300+ABSENCE_MS}),true);
+login('B');assert.equal(recordVisit('B',{now}),false);assert.equal(recordVisit('A',{now}),false);assert.equal(recordVisit('guest',{now}),false);
+login('A');assert.equal(JSON.parse(accountStorage.getItem(RETURN_VISIT_KEY)).pending,true);
+assert.equal(recordVisit('A',{now,storage:{getItem:()=>null,setItem:()=>{throw Error('quota')}}}),false);
+accountStorage.setItem(RETURN_VISIT_KEY,'invalid json');assert.equal(recordVisit('A',{now}),false);
+assert.equal(accountStorage.getItem('rpa_s1'),progress);
+const dashboard=src('components/DashboardResumoHoje.jsx');const provider=src('context/ReturnVisitContext.jsx');const app=src('App.js');
+assert(dashboard.includes('pending && !complete'));assert(dashboard.includes('open(week)'));assert(dashboard.includes('dayAvailable ? (returning ?'));assert(dashboard.includes('onClick={onOpenCora}'));assert(dashboard.includes('onOpenWeek(week)'));assert(dashboard.includes('onClick={acknowledge}'));assert(provider.includes("document.visibilityState === 'visible'"));assert(provider.includes('clearInterval(timer)'));assert(app.includes('<ReturnVisitProvider key={user.user_id} owner={user.user_id}>'));
+assert(!src('utils/returnVisit.js').includes('fetch('));assert(!provider.includes('fetch('));
+console.log('PASS: first visit, 5-day threshold, 15-day absence, future/malformed timestamps, pending across reload, acknowledgment, later absence, account isolation, storage failure, unchanged progress, visibility and routing wiring (static).');

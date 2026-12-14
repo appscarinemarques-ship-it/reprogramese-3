@@ -1,0 +1,12 @@
+/* Reuse the approved shared daily shell; scope all additions to week 7. */
+body.week-seven-daily > main{width:100%;max-width:none;padding:0;margin:0}
+body.week-seven-daily > main > :not(#daily-shell){display:none!important}
+.week-seven-daily #daily-shell section{margin:0;padding:0;border:0;background:transparent;box-shadow:none;min-width:0}
+.week-seven-daily #daily-shell section h2{font:600 1rem/1.4 Inter,system-ui,sans-serif;margin:0 0 8px}
+.week-seven-daily #daily-shell .grid{grid-template-columns:minmax(0,1fr)}
+.week-seven-daily #daily-shell select,.week-seven-daily #daily-shell textarea{width:100%;max-width:100%;min-width:0;min-height:44px}
+.week-seven-daily #daily-shell .daily-card details,.week-seven-daily #daily-shell .accordion-body{min-width:0;overflow-wrap:anywhere}
+.week-seven-daily #daily-shell .consult-report{white-space:pre-wrap;overflow-wrap:anywhere}
+.week-seven-daily #daily-shell .daily-card .quiz-card button{margin-bottom:4px}
+.week-seven-daily #daily-shell #next-field{border:0;padding:0;margin:0}
+.week-seven-daily #daily-save-status:empty{display:none}

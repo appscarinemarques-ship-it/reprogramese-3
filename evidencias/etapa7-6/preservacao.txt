@@ -1,0 +1,25 @@
+Arquivos anteriores inalterados: 1201
+Arquivos anteriores modificados: 7
+Arquivos removidos: 0
+HTMLs semanais idênticos: 12/12
+Novos arquivos (inclui este relatório): 9
+
+Modificados:
+LEIA-PRIMEIRO.md
+frontend/public/index.html
+frontend/public/release.json
+frontend/public/sw.js
+frontend/src/App.js
+frontend/src/components/DashboardResumoHoje.jsx
+frontend/src/components/Jornada12Semanas.css
+
+Novos:
+ETAPA-7-6.md
+evidencias/etapa7-6/build.txt
+evidencias/etapa7-6/regressao.txt
+evidencias/etapa7-6/sintaxe.txt
+frontend/src/components/DashboardReturnVisit.test.jsx
+frontend/src/context/ReturnVisitContext.jsx
+frontend/src/utils/returnVisit.js
+frontend/tests/return-visit.mjs
+evidencias/etapa7-6/preservacao.txt

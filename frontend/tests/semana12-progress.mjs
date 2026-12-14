@@ -1,0 +1,24 @@
+// Test the actual projection using real account and editorial modules; stub only NutriScan history.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const url=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const src=n=>readFileSync(new URL('../src/utils/'+n+'.js',import.meta.url),'utf8');
+const account=url(src('accountStorage'));
+const editorial=url(src('editorialProgress').replace('@/utils/accountStorage',account));
+const journey=url(src('journeyProgress').replace('./editorialProgress',editorial));
+const history=url('export const readNutriScanHistory=()=>[];');
+const progress=url(src('progress').replace('./accountStorage',account).replace('./editorialProgress',editorial).replace('./journeyProgress',journey).replace('./nutriscanStorage',history));
+const data=new Map();globalThis.localStorage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v))};
+const {bindAccount,accountStorage}=await import(account);const {localSources,combine}=await import(progress);
+const date='2026-12-13';localStorage.setItem('menopausa_user_id','A');bindAccount('A');
+const dates=['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12',date];
+const {readEditorialProgress}=await import(editorial);const {includeEditorialProgress,readJourneyProgress,journeyProgressKey}=await import(journey);
+accountStorage.setItem('reprograme.sustentar.s12.v1',JSON.stringify({completedOn:dates.slice(0,6).concat(''),answers:{letter:'CARTA_PRIVADA',minimum:'PLANO_PRIVADO'},continuityReview:{worked:'REVISAO_PRIVADA'}}));
+assert.equal(readEditorialProgress(12).completedDays.length,6);assert(!includeEditorialProgress(readJourneyProgress('A')).completedWeeks.includes(12));
+accountStorage.setItem('reprograme.sustentar.s12.v1',JSON.stringify({completedOn:dates,answers:{letter:'CARTA_PRIVADA',minimum:'PLANO_PRIVADO'},continuityReview:{worked:'REVISAO_PRIVADA'}}));
+const local=localSources('A');assert.equal(local.total,7);assert.equal(local.actions[date],1);assert(!JSON.stringify(local).includes('PRIVADO'));assert.deepEqual(includeEditorialProgress(readJourneyProgress('A')).completedWeeks,[12]);
+localStorage.setItem(journeyProgressKey('A'),JSON.stringify({completedWeeks:Array.from({length:11},(_,i)=>i+1),currentWeek:12}));
+assert.equal(includeEditorialProgress(readJourneyProgress('A')).completedWeeks.length,12);assert.equal(localSources('A').total,84);assert.equal(localSources('A').actions[date],1);
+const rows=combine({today:date,entries:[]},local);assert(!JSON.stringify(rows).includes('PRIVADO'));
+localStorage.setItem('menopausa_user_id','B');bindAccount('B');assert.equal(localSources('B').total,0);assert.deepEqual(localSources('B').actions,{});assert.throws(()=>localSources('A'));
+console.log('PASS: Week 12 editorial completion, 84 total with eleven prior completed weeks, dates without duplicates, private text excluded, account isolation.');

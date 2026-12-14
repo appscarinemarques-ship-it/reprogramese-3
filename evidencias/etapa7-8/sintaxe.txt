@@ -1,0 +1,7 @@
+PASS src/utils/continuityStatus.js
+PASS src/components/DashboardResumoHoje.jsx
+PASS src/components/Jornada12Semanas.jsx
+PASS src/components/Jornada12Semanas.test.jsx
+PASS src/components/SistemaNotificacoes.jsx
+PASS public/sw.js
+PASS tests/continuity-status.mjs

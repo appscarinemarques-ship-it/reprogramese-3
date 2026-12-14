@@ -1,0 +1,126 @@
+{
+  "questions": [
+    [
+      "Tive dificuldade para dormir ou acordei sem me sentir descansado.",
+      "Sono e ritmo",
+      1,
+      "Experimente observar seu horário de dormir e acordar, sem transformar o descanso em mais uma cobrança."
+    ],
+    [
+      "Senti estufamento, gases ou desconforto digestivo.",
+      "Conforto digestivo",
+      2,
+      "Observe quando o desconforto aparece e o que costuma tolerar. Sintomas intensos ou persistentes merecem avaliação."
+    ],
+    [
+      "Procurei comida para aliviar ansiedade, estresse ou cansaço.",
+      "Estresse e regulação",
+      3,
+      "Reconheça o que estava acontecendo antes da vontade de comer. Fome e emoção podem coexistir."
+    ],
+    [
+      "Tive dificuldade para manter refeições suficientes e regulares.",
+      "Fome e saciedade",
+      5,
+      "Observe se a rotina permite refeições suficientes. Se tiver fome, coma; não use o exercício para adiar a alimentação."
+    ],
+    [
+      "Percebi cansaço ou variações de energia durante o dia.",
+      "Energia e rotina",
+      4,
+      "Observe a relação entre refeições, sono e disposição. A sensação de energia não mede glicemia."
+    ],
+    [
+      "Senti culpa ou me critiquei depois de comer.",
+      "Autoperdão e hábitos",
+      8,
+      "Experimente descrever a situação sem julgamento e escolher um cuidado possível na próxima oportunidade."
+    ],
+    [
+      "Fiz escolhas impulsivas em momentos emocionalmente difíceis.",
+      "Gatilhos e escolhas",
+      8,
+      "Identifique o contexto, a necessidade e uma alternativa de apoio. Se a perda de controle for recorrente, procure avaliação especializada."
+    ],
+    [
+      "Tive dificuldade para manter movimento ou percebi redução da minha capacidade física.",
+      "Força e movimento",
+      7,
+      "Observe atividades habituais e procure apoio para adaptar o movimento. Fraqueza nova ou persistente merece avaliação."
+    ],
+    [
+      "Quando a rotina mudou, tive dificuldade de retomar meus cuidados.",
+      "Persistência e autonomia",
+      11,
+      "Escolha uma ação que caiba na próxima ocasião, em vez de recomeçar tudo."
+    ]
+  ],
+  "weeks": [
+    "Sono e ritmo",
+    "Intestino e variedade alimentar",
+    "Estresse e regulação do corpo",
+    "Glicemia e energia",
+    "Saciedade e fome emocional",
+    "Água, bebidas e doces",
+    "Músculo e movimento",
+    "Gatilhos, hábitos e autoperdão",
+    "Imagem corporal, redes e apoio",
+    "Comer fora, festas e imprevistos",
+    "Persistência e retomada",
+    "Autonomia e identidade"
+  ],
+  "thoughts": [
+    [
+      "Já estraguei tudo.",
+      "Uma refeição não define a minha trajetória. Posso retomar o cuidado na próxima oportunidade.",
+      "Qual é a próxima escolha possível?"
+    ],
+    [
+      "Só hoje não faz diferença.",
+      "Uma ocasião especial pode fazer parte da minha vida. Posso aproveitar sem compensar e observar o que quero repetir.",
+      "Esta escolha corresponde ao que preciso agora?"
+    ],
+    [
+      "Não tenho disciplina.",
+      "Talvez o plano dependa de condições que ainda não consegui construir. Posso mudar o contexto.",
+      "O que tornaria essa ação mais fácil?"
+    ],
+    [
+      "Nunca vou conseguir.",
+      "Estou diante de uma dificuldade, não de uma sentença. Posso experimentar outra estratégia e pedir ajuda.",
+      "Qual seria o menor passo útil?"
+    ]
+  ],
+  "letters": [
+    [
+      "Libertação",
+      "Nem tudo o que aprendi sobre meu corpo precisa continuar orientando minhas escolhas. Posso cuidar de mim sem repetir a cobrança que conheci."
+    ],
+    [
+      "Escuta",
+      "Posso ouvir o meu corpo sem precisar interpretar todos os seus sinais como ordens ou falhas. Algumas respostas exigem tempo e apoio."
+    ],
+    [
+      "Continuidade",
+      "Não preciso começar outra vida na segunda-feira. Posso retomar um cuidado na vida que tenho hoje."
+    ],
+    [
+      "Identidade",
+      "Meu corpo faz parte da minha história, mas não é a medida de tudo o que sou."
+    ]
+  ],
+  "notes": [
+    "Horários regulares, luz baixa, ritual de desaceleração. Se houver fome, uma refeição ou lanche adequado pode fazer sentido.",
+    "Ajuste a variedade e o preparo conforme tolerância. Distensão persistente, sangue nas fezes ou dor intensa exigem avaliação.",
+    "Use a respiração guiada já existente, sem obrigação de esperar para comer.",
+    "Experimente a sequência do prato quando adequada. Não use sintomas como medida de glicose.",
+    "Observe fome, satisfação e contexto, sem classificar ou negar a necessidade de comer.",
+    "Observe bebidas e hidratação; respeite eventuais restrições clínicas de líquidos.",
+    "Adapte o movimento à sua capacidade; cuide da alimentação suficiente e da recuperação.",
+    "Identifique um pensamento e ensaie outra resposta sem autopunição.",
+    "Escolha uma forma de pedir apoio ou retome uma atividade que importa.",
+    "Planeje uma refeição possível no fim de semana, sem compensar antes ou depois.",
+    "Escolha o menor passo que atende à necessidade real e retome na próxima ocasião.",
+    "Reveja o que merece continuar e construa sua autonomia sem regras rígidas."
+  ]
+}

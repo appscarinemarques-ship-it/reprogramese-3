@@ -1,0 +1,1 @@
+PASS: 5 assertions on actual price constants and calendar function extracted via AST; not integration tests.

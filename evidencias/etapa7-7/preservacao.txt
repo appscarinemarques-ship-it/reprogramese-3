@@ -1,0 +1,29 @@
+Inalterados SHA-256: 1206
+Alterados: 11
+Removidos: 0
+HTMLs semanais inalterados: 12
+Novos (antes deste relatório): 9
+
+Alterados:
+LEIA-PRIMEIRO.md
+backend/notifications.py
+backend/server.py
+frontend/public/index.html
+frontend/public/release.json
+frontend/public/sw.js
+frontend/src/components/DashboardResumoHoje.jsx
+frontend/src/components/NotificationSettings.jsx
+frontend/src/components/SistemaNotificacoes.jsx
+frontend/src/components/SistemaNotificacoes.test.jsx
+frontend/src/pages/Home.jsx
+
+Novos:
+ETAPA-7-7.md
+backend/tests/test_notifications_preferences_unit.py
+evidencias/etapa7-7/backend.txt
+evidencias/etapa7-7/build.txt
+evidencias/etapa7-7/regressao.txt
+evidencias/etapa7-7/sintaxe.txt
+frontend/src/utils/journeyReminders.js
+frontend/src/utils/notificationApi.js
+frontend/tests/journey-reminders.mjs

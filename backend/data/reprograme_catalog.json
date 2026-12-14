@@ -1,0 +1,75 @@
+[
+  {
+    "id": "r1",
+    "swaps": [
+      [
+        "Queijo branco",
+        "Tofu firme (alteração de sabor e nutrientes)"
+      ],
+      [
+        "Espinafre",
+        "Couve picada"
+      ]
+    ],
+    "allergens": [
+      "ovo",
+      "leite"
+    ]
+  },
+  {
+    "id": "r2",
+    "swaps": [
+      [
+        "Salmão",
+        "Frango (perfil nutricional diferente)"
+      ],
+      [
+        "Brócolis",
+        "Couve-flor"
+      ]
+    ],
+    "allergens": [
+      "peixe"
+    ]
+  },
+  {
+    "id": "r3",
+    "swaps": [
+      [
+        "Quinoa",
+        "Arroz integral (ajustar porções)"
+      ],
+      [
+        "Rúcula",
+        "Alface"
+      ]
+    ],
+    "allergens": []
+  },
+  {
+    "id": "r4",
+    "swaps": [
+      [
+        "Iogurte natural",
+        "Iogurte vegetal sem açúcar (verificar proteína e alergênicos)"
+      ],
+      [
+        "Chia",
+        "Linhaça moída"
+      ]
+    ],
+    "allergens": [
+      "leite"
+    ]
+  },
+  {
+    "id": "r5",
+    "swaps": [
+      [
+        "Limão",
+        "Laranja"
+      ]
+    ],
+    "allergens": []
+  }
+]

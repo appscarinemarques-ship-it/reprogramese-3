@@ -1,0 +1,23 @@
+/* Shared daily design, scoped to week 6. */
+body.week-six-daily > main{width:100%;max-width:none;padding:0;margin:0}
+body.week-six-daily > main > :not(#daily-shell){display:none!important}
+.week-six-daily #daily-shell section{margin:0;padding:0;border:0;background:transparent;box-shadow:none;min-width:0}
+.week-six-daily #daily-shell section h2{font:600 1rem/1.4 Inter,system-ui,sans-serif;margin:0 0 8px}
+.week-six-daily #daily-shell .grid{grid-template-columns:minmax(0,1fr)}
+.week-six-daily #daily-shell .scale.lab{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.week-six-daily #daily-shell .scale.lab button{min-width:0;padding:6px 2px;overflow-wrap:anywhere;font-size:.68rem;letter-spacing:-.015em}
+.week-six-daily #daily-shell .daily-task .ghost{color:#394d31;border:1px solid #b9c5ae;min-height:44px}
+.week-six-daily #daily-shell .daily-card details,.week-six-daily #daily-shell fieldset{min-width:0}
+.week-six-daily #daily-shell #daily-safety{font-size:.8rem}
+.week-six-daily #daily-shell .cc{min-width:0;overflow-x:auto}
+.week-six-daily #daily-shell .check-grid{grid-template-columns:minmax(0,1fr)}
+.week-six-daily #daily-shell .scale{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.week-six-daily #daily-shell .scale button{min-width:0;padding:8px 2px}
+.week-six-daily #daily-shell #pause{margin:0;min-width:0}
+.week-six-daily #daily-shell #week-compare{overflow-x:auto}
+.week-six-daily #daily-shell .daily-card #comer .grid{grid-template-columns:minmax(0,1fr)}
+.week-six-daily #daily-shell select,.week-six-daily #daily-shell #drink{width:100%;min-width:0;min-height:44px}
+.week-six-daily #daily-shell #mapa fieldset{padding:0;margin:10px 0}
+.week-six-daily #daily-shell #entries{overflow-wrap:anywhere;padding-left:20px}
+.week-six-daily #daily-shell .map-options{display:flex;flex-wrap:wrap;gap:2px}
+.week-six-daily #daily-shell .daily-card .card{min-width:0;padding:10px}

@@ -1,0 +1,12 @@
+PASS src/components/NotificationSettings.jsx
+PASS src/components/SistemaNotificacoes.jsx
+PASS src/components/SistemaNotificacoes.test.jsx
+PASS src/components/DashboardResumoHoje.jsx
+PASS src/pages/Home.jsx
+PASS src/utils/journeyReminders.js
+PASS src/utils/notificationApi.js
+PASS public/sw.js
+PASS tests/journey-reminders.mjs
+PASS backend/server.py
+PASS backend/notifications.py
+PASS backend/tests/test_notifications_preferences_unit.py

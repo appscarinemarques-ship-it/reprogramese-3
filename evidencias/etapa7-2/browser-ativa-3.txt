@@ -1,0 +1,1 @@
+PASS: 7 days, moderate/low recommendation, original quiz and notes, breathing, GLP-1, check-in, rollback, same-day lock, resumption, closing, weekly shared state, simulated account isolation.

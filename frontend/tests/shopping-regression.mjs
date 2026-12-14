@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {addRecipe,mergePlanningRecipes} from '../src/utils/shoppingList.js';
+const r={servings:4,ingredients:['400 g de frango','sal a gosto']};
+const manual=addRecipe([],{ingredients:['100 g de frango']});
+const result=mergePlanningRecipes(manual,[r],2);
+assert.equal(result.find(x=>x.source==='manual').qty,100);
+assert.equal(result.find(x=>x.source==='planejamento'&&x.unit==='g').qty,200);
+assert.deepEqual(mergePlanningRecipes(result,[r],2),result);
+assert.deepEqual(mergePlanningRecipes(result,[],2),manual);
+assert.equal(mergePlanningRecipes([], [{ingredients:['400 g de frango']}],2)[0].qty,400);
+console.log('5 assertions passed');

@@ -1,0 +1,23 @@
+/* Camada visual compartilhada — escopo restrito às telas revisadas. */
+.rp-landing,.payment-page,.access-page,.scan-page,.rp-account-layout,.rp-metabolic-layout,.rp-nutriscan-layout,.rp-history {font-family:var(--rp-font-body);color:var(--rp-ink)}
+.payment-page h1,.payment-page h2,.access-page h1,.scan-page h1,.scan-page h2,.rp-account-layout h1,.rp-account-layout h2,.rp-metabolic-layout h1,.rp-metabolic-layout h2,.rp-history h2 {font-family:var(--rp-font-heading)!important;letter-spacing:-.025em}
+.rp-landing :focus-visible,.payment-page :focus-visible,.access-page :focus-visible,.scan-page :focus-visible,.rp-account-layout :focus-visible,.rp-metabolic-layout :focus-visible,.rp-nutriscan-layout :focus-visible,.rp-history :focus-visible,.rp-page :focus-visible {outline:3px solid var(--rp-soft);outline-offset:3px}
+.rp-landing .rp-scan-highlight {display:flex;align-items:center;gap:12px;padding:14px 16px;margin:18px 0;border:1px solid var(--rp-line);border-radius:16px;background:var(--rp-t2);color:var(--rp-ink);text-decoration:none;max-width:510px}
+.rp-scan-highlight span {flex:1;display:grid;gap:4px}.rp-scan-highlight small {font-size:.82rem;color:var(--rp-muted)}.rp-scan-highlight strong {color:var(--rp-plum)}
+.rp-landing .rp-glp-section {background:var(--rp-t1)}
+.rp-landing .rp-tool-card {border-color:var(--rp-line);border-radius:20px;background:var(--rp-surface)}
+.rp-landing .rp-tool-card h3 {color:var(--rp-plum)}
+.rp-access-logo {width:105px;height:64px;object-fit:contain}
+.access-page .access-panel,.access-page .auth-panel,.payment-page .payment-card {background:var(--rp-surface);border:1px solid var(--rp-line);border-radius:24px;box-shadow:0 16px 48px rgb(43 29 46 / 7%)}
+.access-page h1,.payment-page h1,.payment-page h2 {color:var(--rp-plum)}
+.access-page .auth-form label,.access-page .auth-intro,.access-page .auth-footer-link,.access-page .auth-legal {color:var(--rp-muted)}
+.access-page .auth-form input {background:var(--rp-surface);border-color:var(--rp-line);color:var(--rp-ink);min-height:48px}
+.access-page .auth-submit,.access-page .access-primary,.payment-page .payment-button {min-height:48px;background:var(--rp-plum);color:var(--rp-on);border-radius:14px}
+.scan-page {background:var(--rp-bg)}.scan-page .scan-hero {background:var(--rp-plum);color:var(--rp-on);box-shadow:var(--rp-shadow)}.scan-page .scan-hero h1,.scan-page .scan-hero p {color:var(--rp-on)}
+.scan-page .scan-card,.scan-page .scan-choice-grid button,.scan-page .scan-back,.scan-page .scan-actions button,.scan-page .medication-fields input {background:var(--rp-surface);color:var(--rp-ink);border-color:var(--rp-line)}
+.scan-page .scan-stepper {flex-wrap:wrap}.scan-page .scan-stepper span {background:var(--rp-t1);color:var(--rp-ink)}.scan-page .scan-stepper .active,.scan-page .scan-primary {background:var(--rp-plum)!important;color:var(--rp-on)!important;border-color:var(--rp-plum)!important}
+.rp-account-layout {max-width:1100px;margin:auto}.rp-account-layout input,.rp-metabolic-layout input,.rp-metabolic-layout select,.rp-nutriscan-layout input,.rp-history input,.rp-history select {max-width:100%;min-height:44px;border-color:var(--rp-line);color:var(--rp-ink);background:var(--rp-surface)}
+.rp-history {background:var(--rp-surface);border:1px solid var(--rp-line);border-radius:20px;padding:24px;margin:20px 0;display:grid;gap:16px}.rp-history h2 {font-size:1.5rem;color:var(--rp-plum);margin:0}.rp-history p {color:var(--rp-muted);margin:0}.rp-history label {display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600}.rp-history input,.rp-history select {border:1px solid var(--rp-line);border-radius:10px;padding:8px 12px}.rp-history-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}.rp-history-metric {background:var(--rp-bg);border:1px solid var(--rp-line);border-radius:14px;padding:14px;display:grid;gap:6px}.rp-history-metric strong {color:var(--rp-plum)}.rp-history ul {margin:0;padding-left:20px}.rp-history li {padding:8px 0;border-bottom:1px solid var(--rp-line)}
+.rp-page .rp-page-header {background:var(--rp-t1);border:1px solid var(--rp-line);border-radius:22px;padding:24px}.rp-page .rp-page-card,.rp-page .rp-empty-state {border-radius:22px}.rp-library-content {min-width:0}
+@media(max-width:600px){.rp-history{padding:16px}.rp-page .rp-page-header{padding:16px}.rp-access-logo{width:85px;height:52px}.rp-account-layout,.rp-metabolic-layout,.rp-nutriscan-layout{overflow-wrap:anywhere}.rp-history-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.rp-landing *, .access-page *, .payment-page *, .scan-page * {scroll-behavior:auto!important;transition-duration:0s!important}}

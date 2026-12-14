@@ -1,0 +1,313 @@
+/* ========================================
+   SISTEMA DE DESIGN UNIFICADO
+   ELEVARE | Método 4R
+   Paleta Premium Atualizada
+   ======================================== */
+
+:root {
+  /* Cores Principais - paleta padrão lilás, roxa e menta */
+  --color-primary: var(--rp-plum);
+  --color-secondary: var(--rp-soft);
+  --color-accent: var(--rp-sage);
+  --color-accent-soft: var(--rp-t1);
+  --color-verde: var(--rp-sage);
+  --color-verde-salvia: var(--rp-sage);
+  --color-text: var(--rp-ink);
+  --color-text-secondary: var(--rp-muted);
+  --color-text-muted: var(--rp-muted);
+  --color-background: var(--rp-bg);
+  --color-card: var(--rp-surface);
+  --color-card-neutral: var(--rp-t1);
+  --color-border: var(--rp-line);
+  --color-border-focus: var(--rp-plum);
+
+  /* Cores do Método 4R */
+  --color-desinflamar: var(--rp-plum);
+  --color-desinflamar-light: var(--rp-t1);
+  --color-acelerar: var(--rp-soft);
+  --color-acelerar-light: var(--rp-t3);
+  --color-reequilibrar: var(--rp-sage);
+  --color-reequilibrar-light: var(--rp-t2);
+  --color-sustentar: var(--rp-plum);
+  --color-sustentar-light: var(--rp-t4);
+
+  /* Cor Sua Jornada - Premium Sofisticado */
+  --color-jornada: var(--rp-plum);
+  --color-jornada-dark: var(--rp-plum);
+
+  /* Tipografia */
+  --font-family-heading: var(--rp-font-heading);
+  --font-family-body: var(--rp-font-body);
+
+  --font-size-h1: 2rem;
+  --font-size-h2: 1.75rem;
+  --font-size-h3: 1.25rem;
+  --font-size-body: 1rem;
+  --font-size-small: 0.95rem;
+
+  --font-weight-bold: 700;
+  --font-weight-semibold: 600;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+
+  --line-height-tight: 1.3;
+  --line-height-normal: 1.7;
+
+  /* Espaçamentos */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* Bordas */
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+
+  /* Sombras - ELEVARE Premium */
+  --shadow-sm: var(--rp-shadow);
+  --shadow-md: var(--rp-shadow);
+  --shadow-lg: var(--rp-shadow);
+  --shadow-button: var(--rp-shadow);
+}
+
+/* Estilos Base */
+body {
+  font-family: var(--font-family-body);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  line-height: var(--line-height-normal);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-heading);
+  color: var(--color-primary);
+  line-height: var(--line-height-tight);
+}
+
+/* Classes Utilitárias Unificadas */
+.unified-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+}
+
+.unified-card {
+  background: var(--color-card);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.unified-card-accent {
+  border-left: 4px solid var(--color-accent);
+}
+
+.unified-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.unified-heading {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--spacing-md);
+  color: var(--color-primary);
+}
+
+.unified-text {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+}
+
+/* Estilos Originais (mantidos para compatibilidade) */
+.App-logo {
+    height: 40vmin;
+    pointer-events: none;
+}
+
+/* ========================================
+   MICROANIMAÇÕES PREMIUM ELEVARE
+   ======================================== */
+
+/* Animações de Entrada */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Animação de Pulso Suave */
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* Animação de Brilho */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Classes de Animação Reutilizáveis */
+.animate-fadeInUp {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.4s ease forwards;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.4s ease forwards;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.3s ease forwards;
+}
+
+/* Delays para Efeito Cascata */
+.delay-100 { animation-delay: 0.1s; opacity: 0; }
+.delay-200 { animation-delay: 0.2s; opacity: 0; }
+.delay-300 { animation-delay: 0.3s; opacity: 0; }
+.delay-400 { animation-delay: 0.4s; opacity: 0; }
+.delay-500 { animation-delay: 0.5s; opacity: 0; }
+
+/* Hover Premium para Cards */
+.card-premium {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-premium:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(63, 53, 99, 0.12);
+}
+
+.card-premium:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Botões Premium */
+.btn-premium {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 6px rgba(63, 53, 99, 0.15);
+}
+
+.btn-premium:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(63, 53, 99, 0.2);
+}
+
+.btn-premium:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 4px rgba(63, 53, 99, 0.1);
+}
+
+/* Transição Suave para Links */
+.link-premium {
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.link-premium:hover {
+  opacity: 0.8;
+}
+
+/* Cor Sua Jornada Premium */
+.jornada-header {
+  background: linear-gradient(135deg, #4F5E78 0%, #3D4A5E 100%);
+  box-shadow: 0 8px 24px rgba(79, 94, 120, 0.2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .App-logo {
+        animation: App-logo-spin infinite 20s linear;
+    }
+}
+
+.App-header {
+    background-color: #0f0f10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(10px + 2vmin);
+    color: white;
+}
+
+.App-link {
+    color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Padrão de foco e hierarquia aprovado. */
+h2,h3,h4 { font-family: var(--rp-font-body); }
+:where(button,a,input,select,textarea,summary):focus-visible { outline: 2px solid var(--rp-plum); outline-offset: 3px; }

@@ -1,0 +1,28 @@
+=== tests/checkout-navigation.mjs
+12 verificações aprovadas
+=== tests/jejum-regression.mjs
+PASS: triagem (28 casos de risco + entradas inválidas), encerramento, formatação, armazenamento segregado/opt-in, privacidade, aulas, referências e rotas/release.
+=== tests/meu-momento-regression.mjs
+PASS: dados do protótipo, prioridades/deduplicação, respostas omitidas, fome e segurança, retorno interno, 12 âncoras diárias, 4 âncoras temáticas, privacidade do componente e release.
+=== tests/semana1-engine.mjs
+11 cenários de regressão aprovados (ordem, personalização, legado, ausência, fechamento e limites).
+=== tests/semana10-progress.mjs
+PASS: Week 10 completion counts and history, private text excluded, account isolation.
+=== tests/semana2-progress.mjs
+PASS: actual progress projection, legacy undated omission, week 1 preservation, digestion-only history, account isolation; NutriScan mocked.
+=== tests/semana3-progress.mjs
+PASS: week 3 actual projection, undated omission, earlier weeks, legacy migration reading, account isolation; NutriScan mocked.
+=== tests/semana4-progress.mjs
+PASS: week 4 separate lunch metrics, preceding weeks, omission of undated records, legacy reading and account isolation.
+=== tests/semana5-progress.mjs
+PASS: week 5 hunger and satisfaction metrics, preceding weeks, omission of undated records, legacy reading and account isolation.
+=== tests/semana6-progress.mjs
+PASS: week 6 categorical history, earlier weeks, omitted undated/opt-out records, legacy completion dates and account isolation.
+=== tests/semana7-progress.mjs
+PASS: Week 7 qualitative history, original dates, legacy fallback, undated/opt-out exclusion, earlier weeks, account isolation.
+=== tests/semana8-progress.mjs
+PASS: Week 8 completion counts and history, private text excluded, account isolation.
+=== tests/semana9-progress.mjs
+PASS: Week 9 completion counts and history, private text excluded, account isolation.
+=== tests/shopping-regression.mjs
+5 assertions passed

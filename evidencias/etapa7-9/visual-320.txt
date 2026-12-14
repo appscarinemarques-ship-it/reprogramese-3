@@ -1,0 +1,60 @@
+1 diaria light 0 0
+1 semana light 0 0
+2 diaria light 0 0
+2 semana light 0 0
+3 diaria light 0 0
+3 semana light 0 0
+4 diaria light 0 0
+4 semana light 0 0
+5 diaria light 0 0
+5 semana light 0 0
+6 diaria light 0 0
+6 semana light 0 0
+7 diaria light 0 0
+7 semana light 0 0
+8 diaria light 0 0
+8 semana light 0 0
+9 diaria light 0 0
+9 semana light 0 0
+10 diaria light 0 0
+10 semana light 0 0
+11 diaria light 0 0
+11 semana light 0 0
+12 diaria light 0 0
+12 semana light 0 0
+1 diaria dark 0 0
+1 semana dark 0 0
+2 diaria dark 0 0
+2 semana dark 0 0
+3 diaria dark 0 0
+3 semana dark 0 0
+4 diaria dark 0 0
+4 semana dark 0 0
+5 diaria dark 0 0
+5 semana dark 0 0
+6 diaria dark 0 0
+6 semana dark 0 0
+7 diaria dark 0 0
+7 semana dark 0 0
+8 diaria dark 0 0
+8 semana dark 0 0
+9 diaria dark 0 0
+9 semana dark 0 0
+10 diaria dark 0 0
+10 semana dark 0 0
+11 diaria dark 0 0
+11 semana dark 0 0
+12 diaria dark 0 0
+12 semana dark 0 0
+PASS theme reset semana-1-sono-e-ritmo.html
+PASS theme reset semana-2-intestino-variedade.html
+PASS theme reset semana-3-estresse-regulacao.html
+PASS theme reset semana-4-glicemia-energia.html
+PASS theme reset semana-5-saciedade-fome-emocional.html
+PASS theme reset semana-6-agua-bebidas-doces.html
+PASS theme reset semana-7-musculo-movimento.html
+PASS theme reset semana-8-gatilhos-habitos-autoperdao.html
+PASS theme reset semana-9-imagem-corporal-redes-apoio.html
+PASS theme reset semana-10-comer-fora-festas-imprevistos.html
+PASS theme reset semana-11-persistencia-retomada.html
+PASS theme reset semana-12-autonomia-identidade.html

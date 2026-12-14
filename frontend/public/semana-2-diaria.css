@@ -1,0 +1,12 @@
+/* Reuses the approved week 1 visual tokens; scoped to week 2 only. */
+body.week-two-daily > main{max-width:none;padding:0;margin:0}
+body.week-two-daily > main > :not(#daily-shell){display:none!important}
+.week-two-daily #daily-shell section.panel{margin:0;padding:0;border:0;background:transparent;box-shadow:none;min-width:0}
+.week-two-daily #daily-shell section.panel h2{font:600 1rem/1.4 Inter,system-ui,sans-serif;margin:0 0 8px}
+.week-two-daily #daily-shell #daily-quiz .section-head{margin:0}
+.week-two-daily #daily-shell #daily-food-link{color:#394d31}
+.week-two-daily #daily-shell #daily-links footer{display:block;padding:12px 0;font-size:.75rem}
+.week-two-daily #daily-shell #daily-food .add{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.week-two-daily #daily-shell #daily-food .add input,.week-two-daily #daily-shell #daily-food .add select{min-width:0;width:100%;max-width:100%;min-height:40px}
+
+.week-two-daily #daily-shell #daily-task-links .act{color:#394d31;background:transparent;border-color:#b9c5ae;min-height:44px}

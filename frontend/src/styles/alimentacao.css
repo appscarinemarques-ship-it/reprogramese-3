@@ -1,0 +1,14 @@
+ .rp-food {color:var(--rp-ink);font-family:var(--rp-font-body)}
+.rp-food h1 {font-family:var(--rp-font-heading);color:var(--rp-plum)}
+.rp-food h2,.rp-food h3 {color:var(--rp-plum)}
+.rp-food input:not([type=checkbox]),.rp-food select {background:var(--rp-surface);color:var(--rp-ink);border-color:var(--rp-line)}
+.rp-food button {min-height:44px;touch-action:manipulation}
+.rp-food-actions {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.rp-food-actions button {background:var(--rp-surface);color:var(--rp-plum);border:1px solid var(--rp-line);border-radius:8px;padding:8px 12px;font-weight:600}
+.rp-food-note {color:var(--rp-muted);font-size:14px}
+.rp-recipe-card {box-shadow:none!important;border:1px solid var(--rp-line)!important;background:var(--rp-surface)!important;border-radius:12px!important;touch-action:pan-y}
+.rp-plan-metrics {padding:16px 0;border-bottom:1px solid var(--rp-line);margin-bottom:16px}
+.rp-plan-metrics h2 {font-family:var(--rp-font-heading);font-size:22px}
+.rp-plan-metrics p,.rp-plan-metrics small {color:var(--rp-muted);font-size:13px}
+.rp-plan-metrics>div {display:grid;grid-template-columns:1fr auto;gap:5px;padding:10px 0;border-bottom:1px solid var(--rp-line)}
+.rp-plan-metrics progress,.rp-plan-metrics small {grid-column:1/-1;width:100%;accent-color:var(--rp-plum)}

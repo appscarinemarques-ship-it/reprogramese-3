@@ -1,0 +1,1 @@
+PASS: 7 days, original fields, prior edits, rollback, same-day lock, weekly shared state, free planning, continuity, 30-day review, print layout, account isolation, mobile width.

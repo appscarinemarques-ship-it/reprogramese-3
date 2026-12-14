@@ -1,0 +1,194 @@
+{
+  "lessons": [
+    [
+      "Depois da última refeição",
+      "Digestão e utilização de energia",
+      [
+        [
+          "Alimento",
+          "Intestino",
+          "Nutrientes"
+        ],
+        [
+          "Nutrientes",
+          "Sinalização hormonal",
+          "Uso e reserva"
+        ]
+      ],
+      [
+        "Após comer, o organismo absorve nutrientes e utiliza ou armazena energia. A insulina participa dessa coordenação.",
+        "Ao terminar a absorção, o organismo continua precisando de energia. As fontes utilizadas variam conforme a refeição, atividade e características individuais."
+      ],
+      "A insulina é o único regulador do metabolismo?",
+      "Não. Vários hormônios e tecidos atuam em conjunto."
+    ],
+    [
+      "Como o corpo utiliza suas reservas",
+      "Glicogênio, gordura e adaptação",
+      [
+        [
+          "Fígado",
+          "Glicogênio",
+          "Glicose"
+        ],
+        [
+          "Tecido adiposo",
+          "Ácidos graxos",
+          "Energia"
+        ]
+      ],
+      [
+        "O fígado ajuda a manter a glicose circulante, inclusive mobilizando glicogênio.",
+        "O uso de gorduras muda gradualmente e se sobrepõe ao uso de glicose. Não existe uma hora universal em que a queima de gordura começa."
+      ],
+      "O relógio indica quanto de gordura você perdeu?",
+      "Não. Duração do intervalo não mede perda de gordura."
+    ],
+    [
+      "Autofagia sem promessas",
+      "O que sabemos e o que não sabemos",
+      [
+        [
+          "Componentes celulares",
+          "Reciclagem",
+          "Renovação"
+        ]
+      ],
+      [
+        "Autofagia é um processo celular de degradação e reciclagem de componentes. Não é um interruptor ligado apenas pelo jejum.",
+        "Estudos experimentais ajudam a compreender o mecanismo, mas não permitem afirmar que uma pessoa atingiu determinado nível de autofagia por ficar certo número de horas sem comer."
+      ],
+      "Um aplicativo consegue detectar autofagia pelo tempo?",
+      "Não. Um temporizador não mede processos celulares."
+    ],
+    [
+      "Seu relógio biológico",
+      "Sono, horários e regularidade",
+      [
+        [
+          "Luz e rotina",
+          "Sono",
+          "Horários alimentares"
+        ]
+      ],
+      [
+        "Sono, exposição à luz e horários de alimentação interagem com os ritmos do organismo.",
+        "Uma rotina alimentar precisa caber no dia real. Regularidade e sono são temas da Semana 1; não é preciso sacrificar refeições ou descanso para atingir uma janela."
+      ],
+      "É necessário pular uma refeição para cuidar do ritmo?",
+      "Não. Regularidade pode ser construída sem jejum."
+    ],
+    [
+      "Maturidade, força e alimentação",
+      "Cuidados depois dos 40",
+      [
+        [
+          "Nutrição",
+          "Movimento",
+          "Recuperação"
+        ]
+      ],
+      [
+        "Na maturidade, a manutenção da força e da saúde óssea merece atenção. As necessidades nutricionais variam com saúde, idade e atividade.",
+        "Não existe duração ideal de jejum baseada apenas na idade ou na menopausa. A ingestão adequada e o movimento são prioridades."
+      ],
+      "Menopausa exige uma janela específica?",
+      "Não. Não existe recomendação universal desse tipo."
+    ],
+    [
+      "Jejum e GLP-1",
+      "Fome reduzida não é suficiência nutricional",
+      [
+        [
+          "Apetite reduzido",
+          "Ingestão insuficiente?",
+          "Avaliação"
+        ]
+      ],
+      [
+        "Medicamentos como semaglutida e tirzepatida podem diminuir o apetite. É possível comer menos do que o corpo necessita sem perceber.",
+        "Jejum planejado não deve ser acrescentado automaticamente ao tratamento. Discuta ingestão, hidratação, força e tolerância com sua equipe."
+      ],
+      "Não sentir fome significa que você não precisa comer?",
+      "Não. Fome e necessidades nutricionais não são equivalentes."
+    ],
+    [
+      "A próxima refeição",
+      "Nutrição e tolerância",
+      [
+        [
+          "Alimentos variados",
+          "Refeição suficiente",
+          "Bem-estar"
+        ]
+      ],
+      [
+        "Depois de um intervalo habitual, não é necessário um ritual especial. Escolha uma refeição compatível com suas necessidades, preferências e tolerância.",
+        "Proteínas, fontes de energia, fibras e líquidos fazem parte do cuidado. Se houver desconforto persistente ou dificuldade para comer, procure avaliação."
+      ],
+      "É preciso compensar uma refeição anterior?",
+      "Não. Evite transformar o intervalo em punição."
+    ],
+    [
+      "Quando o jejum não cabe",
+      "Segurança acima do relógio",
+      [
+        [
+          "Sinais do corpo",
+          "Interromper",
+          "Buscar orientação"
+        ]
+      ],
+      [
+        "Gestação, amamentação, menores de idade, transtornos alimentares, baixo peso e fragilidade são razões para não incentivar jejum neste módulo.",
+        "Diabetes, medicamentos que alteram a glicose, GLP-1, doenças relevantes ou sintomas precisam de avaliação individual. Mal-estar não é sinal de sucesso."
+      ],
+      "Você precisa completar um intervalo mesmo se passar mal?",
+      "Não. Interrompa e procure ajuda conforme a gravidade."
+    ]
+  ],
+  "q": [
+    "Você é menor de 18 anos?",
+    "Está grávida ou amamentando?",
+    "Tem histórico de transtorno alimentar, restrição compulsiva ou sofrimento com a alimentação?",
+    "Tem baixo peso, desnutrição ou fragilidade?",
+    "Usa medicamentos GLP-1 (canetas emagrecedoras)?",
+    "Tem diabetes, usa medicamentos que alteram a glicose, ou tem outra condição que exige alimentação regular?",
+    "Está com sintomas como tontura, fraqueza, vômitos ou dificuldade de se alimentar?"
+  ],
+  "studies": [
+    {
+      "type": "Cochrane · 2026 · Revisão sistemática",
+      "title": "Jejum emagrece mais do que outras estratégias?",
+      "paragraphs": [
+        "O que foi analisado: 22 estudos, com 1.995 adultos com sobrepeso ou obesidade, comparando jejum intermitente com orientações alimentares convencionais ou ausência de intervenção.",
+        "O que encontraram: em comparação com orientações alimentares convencionais, o jejum apresentou pouca ou nenhuma diferença na perda de peso. A certeza da evidência é baixa e os estudos acompanharam participantes por até 12 meses."
+      ],
+      "takeaway": "Na sua rotina: o jejum é uma possibilidade, não uma obrigação para emagrecer.",
+      "url": "https://doi.org/10.1002/14651858.CD015610.pub2",
+      "link": "Consultar revisão original ↗"
+    },
+    {
+      "type": "Quatro sociedades científicas · 2025 · Orientação conjunta",
+      "title": "Quem usa canetas precisa de cuidados nutricionais especiais?",
+      "paragraphs": [
+        "O que foi analisado: especialistas reuniram evidências e recomendações sobre nutrição e hábitos durante o tratamento da obesidade com GLP-1.",
+        "O que recomendam: avaliar a ingestão de nutrientes, manejar sintomas digestivos e preservar músculos e ossos por meio de alimentação adequada e exercícios de força. O documento não é um ensaio clínico de jejum associado a GLP-1."
+      ],
+      "takeaway": "Na sua rotina: sentir menos fome não significa precisar de menos nutrientes. Converse com sua equipe antes de acrescentar jejum deliberado.",
+      "url": "https://doi.org/10.1016/j.obpill.2025.100181",
+      "link": "Consultar orientação original ↗"
+    },
+    {
+      "type": "JAMA · 2021 · Material educativo",
+      "title": "O que significa jejum intermitente?",
+      "paragraphs": [
+        "O que o artigo explica: apresenta diferentes maneiras de alternar períodos de alimentação e de jejum, além de possíveis efeitos em indicadores como glicose, pressão arterial e colesterol.",
+        "O que isso não demonstra: por ser um texto educativo, não estabelece por si só que um formato seja superior a outro ou indicado para todas as pessoas. Possíveis efeitos não são garantias individuais."
+      ],
+      "takeaway": "Na sua rotina: conhecer os formatos é diferente de precisar praticá-los. A decisão deve considerar sua saúde e suas necessidades.",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/2784658",
+      "link": "Consultar material original ↗"
+    }
+  ]
+}

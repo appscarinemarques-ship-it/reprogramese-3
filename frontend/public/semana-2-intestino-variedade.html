@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+
+<html data-jornada-fase="1" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#f8f5fb" name="theme-color"/>
+<title>Semana 2 · Intestino e peso — ReprogrAme-se</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+
+
+:root{
+  --bg:#f8f5fb;--surface:#fff;--surface-2:#f1eaf8;--ink:#2a1f3a;
+  --muted:#70677c;--line:#e9e1ef;--purple:#68408a;--purple-dark:#492b64;
+  --green:#287b59;--green-bg:#e8f4ed;--amber:#98601c;--amber-bg:#fbf3e6;
+  --shadow:0 12px 30px rgba(54,35,73,.07);--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3d9c73;outline-offset:3px}
+main{width:min(100% - 32px,760px);margin:auto;padding:22px 0 64px}
+a{color:var(--purple)}
+.back{display:inline-block;text-decoration:none;font-weight:650;font-size:.9rem;margin-bottom:12px}
+.phase{color:var(--purple);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 5px}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:Georgia,serif;color:var(--purple-dark);font-size:clamp(2rem,7vw,2.8rem);line-height:1.1;margin-bottom:10px}
+h2{font-family:Georgia,serif;color:var(--purple-dark);font-size:1.55rem;line-height:1.2;margin-bottom:7px}
+h3{font-size:1rem;line-height:1.35;margin-bottom:7px}
+.lede{color:var(--muted);font-size:1.02rem;max-width:65ch;margin-bottom:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px;margin:14px 0;box-shadow:var(--shadow)}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.today{background:linear-gradient(145deg,#492b64,#704695);color:white;border-radius:24px;padding:21px;box-shadow:0 18px 34px rgba(73,43,100,.2)}
+.today h2{color:white;font-size:1.65rem;margin:10px 0}
+.today p{color:rgba(255,255,255,.9)}
+.today-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;font-size:.75rem;font-weight:750;background:rgba(255,255,255,.16)}
+.progress{height:7px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin:14px 0}
+.progress span{display:block;height:100%;width:0;background:#9ce0bd;transition:width .25s}
+.today-task{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);border-radius:14px;padding:13px;margin:13px 0}
+.today-task b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;opacity:.8}
+.primary,.secondary,.ghost{border:0;border-radius:13px;padding:12px 16px;font-weight:750;min-height:46px}
+.primary{background:var(--purple);color:#fff}
+.today .primary{background:#fff;color:var(--purple-dark);width:100%}
+.secondary{background:var(--green-bg);color:var(--green)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--purple)}
+.small{font-size:.84rem;color:var(--muted)}
+.section-head{margin-bottom:13px}
+.section-head p{color:var(--muted);margin:0}
+details.accordion{background:var(--surface);border:1px solid var(--line);border-radius:15px;margin:9px 0;overflow:hidden}
+details.accordion>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 16px;font-weight:750;cursor:pointer}
+details.accordion>summary::-webkit-details-marker{display:none}
+details.accordion>summary:after{content:"";width:9px;height:9px;border-right:2px solid var(--purple);border-bottom:2px solid var(--purple);transform:rotate(45deg);margin-left:auto;transition:transform .2s;flex:none}
+details.accordion[open]>summary:after{transform:rotate(225deg)}
+.summary-icon{width:34px;height:34px;border-radius:11px;background:var(--surface-2);display:grid;place-items:center;color:var(--purple);flex:none}
+.accordion-body{padding:0 17px 17px 62px;color:#51485e}
+.accordion-body p:last-child{margin-bottom:0}
+.callout{background:var(--amber-bg);border-left:4px solid #c58b39;border-radius:10px;padding:12px 14px;font-size:.9rem;margin-top:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tool-link{display:block;text-decoration:none;color:var(--ink);background:var(--surface-2);border-radius:14px;padding:14px}
+.tool-link b{display:block;color:var(--purple-dark);margin-bottom:3px}
+.day-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);margin:10px 0;overflow:hidden}
+.day-card[aria-current="step"]{border-color:#9a7ab5;box-shadow:0 0 0 2px #eee5f5}
+.day-head{display:flex;align-items:center;gap:12px;padding:14px 15px}
+.day-number{width:36px;height:36px;border-radius:50%;background:var(--surface-2);color:var(--purple-dark);display:grid;place-items:center;font-weight:800;flex:none}
+.day-number.done{background:var(--green);color:white}
+.day-title{font-weight:800;flex:1}
+.day-status{font-size:.76rem;color:var(--muted)}
+.day-content{padding:0 15px 16px 63px}
+.day-content p{margin-bottom:9px}
+.day-content h4{font-size:.78rem;color:var(--purple);letter-spacing:.06em;text-transform:uppercase;margin:14px 0 3px}
+.day-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.day-actions button{min-height:42px}
+.record-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:12px 0}
+.day-pick{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:8px 2px;color:var(--ink);font-weight:700}
+.day-pick[aria-pressed="true"]{background:var(--purple);color:white;border-color:var(--purple)}
+.scale{display:flex;gap:8px;margin:8px 0 16px}
+.scale button{flex:1;min-height:43px;border:1px solid var(--line);background:var(--surface);border-radius:10px;font-weight:750;color:var(--ink)}
+.scale button[aria-pressed="true"]{background:var(--purple);color:white;border-color:var(--purple)}
+.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-items:end;height:105px;margin:10px 0 5px}
+.chart-col{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.72rem;color:var(--muted);height:100%}
+.chart-bar{width:100%;height:78px;background:var(--surface-2);border-radius:7px;position:relative;overflow:hidden}
+.chart-bar span{position:absolute;bottom:0;left:0;right:0;background:#8b68a8;border-radius:7px 7px 0 0}
+.chart-col.energy .chart-bar span{background:#4b9b75}
+.chart-label{font-weight:700}
+.myth-label{display:inline-block;background:var(--green-bg);color:var(--green);font-size:.72rem;font-weight:800;border-radius:99px;padding:3px 9px;margin:2px 0 7px}
+.timer{text-align:center;font-family:Georgia,serif;font-size:3rem;color:var(--purple-dark);margin:5px 0}
+.inline-note{font-size:.82rem;color:var(--muted)}
+footer{font-size:.82rem;color:var(--muted);padding:10px 2px}
+.hidden{display:none!important}
+@media(max-width:520px){main{width:min(100% - 24px,760px);padding-top:16px}.panel{padding:16px}.grid{grid-template-columns:1fr}.accordion-body{padding-left:17px}.day-content{padding-left:15px}.today{padding:18px}.record-grid{gap:4px}.day-pick{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.today-task span{font-size:.95rem}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.act{display:inline-block;background:rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:7px 14px;font-size:.88rem;font-weight:700;text-decoration:none}
+.day-content .acts{margin-top:12px}.day-content .act{background:var(--surface-2);color:var(--purple-dark)}
+.badge{font-size:.72rem;font-weight:800;background:var(--green-bg);color:var(--green);border-radius:99px;padding:3px 9px;flex:none}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;color:var(--ink);min-height:46px}
+.opt[aria-pressed=true]{border-color:var(--purple);background:var(--surface-2);font-weight:700}
+fieldset.q{border:0;padding:0;margin:0 0 20px}fieldset.q legend{font-weight:750;padding:0}
+.result{background:var(--green-bg);border-radius:14px;padding:14px 16px;margin-top:10px}.result b{color:var(--green)}
+.times{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px}.times label{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);font-weight:700;gap:4px}
+input[type=time],textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;position:relative}
+.tl:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:4px;border-radius:2px;background:linear-gradient(#e8b84a,#6bb58f,#9a7bc0,#492b64)}
+.tl li{position:relative;padding:0 0 16px 18px}
+.tl li:before{content:"";position:absolute;left:-23px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--c);border:3px solid var(--surface)}
+.tl .h{display:block;font-family:Georgia,serif;font-size:1.3rem;font-weight:700;color:var(--purple-dark)}.tl b{display:block}.tl small{color:var(--muted);font-size:.92rem}
+.orbw{display:grid;place-items:center;height:210px}
+.orb{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b99ad6,var(--purple));transform:scale(.55)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sw{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted);margin:14px 0}
+.panel.glp{border-left:5px solid var(--purple)}
+.panel ul{padding-left:20px;margin:6px 0}.panel li{margin-bottom:6px}
+.fld{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 16px}
+.day-head .badge{margin-left:4px}
+.today .eyebrow{margin-top:4px}
+
+
+.sw{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted);margin:14px 0}
+.panel.glp{border-left:5px solid var(--purple)}
+.panel ul{padding-left:20px;margin:6px 0}.panel li{margin-bottom:6px}
+.glpnote{background:var(--surface-2);border-left:4px solid var(--purple);border-radius:10px;padding:10px 14px;margin-top:12px}.glpnote b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--purple)}.glpnote p{margin:3px 0 0!important}
+.today .linkbtn{display:block;width:100%;background:none;border:0;color:#fff;font-weight:750;text-decoration:underline;min-height:46px;margin-top:4px}
+.plan-box{background:var(--surface-2);border-radius:16px;padding:16px;margin-top:12px}
+.plan-box select,.plan-box textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);margin:6px 0 10px;max-width:100%}
+.plan-box textarea{width:100%}
+.tool-link[aria-expanded=true]{outline:2px solid var(--purple)}
+
+.bc{background:var(--surface-2);border-left:5px solid var(--green);border-radius:12px;padding:12px 14px;margin:10px 0}.bc p{margin:4px 0;font-size:.93rem}.bc i{font-family:Georgia,serif;font-weight:700;color:var(--purple-dark)}.bc small{display:block;color:var(--muted)}
+.ch{list-style:none;margin:10px 0;padding:0}.ch li{background:var(--surface-2);border-left:5px solid var(--c);border-radius:12px;padding:10px 14px;margin-bottom:22px;position:relative}.ch li:after{content:"↓";position:absolute;left:50%;bottom:-23px;color:var(--muted)}.ch li:last-child{margin-bottom:0}.ch li:last-child:after{content:none}
+.stat{display:flex;gap:14px;align-items:center;margin-bottom:10px}.stat b{font-family:Georgia,serif;font-size:2.6rem;color:var(--purple);line-height:1}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;margin:0 6px 6px 0;font-size:.9rem;color:var(--ink);min-height:36px}.chip.on{background:var(--green-bg);border-color:var(--green);color:var(--green);font-weight:700}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cats span{background:var(--surface-2);border-radius:99px;padding:3px 10px;font-size:.82rem;color:var(--muted)}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.add input{flex:1;min-width:140px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}.add select,.fld select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);max-width:100%}
+.tbl{overflow-x:auto;margin-bottom:12px}.tbl table{border-collapse:collapse;width:100%;font-size:.88rem}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 3px;text-align:center}.tbl th:first-child,.tbl td:first-child{text-align:left}
+.scale.txt button{font-size:.78rem;padding:8px 2px;min-height:52px}
+.progress.light{background:var(--surface-2)}.progress.light span{background:var(--green)}
+
+
+.scale.lab button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 2px;min-height:62px;font-size:.68rem;line-height:1.15;font-weight:700}
+.scale.lab button b{font-size:1.05rem}
+.day-pick.has:after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--green);margin:3px auto 0}
+.day-pick[aria-pressed="true"].has:after{background:#fff}
+
+.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:6px 0}
+.lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.cc{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0}
+.cc-col{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;color:var(--muted);min-width:0}
+.cc-bars{display:flex;align-items:flex-end;gap:2px;width:100%;height:104px;padding:16px 3px 0;background:var(--surface-2);border-radius:8px}
+.cc-bars i{position:relative;flex:1;border-radius:4px 4px 0 0}
+.cc-bars i em{position:absolute;top:-15px;left:-4px;right:-4px;text-align:center;font-style:normal;font-size:.68rem;font-weight:800;color:var(--ink)}
+.cc-col.sel .cc-bars{outline:2px solid var(--purple)}
+.tbl{overflow-x:auto;margin-bottom:12px}.tbl table{border-collapse:collapse;width:100%;font-size:.88rem}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 3px;text-align:center}.tbl th:first-child,.tbl td:first-child{text-align:left}
+
+.vd{border-radius:14px;padding:14px 16px;margin:14px 0;border-left:6px solid var(--purple);background:var(--surface-2)}
+.vd small{display:block;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem;color:var(--purple);margin-bottom:4px}
+.vd h3{margin:0 0 6px;font-size:1.05rem}.vd p{margin:0}
+.vd.good{border-color:var(--green);background:var(--green-bg)}.vd.good small{color:var(--green)}
+.vd.warn{border-color:#d9a441;background:#fbf3df}.vd.warn small{color:#8a6414}
+.vd.alert{border-color:#c0583f;background:#fbe9e7}.vd.alert small{color:#a3361f}
+.morning-options{display:flex;flex-wrap:wrap;gap:.4rem}.morning-options button[aria-pressed=true],.quiz-card button[aria-pressed=true]{background:#285842;color:white}.morning-confetti{position:fixed;inset:0;pointer-events:none;z-index:1000;overflow:hidden}.morning-confetti i{position:absolute;top:-14px;width:8px;height:12px;animation:morningFall 1.8s ease-in both}@keyframes morningFall{to{transform:translateY(102vh) rotate(480deg)}}@media(prefers-reduced-motion:reduce){.morning-confetti{display:none}}#registro .period{border-top:1px solid #d8e3da;margin:1.4rem 0 .6rem;padding-top:1rem;color:#325c48}#registro #map table{width:100%;text-align:left}#registro #map th,#registro #map td{padding:.6rem;vertical-align:top}#registro #map th:first-child{white-space:nowrap}</style>
+<style>.weekly-finish,.consult-action,.quiz-card button{border:1px solid #35654c;border-radius:12px;background:white;color:#224931;padding:10px 16px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}.weekly-finish,.quiz-card button[aria-pressed=true]{background:#255640;color:white}.quiz-card{margin:8px 0;border:1px solid #d3ded7;border-radius:12px;background:#fff}.quiz-card summary{cursor:pointer;padding:14px;font-weight:600}.quiz-card .accordion-body{padding:0 14px 10px}.consult-report{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}.completion-wrap{margin:18px 0}.completion-wrap [hidden],[hidden]{display:none!important}
+.day-visual{margin:14px 0 16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.day-visual .visual-title{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--purple);font-weight:700;margin-bottom:10px}
+.flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap}
+.flow .step{flex:1 1 120px;min-width:105px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:10px;text-align:center;font-size:.84rem}
+.flow .arrow{display:flex;align-items:center;justify-content:center;color:var(--purple);font-weight:700}
+.mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mini-grid .mini{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.83rem}
+.mini b{display:block;color:var(--purple-dark);margin-bottom:3px}
+@media(max-width:520px){.flow .arrow{width:100%;height:2px}.mini-grid{grid-template-columns:1fr}}
+</style><style>
+[hidden]{display:none!important}
+.chart-legend{display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0;font-size:.85rem}
+.swatch{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.3rem}
+.series0{background:#316653}.series1{background:#93652c}
+.chart-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.22rem}
+.chart-day{text-align:center;min-width:0;font-size:.72rem;border-bottom:1px solid #cad7cf}
+.chart-bars{display:flex;justify-content:center;gap:3px;height:86px;margin-top:1.05rem}.chart-label{position:absolute;top:-1rem;width:100%;text-align:center;font-size:.67rem}
+.chart-value{position:relative;align-self:stretch;width:42%;max-width:24px;display:flex;align-items:flex-end}
+.chart-value i{width:100%;border-radius:3px 3px 0 0}
+.chart-value span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.chart-value .missing{border-bottom:2px dashed #b4bdb7}
+.week-read{border-left:4px solid #607868;background:#eef3f0;padding:.65rem .8rem;margin:.8rem 0;border-radius:.3rem}
+.week-read[data-tone=good]{background:#e6f3e9;border-color:#38724b}
+.week-read[data-tone=warn]{background:#fff3d9;border-color:#975b17}
+.week-read[data-tone=alert]{background:#fae8e5;border-color:#982f28}
+.check-label{display:block;margin:.65rem 0 .25rem}.week-day{margin:.5rem 0}.week-table{font-size:.87rem;overflow-wrap:anywhere}
+.consult-report,#report{white-space:pre-wrap;overflow-wrap:anywhere}
+.reward-confetti{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:hidden}
+.reward-confetti i{position:absolute;top:-12px;width:8px;height:11px;animation:week-drop 1.65s ease-in both}
+@keyframes week-drop{to{transform:translateY(105vh) rotate(540deg)}}
+</style><link href="shared-design-system.css" rel="stylesheet"/><link rel="stylesheet" href="/semana-editorial-v22.css?v=2026.12.01.8-foodfix-hml" data-phase="1"/><link rel="stylesheet" href="/semana-navegacao.css">
+<script src="/semana-navegacao.js"></script>
+<link rel="stylesheet" href="/reprograme-tokens.css?v=2026.12.01.8-foodfix-hml"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"/>
+<script src="/weekly-storage.js?v=20261213"></script><link rel="stylesheet" href="/semana-1-diaria.css"/><link rel="stylesheet" href="/semana-2-diaria.css"/><script src="/semana-2-diaria.js"></script></head>
+<body>
+<main>
+<a class="back" href="/fluxo-4d?section=home&amp;semana=2" data-journey-action="index">‹ Voltar ao Método 4R</a>
+<p class="phase">Fase 1 · Desinflamar</p>
+<h1>Semana 2: intestino e peso</h1>
+<p class="lede">Esta semana você experimenta sete mudanças pequenas e observa o que acontece no seu corpo.</p>
+<section aria-labelledby="t-title" class="today">
+<div class="today-top"><span class="small" id="t-count" style="color:#fff"></span></div>
+<div aria-hidden="true" class="progress"><span id="t-fill"></span></div>
+<div class="eyebrow" id="t-eyebrow">Desafio do dia</div>
+<h2 aria-live="polite" id="t-title"></h2>
+<p id="t-short"></p>
+<div class="acts" id="t-acts"></div>
+<button class="linkbtn" id="t-why" type="button">Por que funciona</button>
+</section>
+<label class="sw"><input id="glp" type="checkbox"/> Uso GLP-1 com prescrição (mostrar a área opcional)</label>
+<section aria-labelledby="glp-h" class="panel glp" hidden="" id="glpbox">
+<div class="section-head"><h2 id="glp-h">Um cuidado especial para quem utiliza GLP-1</h2></div><p>Se o apetite diminuiu e você passou a comer porções menores, vale planejar a variedade com quem acompanha sua alimentação. Kefir ou iogurte podem fazer parte da refeição, mas sozinhos não oferecem a variedade de fibras e nutrientes de que você precisa.</p>
+<ul>
+<li>Náusea, constipação e refluxo têm várias causas possíveis. Só um profissional pode avaliar a relação deles com o seu tratamento.</li>
+<li>Introduza alimentos e fibras aos poucos e observe como você se sente. Se algo piorar o desconforto, não precisa insistir.</li>
+<li>Registre o que perceber, inclusive a evacuação, e leve para a consulta.</li>
+<li>Vômitos persistentes, dor forte, constipação por vários dias, sangue nas fezes ou sinais de desidratação: procure atendimento.</li>
+</ul>
+<p class="inline-note">O app não orienta dose, horário da aplicação, início ou interrupção do medicamento. Não ajuste nem suspenda o medicamento por conta própria.</p>
+</section>
+<section aria-labelledby="ent-h" class="panel" id="entenda">
+<div class="section-head"><h2 id="ent-h">Por que o intestino merece atenção</h2><p>No intestino vivem trilhões de microrganismos que conversam com o seu sistema imunológico, o seu metabolismo, a sua fome e o seu humor. A pesquisa associa mais variedade deles a um metabolismo mais saudável, mas o peso depende de muitos fatores: sono, hormônios, genética, movimento e alimentação.</p></div>
+<div id="mec"></div>
+<p class="inline-note">A ciência do microbioma é recente, e muitos achados são associações, não garantias.</p>
+</section>
+<section class="panel"><div class="section-head"><h2>Verdade, mito ou depende?</h2><p>Escolha uma resposta para ver a explicação.</p></div><details class="accordion quiz-card"><summary>Probiótico em cápsula resolve qualquer desconforto intestinal.</summary><div class="accordion-body"><button aria-pressed="false" class="ghost" data-choice="Verdade" type="button">Verdade</button> <button aria-pressed="false" class="ghost" data-choice="Mito" type="button">Mito</button> <button aria-pressed="false" class="ghost" data-choice="Depende" type="button">Depende</button> <p role="status"></p></div></details><details class="accordion quiz-card"><summary>Sentir gases depois de comer feijão significa que algo deu errado.</summary><div class="accordion-body"><button aria-pressed="false" class="ghost" data-choice="Verdade" type="button">Verdade</button> <button aria-pressed="false" class="ghost" data-choice="Mito" type="button">Mito</button> <button aria-pressed="false" class="ghost" data-choice="Depende" type="button">Depende</button> <p role="status"></p></div></details><details class="accordion quiz-card"><summary>Iogurte com sabor vale o mesmo que o natural.</summary><div class="accordion-body"><button aria-pressed="false" class="ghost" data-choice="Verdade" type="button">Verdade</button> <button aria-pressed="false" class="ghost" data-choice="Mito" type="button">Mito</button> <button aria-pressed="false" class="ghost" data-choice="Depende" type="button">Depende</button> <p role="status"></p></div></details><details class="accordion quiz-card"><summary>Aumentar a fibra aos poucos pode ajudar na adaptação.</summary><div class="accordion-body"><button aria-pressed="false" class="ghost" data-choice="Verdade" type="button">Verdade</button> <button aria-pressed="false" class="ghost" data-choice="Mito" type="button">Mito</button> <button aria-pressed="false" class="ghost" data-choice="Depende" type="button">Depende</button> <p role="status"></p></div></details></section>
+<section aria-labelledby="div-h" class="panel" id="diversidade">
+<div class="section-head"><h2 id="div-h">Desafio da diversidade alimentar: 30 alimentos de origem vegetal</h2><p>Vamos ampliar a variedade de alimentos de origem vegetal na sua alimentação. Frutas, verduras, legumes, raízes, tubérculos, feijões, grãos, castanhas, sementes, ervas e temperos também contam. O objetivo é observar e experimentar a diversidade, sem transformar o número 30 em obrigação ou cobrança.</p></div>
+<h3 id="fn"></h3>
+<div aria-hidden="true" class="progress light"><span id="ff"></span></div>
+<p aria-live="polite" class="small" id="fm"></p>
+<div class="cats" id="fcat"></div>
+<p class="small" id="fday-lbl"></p>
+<p class="small"><b>Registrados neste dia</b></p>
+<div id="fday"></div>
+<div hidden="" id="fold"><p class="small"><b>Registrados antes, sem dia definido</b></p><div id="foldl"></div></div>
+<div class="add"><label class="vh" for="fi">Alimento</label><input id="fi" maxlength="30" placeholder="Outro alimento que você comeu"/><label class="vh" for="fs">Categoria</label><select id="fs"></select><button class="secondary" id="fa" type="button">Adicionar</button></div>
+<p aria-live="polite" class="small" id="fmsg"></p>
+<p class="small"><b>Toque para registrar</b></p>
+<div id="fq"></div>
+<p class="inline-note">O 30 é uma referência educativa de variedade, não uma meta clínica nem uma medida de saúde. Registre só o que combina com você: se tem alergia, intolerância ou restrição, não inclua nem experimente esses alimentos. Cada alimento conta uma vez no total.</p>
+<button class="ghost" id="fr" type="button">Limpar todos os registros de alimentos</button>
+</section>
+<section aria-labelledby="mud-h" class="panel" id="mudancas">
+<div class="section-head"><h2 id="mud-h">Sete experiências, uma por dia</h2><p>O desafio do dia fica em destaque. Os dias já abertos ficam abaixo para consulta.</p></div>
+<div id="day-list"></div>
+</section>
+<section class="panel" id="registro"><div class="section-head"><h2>Como seu intestino respondeu hoje?</h2><p>Um check-in por dia, no horário que funcionar para você.</p></div>
+<p class="week-day" id="check-day"></p>
+<label class="check-label" for="gut">Conforto digestivo</label><select id="gut"><option value="0">Escolha uma opção</option><option value="1">1 · Muito ruim</option><option value="2">2 · Ruim</option><option value="3">3 · Razoável</option><option value="4">4 · Bom</option><option value="5">5 · Ótimo</option></select>
+<label class="check-label" for="bowel">Evacuação (opcional)</label><select id="bowel"><option value="0">Sem registro</option><option value="1">Não evacuei</option><option value="2">Endurecidas</option><option value="3">Típicas</option><option value="4">Amolecidas</option></select>
+<details class="accordion"><summary>Acrescentar uma observação</summary><div class="accordion-body"><label for="ob">Algo que você quer lembrar</label><textarea id="ob" maxlength="500" rows="2"></textarea></div></details>
+<h3>Sua evolução na semana</h3><div aria-label="Gráfico dos registros" id="week-chart" role="group"></div><div id="week-compare"></div><p class="week-read" id="week-reading"></p><div hidden="" id="consult-area"><button class="consult-action" id="consult-generate" type="button">Ver resumo para a consulta</button><button class="ghost" hidden="" id="consult-copy" type="button">Copiar resumo</button><pre class="consult-report" hidden="" id="consult-report"></pre><p id="copy-status" role="status"></p></div>
+<p class="inline-note">Dor persistente, sangue nas fezes, fezes pretas, perda de peso sem explicação ou mudança importante e duradoura do hábito intestinal: procure avaliação médica.</p>
+</section>
+<section aria-labelledby="sm-h" class="panel" id="saibamais">
+<div class="section-head"><h2 id="sm-h">Para saber mais</h2><p>Conteúdo complementar para quem quer ir além.</p></div>
+<details class="accordion"><summary><span class="summary-icon">1</span>As bactérias que podem favorecer a saúde metabólica: o que colocar no prato?</summary><div class="accordion-body">
+<p>O emagrecimento não depende de uma bactéria específica, mas a microbiota intestinal participa de processos relacionados ao metabolismo, à inflamação e à utilização de nutrientes.</p>
+<p>Alguns grupos de microrganismos despertam interesse da ciência por suas possíveis relações com a saúde metabólica. Mais importante do que decorar seus nomes é entender como favorecer um ambiente intestinal diverso e funcional por meio da alimentação.</p>
+<h3>1. As produtoras de butirato: aliadas da saúde intestinal</h3>
+<p><i>Faecalibacterium prausnitzii</i> e bactérias do gênero <i>Roseburia</i> aproveitam compostos da fermentação de fibras para produzir butirato. Esse ácido graxo de cadeia curta serve de combustível para as células do cólon e participa da manutenção da barreira intestinal e da regulação de processos inflamatórios.</p>
+<p>Níveis reduzidos desses microrganismos aparecem em estudos sobre algumas condições inflamatórias e metabólicas. Sua presença isolada não determina o peso corporal.</p>
+<h4>O que colocar no prato para favorecer esse grupo?</h4><ul><li>Aveia e cevada</li><li>Feijão, lentilha e grão-de-bico</li><li>Cebola, alho e alho-poró</li><li>Aspargos e outros vegetais ricos em fibras</li><li>Banana e outros alimentos com fibras fermentáveis</li></ul>
+<h3>2. Uma bactéria de interesse metabólico</h3><p><i>Akkermansia muciniphila</i> vive associada à camada de muco que protege o intestino. É estudada por sua participação na integridade da barreira intestinal e em mecanismos relacionados à saúde metabólica.</p>
+<p>Pesquisas investigam sua relação com a obesidade, a sensibilidade à insulina e o metabolismo da glicose. Ainda não é possível afirmar que aumentar sua quantidade provoque emagrecimento em pessoas.</p>
+<h4>Quais alimentos entram nessa conversa?</h4><ul><li>Frutas vermelhas</li><li>Romã e uvas</li><li>Cacau ou chocolate com alto teor de cacau e pouco açúcar</li><li>Chá verde</li><li>Outros vegetais ricos em polifenóis</li></ul><p>Esses alimentos fornecem compostos bioativos estudados por sua interação com a microbiota.</p>
+<h3>3. Diversidade e aproveitamento das fibras</h3><p>As bifidobactérias, do gênero <i>Bifidobacterium</i>, participam da fermentação de fibras e oligossacarídeos. As substâncias que produzem podem favorecer outros microrganismos produtores de ácidos graxos de cadeia curta.</p><p>Algumas espécies e cepas são estudadas por possíveis efeitos sobre a saúde intestinal e parâmetros metabólicos. Os resultados variam conforme a cepa e a população estudada.</p>
+<h4>Alimentos que ajudam a nutrir esse grupo</h4><ul><li>Banana, especialmente quando ainda está firme</li><li>Aveia</li><li>Alho, cebola e alho-poró</li><li>Feijão, lentilha e grão-de-bico</li><li>Aspargos e outros vegetais ricos em fibras</li></ul>
+<h3>4. Alimentos fermentados: diversidade também vem da fermentação</h3><p>Além das fibras, alguns alimentos fornecem microrganismos vivos que podem interagir com a microbiota intestinal.</p>
+<p><b>Kefir.</b> Essa bebida fermentada pode conter diferentes bactérias e leveduras. A composição varia conforme a cultura utilizada. Em algumas comunidades, há doação de grãos de kefir por grupos de bairro, redes sociais e WhatsApp.</p>
+<p><b>Leites fermentados.</b> Alguns contêm culturas específicas de bactérias lácticas e bifidobactérias. Vale observar no rótulo quais microrganismos estão presentes e se há identificação das cepas.</p>
+<p><b>Iogurte natural.</b> Fornece culturas bacterianas características da fermentação láctea. É uma opção prática, especialmente nas versões sem adição de açúcar.</p>
+<p><b>Kombucha.</b> É uma bebida obtida pela fermentação do chá por uma cultura de bactérias e leveduras. Sua composição varia conforme a produção. É encontrada em supermercados. Vale observar a procedência e o teor de açúcar no rótulo.</p>
+<p>Esses alimentos podem contribuir para a variedade de microrganismos e metabólitos presentes na alimentação. Eles não substituem fibras e vegetais. Nem todos os produtos fermentados têm benefícios probióticos clinicamente demonstrados.</p>
+<h3>5. Quando a diversidade intestinal diminui</h3><p>O termo disbiose descreve alterações na composição ou no funcionamento da microbiota. Em determinadas condições, pode haver redução de microrganismos associados à produção de substâncias benéficas e aumento proporcional de grupos relacionados a processos inflamatórios.</p>
+<p>Essas alterações aparecem em pesquisas sobre diferentes doenças, inclusive condições metabólicas. Não existe um padrão único de disbiose que permita diagnosticar alguém apenas pelos sintomas ou por uma lista de bactérias.</p>
+<h4>Fatores que podem influenciar a microbiota</h4><ul><li>Alimentação pouco variada e pobre em fibras</li><li>Consumo frequente de ultraprocessados</li><li>Excesso de álcool</li><li>Sono insuficiente</li><li>Estresse crônico</li><li>Uso de determinados medicamentos, inclusive antibióticos</li></ul>
+<h3>O que realmente importa?</h3><p>Não existe uma bactéria capaz de emagrecer por conta própria. A ciência investiga como diferentes microrganismos participam de um ecossistema que influencia a saúde intestinal e metabólica.</p><p>Uma estratégia alimentar é variar as fontes de fibras, os vegetais, as frutas e as leguminosas e incluir alimentos fermentados conforme sua preferência e tolerância.</p><p><b>Alimente a diversidade.</b></p></div></details>
+<details class="accordion"><summary><span class="summary-icon">2</span>Barreira intestinal e inflamação leve: um modelo em estudo</summary><div class="accordion-body">
+<p>A inflamação também é uma defesa normal do corpo. O que se estuda é a inflamação leve que persiste. Este modelo é simplificado, e nem todas as etapas estão comprovadas em humanos.</p>
+<ol class="ch" id="ch"></ol>
+<p class="inline-note">“Intestino permeável” não é um diagnóstico que se confirme com teste caseiro nem com dieta de exclusão por conta própria. Aqui “inflamação” não significa Crohn nem retocolite, que exigem acompanhamento médico. Sintomas persistentes pedem avaliação profissional.</p>
+</div></details>
+<details class="accordion"><summary><span class="summary-icon">3</span>Intestino e cérebro</summary><div class="accordion-body">
+<div class="stat"><b>≈90%</b><span>da serotonina do corpo é produzida no intestino, onde participa do movimento intestinal.</span></div>
+<ul>
+<li>Essa serotonina não atravessa direto para o cérebro. A conversa acontece por várias vias: o nervo vago, o sistema imunológico, hormônios e substâncias produzidas pela microbiota.</li>
+<li>Em estudos, as bactérias influenciam a produção de serotonina e de outras substâncias que participam dessa conversa.</li>
+<li>Estresse, sono e humor influenciam a digestão e o apetite, e o caminho inverso também é estudado.</li>
+</ul>
+<p class="inline-note">O tema ainda está em pesquisa. Cuidar do intestino apoia o bem-estar, mas não trata ansiedade nem depressão. Se o humor está pesado há semanas, procure ajuda profissional.</p>
+</div></details>
+</section>
+<section aria-labelledby="resp-h" class="panel" id="resp">
+<div class="section-head"><h2 id="resp-h">Respiração diafragmática · opcional</h2><p>Exercício de percepção corporal e relaxamento, de 3 minutos. Inspire pelo nariz em 4 segundos, sentindo a barriga se expandir, e solte devagar em 6. Ele não trata nenhuma condição intestinal. Se sentir tontura ou desconforto, pare e volte ao ritmo normal.</p></div>
+<div class="orbw"><div class="orb" id="orb"></div></div>
+<p aria-hidden="true" id="lb" style="text-align:center;font-weight:700;min-height:1.6em"></p>
+<p class="vh" id="sr" role="status"></p>
+<p style="text-align:center"><button class="primary" id="go" type="button">Começar</button></p>
+</section>
+<section aria-label="Conclusão do dia" class="completion-wrap"><button class="weekly-finish" id="t-done" type="button"></button><p id="day-confirmation" role="status"></p></section>
+<section aria-labelledby="com-h" class="panel" id="comer">
+<div class="section-head"><h2 id="com-h">Organize sua alimentação</h2><p>Escolha como quer organizar as refeições. Você pode mudar quando quiser.</p></div>
+<div class="grid">
+<a class="tool-link" href="/semana-2?conteudos=1&amp;alimentacao=guiada" data-journey-action="guiada"><b>Alimentação Guiada</b><span class="small">Sugestões por dia e opções de substituição.</span></a>
+<a class="tool-link" href="/semana-2?conteudos=1&amp;alimentacao=livre" data-journey-action="livre"><b>Alimentação Livre</b><span class="small">Abra seu planejamento e organize as refeições da semana.</span></a>
+</div>
+<div class="plan-box" hidden="" id="plano-guiado"><h3>Plano guiado</h3><label for="menuDay">Escolha o dia</label><br/><select id="menuDay"><option value="0">Dia 1</option><option value="1">Dia 2</option><option value="2">Dia 3</option><option value="3">Dia 4</option><option value="4">Dia 5</option><option value="5">Dia 6</option><option value="6">Dia 7</option></select><div id="menu"></div><p class="small">Para adaptar ao que tem em casa, experimente trocas simples, como arroz por mandioca ou frango por ovos, conforme a sua orientação alimentar.</p></div>
+<div class="plan-box" hidden="" id="plano-livre"><h3>Plano livre</h3><label for="meal">Escolha uma receita funcional do catálogo. O que consegue preparar mesmo num dia corrido?</label><textarea id="meal" placeholder="Ex.: omelete com arroz e vegetais" rows="3"></textarea></div>
+</section>
+<section aria-labelledby="fec-h" class="panel" id="fechamento">
+<div class="section-head"><h2 id="fec-h">Fechamento da semana</h2><p>Ao concluir as experiências, escolha uma observação que vale levar para a próxima semana.</p></div>
+<label for="refl"><b>O que você percebeu sobre o seu intestino e a sua alimentação?</b></label>
+<textarea id="refl" placeholder="Uma descoberta, uma dificuldade ou algo que deseja continuar observando..." rows="4" style="display:block;width:100%;margin:9px 0"></textarea>
+<button class="secondary" id="save-refl" type="button">Salvar minha reflexão</button>
+<p aria-live="polite" class="small" id="refl-st"></p>
+</section>
+<footer>Conteúdo educativo. Não substitui avaliação, diagnóstico ou acompanhamento médico e nutricional. Esta semana propõe variedade e introdução gradual de alimentos, não exclusão. Suplementos e probióticos em cápsula dependem da cepa e da sua condição: só com orientação profissional. Se você tem condição clínica, está grávida, apresenta sintomas persistentes ou usa medicamentos, procure orientação individualizada antes de mudar a alimentação.</footer>
+<nav class="journey-week-links" aria-label="Continuar a jornada"><a class="primary" href="/semana-2?conteudos=1&amp;fechamento=1" data-journey-action="closing">Fazer meu fechamento</a><a class="primary" href="/semana-3?conteudos=1" data-journey-action="next" data-next-week="3">Consultar a Semana 3</a></nav>
+</main>
+<script>
+(()=>{"use strict";
+const KEY="rpa_s2",$=id=>document.getElementById(id);
+const RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);
+const D=[
+{t:"Quantos alimentos vegetais diferentes cabem no seu dia?",s:"Registre no contador o que você comer hoje. Hoje não há meta: é só o seu ponto de partida.",a:"Abra o contador do desafio e registre os alimentos de origem vegetal que comer hoje: frutas, verduras, legumes, raízes, feijões, grãos, castanhas, sementes, ervas e temperos. O tempero do arroz conta, e o coentro também. Registre só o que combina com você e com as suas restrições.",y:"Pesquisas observacionais associam uma alimentação mais variada de origem vegetal a uma microbiota mais diversa, e variedade é uma das características mais estudadas em relação à saúde metabólica. É uma associação, não uma garantia de resultado individual.",o:"Quantos tipos você registrou e quantos vieram de ervas, temperos e sementes, que costumam ficar de fora da conta.",g:"Com menos apetite, a variedade pode vir de pequenas porções e de temperos. Não é preciso comer mais para registrar mais.",l:[["Abrir o contador","#diversidade"]]},
+
+{t:"As fibras que você come não desaparecem no caminho.",s:"Hoje, experimente uma fonte de fibra que costuma aparecer pouco no seu prato. Pode ser uma porção pequena.",a:"Pense em uma coisa que você já conhece: aveia no café, feijão ou lentilha no almoço, cebola ou alho na comida, ou uma banana ainda firme. Parte da fibra não é digerida por você. Ela chega ao intestino grosso e vira alimento para os microrganismos que vivem ali. Se você estiver aumentando fibras, faça isso aos poucos e observe o próprio corpo.",y:"É aqui que a história fica interessante. Quando esses microrganismos fermentam fibras, produzem substâncias como o butirato. Ele é usado pelas células da parede intestinal e participa de uma conversa maior entre intestino, metabolismo e organismo. E há um detalhe bem humano: fermentação também produz gás. Então algum aumento de gases ao mudar a alimentação não significa, por si só, que algo deu errado.",o:"Perceba o que acontece nas horas seguintes. Um alimento novo caiu bem? Houve mais gases, menos conforto ou nenhuma diferença? Não precisa adivinhar: registre.",w:"Se você tem síndrome do intestino irritável, doença inflamatória intestinal ou outro diagnóstico digestivo, ajuste fibras e novos alimentos com o seu médico ou nutricionista.",g:"Se o apetite está menor ou o intestino mais sensível, uma pequena mudança já é suficiente. Se náusea ou constipação piorarem, registre e converse com o profissional que acompanha você.",l:[["Ver receitas com fibras","#receitas"]]},
+
+{t:"A cor do alimento também conta uma história.",s:"Hoje, repare em uma cor que costuma aparecer pouco no seu prato — especialmente roxo ou vermelho.",a:"Pode ser uva, frutas vermelhas, romã, beterraba ou repolho roxo. Não precisa montar um prato perfeito; uma pequena porção já permite observar. Café, chá, cacau e azeite extravirgem também fornecem compostos que entram nessa conversa.",y:"Essas cores não estão ali só para deixar a comida bonita. Muitos vegetais coloridos fornecem polifenóis. Parte deles chega ao intestino e interage com os microrganismos. A ciência investiga, por exemplo, relações entre esses compostos e bactérias como a Akkermansia. Ainda é uma área em investigação, então a ideia aqui não é encontrar um alimento milagroso.",o:"Olhe para a refeição e conte quantas cores aparecem. Mais importante do que a quantidade é perceber se sua alimentação costuma variar ou repetir sempre as mesmas escolhas.",g:"Não precisa aumentar muito a quantidade de comida. Algumas uvas, um pouco de beterraba ralada ou outra pequena porção já podem acrescentar variedade.",l:[["Registar uma nota sobre o meu prato","#plano-livre"]]},
+
+{t:"Iogurte e kefir: quando a embalagem promete mais do que explica?",s:"Se você já consome fermentados, observe hoje o que realmente está escrito no rótulo.",a:"No iogurte, procure a indicação de culturas vivas e observe a quantidade de açúcar. Também vale perceber a diferença entre iogurte natural, bebida láctea e versões saborizadas. Kefir e outros fermentados podem ter composições diferentes conforme a cultura e o preparo. Se você nunca costuma consumir esses alimentos, não precisa começar com uma grande quantidade.",y:"Alimentos fermentados podem fornecer microrganismos vivos e diferentes metabólitos. Um estudo de 10 semanas encontrou aumento da diversidade da microbiota e redução de alguns marcadores inflamatórios em adultos que consumiram várias porções de fermentados por dia. Foi um estudo pequeno, e a quantidade estudada foi maior do que a proposta deste dia. É uma pista interessante, não uma receita universal.",o:"Mais do que procurar um efeito imediato, observe sua tolerância. Como seu corpo reage depois? Você se sente bem, igual ou desconfortável?",w:"Gestantes, pessoas com imunossupressão ou com intolerância a fermentados devem conversar com o profissional de saúde antes.",g:"Comece com pouca quantidade e observe. Se houver náusea ou desconforto, não insista e conte ao profissional que acompanha você.",l:[["Opções sem lactose","#substituicoes"]]},
+
+{t:"Às vezes, o que muda o intestino não é o que você acrescenta, mas o que deixa de aparecer.",s:"Escolha hoje um único ultraprocessado que você costuma consumir e experimente uma troca simples.",a:"Pode ser biscoito recheado por fruta com castanhas, refrigerante por água com gás e limão ou salsicha por ovo. Não é uma limpeza, nem precisa virar uma dieta perfeita. A ideia é apenas perceber o que acontece quando um alimento muito processado dá lugar a uma opção mais simples. Se quiser, leia a lista de ingredientes e veja quantos nomes você reconhece.",y:"Dietas com muito ultraprocessado aparecem associadas, em estudos, a menor diversidade da microbiota e a menor presença de alimentos in natura. Alguns aditivos, como polissorbato 80 e carboximetilcelulose, também são estudados por possíveis efeitos sobre a microbiota. Parte dessa evidência ainda está em construção, por isso não faz sentido transformar um ingrediente isolado em vilão.",o:"Qual troca pareceu fácil de fazer? E, principalmente, como ficou seu conforto digestivo depois? Uma experiência simples vale mais do que uma regra que você não consegue manter.",g:"Se o apetite está menor, não precisa fazer várias trocas. Uma substituição simples já é suficiente para observar.",l:[["Ver trocas simples","#substituicoes"]]},
+
+{t:"Seu intestino também participa da conversa enquanto você come.",s:"Hoje, faça uma refeição um pouco mais devagar. Não para comer 'certo', mas para perceber o que muda.",a:"Na próxima refeição, deixe o celular de lado por alguns minutos. Respire antes da primeira garfada e dê pequenas pausas durante a refeição. Se estiver bem, uma caminhada tranquila de 10 minutos depois pode completar a experiência. Não precisa controlar cada mastigação. A proposta é simplesmente tirar um pouco da pressa da cena.",y:"Intestino e cérebro conversam por várias vias: nervos, hormônios, sistema imunológico e substâncias produzidas pela microbiota. Quando estamos estressados ou com muita pressa, isso também pode aparecer na digestão e no apetite. Comer com mais atenção dá ao corpo uma oportunidade maior de perceber fome, conforto e saciedade.",o:"Depois da refeição, faça uma pergunta simples: como ficou minha barriga? E meu humor? E minha disposição? Não procure uma resposta bonita. Só registre o que aconteceu.",g:"Se a náusea aparecer, pare, descanse e não force a refeição nem a caminhada.",l:[["Ver receitas rápidas","#receitas"]]},
+
+{t:"Depois de seis dias, o que o seu corpo contou?",s:"Agora não é hora de acrescentar mais uma regra. É hora de olhar para o que você já observou.",a:"Abra seu contador, seu mapa da semana e suas anotações. Repare nos dias em que você se sentiu melhor e veja o que estava acontecendo na alimentação. Talvez uma mudança tenha feito diferença. Talvez nenhuma tenha produzido um efeito claro. As duas respostas são úteis. Escolha uma ou duas experiências que façam sentido continuar e deixe o restante de lado por enquanto.",y:"A microbiota é um ecossistema que muda ao longo do tempo, e cada pessoa responde de um jeito. Sete dias não permitem concluir que você 'melhorou a microbiota' ou que determinado alimento vai fazer você emagrecer. O valor desta semana está em começar a enxergar relações que antes passavam despercebidas.",o:"Escreva uma descoberta, uma dificuldade e uma coisa que você gostaria de continuar observando. Se nada mudou, isso também é informação. Não é falha sua.",g:"Se quiser, leve seu mapa e suas anotações para a consulta. O resumo do app reúne o que você registrou.",l:[["Ver meu mapa da semana","#registro"]]}
+];
+
+const MEC=[
+["Microbiota intestinal: o poder está na diversidade, não em uma bactéria isolada.", "Nesse ecossistema de bactérias, a diversidade importa porque diferentes microrganismos desempenham funções diferentes. Quando há variedade e equilíbrio funcional, o conjunto tende a ter maior capacidade de responder às mudanças e manter suas atividades. Já a perda dessa diversidade pode comprometer funções importantes.</p><p>É por isso que o foco desta semana não está em encontrar um alimento capaz de resolver tudo, mas em compreender como uma alimentação variada, rica em fibras e diferentes alimentos de origem vegetal, pode favorecer um ambiente intestinal mais diverso e funcional."],
+["Fibras alimentam o ecossistema, e ele responde","Quando microrganismos fermentam fibras, produzem ácidos graxos de cadeia curta, como o butirato. Eles nutrem a parede do intestino e participam da comunicação com hormônios que influenciam o apetite, como GLP-1 e PYY. Os remédios da classe GLP-1 atuam nessa mesma via. A alimentação a estimula de forma bem mais suave, e o efeito varia de pessoa para pessoa."],
+["Barreira intestinal e inflamação","A parede do intestino deixa passar nutrientes e barra o que não deve passar. Estudos sugerem que, em algumas pessoas, quando a composição das bactérias e a barreira mudam, aumentam sinais de inflamação leve. Em pessoas com obesidade, os estudos costumam encontrar menos variedade de microrganismos e mais inflamação leve, mas ainda se discute o que é causa e o que é consequência."],
+["Então o intestino define o peso?","Não define sozinho, mas participa: apetite, absorção de energia, inflamação, humor e hábitos passam por ele. É um dos fatores, junto com sono, hormônios, genética, movimento e alimentação. Cuidar do intestino apoia o conjunto, não é um atalho."]
+];
+const CH=[["Dieta pouco variada, muito ultraprocessado, álcool em excesso, sono curto e estresse crônico"],["Menor variedade da microbiota e menos produção de butirato"],["Barreira intestinal menos eficiente em algumas pessoas"],["Mais sinais inflamatórios de baixo grau"],["Associação, em estudos, com resistência à insulina, mais apetite e ganho de gordura"]];
+const CATS=[["fr","Frutas"],["fo","Verduras e folhas"],["le","Legumes"],["ra","Raízes e tubérculos"],["lg","Feijões e leguminosas"],["gr","Grãos e cereais"],["ca","Castanhas e nozes"],["se","Sementes"],["er","Ervas e temperos"]];
+const QP=[["banana","fr"],["maçã","fr"],["mamão","fr"],["abacate","fr"],["laranja","fr"],["couve","fo"],["rúcula","fo"],["espinafre","fo"],["tomate","le"],["abóbora","le"],["quiabo","le"],["cebola","le"],["cenoura","ra"],["beterraba","ra"],["mandioca","ra"],["batata-doce","ra"],["feijão","lg"],["lentilha","lg"],["grão-de-bico","lg"],["aveia","gr"],["arroz integral","gr"],["castanha-do-pará","ca"],["chia","se"],["linhaça","se"],["alho","er"],["hortelã","er"],["cúrcuma","er"],["coentro","er"]];
+const EV=["Não evacuei","Endurecidas","Típicas","Amolecidas"];
+const MENUS=[["Omelete, pão integral e fruta","Frango, arroz, feijão e brócolis","Iogurte e aveia","Peixe, batata e cenoura"],["Cuscuz com ovos e mamão","Carne magra, arroz e lentilha","Sanduíche de queijo","Sopa de frango e legumes"],["Iogurte, banana e sementes","Peixe, mandioca e salada","Ovo cozido e fruta","Omelete com arroz e vegetais"],["Pão com ricota e ovos","Frango, macarrão e legumes","Iogurte com fruta","Lentilha, arroz e abóbora"],["Vitamina de leite, aveia e fruta","Carne, arroz, feijão e couve","Pão com pasta de grão-de-bico","Peixe e purê de batata"],["Tapioca com queijo e ovo","Frango, batata-doce e brócolis","Iogurte e castanhas","Sopa de feijão com legumes"],["Ovos, pão e laranja","Peixe, arroz, feijão e salada","Fruta e queijo","Frango desfiado, mandioca e legumes"]];
+const MEALS=["Café da manhã","Almoço","Lanche","Jantar"];
+
+let S={dn:Array(7).fill(0),g:Array(7).fill(0),m:Array(7).fill(0),d:Array(7).fill(0),ev:Array(7).fill(0),obs:Array(7).fill(""),fd:[],plan:"",meal:"",refl:""};
+try{const raw=window.weeklyStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+["dn","g","m","d","ev"].forEach(k=>{if(!Array.isArray(S[k])||S[k].length!==7)S[k]=Array(7).fill(0)});
+if(!Array.isArray(S.obs)||S.obs.length!==7)S.obs=Array(7).fill("");
+if(!Array.isArray(S.fd))S.fd=[];
+if(Array.isArray(S.pl)&&S.pl.length){S.pl.forEach(n=>S.fd.push({n:String(n),c:"",d:null}));S.pl=[]}
+const save=()=>{try{window.weeklyStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
+if(!S.start){S.start=new Date().toLocaleDateString("sv-SE");save()}
+const today=()=>Math.max(0,Math.min(6,Math.round((new Date(new Date().toDateString())-new Date(S.start+"T00:00"))/864e5)));
+const localDay=()=>new Date().toLocaleDateString("sv-SE");
+if (!Array.isArray(S.completedOn)) S.completedOn=Array(7).fill("");
+if (!Array.isArray(S.checkDates)) S.checkDates=Array(7).fill("");
+const markCheck=()=>{S.checkDates[SEL]=S.completedOn[SEL]||localDay()};
+const unl=i=>i===0||(!!S.dn[i-1]&&i<=today()&&(!S.completedOn[i-1]||S.completedOn[i-1]<localDay()));
+const cur=()=>{for(let i=0;i<7;i++)if(!S.dn[i])return i;return 6};
+const done=()=>S.dn.filter(Boolean).length;
+let SEL=today();
+const recDay=()=>{const t=cur();if(done()===7)return 6;return unl(t)?t:Math.max(0,t-1)};
+const nz=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+const avg=a=>Math.round(a.reduce((s,v)=>s+v,0)/a.length*10)/10;
+const acts=x=>x.l?x.l.map(a=>{
+ const mode=a[1]==="#receitas"||a[1]==="#substituicoes"?"guiada":"";
+ return mode?`<a class="act" href="/semana-2?conteudos=1&amp;alimentacao=${mode}" data-journey-action="${mode}">${a[0]}</a>`:`<a class="act" href="${a[1]}">${a[0]}</a>`;
+}).join(""):"";
+const distinct=()=>new Set(S.fd.map(f=>nz(f.n))).size;
+const perDay=i=>new Set(S.fd.filter(f=>f.d===i).map(f=>nz(f.n))).size;
+
+
+function renderToday(){
+ const t=cur(),x=D[t],ok=done(),lock=!unl(t)&&!S.dn[t],fin=ok===7,bd=$("t-done"),bw=$("t-why");
+ const confirmation=$("day-confirmation");
+ confirmation.textContent=fin?"✓ Dia 7 concluído. Você concluiu a semana.":lock?`✓ Dia ${t} concluído. O Dia ${t+1} abre amanhã.`:"";
+ $("t-count").textContent=`Dia ${lock?t:t+1} de 7 · ${ok} de 7 ${ok===1?"concluído":"concluídos"}`;
+ $("t-fill").style.width=(ok/7*100)+"%";
+ if(fin){$("t-eyebrow").textContent="Semana concluída";$("t-title").textContent="Você chegou ao fim da semana.";$("t-short").textContent="Veja o seu mapa da semana e escreva o fechamento.";$("t-acts").innerHTML="";bd.hidden=true;bw.textContent="Ir para o fechamento";bw.onclick=()=>$("fechamento").scrollIntoView({behavior:RM?"auto":"smooth"});return}
+ if(lock){$("t-eyebrow").textContent="Volte amanhã";$("t-title").textContent="Por hoje, está feito.";$("t-short").textContent=`O dia ${t+1} abre amanhã: “${x.t}”`;$("t-acts").innerHTML="";bd.hidden=true;bw.textContent="Rever o dia anterior";bw.onclick=()=>openDay(t-1);return}
+ $("t-eyebrow").textContent="Desafio do dia";$("t-title").textContent=x.t;$("t-short").textContent=x.s;$("t-acts").innerHTML=acts({...x,l:(x.l||[]).filter(a=>a[1]!=="#diversidade")});
+ bd.hidden=false;bd.textContent=`Concluir o Dia ${t+1}`;
+ bd.onclick=()=>{
+  if(S.dn[t]||!unl(t))return;
+  S.dn[t]=1;S.completedOn[t]=localDay();
+  const saved=save();if(!saved){S.dn[t]=0;S.completedOn[t]="";confirmation.textContent="O navegador bloqueou o salvamento. Tente novamente.";return}renderAll();if(done()===7)celebrateWeek();
+ };
+ bw.textContent="Por que funciona";bw.onclick=()=>openDay(t);
+}
+function openDay(i){const el=document.querySelector(`[data-day="${i}"]`);if(el){el.open=true;el.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"})}}
+function renderDays(){
+ const open=[...document.querySelectorAll("#day-list details")].map(d=>[+d.dataset.day,d.open]),now=cur();
+ $("day-list").innerHTML=D.map((d,i)=>{
+  if(!unl(i)&&!S.dn[i])return `<div class="day-card"><div class="day-head"><span class="day-number" aria-hidden="true">🔒</span><span class="day-title">Dia ${i+1} · ${d.t}</span><span class="vh">Dia bloqueado</span></div></div>`;
+  return `<details class="day-card" data-day="${i}" ${i===now&&!S.dn[i]?"open":""} ${i===now?'aria-current="step"':""}><summary class="day-head"><span class="day-number ${S.dn[i]?"done":""}">${S.dn[i]?"✓":i+1}</span><span class="day-title">Dia ${i+1} · ${d.t}</span><span class="day-status">${S.dn[i]?"Concluído":"Abrir"}</span></summary><div class="day-content"><h4>O que fazer</h4><p>${d.a}</p><h4>Por que vale experimentar</h4><p>${d.y}</p><h4>O que observar</h4><p>${d.o}</p>${GLP&&d.g?`<p><b>Se você usa GLP-1.</b> ${d.g}</p>`:""}${d.l?`<div class="acts">${acts(d)}</div>`:""}${d.w?`<p>${d.w}</p>`:""}</div></details>`}).join("");
+ open.forEach(([i,o])=>{const el=document.querySelector(`[data-day="${i}"]`);if(el&&o)el.open=true});
+}
+
+$("mec").innerHTML=MEC.map((m,i)=>`<details class="accordion"><summary><span class="summary-icon">${i+1}</span>${m[0]}</summary><div class="accordion-body"><p>${m[1]}</p></div></details>`).join("");
+$("ch").innerHTML=CH.map((x,i)=>`<li style="--c:hsl(${150-i*30},50%,45%)">${x[0]}</li>`).join("");
+
+/* ---- contador de diversidade ---- */
+$("fs").innerHTML='<option value="">Categoria (opcional)</option>'+CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
+const fmsg=t=>{$("fmsg").textContent=t};
+function addFood(name,cat){
+ name=String(name).replace(/[<>&"]/g,"").trim().toLowerCase();if(!name){fmsg("Escreva o nome de um alimento.");return}
+ if(S.fd.some(f=>f.d===SEL&&nz(f.n)===nz(name))){fmsg("Esse alimento já está registrado neste dia.");return}
+ const seen=S.fd.some(f=>nz(f.n)===nz(name));
+ S.fd.push({n:name,c:cat||"",d:SEL});save();renderAll();
+ fmsg(seen?"Registrado neste dia. No total da semana, ele conta uma vez só.":"Registrado.");
+}
+function renderFood(){
+ const n=distinct(),first=new Map();S.fd.forEach(f=>{const k=nz(f.n);if(!first.has(k)||(!first.get(k).c&&f.c))first.set(k,f)});
+ $("fn").textContent=`${n} ${n===1?"alimento diferente registrado":"alimentos diferentes registrados"}`;
+ $("ff").style.width=Math.min(100,n/30*100)+"%";
+ $("fm").textContent=n===0?"Registre o que você comer. Não é preciso preencher tudo.":n>=30?"Você chegou ao número de referência. Ele indica variedade, não um resultado de saúde.":"Cada alimento é uma informação sobre a sua variedade. Sem julgamento, sem nota.";
+ const cc={};first.forEach(f=>{const k=f.c||"x";cc[k]=(cc[k]||0)+1});
+ $("fcat").innerHTML=CATS.filter(c=>cc[c[0]]).map(c=>`<span>${c[1]}: ${cc[c[0]]}</span>`).join("")+(cc.x?`<span>Sem categoria: ${cc.x}</span>`:"");
+ $("fday-lbl").innerHTML=`Registrando os alimentos do <b>Dia ${SEL+1}</b> automaticamente.`;
+ const chips=(pred)=>S.fd.map((f,i)=>[f,i]).filter(([f])=>pred(f)).map(([f,i])=>`<button type="button" class="chip on" data-r="${i}" aria-label="Remover ${f.n}">${f.n} ×</button>`).join("");
+ $("fday").innerHTML=chips(f=>f.d===SEL)||'<p class="small">Nenhum alimento registrado neste dia.</p>';
+ const old=S.fd.some(f=>f.d==null);$("fold").hidden=!old;$("foldl").innerHTML=chips(f=>f.d==null);
+ $("fq").innerHTML=QP.filter(q=>!S.fd.some(f=>f.d===SEL&&nz(f.n)===nz(q[0]))).map(q=>`<button type="button" class="chip" data-a="${q[0]}" data-c="${q[1]}">+ ${q[0]}</button>`).join("");
+}
+$("diversidade").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="fa"){addFood($("fi").value,$("fs").value);$("fi").value="";return}
+ if(b.id==="fr"){if(confirm("Apagar todos os alimentos registrados?")){S.fd=[];save();renderAll();fmsg("Registros de alimentos apagados.")}return}
+ if(b.dataset.a){addFood(b.dataset.a,b.dataset.c);return}
+ if(b.dataset.r!==undefined){S.fd.splice(+b.dataset.r,1);save();renderAll()}});
+$("fi").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addFood($("fi").value,$("fs").value);$("fi").value=""}};
+
+/* ---- respiração (opcional) ---- */
+const BR={st:[["Inspire pelo nariz",4,1],["Solte devagar",6,.55]],n:18};let run=false,tk=null;
+function stopB(msg){run=false;clearTimeout(tk);const o=$("orb");o.style.transition="transform .4s";o.style.transform="scale(.55)";$("lb").textContent=msg||"";$("sr").textContent=msg||"";$("go").textContent="Começar"}
+$("go").onclick=()=>{
+ if(run){stopB("Pausa feita. Quando quiser, recomece.");return}
+ run=true;$("go").textContent="Parar";let c=0,i=0,left=0,s;
+ (function step(){
+  if(!run)return;if(i===BR.st.length){i=0;c++}
+  if(c>=BR.n){stopB("Pronto. Fique mais um instante em silêncio.");return}
+  s=BR.st[i];left=s[1];const o=$("orb");o.style.transition=RM?"none":`transform ${s[1]}s ease-in-out`;o.style.transform=`scale(${s[2]})`;
+  $("sr").textContent=`${s[0]}, ciclo ${c+1} de ${BR.n}`;
+  (function tick(){if(!run)return;if(left===0){i++;step();return}$("lb").textContent=`${s[0]} · ${left} s · ciclo ${c+1}/${BR.n}`;left--;tk=setTimeout(tick,1000)})();
+ })();
+};
+
+/* ---- GLP-1 ---- */
+let GLP=window.RPA&&window.RPA.glp!==undefined?!!window.RPA.glp:!!S.glp;
+const glp=()=>{$("glp").checked=GLP;$("glpbox").hidden=!GLP};
+$("glp").onchange=function(){GLP=this.checked;S.glp=GLP?1:0;save();glp();renderDays();renderDaily()};
+
+/* ---- fechamento ---- */
+$("refl").value=S.refl||"";
+$("save-refl").onclick=()=>{S.refl=$("refl").value.trim();save();$("refl-st").textContent=S.refl?"Sua reflexão foi salva neste dispositivo.":"Escreva uma observação antes de salvar."};
+
+/* ---- plano alimentar (final comum a todas as semanas) ---- */
+const updMenu=()=>{$("menu").innerHTML=MENUS[+$("menuDay").value].map((f,i)=>`<p><b>${MEALS[i]}</b> · ${f}</p>`).join("")};
+function showPlan(id){if(!["plano-guiado","plano-livre"].includes(id))return;["plano-guiado","plano-livre"].forEach(k=>$(k).hidden=k!==id);document.querySelectorAll("[data-plan]").forEach(a=>{const on=a.dataset.plan===id;a.setAttribute("aria-expanded",on);$(a.dataset.plan).hidden=!on});S.plan=id;save()}
+$("menuDay").onchange=updMenu;updMenu();
+$("meal").value=S.meal||"";$("meal").oninput=()=>{S.meal=$("meal").value;save()};
+document.querySelectorAll("[data-plan]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();showPlan(a.dataset.plan);$(a.dataset.plan).scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"})},true));
+if(S.plan)showPlan(S.plan);
+
+document.addEventListener("click",e=>{const a=e.target.closest(".act");if(!a)return;const id=(a.getAttribute("href")||"").slice(1),t=id&&$(id);if(t){e.preventDefault();if(id==="plano-livre")showPlan(id);const parent=t.closest("details");if(parent)parent.open=true;if(t.tagName==="DETAILS")t.open=true;t.scrollIntoView({behavior:RM?"auto":"smooth"})}});
+
+let renderDaily=()=>{};
+function renderAll(){SEL=recDay();renderToday();renderDays();renderFood();renderCheckIn();renderDaily()}
+
+const quizData=[["Probiótico em cápsula resolve qualquer desconforto intestinal.", "Mito", "O efeito depende da cepa e da situação. Gases e desconforto podem ter várias causas."], ["Sentir gases depois de comer feijão significa que algo deu errado.", "Mito", "A fermentação das fibras pode produzir gases. Se o desconforto for persistente ou intenso, vale conversar com um profissional."], ["Iogurte com sabor vale o mesmo que o natural.", "Depende", "Compare a presença de culturas vivas e os açúcares adicionados no rótulo. O sabor sozinho não responde à pergunta."], ["Aumentar a fibra aos poucos pode ajudar na adaptação.", "Verdade", "Mudar uma porção por vez ajuda você a perceber o que tolera."]];
+if (!Array.isArray(S.intestineQuiz)) S.intestineQuiz = [];
+document.querySelectorAll(".quiz-card").forEach((card, index) => {
+ const buttons = [...card.querySelectorAll("button")];
+ const feedback = card.querySelector("p");
+ function respond(choice) {
+  const [, answer, explanation] = quizData[index];
+  buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.choice === choice)));
+  feedback.textContent = (choice === answer ? "Você acertou. " : "Resposta: " + answer + ". ") + explanation;
+ }
+ buttons.forEach(b => b.onclick = () => {S.intestineQuiz[index] = b.dataset.choice; save(); respond(b.dataset.choice);});
+ if (buttons.some(b => b.dataset.choice === S.intestineQuiz[index])) respond(S.intestineQuiz[index]);
+});
+function weekBars(container, series) {
+ const legend = series.map(({label}, i) => '<span><i class="swatch series'+i+'"></i>'+label+'</span>').join("");
+ container.innerHTML='<div class="chart-legend">'+legend+' <span>· sem registro</span></div><div class="chart-grid">'+Array.from({length:7}, (_, day) => {
+  const bars=series.map(({label, read, max, format}, i) => {
+   const value=read(day);
+   const caption=value===null?"Sem registro":format(value);
+   const short=value===null?"·":typeof caption==="string"&&caption.endsWith("/5")?String(value):caption==="Sim"?"✓":caption==="Não"?"0":String(value);
+   return '<div class="chart-value" title="'+label+': '+caption+'"><span class="vh">'+label+': '+caption+'</span><b aria-hidden="true" class="chart-label">'+short+'</b><i aria-hidden="true" class="series'+i+(value===null?' missing':'')+'" style="height:'+ (value===null?0:Math.max(3,100*value/max))+'%"></i></div>';
+  }).join("");
+  return '<div class="chart-day"><b>Dia '+(day+1)+'</b><div class="chart-bars">'+bars+'</div></div>';
+ }).join("")+'</div>';
+}
+function readWeek(box, reading) {
+ box.dataset.tone=reading[0];
+ box.textContent=reading[1]+ " · "+reading[2];
+}
+async function copyConsult(report, status) {
+ try {
+  await navigator.clipboard.writeText(report.textContent);
+  status.textContent="Resumo copiado.";
+ } catch {
+  const range=document.createRange();
+  range.selectNodeContents(report);
+  const selected=window.getSelection();
+  selected.removeAllRanges();
+  selected.addRange(range);
+  if(document.execCommand && document.execCommand("copy"))status.textContent="Resumo copiado.";
+  else status.textContent="Resumo selecionado. Use a opção Copiar do seu dispositivo.";
+ }
+}
+function celebrateWeek() {
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const layer=document.createElement("div");
+ layer.className="reward-confetti";
+ layer.setAttribute("aria-hidden","true");
+ const colors=["#478551","#d19a3e","#a46596"];
+ for(let i=0;i<28;i++){
+  const piece=document.createElement("i");
+  piece.style.left=Math.random()*100+"%";
+  piece.style.animationDelay=Math.random()*.45+"s";
+  piece.style.background=colors[i%colors.length];
+  layer.append(piece);
+ }
+ document.body.append(layer);
+ setTimeout(()=>layer.remove(),2200);
+}
+const comfortLabels=["Muito ruim","Ruim","Razoável","Bom","Ótimo"];
+const gutDays=()=>Array.from({length:SEL+1},(_, i)=>i).filter(i=>S.g[i]);
+const lowDays=()=>gutDays().filter(i=>S.g[i]<=2).length;
+function gutReading() {
+ const days=gutDays(), first=days[0], last=days.at(-1);
+ if(lowDays()>=3)return ["alert","Alerta","Você registrou conforto digestivo baixo em "+lowDays()+" dias. Vale conversar com um profissional de saúde sobre esse padrão."];
+ if(days.length<2)return ["info","Direção","A comparação aparece com dois registros de conforto digestivo."];
+ if(S.g[last]>S.g[first])return ["good","Direção","O conforto digestivo foi maior no registro mais recente. Relembre o que foi diferente nesses dias."];
+ if(S.g[last]<S.g[first])return ["warn","Atenção","O conforto digestivo foi menor no registro mais recente. Observe se isso se repete e anote o que estava acontecendo."];
+ return ["info","Direção","O primeiro e o último registro têm a mesma nota de conforto digestivo."];
+}
+function gutReport(){
+ const lines=["Semana 2 · Intestino e peso",gutReading().slice(1).join(" · ")];
+ for(let i=0;i<=SEL;i++){
+  const fields=[S.g[i]&&"Conforto: "+comfortLabels[S.g[i]-1],S.ev[i]&&"Evacuação: "+EV[S.ev[i]-1],perDay(i)&&"Alimentos vegetais diferentes: "+perDay(i),S.obs[i]].filter(Boolean);
+  if(fields.length)lines.push("Dia "+(i+1)+" · "+fields.join(" | "));
+ }
+ $("consult-report").textContent=lines.join("\n");
+}
+function gutCharts(){
+ const days=gutDays(),first=days[0],last=days.at(-1);
+ const maxFoods=Math.max(1,...Array.from({length:SEL+1},(_,i)=>perDay(i)));
+ weekBars($("week-chart"),[
+  {label:"Conforto digestivo · 1 a 5", read:i=>i<=SEL&&S.g[i]?S.g[i]:null,max:5,format:x=>x+"/5"},
+  {label:"Alimentos vegetais diferentes · até "+maxFoods+" por dia",read:i=>i<=SEL&&perDay(i)?perDay(i):null,max:maxFoods,format:String}
+ ]);
+ $("week-compare").innerHTML=days.length>=2?'<table class="week-table"><caption>Primeiro e último registro de conforto</caption><thead><tr><th>Indicador</th><th>Início · Dia '+(first+1)+'</th><th>Agora · Dia '+(last+1)+'</th></tr></thead><tbody><tr><th>Conforto digestivo</th><td>'+comfortLabels[S.g[first]-1]+'</td><td>'+comfortLabels[S.g[last]-1]+'</td></tr><tr><th>Evacuação</th><td>'+(EV[S.ev[first]-1]||"Sem registro")+'</td><td>'+(EV[S.ev[last]-1]||"Sem registro")+'</td></tr></tbody></table>':"";
+ readWeek($("week-reading"),gutReading());
+ $("consult-area").hidden=SEL<2;
+ if(!$("consult-report").hidden)gutReport();
+}
+function renderCheckIn(){
+ $("check-day").textContent="Dia "+(SEL+1)+" · selecionado automaticamente";
+ $("gut").value=S.g[SEL];
+ $("bowel").value=S.ev[SEL];
+ $("ob").value=S.obs[SEL];
+ gutCharts();
+}
+$("gut").onchange=()=>{S.g[SEL]=Number($("gut").value);markCheck();save();gutCharts()};
+$("bowel").onchange=()=>{S.ev[SEL]=Number($("bowel").value);markCheck();save();gutCharts()};
+$("ob").oninput=()=>{S.obs[SEL]=$("ob").value;markCheck();save();gutCharts()};
+$("consult-generate").onclick=()=>{
+ if(SEL<2)return;
+ gutReport();$("consult-report").hidden=false;$("consult-copy").hidden=false;
+};
+$("consult-copy").onclick=()=>copyConsult($("consult-report"),$("copy-status"));
+
+let lastCalendarDay=localDay();
+function refreshDate(){
+ const date=localDay();
+ if(date===lastCalendarDay)return;
+ lastCalendarDay=date;renderAll();
+}
+window.addEventListener("pageshow",refreshDate);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshDate()});
+setInterval(refreshDate,15000);
+renderDaily=window.mountWeekTwoDaily({$,S,D,cur,recDay,done,unl,localDay,acts});
+glp();renderAll();
+})();
+</script>
+
+</body>
+</html>

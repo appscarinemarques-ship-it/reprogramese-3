@@ -1,0 +1,27 @@
+Base: ReprogrameSe_Atualizado_29_Cora.zip
+Arquivos anteriores: 1299
+Inalterados antes de atualizar inventário: 1281
+Modificados antes do inventário: 18
+Removidos: 0
+HTMLs semanais idênticos: 12
+Mídia/fontes/PDFs idênticos (extensões auditadas): 716
+Alterados:
+00-COMECE-AQUI.md
+DEPLOY-EMERGENT.md
+LEIA-PRIMEIRO.md
+PROMPT-EMERGENT-ENTREGA-MESTRE.txt
+backend/.env.example
+backend/routes/cora.py
+backend/routes/nutriscan.py
+backend/tests/test_cora_context_unit.py
+frontend/public/index.html
+frontend/public/release.json
+frontend/public/sw.js
+frontend/src/components/CoraChat.jsx
+frontend/src/components/CoraHomeCard.jsx
+frontend/src/components/CoraMentorPanel.jsx
+frontend/src/pages/NutriScan.jsx
+frontend/src/utils/coraLocalSnapshot.js
+frontend/src/utils/coraMentor.js
+frontend/src/utils/coraPresentation.js
+Inventário SHA-256 atualizado nesta entrega.

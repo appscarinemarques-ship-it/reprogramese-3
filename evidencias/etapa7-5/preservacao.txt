@@ -1,0 +1,27 @@
+Base: ReprogrAme-se_Etapa7_4.zip
+Arquivos anteriores inalterados: 1191
+Alterados: 10
+Removidos: 0
+Novos (inclui este relatório): 7
+HTMLs semanais candidatos preservados: 12
+
+Alterados:
+LEIA-PRIMEIRO.md
+frontend/public/index.html
+frontend/public/release.json
+frontend/public/sw.js
+frontend/src/components/DashboardResumoHoje.jsx
+frontend/src/components/Jornada12Semanas.css
+frontend/src/components/Jornada12Semanas.jsx
+frontend/src/components/Jornada12Semanas.test.jsx
+frontend/src/pages/Home.jsx
+frontend/src/utils/dailyHome.js
+
+Novos:
+ETAPA-7-5.md
+evidencias/etapa7-5/build.txt
+evidencias/etapa7-5/regressao.txt
+evidencias/etapa7-5/sintaxe.txt
+frontend/src/utils/phaseRecognition.js
+frontend/tests/phase-recognition.mjs
+evidencias/etapa7-5/preservacao.txt

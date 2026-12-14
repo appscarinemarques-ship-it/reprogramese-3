@@ -1,0 +1,13 @@
+public/semana-navegacao.js PASS
+public/weekly-storage.js PASS
+public/sw.js PASS
+src/App.js PASS
+src/components/FechamentoSemanal.jsx PASS
+src/components/Jornada12Semanas.jsx PASS
+src/pages/SemanaConteudo.jsx PASS
+src/utils/dailyHome.js PASS
+src/utils/editorialProgress.js PASS
+src/utils/journeyProgress.js PASS
+src/utils/meuMomento.js PASS
+tests/daily-home.mjs PASS
+tests/journey-transitions.mjs PASS

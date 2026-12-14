@@ -1,0 +1,21 @@
+Compiled successfully.
+
+File sizes after gzip:
+
+  524.05 kB (+32 B)  build/static/js/main.a52cafa6.js
+  34.63 kB           build/static/css/main.144b5225.css
+  3.75 kB            build/static/js/786.e69d1b6e.chunk.js
+
+The project was built assuming it is hosted at /.
+You can control this with the homepage field in your package.json.
+
+The build folder is ready to be deployed.
+You may serve it with a static server:
+
+  npm install -g serve
+  serve -s build
+
+Find out more about deployment here:
+
+  https://cra.link/deployment
+

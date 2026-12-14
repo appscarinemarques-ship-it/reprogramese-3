@@ -1,0 +1,26 @@
+Base: 1310
+Inalterados: 1290
+Alterados: 20
+Removidos: 0
+HTMLs semanais preservados: 12/12
+Mídias/arquivos PDF/fontes listados preservados: 716/716
+00-COMECE-AQUI.md
+DEPLOY-EMERGENT.md
+LEIA-PRIMEIRO.md
+PROMPT-EMERGENT-ENTREGA-MESTRE.txt
+controle-entrega/INVENTARIO-SHA256.txt
+frontend/.env.example
+frontend/public/index.html
+frontend/public/release.json
+frontend/public/sw.js
+frontend/src/components/CoraHomeCard.jsx
+frontend/src/components/CoraMentorPanel.jsx
+frontend/src/components/DashboardResumoHoje.jsx
+frontend/src/components/Jornada12Semanas.css
+frontend/src/components/Jornada12Semanas.jsx
+frontend/src/pages/Home.jsx
+frontend/src/pages/MeuProgresso.jsx
+frontend/src/pages/SemanaConteudo.jsx
+frontend/src/utils/coraLocalSnapshot.js
+frontend/src/utils/coraMentor.js
+frontend/src/utils/coraPresentation.js

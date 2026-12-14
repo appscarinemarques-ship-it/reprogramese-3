@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html data-jornada-fase="2" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Semana 6 · Água, bebidas e doces | ReprogrAme-se</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+
+
+:root{
+  --bg:#f8f5fb;--surface:#fff;--surface-2:#f1eaf8;--ink:#2a1f3a;
+  --muted:#70677c;--line:#e9e1ef;--purple:#68408a;--purple-dark:#492b64;
+  --green:#287b59;--green-bg:#e8f4ed;--amber:#98601c;--amber-bg:#fbf3e6;
+  --shadow:0 12px 30px rgba(54,35,73,.07);--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3d9c73;outline-offset:3px}
+main{width:min(100% - 32px,760px);margin:auto;padding:22px 0 64px}
+a{color:var(--purple)}
+.back{display:inline-block;text-decoration:none;font-weight:650;font-size:.9rem;margin-bottom:12px}
+.phase{color:var(--purple);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 5px}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:Georgia,serif;color:var(--purple-dark);font-size:clamp(2rem,7vw,2.8rem);line-height:1.1;margin-bottom:10px}
+h2{font-family:Georgia,serif;color:var(--purple-dark);font-size:1.55rem;line-height:1.2;margin-bottom:7px}
+h3{font-size:1rem;line-height:1.35;margin-bottom:7px}
+.lede{color:var(--muted);font-size:1.02rem;max-width:65ch;margin-bottom:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px;margin:14px 0;box-shadow:var(--shadow)}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.today{background:linear-gradient(145deg,#492b64,#704695);color:white;border-radius:24px;padding:21px;box-shadow:0 18px 34px rgba(73,43,100,.2)}
+.today h2{color:white;font-size:1.65rem;margin:10px 0}
+.today p{color:rgba(255,255,255,.9)}
+.today-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;font-size:.75rem;font-weight:750;background:rgba(255,255,255,.16)}
+.progress{height:7px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin:14px 0}
+.progress span{display:block;height:100%;width:0;background:#9ce0bd;transition:width .25s}
+.today-task{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);border-radius:14px;padding:13px;margin:13px 0}
+.today-task b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;opacity:.8}
+.primary,.secondary,.ghost{border:0;border-radius:13px;padding:12px 16px;font-weight:750;min-height:46px}
+.primary{background:var(--purple);color:#fff}
+.today .primary{background:#fff;color:var(--purple-dark);width:100%}
+.secondary{background:var(--green-bg);color:var(--green)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--purple)}
+.small{font-size:.84rem;color:var(--muted)}
+.section-head{margin-bottom:13px}
+.section-head p{color:var(--muted);margin:0}
+details.accordion{background:var(--surface);border:1px solid var(--line);border-radius:15px;margin:9px 0;overflow:hidden}
+details.accordion>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 16px;font-weight:750;cursor:pointer}
+details.accordion>summary::-webkit-details-marker{display:none}
+details.accordion>summary:after{content:"";width:9px;height:9px;border-right:2px solid var(--purple);border-bottom:2px solid var(--purple);transform:rotate(45deg);margin-left:auto;transition:transform .2s;flex:none}
+details.accordion[open]>summary:after{transform:rotate(225deg)}
+.summary-icon{width:34px;height:34px;border-radius:11px;background:var(--surface-2);display:grid;place-items:center;color:var(--purple);flex:none}
+.accordion-body{padding:0 17px 17px 62px;color:#51485e}
+.accordion-body p:last-child{margin-bottom:0}
+.callout{background:var(--amber-bg);border-left:4px solid #c58b39;border-radius:10px;padding:12px 14px;font-size:.9rem;margin-top:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tool-link{display:block;text-decoration:none;color:var(--ink);background:var(--surface-2);border-radius:14px;padding:14px}
+.tool-link b{display:block;color:var(--purple-dark);margin-bottom:3px}
+.day-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);margin:10px 0;overflow:hidden}
+.day-card[aria-current="step"]{border-color:#9a7ab5;box-shadow:0 0 0 2px #eee5f5}
+.day-head{display:flex;align-items:center;gap:12px;padding:14px 15px}
+.day-number{width:36px;height:36px;border-radius:50%;background:var(--surface-2);color:var(--purple-dark);display:grid;place-items:center;font-weight:800;flex:none}
+.day-number.done{background:var(--green);color:white}
+.day-title{font-weight:800;flex:1}
+.day-status{font-size:.76rem;color:var(--muted)}
+.day-content{padding:0 15px 16px 63px}
+.day-content p{margin-bottom:9px}
+.day-content h4{font-size:.78rem;color:var(--purple);letter-spacing:.06em;text-transform:uppercase;margin:14px 0 3px}
+.day-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.day-actions button{min-height:42px}
+.record-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:12px 0}
+.day-pick{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:8px 2px;color:var(--ink);font-weight:700}
+.day-pick[aria-pressed="true"]{background:var(--purple);color:white;border-color:var(--purple)}
+.scale{display:flex;gap:8px;margin:8px 0 16px}
+.scale button{flex:1;min-height:43px;border:1px solid var(--line);background:var(--surface);border-radius:10px;font-weight:750;color:var(--ink)}
+.scale button[aria-pressed="true"]{background:var(--purple);color:white;border-color:var(--purple)}
+.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-items:end;height:105px;margin:10px 0 5px}
+.chart-col{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.72rem;color:var(--muted);height:100%}
+.chart-bar{width:100%;height:78px;background:var(--surface-2);border-radius:7px;position:relative;overflow:hidden}
+.chart-bar span{position:absolute;bottom:0;left:0;right:0;background:#8b68a8;border-radius:7px 7px 0 0}
+.chart-col.energy .chart-bar span{background:#4b9b75}
+.chart-label{font-weight:700}
+.myth-label{display:inline-block;background:var(--green-bg);color:var(--green);font-size:.72rem;font-weight:800;border-radius:99px;padding:3px 9px;margin:2px 0 7px}
+.timer{text-align:center;font-family:Georgia,serif;font-size:3rem;color:var(--purple-dark);margin:5px 0}
+.inline-note{font-size:.82rem;color:var(--muted)}
+footer{font-size:.82rem;color:var(--muted);padding:10px 2px}
+.hidden{display:none!important}
+@media(max-width:520px){main{width:min(100% - 24px,760px);padding-top:16px}.panel{padding:16px}.grid{grid-template-columns:1fr}.accordion-body{padding-left:17px}.day-content{padding-left:15px}.today{padding:18px}.record-grid{gap:4px}.day-pick{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.today-task span{font-size:.95rem}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.act{display:inline-block;background:rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:7px 14px;font-size:.88rem;font-weight:700;text-decoration:none}
+.day-content .acts{margin-top:12px}.day-content .act{background:var(--surface-2);color:var(--purple-dark)}
+.badge{font-size:.72rem;font-weight:800;background:var(--green-bg);color:var(--green);border-radius:99px;padding:3px 9px;flex:none}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;color:var(--ink);min-height:46px}
+.opt[aria-pressed=true]{border-color:var(--purple);background:var(--surface-2);font-weight:700}
+fieldset.q{border:0;padding:0;margin:0 0 20px}fieldset.q legend{font-weight:750;padding:0}
+.result{background:var(--green-bg);border-radius:14px;padding:14px 16px;margin-top:10px}.result b{color:var(--green)}
+.times{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px}.times label{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);font-weight:700;gap:4px}
+input[type=time],textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;position:relative}
+.tl:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:4px;border-radius:2px;background:linear-gradient(#e8b84a,#6bb58f,#9a7bc0,#492b64)}
+.tl li{position:relative;padding:0 0 16px 18px}
+.tl li:before{content:"";position:absolute;left:-23px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--c);border:3px solid var(--surface)}
+.tl .h{display:block;font-family:Georgia,serif;font-size:1.3rem;font-weight:700;color:var(--purple-dark)}.tl b{display:block}.tl small{color:var(--muted);font-size:.92rem}
+.orbw{display:grid;place-items:center;height:210px}
+.orb{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b99ad6,var(--purple));transform:scale(.55)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sw{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted);margin:14px 0}
+.panel.glp{border-left:5px solid var(--purple)}
+.panel ul{padding-left:20px;margin:6px 0}.panel li{margin-bottom:6px}
+.fld{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 16px}
+.day-head .badge{margin-left:4px}
+.today .eyebrow{margin-top:4px}
+
+
+.sw{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted);margin:14px 0}
+.panel.glp{border-left:5px solid var(--purple)}
+.panel ul{padding-left:20px;margin:6px 0}.panel li{margin-bottom:6px}
+.glpnote{background:var(--surface-2);border-left:4px solid var(--purple);border-radius:10px;padding:10px 14px;margin-top:12px}.glpnote b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--purple)}.glpnote p{margin:3px 0 0!important}
+.today .linkbtn{display:block;width:100%;background:none;border:0;color:#fff;font-weight:750;text-decoration:underline;min-height:46px;margin-top:4px}
+.plan-box{background:var(--surface-2);border-radius:16px;padding:16px;margin-top:12px}
+.plan-box select,.plan-box textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);margin:6px 0 10px;max-width:100%}
+.plan-box textarea{width:100%}
+.tool-link[aria-expanded=true]{outline:2px solid var(--purple)}
+
+.bc{background:var(--surface-2);border-left:5px solid var(--green);border-radius:12px;padding:12px 14px;margin:10px 0}.bc p{margin:4px 0;font-size:.93rem}.bc i{font-family:Georgia,serif;font-weight:700;color:var(--purple-dark)}.bc small{display:block;color:var(--muted)}
+.ch{list-style:none;margin:10px 0;padding:0}.ch li{background:var(--surface-2);border-left:5px solid var(--c);border-radius:12px;padding:10px 14px;margin-bottom:22px;position:relative}.ch li:after{content:"↓";position:absolute;left:50%;bottom:-23px;color:var(--muted)}.ch li:last-child{margin-bottom:0}.ch li:last-child:after{content:none}
+.stat{display:flex;gap:14px;align-items:center;margin-bottom:10px}.stat b{font-family:Georgia,serif;font-size:2.6rem;color:var(--purple);line-height:1}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;margin:0 6px 6px 0;font-size:.9rem;color:var(--ink);min-height:36px}.chip.on{background:var(--green-bg);border-color:var(--green);color:var(--green);font-weight:700}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cats span{background:var(--surface-2);border-radius:99px;padding:3px 10px;font-size:.82rem;color:var(--muted)}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.add input{flex:1;min-width:140px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}.add select,.fld select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);max-width:100%}
+.tbl{overflow-x:auto;margin-bottom:12px}.tbl table{border-collapse:collapse;width:100%;font-size:.88rem}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 3px;text-align:center}.tbl th:first-child,.tbl td:first-child{text-align:left}
+.scale.txt button{font-size:.78rem;padding:8px 2px;min-height:52px}
+.progress.light{background:var(--surface-2)}.progress.light span{background:var(--green)}
+
+
+.scale.lab button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 2px;min-height:62px;font-size:.68rem;line-height:1.15;font-weight:700}
+.scale.lab button b{font-size:1.05rem}
+.day-pick.has:after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--green);margin:3px auto 0}
+.day-pick[aria-pressed="true"].has:after{background:#fff}
+
+.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:6px 0}
+.lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.cc{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0}
+.cc-col{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;color:var(--muted);min-width:0}
+.cc-bars{display:flex;align-items:flex-end;gap:2px;width:100%;height:104px;padding:16px 3px 0;background:var(--surface-2);border-radius:8px}
+.cc-bars i{position:relative;flex:1;border-radius:4px 4px 0 0}
+.cc-bars i em{position:absolute;top:-15px;left:-4px;right:-4px;text-align:center;font-style:normal;font-size:.68rem;font-weight:800;color:var(--ink)}
+.cc-col.sel .cc-bars{outline:2px solid var(--purple)}
+.tbl{overflow-x:auto;margin-bottom:12px}.tbl table{border-collapse:collapse;width:100%;font-size:.88rem}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 3px;text-align:center}.tbl th:first-child,.tbl td:first-child{text-align:left}
+
+.vd{border-radius:14px;padding:14px 16px;margin:14px 0;border-left:6px solid var(--purple);background:var(--surface-2)}
+.vd small{display:block;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem;color:var(--purple);margin-bottom:4px}
+.vd h3{margin:0 0 6px;font-size:1.05rem}.vd p{margin:0}
+.vd.good{border-color:var(--green);background:var(--green-bg)}.vd.good small{color:var(--green)}
+.vd.warn{border-color:#d9a441;background:#fbf3df}.vd.warn small{color:#8a6414}
+.vd.alert{border-color:#c0583f;background:#fbe9e7}.vd.alert small{color:#a3361f}
+.morning-options{display:flex;flex-wrap:wrap;gap:.4rem}.morning-options button[aria-pressed=true],.quiz-card button[aria-pressed=true]{background:#285842;color:white}.morning-confetti{position:fixed;inset:0;pointer-events:none;z-index:1000;overflow:hidden}.morning-confetti i{position:absolute;top:-14px;width:8px;height:12px;animation:morningFall 1.8s ease-in both}@keyframes morningFall{to{transform:translateY(102vh) rotate(480deg)}}@media(prefers-reduced-motion:reduce){.morning-confetti{display:none}}#registro .period{border-top:1px solid #d8e3da;margin:1.4rem 0 .6rem;padding-top:1rem;color:#325c48}#registro #map table{width:100%;text-align:left}#registro #map th,#registro #map td{padding:.6rem;vertical-align:top}#registro #map th:first-child{white-space:nowrap}</style>
+<style>.weekly-finish,.consult-action,.quiz-card button{border:1px solid #35654c;border-radius:12px;background:white;color:#224931;padding:10px 16px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}.weekly-finish,.consult-action[aria-pressed=true],.quiz-card button[aria-pressed=true]{background:#255640;color:white}.quiz-card{margin:8px 0;border:1px solid #d3ded7;border-radius:12px;background:#fff}.quiz-card summary{cursor:pointer;padding:14px;font-weight:600}.quiz-card .accordion-body{padding:0 14px 10px}.consult-report{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}.completion-wrap{margin:18px 0}.completion-wrap [hidden],[hidden]{display:none!important}</style><style>textarea{display:block;width:100%;margin:8px 0;padding:12px;color:inherit;background:white;font:inherit;border:1px solid #bbb0c3;border-radius:10px}details{background:white;border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:14px}summary{cursor:pointer;font-weight:600}details p{margin-top:12px}#log{white-space:pre-wrap;overflow-wrap:anywhere}#why{background:white;color:var(--pd);border:0;border-radius:10px;padding:10px 16px}select{padding:8px}#glpbox p{margin-top:8px}</style><style>[hidden]{display:none!important}.panel>label,form>label,.card>label{display:block;margin:1rem 0 .4rem}fieldset{margin:1rem 0;border:0;padding:0}fieldset label{display:inline-block;padding:.4rem}details{margin:.7rem 0;border:1px solid #d7dfd8;border-radius:12px;padding:1rem}summary{cursor:pointer;font-weight:650}.lk{padding:.85rem;color:#53655b;border-bottom:1px solid #d7dfd8}input,select,textarea{max-width:100%;font:inherit}#log,#report{white-space:pre-wrap;overflow-wrap:anywhere}#glpbox{margin-top:.7rem}</style><style>
+#mapForm>label{display:grid;gap:.4rem}
+#mapForm select,#mapForm #drink,#plan{width:100%;box-sizing:border-box;padding:.7rem;border:1px solid #a3b4a9;border-radius:10px;background:#fff;color:inherit}
+.map-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.45rem 0}
+.map-options label{display:flex;align-items:center;gap:.4rem;min-height:44px;border:1px solid #a3b4a9;border-radius:10px;padding:.5rem}
+.map-options label:has(:checked){background:#e6f2e9;border-color:#285842}
+#entries{padding:0;list-style:none}
+#entries li{padding:.55rem 0;border-top:1px solid #d7dfd8}
+#entries li::first-letter{text-transform:uppercase}
+#plan{display:block;margin:.6rem 0}
+#days details.day-card{padding:0}
+</style><style>
+[hidden]{display:none!important}
+.chart-legend{display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0;font-size:.85rem}
+.swatch{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.3rem}
+.series0{background:#316653}.series1{background:#93652c}
+.chart-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.22rem}
+.chart-day{text-align:center;min-width:0;font-size:.72rem;border-bottom:1px solid #cad7cf}
+.chart-bars{display:flex;justify-content:center;gap:3px;height:86px;margin-top:1.05rem}.chart-label{position:absolute;top:-1rem;width:100%;text-align:center;font-size:.67rem}
+.chart-value{position:relative;align-self:stretch;width:42%;max-width:24px;display:flex;align-items:flex-end}
+.chart-value i{width:100%;border-radius:3px 3px 0 0}
+.chart-value span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.chart-value .missing{border-bottom:2px dashed #b4bdb7}
+.week-read{border-left:4px solid #607868;background:#eef3f0;padding:.65rem .8rem;margin:.8rem 0;border-radius:.3rem}
+.week-read[data-tone=good]{background:#e6f3e9;border-color:#38724b}
+.week-read[data-tone=warn]{background:#fff3d9;border-color:#975b17}
+.week-read[data-tone=alert]{background:#fae8e5;border-color:#982f28}
+.week-day{margin:.5rem 0}.week-table{font-size:.87rem;overflow-wrap:anywhere}
+.consult-report,#report{white-space:pre-wrap;overflow-wrap:anywhere}
+.reward-confetti{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:hidden}
+.reward-confetti i{position:absolute;top:-12px;width:8px;height:11px;animation:week-drop 1.65s ease-in both}
+@keyframes week-drop{to{transform:translateY(105vh) rotate(540deg)}}
+</style><link href="shared-design-system.css" rel="stylesheet"/><link rel="stylesheet" href="/semana-editorial-v22.css?v=2026.12.01.8-foodfix-hml" data-phase="2"/><link rel="stylesheet" href="/semana-navegacao.css">
+<script src="/semana-navegacao.js"></script>
+<link rel="stylesheet" href="/reprograme-tokens.css?v=2026.12.01.8-foodfix-hml"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"/>
+<script src="/weekly-storage.js?v=20261213"></script><link rel="stylesheet" href="/semana-1-diaria.css"><link rel="stylesheet" href="/semana-6-diaria.css"><script src="/semana-6-diaria.js"></script></head>
+<body><main>
+<a class="back" href="/fluxo-4d?section=home&amp;semana=6" data-journey-action="index">‹ Voltar ao Método 4R</a>
+<p class="phase">Fase 2 · Reequilibrar · Semana 6</p><h1>Água, bebidas e doces</h1><p class="lede">Do copo à sobremesa</p>
+<p>O que você pede para beber quando vai almoçar fora? E qual doce escolheria se ninguém estivesse olhando? Nesta semana, você vai observar o que pesa nessas escolhas: sede, fome, sabor, companhia ou simplesmente costume.</p>
+<section aria-live="polite" class="today"><span id="count"></span><div class="progress"><span id="fill"></span></div><div class="eyebrow" id="day-eyebrow">Desafio do dia</div><h2 aria-live="polite" class="ht" id="headline"></h2><p id="lead"></p><button class="linkbtn" id="why" type="button">Por que vale experimentar?</button></section>
+<label class="sw"><input id="glp" type="checkbox"/> Uso GLP-1 com prescrição</label>
+<section class="panel glp" hidden="" id="glpbox"><h2>Uso GLP-1 com prescrição. O que muda para mim?</h2><p>Se o medicamento reduziu seu apetite, você pode chegar ao encontro tendo comido menos que de costume. Enquanto processa o álcool, o fígado pode produzir menos glicose nova. Para quem também usa insulina ou medicamentos como gliclazida, beber sem comer aumenta o risco de hipoglicemia, inclusive de madrugada. Uma bebida açucarada pode elevar a glicose no começo e ainda assim haver uma queda depois.</p><p>Ainda não se sabe se esses medicamentos mudam a velocidade com que o fígado elimina o álcool. Com semaglutida, o álcool pode piorar enjoo e vômitos. Converse com quem prescreveu sobre beber no seu caso e conte quanto tem conseguido comer, se sente enjoo e quais outros medicamentos usa.</p></section>
+<section class="panel"><h2>Por que olhar para o copo e para a sobremesa?</h2><p>No almoço de domingo, você aceita o refrigerante porque a garrafa está passando de mão em mão. Depois vem aquele pudim que só encontra naquela casa. Qual das duas escolhas faria falta? Talvez gostasse igualmente do almoço com água e quisesse saborear o pudim. Perceber onde uma troca cabe ajuda a escolher o que vale repetir.</p></section><section class="panel"><h2>Verdade, mito ou depende?</h2><p class="sub">Abra uma afirmação e escolha sua resposta.</p><div id="quiz"></div></section>
+<section class="panel" id="mapa"><div class="section-head"><h2>Seu mapa das bebidas</h2></div><form id="mapForm"><label>Quando foi? <select id="occasion" required=""><option value="">Escolha a ocasião</option><option>Café da manhã</option><option>Almoço</option><option>Pausa da tarde</option><option>Jantar</option><option>Outra ocasião</option></select></label><label>O que você bebeu? <input id="drink" maxlength="100" placeholder="Ex.: café com leite" required=""/></label><fieldset><legend>O que contou na escolha?</legend><div class="map-options"><label><input name="motive" type="checkbox" value="Sede"/> Sede</label> <label><input name="motive" type="checkbox" value="Sabor"/> Sabor</label> <label><input name="motive" type="checkbox" value="Costume"/> Costume</label> <label><input name="motive" type="checkbox" value="Companhia"/> Companhia</label> <label><input name="motive" type="checkbox" value="Era o que havia"/> Era o que havia</label> <label><input name="motive" type="checkbox" value="Outro motivo"/> Outro motivo</label></div></fieldset><button class="secondary" type="submit">Salvar no mapa</button></form><p class="small" id="map-status" role="status"></p><ul id="entries"></ul></section><section class="panel"><h2>Sete experiências, uma por dia</h2><div class="day-list" id="days"></div></section>
+<section class="panel"><h2>O que mudou do copo à sobremesa?</h2><p>Guarde uma situação do dia que queira entender melhor. Você pode completar seu registro depois, neste navegador.</p><p class="week-day" id="check-day"></p><label for="record-day">Dia do registro</label><select id="record-day"></select><div class="card"><label>Como escolheu sua bebida? <select id="choice"><option value="">Escolha</option><option>Escolhi o que queria</option><option>Fui no automático</option><option>Era a opção disponível</option><option>Hoje não observei</option></select></label><label>Se houve vontade de doce, o que aconteceu? <select id="sweet"><option value="">Escolha</option><option>Comi e aproveitei</option><option>Comi e senti culpa</option><option>Preferi deixar para outra hora</option><option>Senti dificuldade de parar</option><option>Hoje não tive vontade</option><option>Prefiro não registrar</option></select></label><label for="obs" id="prompt"></label><textarea id="obs" maxlength="1200" rows="3"></textarea><small id="saved" role="status"></small></div><h3>Sua evolução na semana</h3><p class="small">✓ indica que aconteceu. 0 indica que não aconteceu.</p><div aria-label="Gráfico dos registros" id="week-chart" role="group"></div><div id="week-compare"></div><p class="week-read" id="week-reading"></p><div hidden="" id="consult"><button class="consult-action" id="reportBtn" type="button">Ver resumo para a consulta</button><button class="ghost" hidden="" id="copy6" type="button">Copiar resumo</button><p id="copy-status" role="status"></p><pre class="consult-report" hidden="" id="report"></pre></div></section>
+<section class="panel"><h2>Para saber mais</h2><details><summary>O café também entra na conta da hidratação?</summary><p>Sim. Café, chá, leite e a água presente nos alimentos contribuem para o total do dia.</p></details><details><summary>E quando eu gosto mesmo do refrigerante?</summary><p>Talvez você faça questão do sabor quando come pizza e quase não repare nele no trabalho. Em qual dessas ocasiões gostaria de experimentar outra bebida?</p></details><details><summary>Como incluir um doce que sempre tratei como proibido?</summary><p>Lembre de uma ocasião em que conseguiu saboreá-lo com tranquilidade. Havia tempo para sentar? Podia guardar o restante? Escolha um detalhe que gostaria de recuperar.</p></details></section><section class="panel"><h2>Uma pausa antes de pedir · opcional</h2><p>Na próxima vez que alguém perguntar “o de sempre?”, dê uma olhada nas opções. Você pode acabar pedindo a mesma coisa. Repare se consegue dizer do que estava com vontade.</p></section><section class="completion-wrap"><button class="weekly-finish" id="finish" type="button"></button><p id="status" role="status"></p></section>
+<section aria-labelledby="com-h" class="panel" id="comer">
+<div class="section-head"><h2 id="com-h">Organize sua alimentação</h2><p>Escolha como quer organizar as refeições. Você pode mudar quando quiser.</p></div>
+<div class="grid">
+<a class="tool-link" href="/semana-6?conteudos=1&amp;alimentacao=guiada" data-journey-action="guiada"><b>Alimentação Guiada</b><span class="small">Sugestões por dia e opções de substituição.</span></a>
+<a class="tool-link" href="/semana-6?conteudos=1&amp;alimentacao=livre" data-journey-action="livre"><b>Alimentação Livre</b><span class="small">Abra seu planejamento e organize as refeições da semana.</span></a>
+</div>
+<div class="plan-box" hidden="" id="plano-guiado"><h3>Plano guiado</h3><label for="menuDay">Escolha o dia</label><br/><select id="menuDay"><option value="0">Dia 1</option><option value="1">Dia 2</option><option value="2">Dia 3</option><option value="3">Dia 4</option><option value="4">Dia 5</option><option value="5">Dia 6</option><option value="6">Dia 7</option></select><div id="menu"></div><p class="small">Para adaptar ao que tem em casa, experimente trocas simples, como arroz por mandioca ou frango por ovos, conforme a sua orientação alimentar.</p></div>
+<div class="plan-box" hidden="" id="plano-livre"><h3>Plano livre</h3><label for="meal">Escolha uma receita funcional do catálogo. O que consegue preparar mesmo num dia corrido?</label><textarea id="meal" placeholder="Ex.: omelete com arroz e vegetais" rows="3"></textarea></div>
+</section>
+<section class="panel" id="fechamento"><div class="section-head"><h2>Fechamento da semana</h2><p>Ao concluir as experiências, escolha uma observação que vale levar para a próxima semana.</p></div>
+<label for="plan"><b>Pensando nas bebidas e nos doces desta semana, qual escolha você gostaria de repetir?</b></label>
+<textarea id="plan" maxlength="800" placeholder="Uma descoberta, uma dificuldade ou algo que deseja continuar observando…" rows="4"></textarea>
+<button class="secondary" id="save-reflection" type="button">Salvar minha reflexão</button><p class="small" id="reflection-status" role="status"></p></section>
+<nav class="journey-week-links" aria-label="Continuar a jornada"><a class="primary" href="/semana-6?conteudos=1&amp;fechamento=1" data-journey-action="closing">Fazer meu fechamento</a><a class="primary" href="/semana-7?conteudos=1" data-journey-action="next" data-next-week="7">Consultar a Semana 7</a></nav>
+</main><script>
+const days=[
+["Qual bebida passou despercebida ontem?","Comece pela primeira bebida de hoje e acompanhe uma parte do dia.","Lembre de três ocasiões, por exemplo, o café em casa, a bebida do almoço e algo que ofereceram no trabalho. Anote o que bebeu, onde estava e o que fez você escolher. Se só lembrar de uma ocasião, comece por ela.","O café pode marcar o intervalo com uma colega. O refrigerante pode entrar porque já vem no combo. Entender o que cada bebida resolve ajuda a decidir qual delas você gostaria de experimentar de outro jeito.","O que bebi e o que estava acontecendo naquele momento?"],
+["Que sabor faria você repetir a troca?","Escolha uma bebida que costuma pedir no automático.","Se gosta do gás, experimente água com gás bem gelada e limão. Se o prazer está no chá doce, prepare o chá de que gosta e adoce aos poucos, provando. Escolha uma ocasião para testar. Depois pergunte se pediria aquilo de novo pelo sabor.","Uma troca que conserva o que dá prazer tem mais chance de caber no próximo almoço. Se o limão ficou forte ou o chá perdeu a graça, você já sabe o que ajustar.","Que característica eu quis conservar e como ficou a experiência?"],
+["Em que hora a água fica longe demais?","Retome a pergunta do capítulo 8 do livro: onde a água entra no seu dia?","Lembre de uma vez em que sentiu sede e adiou a pausa. O que estava no caminho? Experimente facilitar o acesso nesse momento. Se a sensação for fome, faça a refeição ou o lanche que costuma sustentar você.","O calor, o movimento e o que você come também entram nessa conta. A mesma pessoa pode precisar de quantidades diferentes em dois dias. Se recebeu uma orientação individual sobre líquidos, ela é sua referência.","Quando senti sede ou fome, o que estava ao meu alcance?"],
+["O que muda depois do primeiro brinde?","Pense em uma ocasião com álcool que você já viveu. Se não bebe, use um encontro em que preferiu outra bebida.","Lembre se havia comido antes, se o jantar atrasou e como percebeu a fome ao chegar a comida. Depois, pense em como foi a noite. Na próxima ocasião, se fizer sentido, escolha uma bebida sem álcool e observe o que muda. Quem usa GLP-1 deve conversar com quem prescreveu o medicamento antes de consumir álcool.","O álcool pode dar sonolência no começo e tornar o sono mais leve depois. À mesa, pode ficar mais difícil perceber a fome ou lembrar quanto se comeu entre uma conversa e outra. O horário e a duração do encontro também contam.","O que percebi na refeição, no sono ou ao acordar?"],
+["De qual doce você sente saudade?","Se fez o mapa da vontade de doce na Semana 4, escolha uma ocasião anotada lá. Se não o tiver à mão, uma lembrança basta.","Pense num doce que costuma chamar de proibido. Lembre quem o preparava ou comprava, de quando você o comia e do que mais havia naquele momento. Talvez você sinta falta do sabor. Talvez sinta falta também da visita em que ele era servido.","Quando a lembrança é de um doce específico, comer várias outras coisas tentando substituí-lo pode deixar aquela vontade intacta. Dar nome ao que você deseja abre espaço para decidir se quer saboreá-lo.","Qual doce veio à memória e o que ele representa para mim?"],
+["O que acontece depois do ‘já que comi’?","Escolha um doce de que gosta e pense numa ocasião em que gostaria de comê-lo.","Imagine que você passou dias evitando o doce. Quando finalmente o prova, surge a pressa de aproveitar porque amanhã vai proibir de novo. Experimente planejar uma ocasião em que possa apreciá-lo e manter sua próxima refeição habitual. Se comer além do que queria, tente reconhecer o que aconteceu sem se humilhar.","Para algumas pessoas, restringir, sentir muita vontade e depois sentir culpa se torna um ciclo. Respeitar o corpo também é perceber fome ou desconforto e decidir como cuidar de si depois. Se a sensação de perder o controle se repete ou traz sofrimento, converse com um profissional de saúde. Uma situação concreta já ajuda a começar essa conversa.","O que aconteceu antes da vontade e como me tratei depois?"],
+["Que descoberta da Fase 2 você quer levar adiante?","Relembre o que percebeu nas Semanas 4, 5 e 6.","Da Semana 4, recupere uma refeição depois da qual você percebeu mudança na energia. Da Semana 5, uma ocasião em que conseguiu reconhecer fome, saciedade ou uma emoção. Agora olhe para uma bebida ou um doce desta semana. Escolha uma dessas descobertas e pense na próxima ocasião em que poderá usá-la.","Talvez um intervalo para comer tenha feito mais diferença na sua tarde do que trocar a bebida. Ou você descobriu que ainda quer o doce, mas gosta mais quando tem tempo de saboreá-lo. Esse detalhe ajuda a escolher o que vale continuar.","O que quero repetir e em que situação terei a próxima oportunidade?"]
+];
+days[5]=["Por que o último pedaço parece tão urgente quando você decide cortar o doce amanhã?","Na próxima vez que comer um doce de que gosta, repare se a ideia de voltar a proibi-lo amanhã interfere na vontade de continuar comendo hoje.","Imagine que sobrou um pedaço do bolo de domingo. Você terminou o seu e alguém oferece mais. Se estiver com vontade, pode aceitar. Se preferir levar um pedaço para casa, também pode. Experimente perceber o que pesa na decisão. Você gostaria de sentir aquele sabor mais um pouco ou está pensando que hoje é a última oportunidade?","Quando você decide que aquele bolo estará proibido a partir de amanhã, recusar o segundo pedaço ganha outro significado. Já não é só dizer “por enquanto, estou satisfeito”. Parece que você está abrindo mão de algo de que gosta por tempo indeterminado. É aí que pode surgir o pensamento “já que comi, vou aproveitar hoje”. Reconhecer essa conversa ajuda a entender por que a vontade às vezes cresce justamente depois que você decide ser mais rígido com a alimentação.","Saber que poderia comer o bolo em outra ocasião mudou alguma coisa na sua escolha? Talvez você tenha repetido porque estava gostoso e tenha ficado em paz com isso. Talvez tenha percebido que já estava satisfeito e preferido guardar. O detalhe que vale registrar é o que ajudou você a decidir."];
+days[0]=["Você lembra do que comeu. E do que bebeu?", "Hoje, registre uma bebida e repare em como ela chegou ao seu copo.", "No mapa das bebidas, escolha uma ocasião. Anote o que bebeu e, se lembrar, o tamanho da porção. Pode ser uma lata de pilsen de 350 ml. Repare se pediu a bebida, se ela veio no combo ou se alguém completou seu copo.", "Uma lata comum de pilsen de 350 ml tem aproximadamente as mesmas calorias que um pão francês de 50 g. A comparação vale para a energia. Ela ajuda a enxergar o que costuma ficar fora da conta quando você revê o prato. Bebidas como refrigerante comum foram chamadas de calorias vazias porque fornecem energia principalmente na forma de açúcar e poucos nutrientes. O suco fornece nutrientes da fruta, e o próximo dia ajuda a entender o papel da porção.", "Qual bebida você pediria de novo pelo sabor? Qual aceitou porque já estava servida?"];
+days[1]=["Quando vale comer a fruta e quando faz sentido pedir o suco?", "Escolha uma ocasião para experimentar a fruta inteira.", "Se o objetivo é matar a sede no almoço, experimente água. Se quer um lanche que sustente até o jantar, experimente a fruta inteira. No dia em que quiser suco pelo sabor, sirva um copo menor, sem açúcar acrescentado.", "Ao comer uma laranja, você mastiga e aproveita mais das fibras. Num copo de suco podem caber várias laranjas, e parte da fibra fica para trás, especialmente quando ele é coado. A glicose pode subir depois da fruta ou do suco. A quantidade consumida e o restante da refeição influenciam a resposta. Se quiser diluir o suco, use uma porção menor de suco e complete o copo com água. É a quantidade de suco que muda quanto carboidrato você bebe.", "Se experimentou a fruta no lanche, como chegou ao jantar? O que você percebeu sobre a saciedade?"];
+days[2]=["Em que momento do dia a água fica para depois?", "Escolha uma ocasião em que costuma adiar a água.", "Se a garrafa passa a tarde dentro da bolsa, experimente deixá-la ao alcance. Se só sente sede na volta para casa, encha a garrafa antes de sair. Se o que sente é fome, faça a refeição ou o lanche que costuma sustentar você.", "O que facilita beber em casa pode estar faltando no trabalho. Calor e atividade física também mudam a necessidade de líquidos. Se recebeu orientação individual sobre quanto beber, siga essa referência.", "Ficou mais fácil beber quando teve vontade? O que ajudou?"];
+days[3]=["A cerveja entrou na conta. E o que veio para o meio da mesa?", "Relembre um encontro e observe o que acompanhou a bebida.", "Se chegou com fome de jantar, peça uma refeição que satisfaça você. Se o prazer está nos petiscos, sirva no prato o que realmente quer provar. Você pode repetir. Se costumam completar seu copo, termine a bebida antes de decidir sobre a próxima.", "Talvez você lembre das duas cervejas e tenha dificuldade de lembrar do bolinho, da mandioca e do amendoim que foi pegando durante a conversa. Somadas aos petiscos, as calorias das bebidas podem reduzir a diferença entre o que você consome e o que gasta ao longo da semana, dificultando o emagrecimento. Enquanto o fígado processa o álcool, parte vira acetato, que o corpo usa como fonte de energia. <strong>Durante esse período, o corpo passa a usar menos gordura como combustível.</strong> Esse efeito foi observado nas horas seguintes ao consumo. A pesquisa não permite dizer quantos dias uma bebida atrasaria o emagrecimento. O álcool também pode prejudicar o sono, mesmo quando dá sonolência no começo da noite.", "Você chegou com fome? Qual petisco valeu a pena pelo sabor? Qual foi pegando porque estava ao alcance da mão? E como foi o sono depois?"];
+days[4]=["Você queria um doce ou queria aquele doce?", "Pense num doce de que realmente sentiu vontade.", "Retome uma ocasião do mapa da vontade de doce da Semana 4, ou use uma lembrança recente. Se pudesse escolher livremente, qual doce teria escolhido?", "Talvez você pensasse na goiabada com queijo que comia na casa de alguém. Comeu um biscoito, pegou outra coisa e continuou pensando na goiabada. Reconhecer o que estava procurando ajuda a decidir se quer abrir espaço para aquela sobremesa.", "O que aconteceu quando saboreou o doce que queria? E quando tentou substituí-lo?"];
+days[6]=["Na próxima vez que acontecer de novo, o que você quer fazer?", "Escolha uma situação que se repete para fechar a Fase 2.", "Pode ser a sexta-feira em que sai do trabalho direto para um encontro. Recupere o que percebeu na Semana 4 sobre energia, na Semana 5 sobre fome e emoções e, nesta semana, sobre uma escolha no copo ou na sobremesa.", "Talvez você tenha percebido que o almoço atrasa, que chega ao fim da tarde com fome e que começa a beliscar antes de olhar o cardápio. Nesse caso, a mudança que faz diferença pode acontecer antes do primeiro copo.", "Complete no fechamento da semana. Na próxima vez que acontecer ___, quero experimentar ___."];
+days[5][4]+=" Se a sensação de perder o controle se repete ou traz sofrimento, vale conversar com um profissional de saúde com experiência em comportamento alimentar.";
+const myths=[["Sentir vontade de doce depois de uma refeição significa que comi pouco.","Depende","Pode haver fome, mas o sabor esperado ou a lembrança de uma sobremesa também podem despertar vontade."],["Frutas e sopas também fornecem água.","Verdade","A água dos alimentos faz parte da hidratação do dia."],["Se o álcool me dá sono, vou descansar melhor.","Mito","A sonolência inicial pode vir acompanhada de sono mais leve depois."],["Preciso pular a próxima refeição quando como mais doce do que planejei.","Mito","Você pode retomar a refeição habitual e observar como está a fome. A culpa não precisa decidir o que vem a seguir."]];
+const $=id=>document.getElementById(id), key="rpa_s6", stamp=()=>new Date().toLocaleDateString("sv-SE");
+let s={done:Array(7).fill(""),checkDates:Array(7).fill(""),notes:Array(7).fill(""),entries:[],choice:[],sweet:[],meal:"",answers:[],glp:false,plan:""};
+try{Object.assign(s,JSON.parse(window.weeklyStorage.getItem(key)||"{}"))}catch{}
+function save(){try{window.weeklyStorage.setItem(key,JSON.stringify(s));return true}catch{return false}}
+function commit(change){const before=JSON.stringify(s);change();if(save())return true;s=JSON.parse(before);return false}
+const storageMessage="O navegador bloqueou o salvamento. Tente novamente.";
+function markCheck(i){if(!s.checkDates[i])s.checkDates[i]=s.done[i]||stamp()}
+let renderDaily=()=>{};
+function progress(){const i=s.done.findIndex(v=>!v);return {i,ready:i>=0&&(i===0||s.done[i-1]<stamp())}}
+function weekBars(container, series) {
+ const legend = series.map(({label}, i) => '<span><i class="swatch series'+i+'"></i>'+label+'</span>').join("");
+ container.innerHTML='<div class="chart-legend">'+legend+' <span>· sem registro</span></div><div class="chart-grid">'+Array.from({length:7}, (_, day) => {
+  const bars=series.map(({label, read, max, format}, i) => {
+   const value=read(day);
+   const caption=value===null?"Sem registro":format(value);
+   const short=value===null?"·":typeof caption==="string"&&caption.endsWith("/5")?String(value):caption==="Sim"?"✓":caption==="Não"?"0":String(value);
+   return '<div class="chart-value" title="'+label+': '+caption+'"><span class="vh">'+label+': '+caption+'</span><b aria-hidden="true" class="chart-label">'+short+'</b><i aria-hidden="true" class="series'+i+(value===null?' missing':'')+'" style="height:'+ (value===null?0:Math.max(3,100*value/max))+'%"></i></div>';
+  }).join("");
+  return '<div class="chart-day"><b>Dia '+(day+1)+'</b><div class="chart-bars">'+bars+'</div></div>';
+ }).join("")+'</div>';
+}
+function readWeek(box, reading) {
+ box.dataset.tone=reading[0];
+ box.textContent=reading[1]+ " · "+reading[2];
+}
+async function copyConsult(report, status) {
+ try {
+  await navigator.clipboard.writeText(report.textContent);
+  status.textContent="Resumo copiado.";
+ } catch {
+  const range=document.createRange();
+  range.selectNodeContents(report);
+  const selected=window.getSelection();
+  selected.removeAllRanges();
+  selected.addRange(range);
+  if(document.execCommand && document.execCommand("copy"))status.textContent="Resumo copiado.";
+  else status.textContent="Resumo selecionado. Use a opção Copiar do seu dispositivo.";
+ }
+}
+function celebrateWeek() {
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const layer=document.createElement("div");
+ layer.className="reward-confetti";
+ layer.setAttribute("aria-hidden","true");
+ const colors=["#478551","#d19a3e","#a46596"];
+ for(let i=0;i<28;i++){
+  const piece=document.createElement("i");
+  piece.style.left=Math.random()*100+"%";
+  piece.style.animationDelay=Math.random()*.45+"s";
+  piece.style.background=colors[i%colors.length];
+  layer.append(piece);
+ }
+ document.body.append(layer);
+ setTimeout(()=>layer.remove(),2200);
+}
+let checkDay=0;
+const wantedDrink="Escolhi o que queria", automaticDrink="Fui no automático";
+const difficultSweet="Senti dificuldade de parar", guiltSweet="Comi e senti culpa";
+const sweetObserved=value=>Boolean(value)&&value!=="Prefiro não registrar";
+const drinkObserved=value=>Boolean(value)&&value!=="Hoje não observei";
+const sweetConcern=value=>[difficultSweet,guiltSweet].includes(value);
+const activeDay=()=>{const {i,ready}=progress();return i<0?6:ready?i:i-1};
+const checkDays=()=>Array.from({length:activeDay()+1},(_,i)=>i);
+let editDay=null;
+$("record-day").onchange=()=>{editDay=Number($("record-day").value);renderCheckIn(editDay)};
+function drinkReading(){
+ const days=checkDays(), drink=days.filter(i=>drinkObserved(s.choice[i])), difficult=days.filter(i=>s.sweet[i]===difficultSweet).length;
+ if(difficult>=2)return ["alert","Alerta","Você relatou dificuldade de parar mais de uma vez. Se isso se repete ou traz sofrimento, vale conversar com um profissional com experiência em comportamento alimentar."];
+ const automatic=drink.filter(i=>s.choice[i]===automaticDrink).length;
+ if(automatic>=2)return ["warn","Atenção","A bebida foi escolhida no automático em "+automatic+" dias. Volte ao mapa e escolha uma ocasião para testar algo que você realmente queira beber."];
+ if(drink.some(i=>s.choice[i]===wantedDrink))return ["good","Direção","Você registrou uma escolha intencional de bebida. O que facilitou decidir naquele dia?"];
+ return ["info","Direção","Os registros mostram em quais ocasiões você escolheu a bebida e como se sentiu em relação ao doce."];
+}
+function syncReport(){
+ const lines=["Semana 6 · Água, bebidas e doces",drinkReading().slice(1).join(" · ")];
+ for(const i of checkDays()){
+  const fields=[s.choice[i],s.sweet[i]==="Prefiro não registrar"?"":s.sweet[i],s.notes[i]].filter(Boolean);
+  if(fields.length)lines.push("Dia "+(i+1)+" · "+fields.join(" | "));
+ }
+ if(s.entries.length)lines.push("Mapa das bebidas",...s.entries);
+ if(s.plan)lines.push("Para a próxima vez: "+s.plan);
+ $("report").textContent=lines.join("\n");
+}
+const escapeChartText=value=>String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+function drinkCharts(){
+ const observed=checkDays().filter(i=>drinkObserved(s.choice[i])||sweetObserved(s.sweet[i]));
+ weekBars($("week-chart"),[
+  {label:"Escolheu a bebida que queria",read:i=>i<=activeDay()&&drinkObserved(s.choice[i])?Number(s.choice[i]===wantedDrink):null,max:1,format:v=>v?"Sim":"Não"},
+  {label:"Culpa ou dificuldade com o doce",read:i=>i<=activeDay()&&sweetObserved(s.sweet[i])?Number(sweetConcern(s.sweet[i])):null,max:1,format:v=>v?"Sim":"Não"}
+ ]);
+ const first=observed[0],last=observed.at(-1);
+ const displayDrink=i=>drinkObserved(s.choice[i])?escapeChartText(s.choice[i]):"Sem registro";
+ const displaySweet=i=>sweetObserved(s.sweet[i])?escapeChartText(s.sweet[i]):"Sem registro";
+ $("week-compare").innerHTML=observed.length>=2?'<table class="week-table"><caption>Primeiro e último check-in</caption><thead><tr><th>Registro</th><th>Início · Dia '+(first+1)+'</th><th>Agora · Dia '+(last+1)+'</th></tr></thead><tbody><tr><th>Bebida</th><td>'+displayDrink(first)+'</td><td>'+displayDrink(last)+'</td></tr><tr><th>Doce</th><td>'+displaySweet(first)+'</td><td>'+displaySweet(last)+'</td></tr></tbody></table>':'<p class="small">A comparação aparece com dois check-ins.</p>';
+ readWeek($("week-reading"),drinkReading());
+ if(!$("report").hidden)syncReport();
+}
+function renderCheckIn(day){
+ checkDay=day;
+ $("record-day").innerHTML=checkDays().map(i=>'<option value="'+i+'">Dia '+(i+1)+'</option>').join("");$("record-day").value=String(day);
+ $("check-day").textContent="Dia "+(day+1)+(day===activeDay()?" · registro atual":" · editando registro anterior");$("saved").textContent="";
+ for(const key of ["choice","sweet"])$(key).value=s[key][day]||"";
+ $("prompt").textContent=days[day][4];
+ $("obs").value=s.notes[day]||"";
+ $("consult").hidden=activeDay()<2;
+ drinkCharts();
+}
+for(const key of ["choice","sweet"]){
+ $(key).onchange=()=>{const value=$(key).value;const ok=commit(()=>{s[key][checkDay]=value;markCheck(checkDay)});renderCheckIn(checkDay);$("saved").textContent=ok?"Salvo neste aparelho.":storageMessage};
+}
+$("obs").oninput=()=>{
+ const value=$("obs").value;const ok=commit(()=>{s.notes[checkDay]=value;markCheck(checkDay)});if(!ok)$("obs").value=s.notes[checkDay]||"";
+ $("saved").textContent=ok?"Salvo neste aparelho.":storageMessage;
+ drinkCharts();
+};
+$("reportBtn").onclick=()=>{
+ if(activeDay()<2)return;
+ syncReport();$("report").hidden=false;$("copy6").hidden=false;
+};
+$("copy6").onclick=()=>copyConsult($("report"),$("copy-status"));
+
+function render(){
+ const {i,ready}=progress(),finished=i<0,active=finished?6:ready?i:i-1;
+ $("fill").style.width=(s.done.filter(Boolean).length/7*100)+"%";$("count").textContent="Dia "+(active+1)+" de 7 · "+s.done.filter(Boolean).length+" de 7 concluídos";
+ $("day-eyebrow").textContent=finished?"Semana concluída":ready?"Desafio do dia":"Volte amanhã";
+ $("headline").textContent=finished?"Fase 2 concluída":ready?days[i][0]:"Dia "+i+" concluído";
+ $("lead").textContent=finished?"Seu balanço e o resumo para a consulta estão disponíveis.":ready?days[i][1]:"O Dia "+(i+1)+" abre amanhã.";
+ const previous = new Map(Array.from($("days").querySelectorAll("details"), item => [item.id, item.open]));
+ $("days").innerHTML=days.map((d,n)=>{
+  const title="Dia "+(n+1)+" · "+d[0];
+  if(!s.done[n]&&!(n===i&&ready))return '<div class="day-card"><div class="day-head"><span class="day-number" aria-hidden="true">🔒</span><span class="day-title">'+title+'</span><span class="vh">Dia bloqueado</span></div></div>';
+  const open=previous.get("lesson"+n)??(n===i);
+  const number=s.done[n]?"✓":n+1;
+  const status=s.done[n]?"Concluído":"Abrir";
+  return '<details class="day-card" id="lesson'+n+'" '+(open?'open':'')+'><summary class="day-head"><span class="day-number '+(s.done[n]?'done':'')+'">'+number+'</span><span class="day-title">'+title+'</span><span class="day-status">'+status+'</span></summary><div class="day-content"><h4>O que fazer</h4><p>'+d[2]+'</p><h4>Por que vale experimentar</h4><p>'+d[3]+'</p><h4>O que observar</h4><p>'+d[4]+'</p>'+(n===0?'<a class="act" href="#mapa">Abrir o mapa das bebidas</a>':'')+'</div></details>';
+ }).join("");
+ $("why").textContent=finished?"Ir para o fechamento":ready?"Por que funciona":"Rever o dia anterior";
+ $("why").onclick=()=>{const el=finished?$("fechamento"):$("lesson"+active);if(!finished)el.open=true;el.scrollIntoView({block:"center"})};
+ $("finish").hidden=!ready;$("finish").textContent="Marcar como feito · Dia "+(i+1);
+ $("status").textContent=ready?"":finished?"✓ Dia 7 concluído. Você concluiu a Fase 2.":"✓ Dia "+i+" concluído. O Dia "+(i+1)+" abre amanhã.";
+ renderCheckIn(editDay!==null&&editDay<=active?editDay:active);renderDaily();
+}
+$("finish").onclick=()=>{
+ const {i,ready}=progress();if(!ready)return;
+ const ok=commit(()=>{s.done[i]=stamp()});if(ok)editDay=null;render();
+ if(ok&&i===6)celebrateWeek();
+ if(!ok)$("status").textContent=storageMessage;
+};
+$("glp").checked=s.glp;$("glpbox").hidden=!s.glp;$("glp").onchange=()=>{const ok=commit(()=>{s.glp=$("glp").checked});$("glp").checked=s.glp;$("glpbox").hidden=!s.glp;if(!ok)$("saved").textContent=storageMessage};
+$("plan").value=s.plan;
+$("save-reflection").onclick=()=>{
+ const value=$("plan").value.trim();
+ if(!value){$("reflection-status").textContent="Escreva uma observação antes de salvar.";return}
+ const ok=commit(()=>{s.plan=value});
+ $("reflection-status").textContent=ok?"Sua reflexão foi salva neste dispositivo.":storageMessage;
+ syncReport();
+};
+$("quiz").innerHTML=myths.map(([title],i)=>'<details class="quiz-card"><summary>'+title+'</summary><div class="accordion-body">'+["Verdade","Mito","Depende"].map(v=>'<button type="button" data-q="'+i+'" data-answer="'+v+'">'+v+'</button>').join(" ")+'<p role="status" id="answer'+i+'"></p></div></details>').join("");
+function answer(i){const choice=s.answers[i];document.querySelectorAll('[data-q="'+i+'"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.answer===choice)));if(choice)$("answer"+i).textContent=(choice===myths[i][1]?"Você acertou. ":"Resposta: "+myths[i][1]+". ")+myths[i][2]}
+$("quiz").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.q;if(commit(()=>{s.answers[i]=b.dataset.answer}))answer(i);else $("answer"+i).textContent=storageMessage};myths.forEach((_,i)=>answer(i));
+function showMap(){$("entries").replaceChildren(...s.entries.map(x=>{const li=document.createElement("li");li.textContent=x.replace(/^\d{4}-\d{2}-\d{2} · /,"");return li}))}
+$("mapForm").onsubmit=e=>{e.preventDefault();const drink=$("drink").value.trim();if(!drink)return;const reasons=Array.from(document.querySelectorAll("input[name=motive]:checked"),n=>n.value);const entry=[stamp(),$("occasion").value,drink,...reasons].join(" · ");const ok=commit(()=>{s.entries.push(entry)});$("map-status").textContent=ok?"Registro salvo no mapa.":storageMessage;showMap();if(ok)e.target.reset();syncReport()};
+$("meal").value=s.meal;$("meal").oninput=()=>{const value=$("meal").value;if(!commit(()=>{s.meal=value})){$("meal").value=s.meal;$("saved").textContent=storageMessage}};showMap();
+const MEALS=["Café da manhã","Almoço","Lanche","Jantar"];
+const MENUS=[["Omelete, pão integral e fruta","Frango, arroz, feijão e brócolis","Iogurte e aveia","Peixe, batata e cenoura"],["Cuscuz com ovos e mamão","Carne magra, arroz e lentilha","Sanduíche de queijo","Sopa de frango e legumes"],["Iogurte, banana e sementes","Peixe, mandioca e salada","Ovo cozido e fruta","Omelete com arroz e vegetais"],["Pão com ricota e ovos","Frango, macarrão e legumes","Iogurte com fruta","Lentilha, arroz e abóbora"],["Vitamina de leite, aveia e fruta","Carne, arroz, feijão e couve","Pão com pasta de grão-de-bico","Peixe e purê de batata"],["Tapioca com queijo e ovo","Frango, batata-doce e brócolis","Iogurte e castanhas","Sopa de feijão com legumes"],["Ovos, pão e laranja","Peixe, arroz, feijão e salada","Fruta e queijo","Frango desfiado, mandioca e legumes"]];
+function updateMenu(){
+ $("menu").innerHTML=MENUS[+$("menuDay").value].map((meal,i)=>'<p><b>'+MEALS[i]+'</b> · '+meal+'</p>').join("");
+}
+$("menuDay").onchange=updateMenu;updateMenu();
+for(const card of document.querySelectorAll("[data-plan]")){
+ card.onclick=event=>{
+  event.preventDefault();
+  for(const item of document.querySelectorAll("[data-plan]")){
+   const selected=item===card&&item.getAttribute("aria-expanded")!=="true";
+   item.setAttribute("aria-expanded",String(selected));
+   $(item.dataset.plan).hidden=!selected;
+  }
+ };
+}
+let date=stamp();function resume(){if(date!==stamp()){date=stamp();editDay=null;render()}}window.addEventListener("pageshow",resume);document.addEventListener("visibilitychange",resume);setInterval(resume,15000);render();
+renderDaily=window.mountWeekSixDaily({$,days,getState:()=>s,activeDay,progress});renderDaily();
+</script>
+</body></html>

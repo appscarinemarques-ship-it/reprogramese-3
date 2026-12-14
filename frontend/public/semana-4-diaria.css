@@ -1,0 +1,12 @@
+/* Shared daily design, scoped to week 4. */
+body.week-four-daily > main{width:100%;max-width:none;padding:0;margin:0}
+body.week-four-daily > main > :not(#daily-shell){display:none!important}
+.week-four-daily #daily-shell section{margin:0;padding:0;border:0;background:transparent;box-shadow:none;min-width:0}
+.week-four-daily #daily-shell section h2{font:600 1rem/1.4 Inter,system-ui,sans-serif;margin:0 0 8px}
+.week-four-daily #daily-shell .grid{grid-template-columns:minmax(0,1fr)}
+.week-four-daily #daily-shell .scale.lab{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.week-four-daily #daily-shell .scale.lab button{min-width:0;padding:6px 2px;overflow-wrap:anywhere;font-size:.68rem;letter-spacing:-.015em}
+.week-four-daily #daily-shell .daily-task .ghost{color:#394d31;border:1px solid #b9c5ae;min-height:44px}
+.week-four-daily #daily-shell .daily-card details,.week-four-daily #daily-shell fieldset{min-width:0}
+.week-four-daily #daily-shell #daily-safety{font-size:.8rem}
+.week-four-daily #daily-shell .cc{min-width:0;overflow-x:auto}

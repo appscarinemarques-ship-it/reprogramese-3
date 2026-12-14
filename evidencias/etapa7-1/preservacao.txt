@@ -1,0 +1,35 @@
+Arquivos anteriores inalterados: 1143
+Alterados: 13
+Adicionados: 13 (inclui este manifesto)
+Removidos: 0
+12 HTMLs semanais: idênticos
+
+Alterados:
+LEIA-PRIMEIRO.md
+frontend/package-lock.json
+frontend/package.json
+frontend/public/index.html
+frontend/public/release.json
+frontend/public/sw.js
+frontend/src/components/CoraChat.jsx
+frontend/src/components/DashboardResumoHoje.jsx
+frontend/src/components/Jornada12Semanas.css
+frontend/src/components/Jornada12Semanas.jsx
+frontend/src/components/Jornada12Semanas.test.jsx
+frontend/src/pages/Home.jsx
+frontend/src/utils/editorialProgress.js
+
+Adicionados:
+ETAPA-7-1.md
+evidencias/etapa7-1/browser-12.txt
+evidencias/etapa7-1/browser-3.txt
+evidencias/etapa7-1/build.txt
+evidencias/etapa7-1/catalogo.txt
+evidencias/etapa7-1/install.txt
+evidencias/etapa7-1/regressao.txt
+evidencias/etapa7-1/sintaxe.txt
+frontend/scripts/generate-daily-preview.mjs
+frontend/src/data/DailyPreview.generated.json
+frontend/src/utils/dailyHome.js
+frontend/tests/daily-home.mjs
+evidencias/etapa7-1/preservacao.txt

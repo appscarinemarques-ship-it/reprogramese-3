@@ -1,0 +1,29 @@
+Base release 27: 1279 arquivos
+Inalterados: 1268
+Modificados: 11
+Novos: 9
+Removidos: 0
+HTMLs semanais idênticos: 12
+Mídia/PDF/fontes idênticos: 716
+Modificados:
+00-COMECE-AQUI.md
+DEPLOY-EMERGENT.md
+PROMPT-EMERGENT-ENTREGA-MESTRE.txt
+controle-entrega/INVENTARIO-SHA256.txt
+controle-entrega/MATRIZ-DE-ACEITE.md
+frontend/public/index.html
+frontend/public/release.json
+frontend/public/sw.js
+frontend/src/components/CoraChat.jsx
+frontend/src/components/SistemaNotificacoes.jsx
+frontend/src/utils/progress.js
+Novos:
+controle-entrega/CORA-MENTORIA.md
+evidencias/cora28/build.txt
+evidencias/cora28/preservacao.txt
+evidencias/cora28/regressao.txt
+evidencias/cora28/sintaxe.txt
+frontend/src/components/CoraMentorPanel.css
+frontend/src/components/CoraMentorPanel.jsx
+frontend/src/utils/coraMentor.js
+frontend/tests/cora-mentor.mjs

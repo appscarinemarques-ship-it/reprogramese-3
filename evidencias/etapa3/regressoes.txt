@@ -1,0 +1,7 @@
+PASS: triagem (28 casos de risco + entradas inválidas), encerramento, formatação, armazenamento segregado/opt-in, privacidade, aulas, referências e rotas/release.
+PASS: dados do protótipo, prioridades/deduplicação, respostas omitidas, fome e segurança, retorno interno, 12 âncoras diárias, 4 âncoras temáticas, privacidade do componente e release.
+5 assertions passed
+(node:850) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/etapa3/frontend/src/utils/shoppingList.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /mnt/data/etapa3/frontend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

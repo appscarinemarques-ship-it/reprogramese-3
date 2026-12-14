@@ -1,0 +1,36 @@
+Base: 1288 arquivos
+Preservados por SHA-256: 1274
+Alterados: 14
+Adicionados: 11
+Removidos: 0
+HTMLs semanais idênticos: 12
+Mídias/PDFs/fontes idênticos: 716
+
+Alterados:
+00-COMECE-AQUI.md
+DEPLOY-EMERGENT.md
+PROMPT-EMERGENT-ENTREGA-MESTRE.txt
+controle-entrega/INVENTARIO-SHA256.txt
+frontend/public/index.html
+frontend/public/release.json
+frontend/public/sw.js
+frontend/src/components/CoraChat.jsx
+frontend/src/components/CoraMentorPanel.css
+frontend/src/components/CoraMentorPanel.jsx
+frontend/src/components/DashboardResumoHoje.jsx
+frontend/src/pages/Home.jsx
+frontend/src/utils/coraMentor.js
+frontend/tests/cora-mentor.mjs
+
+Adicionados:
+controle-entrega/CORA-EXPERIENCIA.md
+evidencias/cora29/build.txt
+evidencias/cora29/layout-browser.txt
+evidencias/cora29/preservacao.txt
+evidencias/cora29/regressao.txt
+evidencias/cora29/sintaxe.txt
+frontend/src/components/CoraHomeCard.jsx
+frontend/src/utils/coraLocalSnapshot.js
+frontend/src/utils/coraPresentation.js
+frontend/tests/cora-layout-browser.py
+frontend/tests/cora-presentation.mjs

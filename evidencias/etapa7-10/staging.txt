@@ -1,0 +1,2 @@
+PASS: 37 arquivos exclusivos transferidos para backend/data/private_weekly
+PASS: 37 assets identical to source; stale asset removed; incomplete build fails; original public files preserved.

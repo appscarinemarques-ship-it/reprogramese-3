@@ -1,0 +1,15 @@
+import React, { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import SistemaNotificacoes from './SistemaNotificacoes';
+import { notificationRequest } from '@/utils/notificationApi';
+import { bindAccount } from '@/utils/accountStorage';
+import { toast } from '@/components/ui/sonner';
+jest.mock('@/utils/notificationApi',()=>({notificationRequest:jest.fn()}));
+jest.mock('@/components/ui/sonner',()=>({toast:Object.assign(jest.fn(),{dismiss:jest.fn()})}));
+let node,root;
+beforeEach(()=>{global.IS_REACT_ACT_ENVIRONMENT=true;jest.useFakeTimers().setSystemTime(new Date(2026,11,13,8,5));localStorage.clear();localStorage.setItem('menopausa_user_id','A');bindAccount('A');toast.mockClear();notificationRequest.mockReset();Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});node=document.createElement('div');document.body.appendChild(node);root=createRoot(node);});
+afterEach(()=>{act(()=>root.unmount());node.remove();bindAccount(null);localStorage.clear();jest.useRealTimers();});
+const render=async(props={})=>{await act(async()=>{root.render(<SistemaNotificacoes userId="A" model={{dayAvailable:true,waiting:false,complete:false}} recognition={{phases:[]}} {...props}/>);});};
+test('opt-in explícito, link oficial e um lembrete por dia',async()=>{notificationRequest.mockResolvedValue({journey_reminders_enabled:true,journey_reminder_time:'08:00'});const onContinue=jest.fn();await render({onContinue});expect(toast).toHaveBeenCalledTimes(1);act(()=>toast.mock.calls[0][1].action.onClick());expect(onContinue).toHaveBeenCalledTimes(1);await act(async()=>{jest.advanceTimersByTime(60000);});expect(toast).toHaveBeenCalledTimes(1);});
+test('preferência legada de push não autoriza lembretes da jornada',async()=>{notificationRequest.mockResolvedValue({push_enabled:true});await render();expect(toast).not.toHaveBeenCalled();});
+test('não notifica quando a atividade está bloqueada ou já concluída',async()=>{notificationRequest.mockResolvedValue({journey_reminders_enabled:true});await render({model:{waiting:true,dayAvailable:false}});expect(toast).not.toHaveBeenCalled();});

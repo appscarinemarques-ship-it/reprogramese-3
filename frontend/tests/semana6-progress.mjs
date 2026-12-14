@@ -1,0 +1,24 @@
+// Test the actual projection using real account and editorial modules; stub only NutriScan history.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const url=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const src=n=>readFileSync(new URL('../src/utils/'+n+'.js',import.meta.url),'utf8');
+const account=url(src('accountStorage'));
+const editorial=url(src('editorialProgress').replace('@/utils/accountStorage',account));
+const journey=url(src('journeyProgress').replace('./editorialProgress',editorial));
+const history=url('export const readNutriScanHistory=()=>[];');
+const progress=url(src('progress').replace('./accountStorage',account).replace('./editorialProgress',editorial).replace('./journeyProgress',journey).replace('./nutriscanStorage',history));
+const data=new Map();globalThis.localStorage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v))};
+const {bindAccount,accountStorage}=await import(account);const {localSources,combine}=await import(progress);
+const date='2026-12-13';localStorage.setItem('menopausa_user_id','A');bindAccount('A');
+accountStorage.setItem('rpa_s1',JSON.stringify({dn:[1],completedOn:[date],e:[4],i:[2]}));
+accountStorage.setItem('rpa_s2',JSON.stringify({dn:[0,0],checkDates:[date,''],g:[4,3]}));
+accountStorage.setItem('rpa_s3_stress',JSON.stringify({dn:[0,0],checkDates:[date,''],st:[4,3],em:[2,5]}));
+accountStorage.setItem('reprograme-se-semana4-glicemia-v1',JSON.stringify({done:[false,false],checkDates:[date,''],energy:[5,2],sweet:[3,4]}));
+accountStorage.setItem('reprograme-se-semana5-saciedade-v1',JSON.stringify({done:[false,false],checkDates:[date,''],hunger:[4,3],satisfaction:[2,5]}));
+accountStorage.setItem('rpa_s6',JSON.stringify({done:[date,'','',''],checkDates:[date,'2026-12-12','2026-12-11',''],choice:['Escolhi o que queria','Hoje não observei','Fui no automático','Era a opção disponível'],sweet:['Comi e aproveitei','Prefiro não registrar','Hoje não tive vontade','Comi e senti culpa']}));
+let local=localSources('A');assert.deepEqual(local.weeklyCheckins,{[date]:{energy:4,bloating:2,digestion:4,stress:4,emotionalUrge:2,lunchEnergy:5,sweetUrge:3,hunger:4,satisfaction:2,drinkChoice:'Escolhi o que queria',sweetContext:'Comi e aproveitei'},'2026-12-11':{drinkChoice:'Fui no automático',sweetContext:'Hoje não tive vontade'}});
+const rows=combine({today:date,entries:[]},local);assert.equal(rows.length,2);assert.equal(rows[0].drinkChoice,'Fui no automático');assert.equal(rows[1].sweetContext,'Comi e aproveitei');assert.equal(rows[1].actions,2);
+accountStorage.setItem('rpa_s6',JSON.stringify({done:[date],choice:['Era a opção disponível'],sweet:['Senti dificuldade de parar']}));assert.equal(localSources('A').weeklyCheckins[date].sweetContext,'Senti dificuldade de parar');
+localStorage.setItem('menopausa_user_id','B');bindAccount('B');assert.deepEqual(localSources('B').weeklyCheckins,{});assert.throws(()=>localSources('A'));
+console.log('PASS: week 6 categorical history, earlier weeks, omitted undated/opt-out records, legacy completion dates and account isolation.');

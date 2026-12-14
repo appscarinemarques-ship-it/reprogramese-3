@@ -1,0 +1,41 @@
+Anterior: 1250
+Inalterados SHA-256: 1238
+Alterados: 12
+Adicionados: 19
+Removidos: 0
+Total final: 1269
+HTMLs semanais idênticos: 12/12
+Ativos numerados originais idênticos: 37/37
+Alterações:
+.gitignore
+LEIA-PRIMEIRO.md
+backend/routes/auth.py
+backend/routes/authz.py
+backend/routes/biblioteca.py
+backend/server.py
+frontend/.env.example
+frontend/package.json
+frontend/public/index.html
+frontend/public/release.json
+frontend/public/sw.js
+frontend/src/pages/SemanaConteudo.jsx
+Novos:
+DEPLOY-EMERGENT.md
+ETAPA-7-10.md
+PROMPT-EMERGENT-HOMOLOGACAO.txt
+backend/routes/private_content.py
+backend/routes/session_security.py
+backend/tests/test_private_content_unit.py
+deploy/nginx.conf
+evidencias/etapa7-10/build.txt
+evidencias/etapa7-10/cora.txt
+evidencias/etapa7-10/deployment.txt
+evidencias/etapa7-10/jornada.txt
+evidencias/etapa7-10/lembretes.txt
+evidencias/etapa7-10/nginx.txt
+evidencias/etapa7-10/preservacao.txt
+evidencias/etapa7-10/regressao.txt
+evidencias/etapa7-10/seguranca.txt
+evidencias/etapa7-10/sintaxe.txt
+evidencias/etapa7-10/staging.txt
+frontend/scripts/prepare-private-weekly.mjs

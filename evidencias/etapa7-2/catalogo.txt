@@ -1,0 +1,5 @@
+
+> frontend@0.1.0 check:daily-preview
+> node scripts/generate-daily-preview.mjs --check
+
+PASS: 84 previews extracted from original weekly declarations; no independent editorial copy.

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+
+<html data-jornada-fase="1" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Semana 1 · Desinflamar — ReprogrAme-se</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#f8f5fb;--card:#fff;--tx:#2a1f3a;--mut:#6b6278;--line:#ece5f3;--pl:#6b3a8f;--pd:#4a2a66;--lav:#f1eaf8;--mint:#2a8a60;--mintbg:#e6f4ec;--warm:#faf6ef;--bar:#e4dcee;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 18px 64px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,7vw,2.8rem);color:var(--pd);margin:14px 0 10px}
+h2{font-size:1.55rem;color:var(--pd);margin-bottom:6px}
+h3{font-size:1.1rem}
+p{margin:0 0 10px}
+.back{color:var(--pl);font-size:.9rem;text-decoration:none;font-weight:600}
+.lede{font-size:1.08rem;color:var(--mut);max-width:60ch}
+section{margin-top:44px}
+.sub{color:var(--mut);margin-bottom:18px;max-width:60ch}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:8px;color:var(--tx)}
+.opt[aria-pressed=true]{border-color:var(--pl);background:var(--lav);font-weight:600}
+.q{margin-bottom:22px}.q b{font-weight:600}
+.res{background:var(--pd);color:#fff;border-radius:16px;padding:18px;margin-top:6px}
+.res h3{color:#fff;margin-bottom:6px}
+.times{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.times label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mut);font-weight:600;gap:4px}
+.times input{font:inherit;font-size:1.2rem;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--tx)}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;position:relative}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:4px;border-radius:2px;background:linear-gradient(#e8b84a,#6bb58f,#9a7bc0,#4a2a66)}
+.tl li{position:relative;padding:0 0 18px 18px}
+.tl li::before{content:"";position:absolute;left:-23px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--c);border:3px solid var(--bg)}
+.tl .h{font-family:"Playfair Display",Georgia,serif;font-size:1.35rem;font-weight:600;color:var(--pd)}
+.tl b{display:block;font-weight:600}
+.tl span{color:var(--mut);font-size:.93rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+details.rec{border-color:var(--mint);box-shadow:0 0 0 2px var(--mintbg)}
+summary{list-style:none;padding:14px 16px;cursor:pointer;display:flex;gap:12px;align-items:center;font-weight:600}
+summary::-webkit-details-marker{display:none}
+.dn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lav);color:var(--pd);display:grid;place-items:center;font-family:"Playfair Display",serif}
+.dn.ok{background:var(--mint);color:#fff}
+.badge{margin-left:auto;font-size:.75rem;background:var(--mintbg);color:var(--mint);padding:3px 9px;border-radius:99px}
+.body{padding:0 16px 16px 62px}
+.body dt{font-weight:700;font-size:.85rem;color:var(--pl);margin-top:10px}
+.body dd{margin:2px 0 0}
+.warn{background:var(--warm);border-radius:10px;padding:9px 12px;font-size:.9rem;margin-top:10px}
+.done{margin-top:14px;display:inline-flex;gap:8px;align-items:center;background:var(--lav);border:0;border-radius:10px;padding:9px 14px;color:var(--pd);font-weight:600}
+.prog{height:8px;background:var(--bar);border-radius:4px;margin-bottom:16px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--mint);transition:width .4s}
+.myth{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:10px;color:var(--tx)}
+.myth .v{display:none;margin-top:8px}
+.myth[aria-expanded=true] .v{display:block}
+.tag{display:inline-block;font-weight:700;font-size:.8rem;border-radius:99px;padding:2px 10px;margin-right:6px;background:var(--mintbg);color:var(--mint)}
+.tag.m{background:#fbe9e7;color:#a3361f}.tag.d{background:var(--warm);color:#8a6414}
+.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:8px 0 22px}
+.col{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.78rem;color:var(--mut)}
+.bar{width:100%;height:84px;background:var(--bar);border:0;border-radius:8px;position:relative;overflow:hidden;padding:0}
+.bar i{position:absolute;left:0;right:0;bottom:0;background:var(--pl);transition:height .25s}
+.bar.e i{background:var(--mint)}
+.bar em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;mix-blend-mode:difference}
+.orbw{display:grid;place-items:center;height:210px}
+.orb{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b99ad6,var(--pl));transform:scale(.55)}
+.go{background:var(--pl);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:600}
+.go:disabled{opacity:.5}
+.plans{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.plans a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--tx);text-decoration:none}
+.plans a b{color:var(--pd);display:block}
+.foot{margin-top:36px;font-size:.85rem;color:var(--mut)}
+.lk{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--bar);border-radius:14px;margin-bottom:10px;color:var(--mut);font-weight:600}.res .done{background:#fff;color:var(--pd);margin-top:6px}.hk{margin:0 0 4px;font-size:.88rem;opacity:.8}.res .ht{color:#fff;font-size:1.7rem;margin-bottom:10px}.hn{background:rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:12px}.hl{color:#fff;margin-left:14px;font-size:.92rem}
+.lt{margin:0 0 10px;font-size:.9rem;opacity:.92}.acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.act{display:inline-block;background:var(--lav);color:var(--pd);border-radius:99px;padding:6px 14px;font-size:.88rem;font-weight:600;text-decoration:none}.res .act{background:rgba(255,255,255,.18);color:#fff}.phase{color:var(--pl);font-weight:600;font-size:.9rem;margin:14px 0 0}.glpsw{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--mut);margin:14px 0 0}.glp{border-left:5px solid var(--pl)}.glp ul{margin:8px 0 0;padding-left:20px}.glp li{margin-bottom:6px}
+@media(max-width:520px){.plans{grid-template-columns:1fr}.body{padding-left:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+h1{font-size:clamp(1.8rem,6vw,2.4rem);margin:8px 0}
+.lede{font-size:1rem}
+#hoje{margin-top:18px}
+.res{background:#4a2a66}
+.hoje{position:relative;overflow:hidden;color:#fff;border-radius:28px;padding:22px 22px 18px;background:radial-gradient(120% 90% at 100% 0%,rgba(143,224,184,.3),transparent 55%),linear-gradient(150deg,#4a2a66 0%,#6b3a8f 70%,#7d4fa0 100%);box-shadow:0 22px 44px -22px rgba(74,42,102,.7)}
+.hh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.hp{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px}
+.hc{font-size:.85rem;opacity:.85}
+.hs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:20px}
+.hs i{height:5px;border-radius:3px;background:rgba(255,255,255,.22)}
+.hs i.d{background:#8fe0b8}.hs i.c{background:#fff}
+.hoje .ht{color:#fff;font:600 clamp(1.7rem,6.5vw,2.1rem)/1.15 "Playfair Display",Georgia,serif;margin:0 0 10px}
+.hr{margin:0 0 16px;font-size:1.02rem;line-height:1.55;color:rgba(255,255,255,.9)}
+.hoje .hn{background:rgba(255,255,255,.14);border-radius:12px;padding:9px 12px;font-size:.9rem;margin-bottom:14px}
+.hlt{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px;margin-bottom:12px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hlt b{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.hlt span{font-size:.95rem;color:rgba(255,255,255,.92)}
+.hoje .acts{margin:0 0 14px}.hoje .act{background:rgba(255,255,255,.16);color:#fff}
+.hoje .done{display:flex;width:100%;justify-content:center;min-height:54px;margin:0;border-radius:16px;background:#fff;color:#4a2a66;font-size:1.02rem;font-weight:700;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.hoje .done.ok{background:#8fe0b8;color:#0f2a1d}
+.hoje .hl{display:block;text-align:center;margin:6px 0 0;font-size:.92rem;line-height:44px;color:#fff;opacity:.9}
+.sec{border-radius:20px;margin:0 0 12px}
+.sec>summary{padding:18px 20px;font:600 1.15rem/1.25 "Playfair Display",Georgia,serif;color:var(--pd);min-height:58px}
+.sec>summary::after,.mq>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--pl);border-bottom:2px solid var(--pl);transform:rotate(45deg);transition:transform .2s;flex:none}
+.sec[open]>summary::after,.mq[open]>summary::after{transform:rotate(-135deg)}
+.secb{padding:0 20px 22px}
+.secb details{background:var(--bg)}
+.mq>summary{padding:15px 16px;min-height:52px}.mq .v{margin:0;padding:0 16px 16px}
+.chart{margin:8px 0 12px}
+.pick{display:flex;align-items:center;gap:8px;margin:0 0 24px;flex-wrap:wrap}
+.pick span{font-size:.85rem;font-weight:600;color:var(--mut);min-width:48px}
+.pick button{flex:1;min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--tx);font-weight:600;font-size:1rem;font-family:inherit}
+.pick button[aria-pressed=true]{background:var(--pl);border-color:var(--pl);color:var(--card)}
+.pick .clr{flex:none;color:var(--mut)}
+.bar.sel{outline:3px solid var(--pl);outline-offset:2px}
+.alert{background:var(--warm);border-left:4px solid #c97a1a;border-radius:10px;padding:10px 12px;font-size:.9rem;margin:8px 0 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.go{min-height:46px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16111e;--card:#211a2d;--tx:#f1ebf8;--mut:#a99fba;--line:#322940;--pl:#c4a0ea;--pd:#e0cdf5;--lav:#2c2140;--mint:#5fcf9d;--mintbg:#1b3328;--warm:#272030;--bar:#352b45;color-scheme:dark}:root:not([data-theme="light"]) .go{background:#8a54b5}:root:not([data-theme="light"]) .times input{background:var(--card)}:root:not([data-theme="light"]) .chip{background:var(--card)}:root:not([data-theme="light"]) .dn.ok{color:#0f2a1d}:root:not([data-theme="light"]) .tag.d{color:#e6c36a}:root:not([data-theme="light"]) .tag.m{background:#3a1f1c;color:#ff9d8a}:root:not([data-theme="light"]) .orb{background:radial-gradient(circle at 35% 30%,#d9c2f2,#8a54b5)}}
+:root[data-theme="dark"]{--bg:#16111e;--card:#211a2d;--tx:#f1ebf8;--mut:#a99fba;--line:#322940;--pl:#c4a0ea;--pd:#e0cdf5;--lav:#2c2140;--mint:#5fcf9d;--mintbg:#1b3328;--warm:#272030;--bar:#352b45;color-scheme:dark}:root[data-theme="dark"] .go{background:#8a54b5}:root[data-theme="dark"] .times input{background:var(--card)}:root[data-theme="dark"] .chip{background:var(--card)}:root[data-theme="dark"] .dn.ok{color:#0f2a1d}:root[data-theme="dark"] .tag.d{color:#e6c36a}:root[data-theme="dark"] .tag.m{background:#3a1f1c;color:#ff9d8a}:root[data-theme="dark"] .orb{background:radial-gradient(circle at 35% 30%,#d9c2f2,#8a54b5)}
+
+main>section:not(#hoje):not(#glpbox){background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 22px;margin:0 0 14px}
+main>section>h2{margin-bottom:6px}
+.mq{background:var(--bg);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:14px 16px}
+.mq h3{font:600 1rem/1.35 Inter,system-ui,sans-serif;color:var(--pd);margin:0 0 6px}
+.mq .v{margin:0;padding:0}
+.dcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.dcard.rec{border-color:var(--mint);box-shadow:0 0 0 2px var(--mintbg)}
+.dh{display:flex;gap:12px;align-items:center;padding:14px 16px;font-weight:600}
+
+.microviz{margin:14px 0 4px;padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--card);font-size:.86rem}
+.microviz small{display:block;color:var(--mut);line-height:1.45;margin-top:10px}
+.vizline{display:grid;grid-template-columns:105px 1fr 105px;align-items:center;gap:8px;margin:8px 0}
+.vizline span,.vizline b{font-size:.72rem;letter-spacing:.03em}
+.vizline span{color:var(--mut)}.vizline b{text-align:right;color:var(--pd)}
+.vizline i{height:5px;border-radius:9px;background:linear-gradient(90deg,#d8c5e9,#6b3a8f)}
+.half-life{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.half-life div:first-child,.half-life div:last-child{display:flex;flex-direction:column;max-width:105px}
+.half-life b{font:600 1.1rem "Playfair Display",serif;color:var(--pd)}
+.half-life span{font-size:.75rem;color:var(--mut);line-height:1.3}
+.halfbar{height:9px;flex:1;border-radius:9px;background:var(--bar);overflow:hidden}
+.halfbar i{display:block;width:50%;height:100%;background:var(--pl);border-radius:9px}
+.circadian>div:first-child,.mealviz>div{padding:9px 12px;border-radius:9px;background:var(--lav);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.circadian>div:first-child b,.mealviz b{color:var(--pd);font-size:.75rem}
+.circadian span,.mealviz span{font-size:.8rem;color:var(--mut)}
+.circ-arrow{text-align:center;color:var(--pl);font-size:1.1rem;padding:3px}
+.circ-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.circ-two span{display:flex;flex-direction:column;padding:9px;background:var(--bg);border-radius:9px}
+.labelhead{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--mut);margin-bottom:8px}
+.labelrow{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid var(--line)}
+.labelrow b{color:var(--pd)}
+.balanceviz{display:grid;grid-template-columns:1fr 30px 1fr;align-items:center;gap:6px;text-align:center}
+.balanceviz>div:not(.balance-symbol){display:flex;flex-direction:column;gap:4px}
+.balanceviz b{color:var(--pd);font-size:.8rem}.balanceviz span{font-size:.75rem;color:var(--mut)}
+.balance-symbol{font-size:1.4rem;color:var(--pl)}
+.weightparts{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:9px}
+.weightparts span{padding:9px;border-radius:8px;background:var(--lav);text-align:center;color:var(--pd);font-weight:600;font-size:.8rem}
+.lockday{width:100%;display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--bar);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;color:var(--tx);font:600 .95rem Inter,system-ui,sans-serif;text-align:left}
+.lockday:hover{border-color:var(--pl);background:var(--lav)}
+.lockday .lockhint{margin-left:auto;font-size:.75rem;color:var(--pl);white-space:nowrap}
+@media(max-width:420px){.vizline{grid-template-columns:82px 1fr 90px}.vizline span,.vizline b{font-size:.65rem}.half-life span{font-size:.68rem}}
+
+</style>
+<style>.weekly-finish,.consult-action,.quiz-card button{border:1px solid #35654c;border-radius:12px;background:white;color:#224931;padding:10px 16px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}.weekly-finish,.consult-action[aria-pressed=true],.quiz-card button[aria-pressed=true]{background:#255640;color:white}.quiz-card{margin:8px 0;border:1px solid #d3ded7;border-radius:12px;background:#fff}.quiz-card summary{cursor:pointer;padding:14px;font-weight:600}.quiz-card .accordion-body{padding:0 14px 10px}.consult-report{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}.completion-wrap{margin:18px 0}.completion-wrap [hidden],[hidden]{display:none!important}</style><style>
+[hidden]{display:none!important}
+.chart-legend{display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0;font-size:.85rem}
+.swatch{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.3rem}
+.series0{background:#316653}.series1{background:#93652c}
+.chart-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.22rem}
+.chart-day{text-align:center;min-width:0;font-size:.72rem;border-bottom:1px solid #cad7cf}
+.chart-bars{display:flex;justify-content:center;gap:3px;height:86px;margin-top:1.05rem}.chart-label{position:absolute;top:-1rem;width:100%;text-align:center;font-size:.67rem}
+.chart-value{position:relative;align-self:stretch;width:42%;max-width:24px;display:flex;align-items:flex-end}
+.chart-value i{width:100%;border-radius:3px 3px 0 0}
+.chart-value span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.chart-value .missing{border-bottom:2px dashed #b4bdb7}
+.week-read{border-left:4px solid #607868;background:#eef3f0;padding:.65rem .8rem;margin:.8rem 0;border-radius:.3rem}
+.week-read[data-tone=good]{background:#e6f3e9;border-color:#38724b}
+.week-read[data-tone=warn]{background:#fff3d9;border-color:#975b17}
+.week-read[data-tone=alert]{background:#fae8e5;border-color:#982f28}
+.check-label{display:block;margin:.65rem 0 .25rem}.week-day{margin:.5rem 0}.week-table{font-size:.87rem;overflow-wrap:anywhere}
+.consult-report,#report{white-space:pre-wrap;overflow-wrap:anywhere}
+.reward-confetti{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:hidden}
+.reward-confetti i{position:absolute;top:-12px;width:8px;height:11px;animation:week-drop 1.65s ease-in both}
+@keyframes week-drop{to{transform:translateY(105vh) rotate(540deg)}}
+
+.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.check-grid label{display:grid;gap:.3rem;font-size:.9rem}
+.check-grid select{width:100%;min-height:44px;border:1px solid #b4bdb7;border-radius:10px;background:white;color:inherit;padding:.45rem;font:inherit}
+details.day-card,.day-card{margin:.55rem 0;border:1px solid #ccd8cf;border-radius:14px;background:white;overflow:hidden}
+.day-head{display:flex;gap:.65rem;align-items:center;padding:.7rem .85rem;font-weight:700}
+summary.day-head{cursor:pointer}.day-head .dn{flex:none}.day-head small{margin-left:auto;font-size:.75rem}
+.day-content{padding:0 .85rem .8rem}.day-content h4{margin:.85rem 0 .25rem}.day-content p{margin:.2rem 0}
+.detail-extra{margin-top:.75rem}.detail-extra summary{cursor:pointer}.completion-wrap{text-align:center;margin:1.2rem 0}
+.weekly-finish,.consult-action{min-height:44px;background:#e5eee8;color:#193d2c;border:1px solid #849c8c;border-radius:10px;padding:.55rem .8rem;font:inherit;font-weight:700}
+.quiz-card button[aria-pressed=true]{background:#285842;color:white}
+</style><link href="shared-design-system.css" rel="stylesheet"/><link rel="stylesheet" href="/semana-editorial-v22.css?v=2026.12.01.8-foodfix-hml" data-phase="1"/><link rel="stylesheet" href="/semana-navegacao.css">
+<script src="/semana-navegacao.js"></script>
+<link rel="stylesheet" href="/reprograme-tokens.css?v=2026.12.01.8-foodfix-hml"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"/>
+<script src="/weekly-storage.js?v=20261213"></script><link rel="stylesheet" href="/semana-1-diaria.css"/><script src="/semana-1-motor.js"></script></head>
+<body>
+<main>
+<a class="back" href="/fluxo-4d?section=home&amp;semana=1" data-journey-action="index">‹ Voltar ao Método 4R</a>
+<p class="phase">Fase 1 · Desinflamar</p>
+<h1>Semana 1: sono e ritmo</h1>
+<p class="lede">Sete mudanças pequenas, cada uma com horário, quantidade ou rótulo para conferir. Você mede o que muda no seu corpo e leva só o que funciona.</p>
+<section id="hoje"><div class="hoje" id="hj"></div></section><label class="glpsw"><input id="glp" type="checkbox"/> Uso GLP-1 com prescrição (mostrar a área opcional)</label>
+<section hidden="" id="glpbox"><div class="card glp"><h2>Se você usa GLP-1</h2><ul><li><b>Jantar menor e mais cedo.</b> O esvaziamento do estômago fica mais lento, e uma refeição grande à noite pode causar náusea e refluxo ao deitar.</li><li><b>Cafeína e álcool:</b> observe se irritam o estômago ou pioram o refluxo.</li><li><b>Proteína em toda refeição</b> (ovos, peixe, frango, iogurte, feijão). Com menos apetite, ela ajuda a proteger o músculo, e esse cuidado começa já na semana 1.</li><li><b>Força mínima:</b> se você tem liberação para se exercitar, 2 sessões curtas na semana (sentar e levantar da cadeira, apoio na parede) já contam. A Semana 5 aprofunda.</li><li>Anote náusea e refluxo no autorrelato de sintomas.</li></ul><p class="foot">O app não orienta dose, horário da aplicação, início ou interrupção do medicamento. Isso é conversa com o profissional que acompanha você.</p></div></section>
+<section id="perfil">
+<h2>Onde está o seu maior ganho?</h2>
+<p class="sub">Cinco perguntas rápidas. Em vez de começar do zero, você começa pelo ponto que mais pesa na sua rotina.</p>
+<div id="quiz"></div>
+<div class="res" hidden="" id="res"></div>
+</section>
+<section id="dia">
+<h2>Seu dia, em horários</h2>
+<p class="sub">Diga quando você acorda e quando costuma deitar. O resto é calculado para você.</p>
+<div class="times">
+<label>Acordo às<input id="w" type="time" value="07:00"/></label>
+<label>Deito às<input id="b" type="time" value="23:00"/></label>
+</div>
+<ol class="tl" id="tl"></ol>
+<div class="card"><h3>Lembretes nos seus horários</h3><p style="margin:6px 0 12px;color:var(--mut)">Um aviso no celular na hora do último café, da luz baixa e da respiração, e de manhã com a sua mudança do dia. Só o que importa, sem spam.</p><p style="margin:0 0 12px;font-size:.85rem;color:var(--mut)">Para enviar os lembretes, guardamos seus horários de acordar e deitar, a data de início e o fuso. Para parar, desative as notificações do app nas configurações do navegador ou do celular.</p><button class="go" id="pb" type="button">Ativar lembretes</button><p id="ps" style="margin:10px 0 0;font-size:.9rem;color:var(--mut)"></p></div>
+</section>
+<section id="mudancas">
+<h2>Sete mudanças, uma por dia</h2>
+<p class="sub">Faça só a de hoje. As anteriores continuam valendo, mas sem pressão para ser perfeita.</p>
+<div class="prog"><i id="pg"></i></div>
+<div id="days"></div>
+</section>
+<section class="panel" id="mitos"><h2>Verdade, mito ou depende?</h2><div id="myths"></div></section>
+<section id="medir"><h2>O que mudou no seu inchaço e na sua energia?</h2><p class="sub">Faça um check-in ao acordar, antes do café.</p><p class="week-day" id="check-day"></p><div class="check-grid"><label>Inchaço<select id="check-i"><option value="0">Sem registro</option><option value="1">1 · Nenhum</option><option value="2">2 · Leve</option><option value="3">3 · Moderado</option><option value="4">4 · Alto</option><option value="5">5 · Bastante</option></select></label><label>Energia da manhã<select id="check-e"><option value="0">Sem registro</option><option value="1">1 · Baixa</option><option value="2">2 · Pouca</option><option value="3">3 · Média</option><option value="4">4 · Boa</option><option value="5">5 · Alta</option></select></label></div><p class="small" id="check-status" role="status"></p>
+<h3>Sua evolução na semana</h3><div aria-label="Gráfico dos registros" id="week-chart" role="group"></div><div id="week-compare"></div><p class="week-read" id="week-reading"></p>
+<div hidden="" id="consult-area"><button class="consult-action" id="consult-generate" type="button">Ver resumo para a consulta</button> <button class="consult-action" hidden="" id="consult-copy" type="button">Copiar resumo</button><pre class="consult-report" hidden="" id="consult-report"></pre><p id="copy-status" role="status"></p></div>
+<p class="foot">Inchaço súbito, em um lado só, com falta de ar ou dor: procure atendimento médico.</p>
+</section>
+<section id="resp">
+<h2>Respiração 4-7-8</h2>
+<p class="sub">Inspire pelo nariz em 4 segundos, segure por 7 e solte pela boca em 8. São 4 ciclos, uns 75 segundos. Faça no horário marcado na sua linha do tempo. Se sentir tontura, volte ao ritmo normal.</p>
+<div class="orbw"><div class="orb" id="orb"></div></div>
+<p id="lb" style="text-align:center;font-weight:600;min-height:1.6em"></p>
+<p style="text-align:center"><button class="go" id="go" type="button">Começar</button></p>
+</section>
+<section aria-label="Conclusão do dia" class="completion-wrap"><button class="weekly-finish" id="t-done" type="button"></button><p id="day-confirmation" role="status"></p></section>
+<section id="comer">
+<h2>Organize sua alimentação</h2>
+<p class="sub">Escolha como quer organizar as refeições. Você pode mudar quando quiser.</p>
+<div class="plans">
+<a class="tool-link" href="/semana-1?conteudos=1&amp;alimentacao=guiada" data-journey-action="guiada"><b>Alimentação Guiada</b><span class="small">Sugestões por dia e opções de substituição.</span></a>
+<a class="tool-link" href="/semana-1?conteudos=1&amp;alimentacao=livre" data-journey-action="livre"><b>Alimentação Livre</b><span class="small">Abra seu planejamento e organize as refeições da semana.</span></a>
+</div>
+<p class="foot">Esta jornada é educativa e não substitui orientação de nutricionista ou profissional de saúde. Se você tem condição clínica, restrição alimentar ou sintomas persistentes, procure avaliação individual.</p>
+</section>
+<nav class="journey-week-links" aria-label="Continuar a jornada"><a class="primary" href="/semana-1?conteudos=1&amp;fechamento=1" data-journey-action="closing">Fazer meu fechamento</a><a class="primary" href="/semana-2?conteudos=1" data-journey-action="next" data-next-week="2">Consultar a Semana 2</a></nav>
+</main>
+<script>
+var RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);
+
+var D=[
+ {t:"A luz da manhã ajusta seu relógio interno",r:"Nos primeiros 60 minutos depois de acordar, procure 10 a 20 minutos de luz natural ao ar livre. Em dias muito nublados, fique um pouco mais.",d:"Saia para a varanda, caminhe na rua ou tome seu café perto da luz natural. A luz que chega aos olhos do lado de fora costuma ser muito mais intensa do que a luz dentro de casa. Não olhe diretamente para o sol.",y:"A luz da manhã funciona como um dos principais sinais para sincronizar o relógio circadiano — o sistema que organiza, ao longo de 24 horas, sono, alerta, temperatura e vários processos do organismo. Regularidade importa: repetir esse sinal diariamente ajuda o corpo a reconhecer quando é dia e quando é noite.",s:"Observe se o despertar fica mais fácil e se o sono começa a chegar em horário mais previsível. Uma manhã isolada não prova mudança; procure perceber a tendência ao longo dos dias.",v:"<div class='microviz'><div class='vizline'><span>MANHÃ</span><i></i><b>LUZ NATURAL</b></div><div class='vizline'><span>DURANTE O DIA</span><i></i><b>ATIVIDADE</b></div><div class='vizline'><span>NOITE</span><i></i><b>LUZ MAIS BAIXA</b></div><small>Três sinais cotidianos que ajudam a organizar o ritmo biológico.</small></div>"},
+ {t:"O café da tarde continua agindo à noite?",r:"Confira o horário do seu último café na linha do tempo. Se ele estiver muito perto de dormir, experimente antecipá-lo gradualmente.",d:"Anote por dois dias o horário e a quantidade de café, chá-preto, chá-verde, mate, energéticos ou refrigerantes com cafeína. Depois, teste antecipar o último consumo em 30 a 60 minutos. Não precisa cortar tudo de uma vez: observe sua resposta.",y:"A cafeína bloqueia temporariamente os receptores de adenosina, uma substância que participa da construção da pressão do sono. Ela não elimina a necessidade de dormir: pode apenas reduzir a percepção de cansaço. Sua meia-vida costuma ficar em torno de 5 a 6 horas, mas varia bastante. Por isso, parte da cafeína consumida no fim da tarde ainda pode estar ativa na hora de deitar.",s:"Compare o tempo que leva para adormecer, os despertares e a disposição ao acordar. Se não notar diferença, isso também é informação: sensibilidade e metabolismo variam entre pessoas.",v:"<div class='microviz'><div class='half-life'><div><b>17h</b><span>Uma dose de cafeína</span></div><div class='halfbar'><i></i></div><div><b>22h–23h</b><span>Uma parte ainda pode estar ativa</span></div></div><small>Exemplo ilustrativo de meia-vida aproximada de 5–6 horas; não representa a quantidade exata no seu organismo.</small></div>"},
+ {t:"Seu relógio biológico recebe sinais o dia inteiro",r:"Escolha um horário de acordar que seja possível manter na maior parte da semana. Ao levantar, procure luz natural; à noite, reduza a intensidade da iluminação.",d:"Observe três sinais da sua rotina: a hora em que acorda, a exposição à luz pela manhã e a intensidade da luz à noite. Não tente mudar tudo. Escolha um ajuste viável — por exemplo, manter o despertar dentro de uma faixa de 30 a 60 minutos — e repita por alguns dias.",y:"O relógio circadiano não controla apenas o sono. Ele coordena ritmos de temperatura corporal, liberação hormonal, alerta e metabolismo. A luz é um dos sinais mais fortes para o relógio central, mas horários de refeições e atividade física também ajudam a sincronizar os relógios presentes em diferentes órgãos. Quando esses sinais ficam muito irregulares, o organismo pode receber mensagens desencontradas.",s:"Perceba se seu nível de alerta fica mais previsível e se a sonolência aparece em horário menos variável. O objetivo não é viver sob um relógio rígido, e sim dar referências consistentes ao corpo.",v:"<div class='microviz circadian'><div><b>RELÓGIO CENTRAL</b><span>Luz e ciclo claro–escuro</span></div><div class='circ-arrow'>↓</div><div class='circ-two'><span><b>REFEIÇÕES</b>Relógios periféricos</span><span><b>ATIVIDADE</b>Ritmo diário</span></div><small>O corpo integra vários sinais; nenhum hábito isolado comanda tudo.</small></div>"},
+ {t:"O horário das refeições também conversa com seu relógio biológico",r:"Observe em que horário acontece sua última refeição e se esse padrão muda muito de um dia para outro. Não existe um horário universal para jantar.",d:"Durante dois ou três dias, registre aproximadamente quando faz a primeira e a última refeição e se costuma comer muito perto de deitar. Se refeições grandes à noite provocam refluxo ou desconforto, experimente antecipá-las ou reduzir o volume. Não force jejum nem vá dormir com fome para cumprir uma regra.",y:"Além do relógio central, tecidos como fígado, intestino e tecido adiposo têm ritmos próprios. O horário das refeições é um dos sinais que ajudam a organizar esses relógios periféricos. Estudos associam padrões muito irregulares e alimentação concentrada tarde da noite a alguns indicadores metabólicos menos favoráveis, mas isso não significa que jantar depois de determinado horário cause, sozinho, ganho de peso.",s:"Observe regularidade, fome, digestão, refluxo e qualidade do sono. A pergunta útil não é 'qual é o horário perfeito?', mas 'qual horário funciona melhor na minha rotina e no meu corpo?'.",v:"<div class='microviz mealviz'><div><b>MANHÃ</b><span>Primeiras refeições</span></div><div><b>AO LONGO DO DIA</b><span>Ritmo alimentar</span></div><div><b>NOITE</b><span>Considere volume e proximidade do sono</span></div><small>Regularidade e contexto importam mais que uma regra fixa de relógio.</small></div>"},
+ {t:"O sódio pode estar alto mesmo quando a comida não parece salgada",r:"Escolha três produtos que você consome com frequência e compare o sódio no rótulo: por exemplo, pão, queijo e molho ou tempero pronto.",d:"Leia a tabela nutricional e compare produtos da mesma categoria usando a mesma referência — por porção ou por 100 g. Observe também o tamanho da porção indicada. Caldos em cubo, embutidos, molhos prontos, queijos e pães podem contribuir bastante para o total do dia. Experimente temperar com alho, cebola, limão, ervas e especiarias.",y:"O sódio é um mineral essencial: participa do equilíbrio de líquidos e da transmissão de impulsos nervosos. O problema não é consumir sódio, mas manter uma ingestão excessiva. A recomendação da Organização Mundial da Saúde para adultos é menos de 2.000 mg de sódio por dia, equivalente a cerca de 5 g de sal. Essa quantidade considera o conjunto da alimentação, não apenas o sal colocado na panela.",s:"Em vez de tentar identificar o alimento 'proibido', descubra quais itens mais contribuem para o seu consumo. Uma troca frequente e sustentável costuma ser mais útil do que uma restrição radical.",v:"<div class='microviz labelviz'><div class='labelhead'>EXEMPLO DE LEITURA DO RÓTULO</div><div class='labelrow'><span>Produto A</span><b>480 mg</b></div><div class='labelrow'><span>Produto B</span><b>260 mg</b></div><div class='labelrow'><span>Produto C</span><b>110 mg</b></div><small>Valores fictícios para demonstrar a comparação. Confira sempre o rótulo real e a porção consumida.</small></div>"},
+ {t:"Potássio e sódio trabalham em equilíbrio — não em uma disputa",r:"Inclua alimentos naturalmente ricos em potássio, como feijão, lentilha, banana, abacate, batata e folhas, dentro das refeições que já fazem parte da sua rotina.",d:"Escolha uma ou duas fontes alimentares de potássio para incluir hoje. Feijão e lentilha, por exemplo, também fornecem fibras; frutas, tubérculos e hortaliças ampliam a variedade de nutrientes. Não use suplementos de potássio nem substitutos do sal ricos nesse mineral sem orientação profissional.",y:"Sódio e potássio são eletrólitos que ajudam a manter diferenças de concentração entre o interior e o exterior das células. Esse gradiente é fundamental para a atividade dos nervos e músculos. A ingestão adequada de potássio, dentro de uma alimentação equilibrada, está relacionada à regulação da pressão arterial. Isso não significa que o potássio 'neutralize' qualquer excesso de sal ou provoque desinchaço imediato.",s:"Observe a variedade do prato e a frequência com que aparecem feijões, frutas, verduras e tubérculos. O ganho está no padrão alimentar ao longo do tempo, não em um alimento isolado.",w:"Atenção: quem tem doença renal ou usa medicamentos que podem elevar o potássio — como espironolactona e alguns anti-hipertensivos — precisa de orientação individual antes de aumentar muito a ingestão ou usar sal light.",v:"<div class='microviz balanceviz'><div><b>SÓDIO</b><span>Mais concentrado fora das células</span></div><div class='balance-symbol'>⇄</div><div><b>POTÁSSIO</b><span>Mais concentrado dentro das células</span></div><small>O equilíbrio entre eletrólitos permite funções celulares essenciais.</small></div>"},
+ {t:"A balança não mede apenas gordura — e uma semana não conta a história toda",r:"Abra seu gráfico de inchaço e energia. Compare os registros e escolha duas mudanças que fizeram sentido na sua rotina, sem transformar uma oscilação de peso em diagnóstico.",d:"Revise os registros da semana. Se você também acompanha o peso, compare medidas feitas em condições semelhantes e observe a tendência ao longo de várias semanas, não um número isolado. Anote duas mudanças que foram viáveis e que pretende manter. Não é necessário compensar refeições nem fazer uma noite de restrição.",y:"O peso corporal reúne diferentes componentes: água, gordura, massa magra e conteúdo do trato digestivo. Ele pode oscilar com hidratação, consumo de sódio, estoques de glicogênio, funcionamento intestinal e variações hormonais ao longo do ciclo menstrual. Uma mudança rápida na balança, portanto, não permite concluir que houve ganho ou perda equivalente de gordura.",s:"Pergunte: minha energia mudou? Meu intestino funcionou de forma diferente? O sono ficou mais regular? O inchaço variou? Esses sinais ajudam a interpretar o contexto, mas não substituem avaliação clínica quando há sintomas persistentes ou importantes.",v:"<div class='microviz weightviz'><div><b>PESO NA BALANÇA</b></div><div class='weightparts'><span>Água</span><span>Massa magra</span><span>Gordura</span><span>Conteúdo digestivo</span></div><small>A balança mostra a soma; não identifica sozinha qual componente mudou.</small></div>"}
+];
+var M=[
+["Chá desinchante queima gordura.","m","Mito","Hibisco e outros chás têm efeito diurético leve: você perde líquido, não gordura. Ajudam na sensação de inchaço, mas não substituem água nem refeição."],
+["Preciso beber 2 litros de água por dia.","d","Depende","É uma referência, não uma lei. A necessidade muda com calor, atividade e alimentação (frutas e sopas contam). Urina amarelo-clara é um bom termômetro. Com doença renal ou cardíaca, siga a orientação do seu médico."],
+["Um drink à noite ajuda a dormir melhor.","m","Mito","O álcool apressa o sono, mas fragmenta e reduz o sono REM na segunda metade da noite. Você dorme e acorda cansada."],
+["Dormir até tarde no fim de semana compensa a semana.","d","Depende","Compensa só em parte. Variar mais de 1 hora no horário de acordar bagunça o relógio. O ideal é ficar a até 1 hora do seu horário normal."],
+["Dieta detox limpa o organismo.","m","Mito","Fígado e rins já fazem isso o dia todo. O que ajuda: comida variada, sono, água e pouco álcool."]
+];
+var Q=[
+["Você costuma deitar…",[["Sempre no mesmo horário (±30 min)",{}],["Em horários que variam mais de 1 hora",{h:2}],["Depois da meia-noite, quase sempre",{h:3}]]],
+["Seu último café, mate ou chá preto costuma ser…",[["Antes das 15h",{}],["Entre 15h e 18h",{c:2}],["Depois das 18h",{c:3}]]],
+["Na última hora antes de dormir você está…",[["Lendo, conversando ou sem tela",{}],["Na TV, com a luz do teto acesa",{l:2}],["No celular, na cama",{l:3}]]],
+["Ao acordar, o que você mais nota?",[["Nada de especial",{}],["Cansaço, mesmo depois de dormir",{h:1,c:1}],["Rosto, dedos ou pés inchados",{s:3}]]],
+["No dia a dia, o seu tempero é…",[["Alho, cebola, ervas e limão",{}],["Caldo em cubo ou tempero pronto",{s:2}],["Muito embutido, queijo, pão e comida pronta",{s:3}]]]
+];
+var R={h:[1,"Seu relógio está solto. O maior ganho é ancorar o horário de acordar e a luz da manhã."],c:[2,"A cafeína da tarde é o seu maior ponto de ganho."],l:[3,"A luz da noite é o que mais pode estar segurando o seu sono."],s:[5,"O sódio escondido é a sua maior alavanca contra o inchaço."],n:[1,"Você já faz o básico bem. Siga a ordem e use o balanço do dia 7 para ver o que ainda rende."]};
+var $=function(i){return document.getElementById(i)};
+var S={a:[],w:"07:00",b:"23:00",dn:[0,0,0,0,0,0,0],i:[0,0,0,0,0,0,0],e:[0,0,0,0,0,0,0],manualUnlock:[0,0,0,0,0,0,0]};
+try{var raw=window.weeklyStorage.getItem("rpa_s1");if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+if(!Array.isArray(S.manualUnlock))S.manualUnlock=Array(7).fill(0);
+if(!Array.isArray(S.manualUnlock))S.manualUnlock=Array(7).fill(0);
+function save(){try{window.weeklyStorage.setItem("rpa_s1",JSON.stringify(S));return true}catch(e){return false}}
+if(!S.start){S.start=new Date().toLocaleDateString("sv-SE");save()}
+var rec=0;
+S.dailyOrder=WeekOneEngine.order(S);
+function lessonAt(slot){return D[S.dailyOrder[slot]];}
+
+function quiz(){
+ var h="";
+ Q.forEach(function(q,i){h+='<div class="q"><b>'+q[0]+'</b>';q[1].forEach(function(o,j){h+='<button class="opt" data-q="'+i+'" data-o="'+j+'" aria-pressed="'+(S.a[i]===j)+'">'+o[0]+'</button>'});if(i===3&&S.a[3]===2)h+='<p class="alert">Inchaço no rosto, nos dedos ou nos pés que é novo, persistente ou só de um lado pede avaliação médica antes de qualquer ajuste de rotina.</p>';h+='</div>'});$("quiz").innerHTML=h;
+ $("quiz").onclick=function(ev){var b=ev.target.closest(".opt");if(!b)return;S.a[+b.dataset.q]=+b.dataset.o;save();quiz();result()};
+}
+function result(){
+ var sc={h:0,c:0,l:0,s:0},n=0;
+ Q.forEach(function(q,i){if(S.a[i]!=null){n++;var choice=q[1][S.a[i]];if(!choice){n--;return}var o=choice[1];for(var k in o)sc[k]+=o[k]}});
+ var box=$("res");
+ if(n<Q.length){box.hidden=true;return}
+ var best="n",m=0;["h","c","l","s"].forEach(function(k){if(sc[k]>m){m=sc[k];best=k}});
+ rec=R[best][0];box.hidden=false;
+ const changed=WeekOneEngine.apply(S,rec-1,JSON.stringify(S.a.slice(0,Q.length)));
+ if(changed)save();
+ const slot=S.dailyOrder.indexOf(rec-1);
+ const message=S.dn[slot]?"Você já realizou a atividade indicada.":slot===cur()&&unl(slot)?"Sua atividade de hoje foi selecionada para você.":"Sua atividade recomendada está no Dia "+(slot+1)+" da sua jornada.";
+ box.innerHTML="<h3>Seu ponto de partida personalizado</h3><p>"+R[best][1]+"</p><p style='margin:0'>"+message+"</p>";
+ days();
+}
+function fm(x){x=((x%1440)+1440)%1440;var h=Math.floor(x/60),m=x%60;return h+"h"+(m?String(m).padStart(2,"0"):"")}
+function tm(v){var p=(v||"0:0").split(":");return +p[0]*60+ +p[1]}
+function line(){
+ var W=tm($("w").value),B=tm($("b").value);S.w=$("w").value;S.b=$("b").value;save();if(S.push)sync();
+ var it=[
+ [W+15,"Luz de fora","10 a 20 minutos na rua ou na varanda, sem vidro no meio."],
+ [B-480,"Último café","Depois: descafeinado, chá de ervas ou água."],
+ [B-180,"Fim do jantar","Com fome mais tarde: iogurte, banana ou castanhas."],
+ [B-120,"Luz baixa","Desligue o teto. Só abajur ou luz amarela."],
+ [B-60,"Quarto fresco e escuro","Ventile ou ligue o ventilador. Cortina fechada."],
+ [B-40,"Celular longe da cama","Deixe carregando fora do alcance do braço."],
+ [B-15,"Respiração 4-7-8","Quatro ciclos, logo aqui embaixo."]
+ ];
+ it.sort(function(a,b){return((a[0]-W)%1440+1440)%1440-((b[0]-W)%1440+1440)%1440});
+ $("tl").innerHTML=it.map(function(x,i){return '<li style="--c:hsl('+(42+i*38)+',55%,52%)"><span class="h">'+fm(x[0])+'</span><b>'+x[1]+'</b><span>'+x[2]+'</span></li>'}).join("");
+ var cut=fm(B-480);document.querySelectorAll(".cut").forEach(function(e){e.textContent=cut});
+}
+
+function activeDay(){
+ const next=cur();
+ if(S.dn.every(Boolean))return 6;
+ return unl(next)?next:Math.max(0,next-1);
+}
+function days(){
+ const old=new Map(Array.from($("days").querySelectorAll("details"), el=>[el.dataset.day,el.open]));
+ const active=activeDay();
+ $("pg").style.width=(S.dn.filter(Boolean).length/7*100)+"%";
+ hoje();
+ $("days").innerHTML=S.dailyOrder.map((task,i)=>{
+  const x=D[task];
+  const title="Dia "+(i+1)+" · "+x.t;
+
+  const opened=old.get(String(i))??(i===active&&!S.dn[i]);
+  return '<details class="day-card" id="lesson-'+i+'" data-day="'+i+'" '+(opened?"open":"")+'><summary class="day-head"><span class="dn">'+(S.dn[i]?"✓":i+1)+'</span>'+title+'<small>'+(S.dn[i]?"Concluído":unl(i)?"Abrir":"Consulta")+'</small></summary><div class="day-content"><h4>O que fazer</h4><p>'+x.d+'</p><h4>Por que vale experimentar</h4><p>'+x.y+'</p><h4>O que observar</h4><p>'+x.s+'</p>'+extraDay(x)+'</div></details>';
+ }).join("");
+ charts();
+ if(window.renderWeekOneDaily)window.renderWeekOneDaily();
+}
+function openLesson(){
+ const lesson=$("lesson-"+activeDay());
+ if(lesson){lesson.open=true;lesson.scrollIntoView({block:"center"});}
+}
+function extraDay(x){return (x.v?'<details class="detail-extra"><summary>Ver a ilustração</summary>'+x.v+'</details>':"")+(x.w?"<p>"+x.w+"</p>":"");}
+const quizData=[["O café da tarde ainda pode afetar meu sono.", "Verdade", "A cafeína pode continuar fazendo efeito por horas. Experimente antecipar a última dose e observe se muda a hora em que o sono chega."], ["Dormir mais no fim de semana compensa a semana inteira.", "Depende", "Dormir um pouco mais pode aliviar parte do cansaço. Se a diferença de horário for grande, repare se volta a ter dificuldade para dormir no domingo."], ["A luz da manhã ajuda a ajustar o relógio interno.", "Verdade", "A luz é um sinal de horário para o corpo. Observe se ter contato com ela depois de acordar ajuda a repetir a rotina."], ["Se a comida não tem gosto salgado, tem pouco sódio.", "Mito", "Pães, queijos e molhos também podem fornecer sódio. Compare os rótulos usando porções equivalentes."]];
+ $("myths").innerHTML=quizData.map(([title],i)=>'<details class="accordion quiz-card"><summary>'+title+'</summary><div class="accordion-body">'+["Verdade","Mito","Depende"].map(label=>'<button type="button" class="consult-action" data-choice="'+label+'" aria-pressed="false">'+label+'</button> ').join("")+'<p role="status"></p></div></details>').join("");
+ if(!Array.isArray(S.themeQuiz))S.themeQuiz=[];
+ document.querySelectorAll(".quiz-card").forEach((card,i)=>{
+  const buttons=Array.from(card.querySelectorAll("button")), feedback=card.querySelector("p");
+  function show(choice){
+   const [,answer,explanation]=quizData[i];
+   buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.choice===choice)));
+   feedback.textContent=(choice===answer?"Você acertou. ":"Resposta: "+answer+". ")+explanation;
+  }
+  buttons.forEach(button=>button.onclick=()=>{S.themeQuiz[i]=button.dataset.choice;save();show(button.dataset.choice)});
+  if(S.themeQuiz[i])show(S.themeQuiz[i]);
+ });
+var BR={st:[["Inspire pelo nariz",4,1],["Segure",7,1],["Solte pela boca",8,.55]],n:4},run=false,tk=null;
+$("lb").setAttribute("aria-hidden","true");$("lb").insertAdjacentHTML("afterend",'<p id="sr" class="vh" role="status"></p>');
+function stopB(msg){run=false;clearTimeout(tk);var o=$("orb");o.style.transition="transform .4s";o.style.transform="scale(.55)";$("lb").textContent=msg||"";$("sr").textContent=msg||"";$("go").textContent="Começar"}
+$("go").onclick=function(){
+ if(run){stopB("Pausa feita. Quando quiser, recomece.");return}
+ run=true;this.textContent="Parar";var c=0,i=0,left=0,s;
+ (function step(){
+  if(!run)return;
+  if(i===BR.st.length){i=0;c++}
+  if(c>=BR.n){stopB("Pronto. Fique mais um instante em silêncio.");return}
+  s=BR.st[i];left=s[1];var o=$("orb");o.style.transition=RM?"none":"transform "+s[1]+"s ease-in-out";o.style.transform="scale("+s[2]+")";
+  $("sr").textContent=s[0]+", ciclo "+(c+1)+" de "+BR.n;
+  (function tick(){if(!run)return;if(left===0){i++;step();return}$("lb").textContent=s[0]+" · "+left+" s · ciclo "+(c+1)+"/"+BR.n;left--;tk=setTimeout(tick,1000)})();
+ })();
+};
+
+function today(){var d=Math.round((new Date(new Date().toDateString())-new Date(S.start+"T00:00"))/864e5);return Math.max(0,Math.min(6,d))}
+function hoje(){
+ var t=cur(),x=lessonAt(t),ok=S.dn.filter(Boolean).length,dn=S.dn[t];
+ var st=D.map(function(_,i){return '<i class="'+(S.dn[i]?'d':i===t?'c':'')+'"></i>'}).join("");
+ var locked=!unl(t),finished=ok===7;
+ $("hj").innerHTML='<div class="hh">Dia '+(locked?t:t+1)+' de 7 · '+ok+' de 7 concluídos</div><div class="hs" aria-hidden="true">'+st+'</div><h2 class="ht">'+(finished?'Semana concluída':locked?'Por hoje, está feito.':x.t)+'</h2><p class="hr">'+(finished?'Confira seu registro da semana.':locked?'O próximo desafio abre amanhã.':x.r)+'</p>';
+ $("hj").insertAdjacentHTML("beforeend",'<button class="consult-action" type="button" id="why-day">'+(finished?"Rever o último dia":locked?"Rever o dia anterior":"Por que funciona")+'</button>');$("why-day").onclick=openLesson;
+ var btn=$("t-done");btn.hidden=finished||locked;btn.textContent="Marcar como feito · Dia "+(t+1);
+ $("day-confirmation").textContent=finished?"✓ Dia 7 concluído. Você concluiu a semana.":locked?"✓ Dia "+t+" concluído. O Dia "+(t+1)+" abre amanhã.":"";
+ btn.onclick=()=>{if(S.dn[t]||!unl(t))return;S.dn[t]=1;S.completedOn[t]=localDay();const saved=save();if(!saved){S.dn[t]=0;S.completedOn[t]="";days();$("day-confirmation").textContent="Não foi possível salvar. Tente novamente.";return;}days();if(S.dn.every(Boolean))celebrateWeek();};
+
+}
+function cur(){for(var i=0;i<7;i++)if(!S.dn[i])return i;return 6}
+const localDay=()=>new Date().toLocaleDateString("sv-SE");
+if(!Array.isArray(S.completedOn))S.completedOn=Array(7).fill("");
+if(!Array.isArray(S.checkDates))S.checkDates=Array(7).fill("");
+function unl(i){return WeekOneEngine.available(S,i,localDay())}
+let calendarDay=localDay();
+function refreshCalendar(){if(calendarDay!==localDay()){calendarDay=localDay();days()}}
+window.addEventListener("pageshow",refreshCalendar);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshCalendar()});
+setInterval(refreshCalendar,15000);
+/* PUSH: preencha com a URL do seu servidor de push e a chave pública VAPID */
+var PUSH={server:"",key:""};
+function b64(s){var r=atob((s+"=".repeat((4-s.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(r,function(c){return c.charCodeAt(0)})}
+function plan(){
+ var W=tm(S.w),B=tm(S.b);
+ return [[W+45,"Sua mudança de hoje",""],[W+15,"Luz da manhã","Saia 10 a 20 minutos, sem vidro no meio."],[B-480,"Último café de hoje","Depois dele: descafeinado, chá de ervas ou água."],[B-180,"Hora de encerrar o jantar","Com fome mais tarde: iogurte ou banana."],[B-120,"Luz baixa","Desligue a luz do teto e fique só com o abajur."],[B-15,"Respiração 4-7-8","Quatro ciclos, cerca de 75 segundos."]].map(function(x,i){return{m:((x[0]%1440)+1440)%1440,t:x[1],b:x[2],d:x[1]==="Sua mudança de hoje"?1:0}})
+}
+async function sync(sub){
+ var r=await navigator.serviceWorker.ready;sub=sub||await r.pushManager.getSubscription();if(!sub)return;
+ await fetch(PUSH.server+"/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sub:sub,plan:plan(),start:S.start,titles:D.map(function(x){return x.t}),tz:Intl.DateTimeFormat().resolvedOptions().timeZone})});
+}
+$("pb").onclick=async function(){
+ var st=$("ps");
+ try{
+  if(!PUSH.server||!PUSH.key){st.textContent="O servidor de lembretes ainda não foi configurado.";return}
+  if(!("serviceWorker" in navigator&&"PushManager" in window)){st.textContent="Este navegador não permite lembretes. No iPhone, adicione o app à Tela de Início e abra por lá.";return}
+  if(await Notification.requestPermission()!=="granted"){st.textContent="Permissão negada. Libere as notificações nas configurações do navegador.";return}
+  var reg=await navigator.serviceWorker.getRegistration("/")||await navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"});await navigator.serviceWorker.ready;
+  var sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(PUSH.key)});
+  await sync(sub);S.push=1;save();this.textContent="Atualizar lembretes";st.textContent="Lembretes ativos nos seus horários. Se mudar a hora de acordar ou deitar, eles se ajustam sozinhos.";
+ }catch(e){st.textContent="Não foi possível ativar agora. Tente de novo em instantes."}
+};
+if(S.push)$("pb").textContent="Atualizar lembretes";
+$("w").value=S.w;$("b").value=S.b;
+$("w").oninput=$("b").oninput=line;
+var GLP=window.RPA&&window.RPA.glp!==undefined?!!window.RPA.glp:!!S.glp;
+function glp(){$("glp").checked=GLP;$("glpbox").hidden=!GLP}
+$("glp").onchange=function(){GLP=this.checked;S.glp=GLP?1:0;save();glp()};
+glp();
+function weekBars(container, series) {
+ const legend = series.map(({label}, i) => '<span><i class="swatch series'+i+'"></i>'+label+'</span>').join("");
+ container.innerHTML='<div class="chart-legend">'+legend+' <span>· sem registro</span></div><div class="chart-grid">'+Array.from({length:7}, (_, day) => {
+  const bars=series.map(({label, read, max, format}, i) => {
+   const value=read(day);
+   const caption=value===null?"Sem registro":format(value);
+   const short=value===null?"·":typeof caption==="string"&&caption.endsWith("/5")?String(value):caption==="Sim"?"✓":caption==="Não"?"0":String(value);
+   return '<div class="chart-value" title="'+label+': '+caption+'"><span class="vh">'+label+': '+caption+'</span><b aria-hidden="true" class="chart-label">'+short+'</b><i aria-hidden="true" class="series'+i+(value===null?' missing':'')+'" style="height:'+ (value===null?0:Math.max(3,100*value/max))+'%"></i></div>';
+  }).join("");
+  return '<div class="chart-day"><b>Dia '+(day+1)+'</b><div class="chart-bars">'+bars+'</div></div>';
+ }).join("")+'</div>';
+}
+function readWeek(box, reading) {
+ box.dataset.tone=reading[0];
+ box.textContent=reading[1]+ " · "+reading[2];
+}
+async function copyConsult(report, status) {
+ try {
+  await navigator.clipboard.writeText(report.textContent);
+  status.textContent="Resumo copiado.";
+ } catch {
+  const range=document.createRange();
+  range.selectNodeContents(report);
+  const selected=window.getSelection();
+  selected.removeAllRanges();
+  selected.addRange(range);
+  if(document.execCommand && document.execCommand("copy"))status.textContent="Resumo copiado.";
+  else status.textContent="Resumo selecionado. Use a opção Copiar do seu dispositivo.";
+ }
+}
+function celebrateWeek() {
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const layer=document.createElement("div");
+ layer.className="reward-confetti";
+ layer.setAttribute("aria-hidden","true");
+ const colors=["#478551","#d19a3e","#a46596"];
+ for(let i=0;i<28;i++){
+  const piece=document.createElement("i");
+  piece.style.left=Math.random()*100+"%";
+  piece.style.animationDelay=Math.random()*.45+"s";
+  piece.style.background=colors[i%colors.length];
+  layer.append(piece);
+ }
+ document.body.append(layer);
+ setTimeout(()=>layer.remove(),2200);
+}
+
+const reportTitle="Semana 1 · Resumo para a consulta";
+const weekMetrics=[{"key": "i", "label": "Inchaço", "labels": ["Nenhum", "Leve", "Moderado", "Alto", "Bastante"], "direction": -1}, {"key": "e", "label": "Energia da manhã", "labels": ["Baixa", "Pouca", "Média", "Boa", "Alta"], "direction": 1}];
+
+function recordedDays(){
+ return Array.from({length:activeDay()+1},(_,i)=>i).filter(i=>weekMetrics.some(m=>S[m.key][i]));
+}
+function comparisonRows(){
+ return weekMetrics.map(metric=>{
+  const days=recordedDays().filter(i=>S[metric.key][i]);
+  return {metric,first:days.length?days[0]:null,last:days.length>=2?days.at(-1):null};
+ });
+}
+function weekReading(){
+ const repeated=recordedDays().filter(i=>S.i[i]===5).length;
+ if(repeated>=3)return ["alert","Alerta","Você marcou o nível mais alto de inchaço em "+repeated+" dias. Se isso persistir ou afetar sua rotina, vale contar na consulta."];
+ const changes=comparisonRows().filter(row=>row.last!==null).map(({metric,first,last})=>
+  (S[metric.key][last]-S[metric.key][first])*metric.direction);
+ if(changes.some(n=>n<0))return ["warn","Atenção","Pelo menos um sinal ficou menos favorável entre os registros. Veja qual mudou e observe se isso se repete."];
+ if(changes.some(n=>n>0))return ["good","Direção","Pelo menos um sinal ficou mais favorável. Relembre o que estava acontecendo nos dias comparados."];
+ if(changes.length)return ["info","Direção","Os sinais comparáveis ficaram no mesmo nível entre o primeiro e o último registro."];
+ return ["info","Direção","A comparação aparece com dois registros do mesmo sinal."];
+}
+function charts(){
+ const day=activeDay();
+ $("check-day").textContent="Dia "+(day+1)+" · selecionado automaticamente";
+ for(const metric of weekMetrics) $("check-"+metric.key).value=S[metric.key][day]||0;
+ weekBars($("week-chart"),weekMetrics.map(m=>({label:m.label+" · 1 a 5",read:i=>i<=day&&S[m.key][i]?S[m.key][i]:null,max:5,format:n=>n+"/5"})));
+ const rows=comparisonRows().map(({metric,first,last})=>{
+  const cell=index=>index===null?"—":metric.labels[S[metric.key][index]-1]+" · Dia "+(index+1);
+  return "<tr><th scope=row>"+metric.label+"</th><td>"+cell(first)+"</td><td>"+cell(last)+"</td></tr>";
+ });
+ $("week-compare").innerHTML=recordedDays().length?'<table class="week-table"><caption>Início e agora por indicador</caption><thead><tr><th>Indicador</th><th>Primeiro registro</th><th>Último registro</th></tr></thead><tbody>'+rows.join("")+'</tbody></table>':"";
+ readWeek($("week-reading"),weekReading());
+ $("consult-area").hidden=day<2;
+ if(!$("consult-report").hidden)writeReport();
+}
+function writeReport(){
+ const lines=[reportTitle,weekReading().slice(1).join(" · ")];
+ for(const day of recordedDays()){
+  const measures=weekMetrics.filter(m=>S[m.key][day]).map(m=>m.label+" · "+m.labels[S[m.key][day]-1]);
+  lines.push("Dia "+(day+1)+" · "+measures.join(" | "));
+ }
+ if(!recordedDays().length)lines.push("Ainda não há check-ins preenchidos.");
+ $("consult-report").textContent=lines.join("\n");
+}
+for(const metric of weekMetrics){
+ $("check-"+metric.key).onchange=event=>{
+  const slot=activeDay(),oldValue=S[metric.key][slot],oldDate=S.checkDates[slot];
+  S[metric.key][slot]=Number(event.target.value);
+  if(!oldDate)S.checkDates[slot]=S.completedOn[slot]||localDay();
+  const saved=save();if(!saved){S[metric.key][slot]=oldValue;S.checkDates[slot]=oldDate;}charts();
+  $("check-status").textContent=saved?"Check-in salvo neste navegador.":"O navegador bloqueou o salvamento.";
+ };
+}
+$("consult-generate").onclick=()=>{
+ if(activeDay()<2)return;
+ writeReport();$("consult-report").hidden=false;$("consult-copy").hidden=false;
+};
+$("consult-copy").onclick=()=>copyConsult($("consult-report"),$("copy-status"));
+quiz();result();line();days();
+var P=$("perfil");if(P&&!Q.every(function(q,i){return S.a[i]!=null}))P.open=true;
+</script>
+<script src="/semana-1-diaria.js"></script></body>
+</html>

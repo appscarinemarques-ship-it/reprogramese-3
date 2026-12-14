@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "week": 11,
+  "phase": "Sustentar",
+  "theme": "Persistência e retomada",
+  "contentStatus": "template",
+  "editorialGuidance": "As opções apoiam retomadas possíveis depois de dias difíceis. Não são prescrição de porções nem prometem emagrecimento.",
+  "recipeSchema": {
+    "id": "string-unico",
+    "name": "Nome da receita",
+    "description": "Descrição curta e contextual",
+    "ingredients": [
+      {
+        "name": "Nome do ingrediente",
+        "quantity": "Quantidade opcional",
+        "category": "hortifruti|proteina|cereal|leguminosa|despensa|bebida|outros",
+        "optional": false
+      }
+    ],
+    "instructions": [
+      "Etapa de preparo"
+    ],
+    "prepTimeMinutes": 15,
+    "servings": "1–2",
+    "image": "/caminho-ou-url-da-imagem",
+    "tags": [
+      "prática",
+      "comer-fora",
+      "retomada"
+    ],
+    "allergens": [],
+    "adaptations": [
+      "Adaptação possível"
+    ],
+    "source": "editorial|catalogo|revisao"
+  },
+  "recipes": [
+    {
+      "id": "s11-refeicao-retomada",
+      "name": "Refeição de retomada com legumes e proteína",
+      "description": "Uma base simples para voltar ao cuidado sem compensar nem recomeçar do zero.",
+      "ingredients": [
+        {
+          "name": "Legumes variados",
+          "quantity": "2 xícaras",
+          "category": "hortifruti",
+          "optional": false
+        },
+        {
+          "name": "Ovos, frango, peixe ou tofu",
+          "quantity": "1 porção",
+          "category": "proteina",
+          "optional": false
+        },
+        {
+          "name": "Azeite",
+          "quantity": "a gosto",
+          "category": "despensa",
+          "optional": true
+        },
+        {
+          "name": "Ervas e temperos",
+          "quantity": "a gosto",
+          "category": "despensa",
+          "optional": true
+        }
+      ],
+      "instructions": [
+        "Escolha os legumes disponíveis e prepare-os até ficarem macios.",
+        "Acrescente uma fonte de proteína que faça sentido para a refeição.",
+        "Tempere a gosto e retome a próxima escolha sem compensações."
+      ],
+      "prepTimeMinutes": 25,
+      "servings": "1–2",
+      "image": "/receitas-semana-11/refeicao-retomada.webp",
+      "tags": [
+        "retomada",
+        "prática",
+        "flexível"
+      ],
+      "allergens": [],
+      "adaptations": [
+        "Use a proteína e os legumes disponíveis, respeitando preferências e tolerâncias."
+      ],
+      "source": "editorial"
+    },
+    {
+      "id": "s11-base-preparada",
+      "name": "Base preparada para dois dias",
+      "description": "Uma preparação simples para reduzir decisões nos dias seguintes.",
+      "ingredients": [
+        {
+          "name": "Arroz integral, quinoa ou batata",
+          "quantity": "2 porções",
+          "category": "cereal",
+          "optional": false
+        },
+        {
+          "name": "Legumes assados",
+          "quantity": "3 xícaras",
+          "category": "hortifruti",
+          "optional": false
+        },
+        {
+          "name": "Grão-de-bico, lentilha ou frango desfiado",
+          "quantity": "2 porções",
+          "category": "leguminosa",
+          "optional": false
+        },
+        {
+          "name": "Azeite",
+          "quantity": "1 colher de sopa",
+          "category": "despensa",
+          "optional": true
+        }
+      ],
+      "instructions": [
+        "Prepare a base, os legumes e a fonte de proteína separadamente.",
+        "Guarde em recipientes adequados e combine de formas diferentes.",
+        "Reaqueça apenas a porção que for consumir."
+      ],
+      "prepTimeMinutes": 40,
+      "servings": "2",
+      "image": "/receitas-semana-11/base-preparada.webp",
+      "tags": [
+        "planejamento",
+        "retomada",
+        "marmita"
+      ],
+      "allergens": [],
+      "adaptations": [
+        "Troque a base ou a proteína conforme disponibilidade e tolerância."
+      ],
+      "source": "editorial"
+    }
+  ],
+  "plan": {
+    "days": [
+      {
+        "day": 1,
+        "title": "Dia 1 - Observar que uma próxima escolha já é uma retomada possível",
+        "focus": "Observar que uma próxima escolha já é uma retomada possível.",
+        "meals": {
+          "morning": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "breakfast": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "lunch": {
+            "options": [
+              "s11-base-preparada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "snack": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "dinner": {
+            "options": [
+              "s11-base-preparada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          }
+        }
+      },
+      {
+        "day": 2,
+        "title": "Dia 2 - Preparar uma base simples para reduzir decisões amanhã",
+        "focus": "Preparar uma base simples para reduzir decisões amanhã.",
+        "meals": {
+          "morning": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "breakfast": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "lunch": {
+            "options": [
+              "s11-base-preparada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "snack": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "dinner": {
+            "options": [
+              "s11-base-preparada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          }
+        }
+      },
+      {
+        "day": 3,
+        "title": "Dia 3 - Retomar o ritmo depois de um dia fora do planejado, sem compensar",
+        "focus": "Retomar o ritmo depois de um dia fora do planejado, sem compensar.",
+        "meals": {
+          "morning": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "breakfast": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "lunch": {
+            "options": [
+              "s11-base-preparada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "snack": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "dinner": {
+            "options": [
+              "s11-base-preparada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          }
+        }
+      },
+      {
+        "day": 4,
+        "title": "Dia 4 - Escolher uma refeição possível para um dia com pouca energia",
+        "focus": "Escolher uma refeição possível para um dia com pouca energia.",
+        "meals": {
+          "morning": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "breakfast": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "lunch": {
+            "options": [
+              "s11-base-preparada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "snack": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "dinner": {
+            "options": [
+              "s11-base-preparada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          }
+        }
+      },
+      {
+        "day": 5,
+        "title": "Dia 5 - Registrar o que ajudou a rotina a ficar mais fácil",
+        "focus": "Registrar o que ajudou a rotina a ficar mais fácil.",
+        "meals": {
+          "morning": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "breakfast": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "lunch": {
+            "options": [
+              "s11-base-preparada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "snack": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "dinner": {
+            "options": [
+              "s11-base-preparada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          }
+        }
+      },
+      {
+        "day": 6,
+        "title": "Dia 6 - Adaptar o plano quando a agenda mudar",
+        "focus": "Adaptar o plano quando a agenda mudar.",
+        "meals": {
+          "morning": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "breakfast": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "lunch": {
+            "options": [
+              "s11-base-preparada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "snack": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "dinner": {
+            "options": [
+              "s11-base-preparada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          }
+        }
+      },
+      {
+        "day": 7,
+        "title": "Dia 7 - Escolher uma estratégia de persistência para levar adiante",
+        "focus": "Escolher uma estratégia de persistência para levar adiante.",
+        "meals": {
+          "morning": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "breakfast": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "lunch": {
+            "options": [
+              "s11-base-preparada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "snack": {
+            "options": [
+              "s11-refeicao-retomada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          },
+          "dinner": {
+            "options": [
+              "s11-base-preparada",
+              "s11-base-preparada",
+              "s11-refeicao-retomada"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "shoppingSupport": [
+    {
+      "name": "Legumes variados",
+      "category": "hortifruti",
+      "optional": false
+    },
+    {
+      "name": "Frutas da estação",
+      "category": "hortifruti",
+      "optional": true
+    },
+    {
+      "name": "Ovos, frango, peixe, tofu ou leguminosa",
+      "category": "proteina",
+      "optional": false
+    },
+    {
+      "name": "Arroz integral, quinoa ou batata",
+      "category": "cereal",
+      "optional": false
+    },
+    {
+      "name": "Azeite e ervas",
+      "category": "despensa",
+      "optional": true
+    }
+  ],
+  "validation": {
+    "requiredRecipeFields": [
+      "id",
+      "name",
+      "ingredients",
+      "instructions",
+      "source"
+    ],
+    "requiredIngredientFields": [
+      "name",
+      "category",
+      "optional"
+    ],
+    "eachMealMustHaveOptionCountAtLeast": 3,
+    "allOptionIdsMustExistInRecipes": true,
+    "listMustSeparateChosenIngredientsFromSupportItems": true
+  }
+}

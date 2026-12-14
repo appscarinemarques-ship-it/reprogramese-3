@@ -1,0 +1,148 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Entrada — jornada atual"
+    },
+    {
+      "path": "/vendas",
+      "title": "Landing page de vendas — Reprograme"
+    },
+    {
+      "path": "/pagamento",
+      "title": "Pagamento — Mercado Pago"
+    },
+    {
+      "path": "/login",
+      "title": "Login — continuar jornada"
+    },
+    {
+      "path": "/pagamento/sucesso",
+      "title": "Verificação de pagamento"
+    },
+    {
+      "path": "/pagamento/pendente",
+      "title": "Pagamento pendente"
+    },
+    {
+      "path": "/pagamento/recusado",
+      "title": "Pagamento não aprovado"
+    },
+    {
+      "path": "/pagamento/cancelado",
+      "title": "Pagamento cancelado"
+    },
+    {
+      "path": "/registo",
+      "title": "Criar conta"
+    },
+    {
+      "path": "/recuperar-palavra-passe",
+      "title": "Recuperar senha (link legado)"
+    },
+    {
+      "path": "/semana-1",
+      "title": "Semana 1 — Sono e ritmo"
+    },
+    {
+      "path": "/semana-1-visualizacao",
+      "title": "Semana 1 — Visualização"
+    },
+    {
+      "path": "/semana-2",
+      "title": "Semana 2 — Intestino e variedade"
+    },
+    {
+      "path": "/semana-3",
+      "title": "Semana 3 — Estresse e regulação"
+    },
+    {
+      "path": "/semana-4",
+      "title": "Semana 4 — Glicemia e energia"
+    },
+    {
+      "path": "/semana-5",
+      "title": "Semana 5 — Saciedade e fome emocional"
+    },
+    {
+      "path": "/semana-6",
+      "title": "Semana 6 — Água, bebidas e doces"
+    },
+    {
+      "path": "/semana-7",
+      "title": "Semana 7 — Músculo e movimento"
+    },
+    {
+      "path": "/semana-8",
+      "title": "Semana 8 — Gatilhos e hábitos"
+    },
+    {
+      "path": "/semana-8-legado",
+      "title": "Semana 8 — Legado"
+    },
+    {
+      "path": "/semana-9",
+      "title": "Semana 9 — Imagem corporal"
+    },
+    {
+      "path": "/semana-10",
+      "title": "Semana 10 — Comer fora"
+    },
+    {
+      "path": "/semana-11",
+      "title": "Semana 11 — Persistência"
+    },
+    {
+      "path": "/semana-12",
+      "title": "Semana 12 — Autonomia"
+    },
+    {
+      "path": "/fluxo-4d",
+      "title": "Fluxo 4D"
+    },
+    {
+      "path": "/nutricao-guiada/:week",
+      "title": "Nutrição guiada"
+    },
+    {
+      "path": "/nutricao-livre/:week",
+      "title": "Nutrição livre"
+    },
+    {
+      "path": "/auth/callback",
+      "title": "Autenticação"
+    },
+    {
+      "path": "/jejum-inteligente",
+      "title": "Jejum Inteligente"
+    },
+    {
+      "path": "/recuperar-senha",
+      "title": "Recuperar senha"
+    },
+    {
+      "path": "/nova-senha",
+      "title": "Nova senha"
+    },
+    {
+      "path": "/minha-conta",
+      "title": "Minha conta"
+    },
+    {
+      "path": "/progresso",
+      "title": "Meu Progresso"
+    },
+    {
+      "path": "/biblioteca",
+      "title": "Biblioteca"
+    },
+    {
+      "path": "/meu-momento",
+      "title": "Meu Momento"
+    },
+    {
+      "path": "/glp1-seguranca",
+      "title": "GLP-1 Scan Seguro"
+    }
+  ]
+}

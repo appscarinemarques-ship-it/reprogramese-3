@@ -1,0 +1,3 @@
+PASS: atomic reservation logic with simulated collection, concurrency, quotas, month rollover, owner isolation, disabled/invalid settings, fail closed
+PASS: scan handler, model config, estimate allowlist, invalid/oversize input, quota prevents provider call, invalid result (simulated provider)
+PASS: 84 server catalog contexts, personalized 1/3, wait/review/complete, strict validation, no legacy sensitive fields, opt-out, provider session isolation, denied foreign/unauthenticated requests, quick-action history, missing key (provider/auth simulated).

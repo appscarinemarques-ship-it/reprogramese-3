@@ -1,0 +1,9 @@
+PASS src/App.js
+PASS src/components/DashboardResumoHoje.jsx
+PASS src/context/ReturnVisitContext.jsx
+PASS src/utils/returnVisit.js
+PASS src/components/DashboardReturnVisit.test.jsx
+PASS public/sw.js
+PASS tests/return-visit.mjs
+PASS CSS
+PASS release.json

@@ -1,0 +1,20 @@
+// Test the actual projection using real account and editorial modules; stub only NutriScan history.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const url=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const src=n=>readFileSync(new URL('../src/utils/'+n+'.js',import.meta.url),'utf8');
+const account=url(src('accountStorage'));
+const editorial=url(src('editorialProgress').replace('@/utils/accountStorage',account));
+const journey=url(src('journeyProgress').replace('./editorialProgress',editorial));
+const history=url('export const readNutriScanHistory=()=>[];');
+const progress=url(src('progress').replace('./accountStorage',account).replace('./editorialProgress',editorial).replace('./journeyProgress',journey).replace('./nutriscanStorage',history));
+const data=new Map();globalThis.localStorage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v))};
+const {bindAccount,accountStorage}=await import(account);const {localSources,combine}=await import(progress);
+const date='2026-12-13';localStorage.setItem('menopausa_user_id','A');bindAccount('A');
+accountStorage.setItem('rpa_s1',JSON.stringify({dn:[1],completedOn:[date],e:[4],i:[2]}));
+accountStorage.setItem('rpa_s2',JSON.stringify({dn:[0,0],checkDates:[date,''],g:[4,3]}));
+let local=localSources('A');assert.deepEqual(local.weeklyCheckins,{[date]:{energy:4,bloating:2,digestion:4}});
+assert.deepEqual(combine({today:date,entries:[]},local),[{date,energy:4,bloating:2,digestion:4,actions:1}]);
+accountStorage.setItem('rpa_s1','{}');local=localSources('A');assert.deepEqual(combine({today:date,entries:[]},local),[{date,digestion:4}]);
+localStorage.setItem('menopausa_user_id','B');bindAccount('B');assert.deepEqual(localSources('B').weeklyCheckins,{});assert.throws(()=>localSources('A'));
+console.log('PASS: actual progress projection, legacy undated omission, week 1 preservation, digestion-only history, account isolation; NutriScan mocked.');

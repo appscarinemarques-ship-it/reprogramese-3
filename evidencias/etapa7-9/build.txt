@@ -1,0 +1,14 @@
+
+> frontend@0.1.0 prebuild
+> npm run check:daily-preview
+
+
+> frontend@0.1.0 check:daily-preview
+> node scripts/generate-daily-preview.mjs --check
+
+PASS: 84 previews extracted from original weekly declarations; no independent editorial copy.
+
+> frontend@0.1.0 build
+> craco build
+
+sh: 1: craco: not found

@@ -1,0 +1,1 @@
+PASS: 7 days, 4 quizzes distributed, food deduplication, check-in, GLP-1, same-day lock, save failure, weekly shared state, resumption, closing and simulated isolation.

@@ -1,0 +1,5 @@
+PASS src/components/CoraChat.jsx
+PASS src/components/CoraMentorPanel.jsx
+PASS src/components/SistemaNotificacoes.jsx
+PASS src/utils/coraMentor.js
+PASS src/utils/progress.js

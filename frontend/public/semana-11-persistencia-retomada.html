@@ -1,0 +1,423 @@
+<!doctype html>
+<html data-jornada-fase="4" lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f5fb">
+<meta name="description" content="Semana 11 do ReprogrAme-se. Encontre a próxima oportunidade de retomar um cuidado quando a rotina mudar.">
+<title>Semana 11 · Persistência e retomada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f5fb;--surface:#fff;--surface-2:#f1eaf8;--ink:#2a1f3a;--muted:#6b6278;--line:#e9e1ef;--purple:#68408a;--purple-dark:#492b64;--green:#287b59;--green-bg:#e8f4ed;--amber:#98601c;--amber-bg:#fbf3e6;--shadow:0 10px 28px rgba(54,35,73,.07);--radius:18px;--focus:#3d9c73;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*,*::before,*::after{box-sizing:inherit}html{scroll-behavior:smooth;scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:var(--purple)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}main{width:min(100% - 32px,760px);margin:auto;padding:20px 0 54px}.back{display:inline-block;text-decoration:none;font-weight:650;font-size:.9rem;margin-bottom:12px}.phase,.eyebrow{color:var(--purple);font-weight:700;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;margin:0 0 5px}h1,h2,h3,h4{font-family:"Playfair Display",Georgia,serif;line-height:1.2;color:var(--purple-dark);margin:0}h1{font-size:clamp(2rem,7vw,2.65rem);margin:3px 0 10px}h2{font-size:1.45rem;margin-bottom:7px}h3{font-size:1.08rem;margin:20px 0 5px}p{margin:0 0 10px}.lede{font-size:1.04rem;color:var(--muted);max-width:64ch;margin-bottom:18px}.today{background:linear-gradient(135deg,#68408a,#492b64);color:white;border-radius:var(--radius);padding:21px;margin:18px 0 15px;box-shadow:var(--shadow)}.today h2{color:white;font-size:1.5rem;margin:8px 0 6px}.today p{color:#f2eafa}.today-easy{display:grid;gap:2px;margin:12px 0 15px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff}.today-easy span{font-size:.9rem;color:#f2eafa}.today-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{display:inline-flex;align-items:center;border-radius:999px;background:rgba(255,255,255,.16);padding:5px 10px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.small{font-size:.85rem;color:var(--muted)}.today .small{color:#f2eafa}.progress{height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:#b9e9cc;border-radius:inherit;transition:width .25s ease}.primary,.secondary,.ghost,.tool-link,.timer-btn,.context-choice{border-radius:12px;min-height:44px;padding:10px 14px;font-weight:650;transition:transform .16s ease,background .16s ease,border-color .16s ease}.primary{border:0;background:#fff;color:var(--purple-dark);width:100%}.primary:hover,.secondary:hover,.ghost:hover,.tool-link:hover{transform:translateY(-1px)}.secondary{border:1px solid #d7c6e5;background:var(--surface-2);color:var(--purple-dark)}.ghost{border:1px solid var(--line);background:transparent;color:var(--purple)}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:14px;box-shadow:var(--shadow)}.section-head{margin-bottom:14px}.section-head p{color:var(--muted);margin:0}.accordion{border:1px solid var(--line);border-radius:14px;margin:9px 0;background:#fff;overflow:hidden}.accordion summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 14px;font-weight:650;color:var(--purple-dark)}.accordion summary::-webkit-details-marker{display:none}.accordion summary:after{content:"";width:9px;height:9px;border-right:2px solid var(--purple);border-bottom:2px solid var(--purple);transform:rotate(45deg);margin-left:auto;transition:transform .18s;flex:none}.accordion[open] summary:after{transform:rotate(225deg)}.summary-icon{width:32px;height:32px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;color:var(--purple);font-size:.8rem;flex:none}.accordion-body{padding:0 15px 14px 56px;color:#403751}.accordion-body p:last-child{margin-bottom:0}.verdict-tag{display:inline-flex;align-items:center;border-radius:999px;padding:3px 8px;font-size:.68rem;letter-spacing:.05em;font-weight:750;background:#f1eaf8;color:#68408a;flex:none}.verdict-tag.myth{background:#f8e9ea;color:#8a3c45}.verdict-tag.depends{background:#fbf3e6;color:#80551b}.callout,.note{border-radius:12px;background:var(--amber-bg);color:#5a4522;padding:12px 14px;margin-top:12px;font-size:.9rem}.note{background:var(--green-bg);color:#285744}.day-card{border:1px solid var(--line);border-radius:14px;background:#fff;margin:9px 0;overflow:hidden}.day-card[aria-current="step"]{border-color:#9d7bb6;box-shadow:0 0 0 2px #f1eaf8}.day-head{display:flex;align-items:center;gap:11px;padding:13px 14px;cursor:pointer;list-style:none}.day-head::-webkit-details-marker{display:none}.day-number{width:34px;height:34px;border-radius:50%;background:var(--surface-2);color:var(--purple-dark);display:grid;place-items:center;font-weight:700;flex:none}.day-number.done{background:#dff1e7;color:#1e6546}.day-title{font-weight:650;color:var(--purple-dark);flex:1}.day-status{font-size:.75rem;color:var(--muted);white-space:nowrap}.day-card[open] .day-head{border-bottom:1px solid var(--line);background:#fcfaff}.day-content{padding:13px 15px 15px 59px}.day-content h4{font-family:Inter,system-ui,sans-serif;font-size:.73rem;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);margin:12px 0 3px}.day-content p{margin:0 0 5px}.day-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.record-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:8px 0 14px}.day-pick,.scale button{border:1px solid var(--line);background:#fff;color:var(--purple-dark);border-radius:10px;min-height:42px;font-weight:650}.day-pick[aria-pressed="true"],.scale button[aria-pressed="true"]{background:var(--purple);border-color:var(--purple);color:#fff}.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 12px}.scale button{min-height:46px}.scale-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:.77rem;margin-top:-5px}.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tool-link{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;background:#fcfaff;border:1px solid #e6d9ef;color:var(--purple-dark);text-decoration:none;min-height:88px}.tool-link span{font-size:.8rem;font-weight:400;color:var(--muted)}.glp-switch{display:flex;align-items:flex-start;gap:10px;margin:0 0 15px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--purple-dark);font-weight:650;cursor:pointer}.glp-switch input{margin-top:5px;accent-color:var(--purple);flex:none}.day-locked{background:#f8f5fb;color:var(--muted)}.day-locked .day-head{cursor:default}.day-locked .day-number{background:#eee8f3;color:#756884}.section-sub{color:var(--muted);margin:0 0 14px}.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.plans a{display:flex;flex-direction:column;gap:5px;min-height:86px;padding:15px;border:1px solid #e6d9ef;border-radius:14px;background:#fcfaff;color:var(--purple-dark);text-decoration:none}.plans a b{font-size:1rem}.plans a span{font-size:.85rem;color:var(--muted)}.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;min-height:145px;padding:10px 8px 5px;border:1px solid var(--line);border-radius:13px;background:#fcfaff}.chart-col{display:grid;grid-template-rows:1fr auto;gap:6px;height:120px;text-align:center;font-size:.72rem;color:var(--muted)}.chart-bar{align-self:end;height:100%;background:#eee5f5;border-radius:8px 8px 3px 3px;display:flex;align-items:flex-end;overflow:hidden}.chart-bar span{display:block;width:100%;min-height:0;background:linear-gradient(180deg,#9c78b4,#68408a);border-radius:8px 8px 3px 3px;transition:height .2s}.chart-bar.sat span{background:linear-gradient(180deg,#88c5a1,#287b59)}textarea{width:100%;min-height:96px;padding:12px;border:1px solid #d8c8e5;border-radius:12px;background:#fcfaff;color:var(--ink);resize:vertical}.context-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.context-choice{border:1px solid var(--line);background:#fff;color:var(--purple-dark);font-size:.85rem}.context-choice[aria-pressed="true"]{background:var(--surface-2);border-color:#9d7bb6}.timer{text-align:center;font-family:"Playfair Display",Georgia,serif;font-size:2.8rem;color:var(--purple-dark);margin:8px 0}.timer-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.timer-btn{border:1px solid #d7c6e5;background:var(--surface-2);color:var(--purple-dark)}footer{font-size:.78rem;color:var(--muted);line-height:1.55;padding:22px 2px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.hidden{display:none!important}@media(max-width:560px){main{width:min(100% - 24px,760px);padding-top:15px}.panel{padding:15px}.today{padding:18px}.tool-grid,.plans{grid-template-columns:1fr}.tool-link{min-height:68px}.day-content{padding-left:15px}.record-grid{gap:4px}.day-pick{font-size:.8rem}.accordion-body{padding-left:15px}.chart{gap:4px;padding-inline:4px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<style>
+[hidden]{display:none!important}
+.chart-legend{display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0;font-size:.85rem}
+.swatch{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.3rem}
+.series0{background:#316653}.series1{background:#93652c}
+.chart-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.22rem}
+.chart-day{text-align:center;min-width:0;font-size:.72rem;border-bottom:1px solid #cad7cf}
+.chart-bars{display:flex;justify-content:center;gap:3px;height:86px;margin-top:1.05rem}.chart-label{position:absolute;top:-1rem;width:100%;text-align:center;font-size:.67rem}
+.chart-value{position:relative;align-self:stretch;width:42%;max-width:24px;display:flex;align-items:flex-end}
+.chart-value i{width:100%;border-radius:3px 3px 0 0}
+.chart-value span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.chart-value .missing{border-bottom:2px dashed #b4bdb7}
+.week-read{border-left:4px solid #607868;background:#eef3f0;padding:.65rem .8rem;margin:.8rem 0;border-radius:.3rem}
+.week-read[data-tone=good]{background:#e6f3e9;border-color:#38724b}
+.week-read[data-tone=warn]{background:#fff3d9;border-color:#975b17}
+.week-read[data-tone=alert]{background:#fae8e5;border-color:#982f28}
+.check-label{display:block;margin:.65rem 0 .25rem}.week-day{margin:.5rem 0}.week-table{font-size:.87rem;overflow-wrap:anywhere}
+.consult-report,#report{white-space:pre-wrap;overflow-wrap:anywhere}
+.reward-confetti{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:hidden}
+.reward-confetti i{position:absolute;top:-12px;width:8px;height:11px;animation:week-drop 1.65s ease-in both}
+@keyframes week-drop{to{transform:translateY(105vh) rotate(540deg)}}
+</style><style>
+.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media(max-width:530px){.check-grid{grid-template-columns:1fr}}
+.quiz-card button[aria-pressed=true]{background:#285842;color:white}
+.completion-wrap{text-align:center;margin:1.4rem 0}.completion-wrap button{min-height:44px}
+#pause summary{cursor:pointer}.consult-report{white-space:pre-wrap;overflow-wrap:anywhere}
+#comer .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem}
+#comer .tool-link{display:grid;gap:.25rem;padding:1rem;border:1px solid #cbd6cf;border-radius:12px;text-decoration:none;color:inherit}
+#comer .plan-box{margin-top:1rem}
+</style><style>.journey-entry{display:block;font-weight:650;margin-top:.65rem}.day-content textarea,#ritual{display:block;width:100%;margin-top:.3rem}.plan-line{white-space:pre-wrap;overflow-wrap:anywhere}.plan-line strong{display:block}</style><link rel="stylesheet" href="/semana-editorial-v22.css?v=2026.12.01.8-foodfix-hml" data-phase="4"/><link rel="stylesheet" href="/semana-navegacao.css">
+<script src="/semana-navegacao.js"></script>
+<link rel="stylesheet" href="/reprograme-tokens.css?v=2026.12.01.8-foodfix-hml"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"/>
+<script src="/weekly-storage.js?v=20261213"></script><link rel="stylesheet" href="/semana-1-diaria.css"><link rel="stylesheet" href="/semana-11-diaria.css"><script src="/semana-11-diaria.js"></script></head>
+<body>
+<main>
+  <a class="back" href="/fluxo-4d?section=home&amp;semana=11" data-journey-action="index" id="back">‹ Voltar ao Método 4R</a>
+  <p class="phase">Fase 4 · Sustentar</p>
+  <h1>Semana 11 · Persistência e retomada</h1><p class="lede"><em>Recalcular a rota</em></p>
+  <p class="lede">Você saiu tarde do trabalho, resolveu um imprevisto em casa e deixou de lado um cuidado que fazia bem. Quando pensa em voltar, dá vontade de esperar segunda-feira. Nesta semana, você vai testar o que pode fazer antes disso.</p>
+
+  <section class="today" aria-labelledby="today-title">
+    <div class="today-top"><span class="pill">Hoje</span><span id="today-count" class="small">Dia 1 de 7</span></div>
+    <div class="progress" aria-label="Progresso da semana"><span id="progress-fill"></span></div>
+    <div class="eyebrow" style="color:#e1c8f2">Sua ação de hoje</div>
+    <h2 id="today-title">Nem todo dia sai como planejado</h2>
+    <p id="today-short">Escolha um cuidado que já fazia parte da sua rotina.</p>
+    <button class="primary" id="today-open" type="button">Por que funciona</button>
+  </section>
+
+  <label class="glp-switch"><input type="checkbox" id="glp-toggle" aria-controls="glpbox"> Uso GLP-1 com prescrição (mostrar a área opcional)</label>
+<section id="glpbox" hidden><div class="panel glp"><h2>Se você usa GLP-1 com prescrição</h2><p>Quando uma refeição ficar para depois, vale anotar o que aconteceu. Faltou tempo? Você sentiu enjoo, desconforto ou pouca vontade de comer? Registre o que estava planejado, o que conseguiu comer e como se sentiu. Se isso estiver dificultando sua alimentação, leve um exemplo à equipe que acompanha você.</p></div></section>
+<section class="panel" aria-labelledby="ritual-title"><div class="section-head"><h2 id="ritual-title">Que cuidado você quer retomar?</h2><p>Escolha algo que já fez e gostaria de conseguir encaixar de novo. Pode ser caminhar, almoçar com calma ou ter alguns minutos para descansar.</p></div>
+<label for="ritual"><strong>Meu cuidado nesta semana</strong></label><textarea id="ritual" rows="2" maxlength="250" placeholder="Ex.: caminhar depois do trabalho"></textarea></section>
+<section class="panel" aria-labelledby="learn-title">
+ <div class="section-head"><h2 id="learn-title">Entenda antes de experimentar</h2><p>Use a situação que você quer mudar para escolher por onde retomar.</p></div>
+ <details class="accordion"><summary><span class="summary-icon">01</span>Você perdeu o hábito ou perdeu a ocasião de fazê-lo?</summary><div class="accordion-body"><p>Se caminhava logo depois do expediente, encerrar o trabalho era o momento que lembrava você de sair. Quando as reuniões começam a avançar pela noite, esse sinal muda. Pergunte se ficou mais difícil lembrar de começar ou se faltou tempo mesmo quando lembrou. No primeiro caso, vale ligar o cuidado a outro momento frequente. No segundo, pode ser preciso reduzir o que você tenta fazer ou abrir espaço na agenda.</p></div></details>
+ <details class="accordion"><summary><span class="summary-icon">02</span>Qual é o menor passo que ainda atende ao que você precisa?</summary><div class="accordion-body"><p>Encurtar um cuidado funciona melhor quando você sabe o que quer preservar. Se a caminhada servia para fazer uma pausa entre o trabalho e as tarefas de casa, uma volta curta pode cumprir esse papel num dia apertado. Se o cuidado é almoçar, reduzir o trabalho pode significar usar sobras ou pedir uma refeição pronta. A adaptação está no preparo e no tempo disponível. Você ainda pode se servir de uma refeição que satisfaça você.</p></div></details>
+ <details class="accordion"><summary><span class="summary-icon">03</span>Como saber se vale insistir ou mudar o plano?</summary><div class="accordion-body"><p>Compare ocasiões parecidas. Se começar no fim do expediente foi difícil em vários dias, veja se o problema se repete no mesmo horário. Se depois do almoço você conseguiu fazer o que pretendia, vale testar esse momento de novo. Se até a versão curta continuar pesando, pode ser hora de rever a tarefa, o horário ou o apoio de que precisa.</p></div></details>
+</section>
+<section class="panel" id="myths"><h2>Verdade, mito ou depende?</h2><div id="myth-list"></div></section>
+  <section class="panel" id="challenges">
+    <div class="section-head"><h2>Sete experiências, uma por dia</h2><p>Uma proposta por dia. O desafio de hoje fica em destaque; os próximos são liberados progressivamente.</p></div>
+    <div id="day-list"></div>
+  </section>
+
+<section class="panel" id="measure"><h2>Como foi tentar hoje?</h2>
+<p>Pense no cuidado que você tentou retomar. Se hoje ficou para depois, deixe as notas em branco e guarde o que aconteceu no seu dia.</p><p id="check-day"></p>
+<div class="check-grid"><div><h3>Quanto custou começar?</h3><p class="small">1 · Fácil / 5 · Difícil</p><div id="effort-scale" class="scale" role="group" aria-label="Dificuldade de começar"></div></div>
+<div><h3>Quanto coube no seu dia?</h3><p class="small">1 · Pouco / 5 · Muito</p><div id="fit-scale" class="scale" role="group" aria-label="Quanto coube no seu dia"></div></div></div>
+<h3>Sua evolução na semana</h3><div id="week-chart" aria-label="Gráfico de dificuldade e adequação à rotina" role="group"></div><div id="week-compare"></div><p id="week-reading" class="week-read" role="status"></p>
+<div id="consult-area" hidden><button class="secondary" id="consult-generate" type="button">Ver resumo da semana</button> <button class="ghost" id="consult-copy" type="button" hidden>Copiar resumo</button><pre class="consult-report" id="consult-report" hidden></pre><p id="copy-status" role="status"></p></div>
+</section>
+<section class="completion-wrap"><button class="secondary" id="today-done" type="button" hidden>Marcar como feito</button><p id="day-confirmation" role="status"></p></section>
+<section class="panel" id="comer" aria-labelledby="com-h">
+<div class="section-head"><h2 id="com-h">Organize sua alimentação</h2><p>Revise seu planejamento livre e ajuste o que precisa mudar nesta semana.</p></div>
+<div class="grid">
+<a class="tool-link" href="/semana-11?conteudos=1&amp;alimentacao=livre" data-journey-action="livre"><b>Alimentação Livre</b><span class="small">Abra seu planejamento e organize as refeições da semana.</span></a>
+</div>
+<div id="plano-livre" class="plan-box"><h3>Meu rascunho da semana</h3><label for="meal">Escolha uma receita funcional do catálogo. O que consegue preparar mesmo num dia corrido?</label><textarea id="meal" rows="3" placeholder="Ex.: omelete com arroz e vegetais"></textarea></div>
+</section>
+
+<section class="panel" id="weekly-note" aria-labelledby="note-title">
+ <div class="section-head"><h2 id="note-title">Anotação da semana</h2><p>Deixe uma observação que você gostaria de levar para a Semana 12.</p></div>
+ <label for="weekly-reflection"><strong>O que ajudou você a retomar quando o plano mudou?</strong></label>
+ <textarea id="weekly-reflection" rows="4" maxlength="800" placeholder="Ex.: O fim do almoço funcionou melhor do que a saída do trabalho."></textarea>
+ <button class="secondary" id="save-reflection" type="button">Salvar minha anotação</button>
+ <p class="small" id="reflection-status" role="status"></p>
+</section>
+<section class="panel" id="reflection" hidden aria-labelledby="plan-title"><div class="section-head"><h2 id="plan-title">Meu plano de retomada</h2><p>Guarde estas escolhas para a Semana 12. Você pode voltar aos dias anteriores e ajustar cada parte do plano.</p></div>
+<div id="plan-content"></div><button class="secondary" id="plan-copy" type="button">Copiar meu plano</button><p id="plan-status" role="status"></p></section>
+  <footer id="storage">Respostas e progresso ficam salvos neste navegador. Este é um material educativo.</footer>
+<nav class="journey-week-links" aria-label="Continuar a jornada"><a class="primary" href="/semana-11?conteudos=1&amp;fechamento=1" data-journey-action="closing">Fazer meu fechamento</a><a class="primary" href="/semana-12?conteudos=1" data-journey-action="next" data-next-week="12">Consultar a Semana 12</a></nav>
+</main>
+<script>
+(()=>{
+  'use strict';
+  const KEY='reprograme.sustentar.s11.v1';
+  const days=[
+  {
+    "title": "Nem todo dia sai como planejado",
+    "short": "Lembre de uma ocasião em que um cuidado seu ficou para depois.",
+    "action": "Escolha um cuidado que já fazia parte da sua rotina e descreva o primeiro imprevisto que atrapalhou.",
+    "why": "Separar o primeiro obstáculo do resto da semana permite mudar uma coisa por vez. Se a reunião ocupou o horário, procure outro momento. Se você chegou sem energia, experimente uma versão que caiba nesse dia.",
+    "label": "O que aconteceu primeiro?",
+    "example": "Ex.: A reunião terminou na hora em que eu já estaria saindo para caminhar.",
+    "scene": "Ela costumava caminhar depois do trabalho. Em dois dias, saiu tarde. No terceiro, precisou resolver um imprevisto de família. Antes de tentar arrumar a semana inteira, voltou à primeira mudança: a hora em que saía do trabalho tinha deixado de ser previsível.",
+    "observe": "O cuidado ficou para depois por causa do horário, do preparo ou do esforço exigido?"
+  },
+  {
+    "title": "O perigo do tudo ou nada",
+    "short": "Repare na hora em que “hoje ficou difícil” vira “só volto na segunda”.",
+    "action": "Escreva a frase que costuma aparecer nessa hora. Em seguida, descreva em uma linha o que aconteceu de fato.",
+    "why": "Quando uma decisão passa a valer pela semana inteira, você deixa de considerar oportunidades que ainda existem. Descrever os fatos ajuda a localizar o próximo momento em que pode escolher de novo.",
+    "label": "Que frase apareceu e o que de fato aconteceu?",
+    "example": "Ex.: Pensei que só voltaria na segunda. Na verdade, saí tarde em dois dias.",
+    "scene": "Na sexta, ela pensou que tinha perdido o ritmo. Quando voltou aos fatos, lembrou de três dias difíceis, cada um por um motivo. A sexta ainda estava em aberto. Isso deu espaço para decidir o que podia fazer naquele dia.",
+    "observe": "Depois de descrever os fatos, ficou mais fácil enxergar uma oportunidade antes de segunda-feira?"
+  },
+  {
+    "title": "Recomeçar sem se punir",
+    "short": "Escolha um cuidado que faria mesmo se não estivesse tentando compensar nada.",
+    "action": "Se uma refeição saiu do planejado, pense em como faria a próxima em um dia comum. Use o mesmo raciocínio para o cuidado que escolheu.",
+    "why": "Procure a diferença entre a ação que ajuda você agora e a que serve apenas para pagar pela anterior. Se chegou com fome ao jantar, faz sentido pensar no que vai satisfazer essa fome. Se quer caminhar amanhã, escolha um percurso que caiba no seu sábado.",
+    "label": "Que gesto de cuidado faria sentido agora?",
+    "example": "Ex.: Vou fazer a próxima refeição como de costume.",
+    "scene": "Ela pensou em caminhar o dobro no sábado para compensar. Quando se perguntou o que faria num sábado qualquer, a resposta foi uma volta tranquila no bairro. Era algo de que gostava e que poderia repetir quando a semana voltasse a apertar.",
+    "observe": "Depois de escolher esse cuidado, você ainda sente que precisa fazer algo a mais para compensar?"
+  },
+  {
+    "title": "Quando a motivação desaparece",
+    "short": "Escolha um acontecimento que possa lembrar você de começar.",
+    "action": "Complete a frase: quando acontecer ___, vou experimentar ___. Escolha uma ação pequena, com começo e fim claros.",
+    "why": "Um sinal útil é algo que você consegue reconhecer na hora em que acontece. “Quando sobrar tempo” pode passar despercebido. “Depois de guardar o prato” permite lembrar e testar uma ação pequena no mesmo momento.",
+    "label": "Meu sinal e minha versão curta",
+    "example": "Ex.: Depois de guardar o prato do almoço, dou uma volta curta na rua.",
+    "scene": "O fim do expediente tinha deixado de ser um bom sinal para sair. Ela reparou que ainda almoçava perto de casa em dois dias da semana. Testou sair por alguns minutos depois de guardar o prato. A decisão começou a caber em um momento que já existia.",
+    "observe": "O sinal apareceu? Se apareceu e você ainda adiou, o que faltava para começar?"
+  },
+  {
+    "title": "O que fazer quando sair do ritmo",
+    "short": "Combine a próxima oportunidade caso o primeiro momento não apareça.",
+    "action": "Pense no obstáculo mais provável. Identifique uma próxima ocasião que já exista na sua rotina e escolha o que faria nela.",
+    "why": "Escolher a próxima ocasião com antecedência reduz o número de decisões quando aparece um imprevisto. O plano fica mais fácil de usar quando a ocasião já existe no seu dia, como sair para comprar pão ou voltar da escola.",
+    "label": "Se o dia mudar, quando e como posso retomar?",
+    "example": "Ex.: Se o almoço atrasar, vou a pé quando sair para comprar pão no fim da tarde.",
+    "scene": "No primeiro teste, uma ligação ocupou o intervalo do almoço. Ela voltou à ideia mais tarde, quando saiu para comprar pão e conseguiu ir a pé. Encontrar a próxima oportunidade ajudou a resolver aquele dia sem precisar reorganizar toda a semana.",
+    "observe": "A alternativa funcionou mesmo quando o primeiro combinado caiu? Se não, qual parte ficou difícil?"
+  },
+  {
+    "title": "Reconhecer o caminho percorrido",
+    "short": "Lembre de um episódio em que conseguiu se adaptar ou pedir ajuda.",
+    "action": "Descreva o que ajudou nessa ocasião, mesmo que o cuidado tenha saído em uma versão curta.",
+    "why": "Uma adaptação bem-sucedida diz algo sobre as condições em que o cuidado cabe na sua vida. Se caminhar ficou mais fácil quando alguém foi junto, você pode combinar companhia de novo em vez de depender da mesma disposição de sempre.",
+    "label": "O que consegui fazer diante da dificuldade?",
+    "example": "Ex.: Pedi companhia e consegui sair por alguns minutos antes de escurecer.",
+    "scene": "Na hora de lembrar da semana, ela pensou primeiro nas caminhadas que ficaram para depois. Só então lembrou da ida à padaria a pé e do dia em que pediu companhia para sair. O que ela fez nesses momentos pode ajudar na próxima semana difícil.",
+    "observe": "O que ajudou nessa ocasião e você consegue repetir?"
+  },
+  {
+    "title": "Continuar é diferente de recomeçar",
+    "short": "Escolha o que vale levar para a Semana 12.",
+    "action": "Releia o cuidado que escolheu, o que pode lembrar você de começar e a alternativa que escreveu para um dia apertado. Ajuste essas respostas nos dias anteriores, se precisar. Termine registrando a sua próxima escolha.",
+    "why": "O plano de retomada reúne suas próprias escolhas. Ao chegar à Semana 12, você poderá usar esse teste para decidir o que cabe em dias comuns e o que manter nos dias mais difíceis.",
+    "label": "Qual é a próxima escolha que posso fazer?",
+    "example": "Ex.: Amanhã, depois do almoço, vou testar uma volta curta na rua.",
+    "scene": "Ela ainda gosta de caminhar depois do trabalho. Agora consegue reconhecer mais cedo quando o dia mudou e sabe em que outro momento pode tentar. A Semana 12 começa com esse conhecimento da própria rotina.",
+    "observe": "Você consegue apontar quando vai tentar de novo e o que fará se essa oportunidade mudar?"
+  }
+];
+  const blank=()=>({done:Array(7).fill(false),completedOn:Array(7).fill(''),effort:Array(7).fill(0),fit:Array(7).fill(0),journal:Array(7).fill(''),ritual:'',answers:[],glp:false,meal:'',planMode:'',menuDay:0,weeklyNote:''});
+  let state=blank();
+  try {
+   const saved=JSON.parse(window.weeklyStorage.getItem(KEY)||'null');
+   if(saved)state={...state,...saved};
+   else {
+    const previous=JSON.parse(window.weeklyStorage.getItem('reprograme.persistencia.v1')||'null');
+    if(typeof previous?.ritual==='string')state.ritual=previous.ritual;
+    if(typeof previous?.glp==='boolean')state.glp=previous.glp;
+   }
+  }catch(e){}
+  const $=id=>document.getElementById(id);
+  let committed=JSON.stringify(state);
+  const save=()=>{try{const snapshot=JSON.stringify(state);window.weeklyStorage.setItem(KEY,snapshot);committed=snapshot;if($('daily-save-status'))$('daily-save-status').textContent='';return true;}catch(e){state=JSON.parse(committed);const message='O navegador não conseguiu salvar. Tente novamente antes de sair.';$('storage').textContent=message;if($('daily-save-status'))$('daily-save-status').textContent=message;return false;}};
+function weekBars(container, series) {
+ const legend = series.map(({label}, i) => '<span><i class="swatch series'+i+'"></i>'+label+'</span>').join("");
+ container.innerHTML='<div class="chart-legend">'+legend+' <span>· sem registro</span></div><div class="chart-grid">'+Array.from({length:7}, (_, day) => {
+  const bars=series.map(({label, read, max, format}, i) => {
+   const value=read(day);
+   const caption=value===null?"Sem registro":format(value);
+   const short=value===null?"·":typeof caption==="string"&&caption.endsWith("/5")?String(value):caption==="Sim"?"✓":caption==="Não"?"0":String(value);
+   return '<div class="chart-value" title="'+label+': '+caption+'"><span class="vh">'+label+': '+caption+'</span><b aria-hidden="true" class="chart-label">'+short+'</b><i aria-hidden="true" class="series'+i+(value===null?' missing':'')+'" style="height:'+ (value===null?0:Math.max(3,100*value/max))+'%"></i></div>';
+  }).join("");
+  return '<div class="chart-day"><b>Dia '+(day+1)+'</b><div class="chart-bars">'+bars+'</div></div>';
+ }).join("")+'</div>';
+}
+function readWeek(box, reading) {
+ box.dataset.tone=reading[0];
+ box.textContent=reading[1]+ " · "+reading[2];
+}
+async function copyConsult(report, status, text = report.textContent) {
+ try {
+  await navigator.clipboard.writeText(text);
+  status.textContent="Resumo copiado.";
+ } catch {
+  const range=document.createRange();
+  range.selectNodeContents(report);
+  const selected=window.getSelection();
+  selected.removeAllRanges();
+  selected.addRange(range);
+  if(document.execCommand && document.execCommand("copy"))status.textContent="Resumo copiado.";
+  else status.textContent="Resumo selecionado. Use a opção Copiar do seu dispositivo.";
+ }
+}
+function celebrateWeek() {
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const layer=document.createElement("div");
+ layer.className="reward-confetti";
+ layer.setAttribute("aria-hidden","true");
+ const colors=["#478551","#d19a3e","#a46596"];
+ for(let i=0;i<28;i++){
+  const piece=document.createElement("i");
+  piece.style.left=Math.random()*100+"%";
+  piece.style.animationDelay=Math.random()*.45+"s";
+  piece.style.background=colors[i%colors.length];
+  layer.append(piece);
+ }
+ document.body.append(layer);
+ setTimeout(()=>layer.remove(),2200);
+}
+const dateStamp=()=>new Date().toLocaleDateString("sv-SE");
+let calendarDay=dateStamp();
+const nextDay=()=>state.done.findIndex(done=>!done);
+const isReady=i=>i>=0&&(i===0||state.done[i-1]&&(!state.completedOn[i-1]||state.completedOn[i-1]<dateStamp()));
+const activeDay=()=>nextDay()<0?6:isReady(nextDay())?nextDay():nextDay()-1;
+const isUnlocked=i=>i>=0&&i<=activeDay();
+function refreshDay(){
+ if(calendarDay!==dateStamp()){calendarDay=dateStamp();renderAll();}
+}
+function renderToday(){
+ const i=nextDay(),done=i<0,ready=isReady(i),active=activeDay(),d=days[active];
+ $('today-count').textContent='Dia '+(active+1)+' de 7 · '+state.done.filter(Boolean).length+' concluídos';
+ $('today-title').textContent=done?'Semana concluída':ready?d.title:'Por hoje, está feito.';
+ $('today-short').textContent=done?'Confira seu plano de retomada.':ready?d.short:'O Dia '+(i+1)+' abre amanhã.';
+ $('progress-fill').style.width=(state.done.filter(Boolean).length/7*100)+'%';
+ $('today-open').textContent=done?'Ir para o fechamento':ready?'Por que funciona':'Rever o dia anterior';
+ $('today-done').hidden=!ready;
+ $('today-done').textContent='Marcar como feito · Dia '+(active+1);
+ $('day-confirmation').textContent=done?'Você concluiu a Semana 11.':ready?'':'Dia '+i+' concluído.';
+}
+$('today-open').onclick=()=>{
+ if(nextDay()<0){$('reflection').scrollIntoView({block:'start'});return;}
+ const lesson=document.querySelector('[data-day="'+activeDay()+'"]');
+ if(lesson){lesson.open=true;lesson.scrollIntoView({block:'center'});}
+};
+$('today-done').onclick=()=>{
+ const i=nextDay();
+ if(!isReady(i))return;
+ state.done[i]=true;state.completedOn[i]=dateStamp();
+ const saved=save();renderAll();
+ if(saved&&i===6){celebrateWeek();$('reflection').scrollIntoView({block:'start'});}
+ if(!saved)$('day-confirmation').textContent+=' O navegador bloqueou o salvamento.';
+};
+function renderDays(){
+ const list=$('day-list');
+ $('daily-journal')?.replaceChildren();$('daily-previous-fields')?.replaceChildren();
+ const open=new Map(Array.from(list.querySelectorAll('details'),item=>[item.dataset.day,item.open]));
+ list.innerHTML=days.map((d,i)=>{
+  const title='Dia '+(i+1)+' · '+d.title;
+  if(!isUnlocked(i))return '<div class="day-card day-locked"><div class="day-head"><span class="day-number" aria-hidden="true">🔒</span><span class="day-title">'+title+'</span><span class="day-status">Bloqueado</span></div></div>';
+  return '<details class="day-card" data-day="'+i+'" '+((open.get(String(i))??(i===activeDay()&&!state.done[i]))?'open':'')+'><summary class="day-head"><span class="day-number">'+(state.done[i]?'✓':i+1)+'</span><span class="day-title">'+title+'</span><span class="day-status">'+(state.done[i]?'Concluído':'Abrir')+'</span></summary><div class="day-content"><h4>O que fazer</h4><p>'+d.action+'</p><h4>Por que vale experimentar</h4><p>'+d.scene+'</p><p>'+d.why+'</p><h4>O que observar</h4><p>'+d.observe+'</p><label class="journey-entry" for="journal-'+i+'">'+d.label+'</label><textarea id="journal-'+i+'" rows="2" maxlength="1000"></textarea></div></details>';
+ }).join('');
+ for(const day of released()){
+  const field=$('journal-'+day);
+  field.placeholder=days[day].example;
+  field.value=state.journal[day];
+  field.oninput=()=>{state.journal[day]=field.value;if(!save())field.value=state.journal[day];renderPlan();if(!$('consult-report').hidden)syncReport();};
+ }
+}
+const quiz=[
+ ['Se perdi um dia, perdi o progresso.','Mito','O que já ajudou você a começar continua sendo informação. Volte ao sinal que funcionou e escolha a próxima oportunidade.'],
+ ['Uma versão curta pode manter o cuidado presente em um dia difícil.','Verdade','Alguns minutos podem ser o que cabe hoje. Observe se essa versão ajuda você a manter o cuidado disponível na rotina.'],
+ ['Se faltar motivação, basta repetir a mesma estratégia.','Depende','Vale repetir se ela ainda couber no dia. Se o horário ou o contexto mudou, experimente ajustar o sinal ou a ação.']
+];
+$('myth-list').innerHTML=quiz.map(([title])=>'<details class="accordion quiz-card"><summary>'+title+'</summary><div class="accordion-body">'+['Verdade','Mito','Depende'].map(label=>'<button type="button" class="ghost" data-answer="'+label+'" aria-pressed="false">'+label+'</button> ').join('')+'<p role="status"></p></div></details>').join('');
+$('myth-list').querySelectorAll('details').forEach((card,i)=>{
+ const buttons=Array.from(card.querySelectorAll('button'));
+ function show(choice){
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.answer===choice)));
+  card.querySelector('p').textContent='Resposta: '+quiz[i][1]+'. '+quiz[i][2];
+ }
+ buttons.forEach(b=>b.onclick=()=>{state.answers[i]=b.dataset.answer;save();if(state.answers[i])show(state.answers[i]);else{buttons.forEach(x=>x.setAttribute('aria-pressed','false'));card.querySelector('p').textContent='';}});
+ if(state.answers[i])show(state.answers[i]);
+});
+const tracked=[['effort','Dificuldade de começar'],['fit','Quanto coube no dia']];
+const released=()=>Array.from({length:activeDay()+1},(_,i)=>i);
+const recorded=key=>released().filter(i=>state[key][i]>0);
+function weekReading(){
+ const effort=recorded('effort');
+ const fit=recorded('fit');
+ if(effort.filter(i=>state.effort[i]>=4).length>=2)return ['warn','Atenção','Começar foi difícil em mais de um dia. Reveja o sinal que escolheu e teste uma versão que peça menos tempo ou preparo.'];
+ if(fit.filter(i=>state.fit[i]>=4).length>=2)return ['good','Direção','O cuidado coube bem em mais de um dia. O que esses dias tinham em comum?'];
+ if(effort.length>=2||fit.length>=2)return ['info','Direção','Compare as ocasiões em que foi mais fácil começar com aquelas em que o cuidado coube melhor.'];
+ return ['info','Direção','A comparação aparece quando o mesmo indicador é registrado em dois dias.'];
+}
+function syncReport(){
+ const entries=released().flatMap(i=>{
+  const fields=tracked.filter(([key])=>state[key][i]).map(([key,label])=>label+' '+state[key][i]+'/5');
+  if(state.journal[i].trim())fields.push(state.journal[i].trim());
+  return fields.length?['Dia '+(i+1)+' · '+fields.join(' | ')]:[];
+ });
+ $('consult-report').textContent=['Semana 11 · Persistência e retomada',state.ritual.trim()&&'Cuidado escolhido · '+state.ritual.trim(),weekReading()[2],...entries,state.weeklyNote.trim()&&'Anotação da semana · '+state.weeklyNote.trim()].filter(Boolean).join('\n');
+}
+function renderMeasures(){
+ const day=activeDay();
+ $('check-day').textContent='Dia '+(day+1)+' · selecionado automaticamente';
+ for(const [key] of tracked){
+  const scale=$(key+'-scale');
+  scale.innerHTML=[1,2,3,4,5].map(n=>'<button type="button" data-value="'+n+'" aria-pressed="'+(state[key][day]===n)+'">'+n+'</button>').join('');
+  scale.onclick=e=>{
+   const b=e.target.closest('[data-value]');if(!b)return;
+   const n=Number(b.dataset.value);state[key][day]=state[key][day]===n?0:n;
+   if(!Array.isArray(state.checkDates))state.checkDates=Array(7).fill('');state.checkDates[day]=state.checkDates[day]||state.completedOn[day]||dateStamp();
+   save();renderMeasures();scale.querySelector('[data-value="'+n+'"]')?.focus();
+  };
+ }
+ weekBars($('week-chart'),tracked.map(([key,label])=>({label,read:i=>isUnlocked(i)&&state[key][i]?state[key][i]:null,max:5,format:v=>v+'/5'})));
+ const rows=tracked.flatMap(([key,label])=>{
+  const data=recorded(key);
+  if(data.length<2)return [];
+  const cell=i=>'<td>'+state[key][i]+'/5 · Dia '+(i+1)+'</td>';
+  return ['<tr><th scope="row">'+label+'</th>'+cell(data[0])+cell(data.at(-1))+'</tr>'];
+ });
+ $('week-compare').innerHTML=rows.length?'<table class="week-table"><caption>Início e agora</caption><thead><tr><th>Indicador</th><th>Primeiro registro</th><th>Último registro</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>':'';
+ readWeek($('week-reading'),weekReading());
+ $('consult-area').hidden=day<2;
+ if(!$('consult-report').hidden)syncReport();
+}
+$('consult-generate').onclick=()=>{
+ if(activeDay()<2)return;
+ syncReport();$('consult-report').hidden=false;$('consult-copy').hidden=false;
+};
+$('consult-copy').onclick=()=>copyConsult($('consult-report'),$('copy-status'));
+function renderPlan(){
+ const done=nextDay()<0;
+ $('reflection').hidden=!done;
+ if(!done)return;
+ const target=$('plan-content');
+ target.replaceChildren();
+ const entries=[
+  ['O cuidado que quero retomar',state.ritual],['Meu sinal e minha versão curta',state.journal[3]],
+  ['Se o dia mudar',state.journal[4]],['O que já consegui fazer',state.journal[5]],['Minha próxima escolha',state.journal[6]],['Minha anotação da semana',state.weeklyNote]
+ ];
+ for(const [label,value] of entries){
+  if(!value.trim())continue;
+  const p=document.createElement('p'),title=document.createElement('strong');
+  p.className='plan-line';title.textContent=label;
+  p.append(title,value.trim());target.append(p);
+ }
+ $('plan-copy').disabled=!target.childElementCount;
+ if(!target.childElementCount)target.textContent='Volte aos dias anteriores para registrar as escolhas que deseja levar consigo.';
+}
+$('plan-copy').onclick=()=>copyConsult($('plan-content'),$('plan-status'),$('plan-content').innerText);
+const ritual=$('ritual');
+ritual.value=state.ritual;
+ritual.oninput=()=>{state.ritual=ritual.value;if(!save())ritual.value=state.ritual;renderPlan();if(!$('consult-report').hidden)syncReport();};
+const toggle=$('glp-toggle'),glpbox=$('glpbox');
+toggle.checked=!!state.glp;glpbox.hidden=!state.glp;
+toggle.onchange=()=>{state.glp=toggle.checked;if(!save())toggle.checked=!!state.glp;glpbox.hidden=!state.glp;};
+$('back').onclick=event=>{
+ if(!document.referrer)return;
+ const previous=new URL(document.referrer);
+ if(previous.origin===location.origin&&previous.href!==location.href){event.preventDefault();history.back();}
+};
+$('meal').value=state.meal;
+$('meal').oninput=()=>{state.meal=$('meal').value;if(!save())$('meal').value=state.meal;};
+const planCards=Array.from(document.querySelectorAll('[data-plan]'));
+function renderFoodPlan(){
+ for(const card of planCards){
+  const expanded=card.dataset.plan===state.planMode;
+  card.setAttribute('aria-expanded',String(expanded));
+  $(card.dataset.plan).hidden=!expanded;
+ }
+}
+for(const card of planCards)card.onclick=event=>{
+ event.preventDefault();
+ state.planMode=state.planMode===card.dataset.plan?'':card.dataset.plan;
+ save();renderFoodPlan();
+};
+renderFoodPlan();
+$('weekly-reflection').value=state.weeklyNote;
+$('save-reflection').onclick=()=>{
+ state.weeklyNote=$('weekly-reflection').value.trim();
+ const saved=save();if(!saved)$('weekly-reflection').value=state.weeklyNote;
+ $('reflection-status').textContent=saved?(state.weeklyNote?'Sua anotação foi salva neste navegador.':'Anotação vazia.'):'O navegador não conseguiu salvar a anotação.';
+ renderPlan();if(!$('consult-report').hidden)syncReport();
+};
+
+const renderDaily=window.mountWeekElevenDaily({$,days,getState:()=>state,activeDay,ready:()=>isReady(nextDay())});
+function renderAll(){renderToday();renderDays();renderMeasures();renderPlan();renderDaily();}
+renderAll();
+setInterval(refreshDay,15000);
+window.addEventListener('pageshow',refreshDay);
+document.addEventListener('visibilitychange',refreshDay);
+})();
+</script>
+</body>
+</html>

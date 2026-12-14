@@ -1,0 +1,39 @@
+Base: ReprogrAme-se_Etapa7_3.zip
+Arquivos anteriores: 1194
+Inalterados (SHA-256): 1187
+Alterados: 7
+Removidos: 0
+Novos: 7
+HTMLs semanais idênticos: 12/12
+
+Alterados:
+LEIA-PRIMEIRO.md
+frontend/public/index.html
+frontend/public/release.json
+frontend/public/sw.js
+frontend/src/components/ProgressChart.jsx
+frontend/src/pages/MeuProgresso.css
+frontend/src/pages/MeuProgresso.jsx
+
+Novos:
+ETAPA-7-4.md
+evidencias/etapa7-4/build.txt
+evidencias/etapa7-4/preservacao.txt
+evidencias/etapa7-4/regressao.txt
+frontend/src/utils/progressApi.js
+frontend/src/utils/progressHighlights.js
+frontend/tests/progress-highlights.mjs
+
+HTMLs semanais preservados:
+frontend/public/semana-1-sono-e-ritmo.html
+frontend/public/semana-10-comer-fora-festas-imprevistos.html
+frontend/public/semana-11-persistencia-retomada.html
+frontend/public/semana-12-autonomia-identidade.html
+frontend/public/semana-2-intestino-variedade.html
+frontend/public/semana-3-estresse-regulacao.html
+frontend/public/semana-4-glicemia-energia.html
+frontend/public/semana-5-saciedade-fome-emocional.html
+frontend/public/semana-6-agua-bebidas-doces.html
+frontend/public/semana-7-musculo-movimento.html
+frontend/public/semana-8-gatilhos-habitos-autoperdao.html
+frontend/public/semana-9-imagem-corporal-redes-apoio.html

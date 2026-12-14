@@ -1,0 +1,22 @@
+AUDITORIA DE ENTREGA — 13/12/2026
+Base: ReprogrAme-se_Etapa7_10_Homologacao.zip
+SHA256 base: 2a558740a3094c56752e09adc2ac4340e3d7bef2b4982f3043b0b2ecb5bcdd1b
+CRC: OK; entradas únicas: 1269; sem caminhos absolutos ou travessia de diretórios.
+Comparação 7.9 → 7.10: 1238 idênticos, 12 alterados, 19 novos, 0 removidos.
+Ativos semanais: 37; 12 HTMLs; 84 prévias iguais no frontend/backend.
+Ebooks: 9 PDFs, 9 capas presentes, hashes conferidos, IDs coerentes nos catálogos.
+  ReprogrAme-se — draft_review_required
+  O Cérebro Também Tem Fome — draft_review_required
+  A Pele Tem Memória — draft_review_required
+  Músculos São Patrimônio — draft_review_required
+  Biologia de um Recomeço — draft_review_required
+  Prazer Sem Prazo de Validade — draft_review_required
+  O Que a Caneta Não Faz — draft_review_required
+  Seu Cérebro Também Envelhece? — draft_review_required
+  O Peso Invisível — draft_review_required
+RecipeImages.json: 318 entradas, 0 referências locais ausentes.
+PWA: 3 referências ausentes: /screenshots/home.png, /icons/recipe-icon.png, /icons/calendar-icon.png. Dois atalhos antigos /nutricao?tab=funcional e /nutricao?tab=planejador não correspondem a uma rota direta de App.js. Corrigir em staging sem inventar captura ou redefinir jornada.
+Templates .env.example presentes; nenhuma entrada .env real encontrada pelo nome. Não é varredura completa de segredos.
+Regressões auxiliares reexecutadas: 24/24. Consulte REGRESSAO-REEXECUTADA.txt.
+Limites: conferência estática e regressões auxiliares; sem build React completo, execução integrada, revisão científica integral, teste real de pagamentos/IA/DB ou homologação LGPD. Build anterior bloqueado por acorn/CRACO ausentes; consultar evidencias/etapa7-10/build.txt.
+Decisão: nenhum arquivo original modificado no pacote mestre. Pendências registradas, não mascaradas.

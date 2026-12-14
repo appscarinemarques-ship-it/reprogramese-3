@@ -1,0 +1,15 @@
+/* Week 12 only: reuse the approved shared daily shell. */
+body.week-twelve-daily > main{width:100%;max-width:none;padding:0;margin:0}
+body.week-twelve-daily > main > :not(#daily-shell){display:none!important}
+.week-twelve-daily #daily-shell section{margin:0;min-width:0}
+.week-twelve-daily #daily-shell textarea{width:100%;max-width:100%;min-width:0;min-height:44px;background:var(--rp-surface);color:var(--rp-ink);border-color:var(--rp-line)}
+.week-twelve-daily #daily-shell .daily-card details,.week-twelve-daily #daily-shell #continuity{min-width:0;overflow-wrap:anywhere}
+.week-twelve-daily #daily-shell #daily-save-status:empty,.week-twelve-daily #daily-shell #daily-continuity[hidden]{display:none}
+.week-twelve-daily #daily-shell .daily-body{grid-template-columns:minmax(0,1fr)}
+.week-twelve-daily #daily-shell #daily-links a{margin:4px 0}
+@media print{
+ body.week-twelve-daily main:has(#continuity:not([hidden])) > #daily-shell{display:block!important;max-width:none;background:#fff;color:#111}
+ .week-twelve-daily #daily-shell > :not(.daily-body),.week-twelve-daily #daily-shell .daily-body > :not(#daily-continuity){display:none!important}
+ .week-twelve-daily #daily-shell .daily-body{display:block;padding:0}
+ .week-twelve-daily #continuity{background:#fff;color:#111}
+}

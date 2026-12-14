@@ -1,0 +1,10 @@
+PASS src/utils/phaseRecognition.js
+PASS src/utils/dailyHome.js
+PASS src/components/DashboardResumoHoje.jsx
+PASS src/components/Jornada12Semanas.jsx
+PASS src/components/Jornada12Semanas.test.jsx
+PASS src/pages/Home.jsx
+PASS public/sw.js
+PASS tests/phase-recognition.mjs
+PASS CSS
+PASS release.json

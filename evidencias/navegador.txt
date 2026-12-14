@@ -1,0 +1,5 @@
+PASS API: duas contas, cadastro, configuração, sessão, escopo e revogação
+PASS cadastro pelo celular e configuração inicial
+PASS painel, filtros, cadastro e edição, integração alimentar, fotos locais e larguras
+PASS exclusão, persistência, separação de fotos e registros
+PASS Chromium: proteção de rota, login, persistência, troca A/B/A, semanas, logout e pagamento pendente

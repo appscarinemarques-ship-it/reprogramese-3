@@ -1,0 +1,1 @@
+PASS: real HTML in isolated Chromium: personalized task, quiz/check-in, daily limit, weekly view, resumption and simulated account isolation. No JS exceptions.

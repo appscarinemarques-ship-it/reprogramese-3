@@ -1,0 +1,20 @@
+=== Semana 1
+PASS: real HTML in isolated Chromium: personalized task, quiz/check-in, daily limit, weekly view, resumption and simulated account isolation. No JS exceptions.
+=== Semana 2
+PASS: 7 days, 4 quizzes distributed, food deduplication, check-in, GLP-1, same-day lock, save failure, weekly shared state, resumption, closing and simulated isolation.
+=== Semana 3
+PASS: 7 days, moderate/low recommendation, original quiz and notes, breathing, GLP-1, check-in, rollback, same-day lock, resumption, closing, weekly shared state, simulated account isolation.
+=== Semana 4
+PASS: 7 days, baseline sequence, check-ins and corrections, practices, quiz, GLP-1, timer, craving map, reflection/report, rollback, same-day lock, resumption, shared weekly state, account isolation.
+=== Semana 5
+PASS: 7 days, baseline sequence, hunger and satisfaction, context, previous day correction, quizzes, GLP-1, timer, reflection/report, rollback, same-day lock, resumption, shared weekly state, account isolation.
+=== Semana 6
+PASS: seven days, shared state, drink map submit, qualitative check-ins, prior record correction, quizzes, GLP-1, reflection/report, rollback, daily lock, resumption, account isolation.
+=== Semana 7
+PASS: 7 days, cumulative record, previous-field edits, preserved dates, rollback, quizzes, GLP-1, closing, shared state, account isolation, mobile width.
+=== Semana 8
+PASS: 7 days, shared cumulative record, previous edits, rollback, quizzes, GLP-1, closing, note synchronization, account isolation, mobile width.
+=== Semana 9 (execução separada)
+PASS: 7 days, shared cumulative record, previous edits, rollback, quizzes, GLP-1, closing, note synchronization, account isolation, mobile width.
+=== Semana 10
+PASS: 7 days, shared cumulative record, previous edits, rollback, quizzes, GLP-1, closing, note synchronization, account isolation, mobile width.

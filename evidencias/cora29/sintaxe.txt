@@ -1,0 +1,8 @@
+PASS src/utils/coraPresentation.js
+PASS src/utils/coraLocalSnapshot.js
+PASS src/utils/coraMentor.js
+PASS src/components/CoraChat.jsx
+PASS src/components/CoraHomeCard.jsx
+PASS src/components/CoraMentorPanel.jsx
+PASS src/components/DashboardResumoHoje.jsx
+PASS src/pages/Home.jsx
