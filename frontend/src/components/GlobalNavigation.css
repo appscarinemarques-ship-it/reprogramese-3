@@ -34,5 +34,9 @@
 
 .rp-nav-logo { display:block; padding:4px 6px 18px; margin-bottom:8px; border-bottom:1px solid var(--rp-line); }
 .rp-nav-logo img, .rp-nav-logo svg { max-width:100%; height:auto; }
+/* Logo direto sobre a lateral clara; no tema escuro mantém o fundo claro para legibilidade. */
+.rp-nav-logo img { background:transparent !important; }
+:root[data-theme="dark"] .rp-nav-logo img { background:#f8f4f1 !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rp-nav-logo img { background:#f8f4f1 !important; } }
 
 @media (prefers-reduced-motion: reduce) { .rp-global-shell *, .rp-global-shell *::before, .rp-global-shell *::after { scroll-behavior:auto !important; } .rp-theme-toggle { transition:none; } }
