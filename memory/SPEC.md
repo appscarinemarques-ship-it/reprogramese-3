@@ -10,3 +10,9 @@ Código oficial: pacote ReprogrameSe_Atualizado_31.zip importado sem mudanças e
 
 ## Relatório
 /app/controle-entrega/homologacao-staging-v31/RELATORIO-HOMOLOGACAO-STAGING.md (A01–A13, diffs, screenshots).
+
+## Códigos promocionais (secretos — nunca escrever o texto dos códigos em código/docs)
+- Hashes SHA-256 em backend/.env: PROMO_FREE_CODE_SHA256 (acesso gratuito = pedido approved plano annual, 12 meses, cents 0, _id promo-free-<uid>) e PROMO_HALF_CODE_SHA256 (50% no checkout; pedido guarda cents/2 e promo='half').
+- POST /api/commercial/redeem {code} (autenticado): uma vez por conta; 10 tentativas inválidas/hora por conta (coleção promo_attempts). Códigos ignoram espaços e maiúsculas/minúsculas.
+- UI: campo "Tem um código?" no card de /pagamento (PagamentoPage.jsx).
+- VOUCHER_CODES em backend/.env não é usado pelo código (deixado como estava).

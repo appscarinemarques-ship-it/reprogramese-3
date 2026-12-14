@@ -46,6 +46,44 @@ async def provider(method,path,body=None):
 
 class Checkout(BaseModel):
     plan: str
+    code: str | None = None
+
+class Redeem(BaseModel):
+    code: str
+
+# Promo codes live only as SHA-256 hashes in the environment (PROMO_FREE_CODE_SHA256, PROMO_HALF_CODE_SHA256).
+def promo_kind(code):
+    import hashlib, hmac
+    digest = hashlib.sha256(''.join((code or '').split()).upper().encode()).hexdigest()
+    for kind, var in (('free', 'PROMO_FREE_CODE_SHA256'), ('half', 'PROMO_HALF_CODE_SHA256')):
+        expected = os.getenv(var, '').strip().lower()
+        if expected and hmac.compare_digest(digest, expected): return kind
+    return None
+
+async def check_promo(db, uid, code):
+    """Returns the promo kind or raises; failed attempts are throttled per account (10 per hour)."""
+    from datetime import timedelta
+    since = now() - timedelta(hours=1)
+    if await db.promo_attempts.count_documents({'user_id': uid, 'at': {'$gte': since}}) >= 10:
+        raise HTTPException(429, 'Muitas tentativas. Tente novamente mais tarde.')
+    kind = promo_kind(code)
+    if not kind:
+        await db.promo_attempts.insert_one({'user_id': uid, 'at': now()})
+        raise HTTPException(400, 'Código inválido.')
+    if await db.commercial_orders.find_one({'user_id': uid, 'promo': kind, 'state': 'approved'}):
+        raise HTTPException(409, 'Este código já foi utilizado nesta conta.')
+    return kind
+
+@router.post('/redeem')
+async def redeem(data: Redeem, request: Request):
+    db=request.app.state.db; uid=authenticated_user_id(request)
+    kind = await check_promo(db, uid, data.code)
+    if kind == 'half': return {'kind': 'half', 'percent': 50}
+    try:
+        await db.commercial_orders.insert_one({'_id': f'promo-free-{uid}', 'user_id': uid, 'plan': 'annual', 'cents': 0, 'state': 'approved', 'paid_at': now(), 'promo': 'free'})
+    except DuplicateKeyError:
+        raise HTTPException(409, 'Este código já foi utilizado nesta conta.')
+    return {'kind': 'free', **await status(db, uid)}
 
 @router.get('/plans')
 async def plans(request: Request):
@@ -60,6 +98,10 @@ async def checkout(data: Checkout, request: Request):
     db=request.app.state.db; uid=authenticated_user_id(request)
     if not checkout_enabled(os.environ): raise HTTPException(503,'As inscrições ainda não estão abertas.')
     if data.plan not in PLANS: raise HTTPException(400,'Plano inválido.')
+    promo = None
+    if data.code:
+        if await check_promo(db, uid, data.code) != 'half': raise HTTPException(400,'Código inválido para pagamento.')
+        promo = 'half'
     origin=os.getenv('PUBLIC_APP_URL','').rstrip('/')
     if not origin.startswith('https://') or not os.getenv('MP_ACCESS_TOKEN') or not os.getenv('MP_COLLECTOR_ID'): raise HTTPException(503,'Pagamento temporariamente indisponível.')
     if data.plan=='founder':
@@ -73,8 +115,9 @@ async def checkout(data: Checkout, request: Request):
                     if await db.founder_slots.find_one({'user_id':uid}): break
             else: raise HTTPException(409,'Oferta fundadora indisponível.')
     plan=PLANS[data.plan]; oid=str(uuid.uuid4())
-    await db.commercial_orders.insert_one({'_id':oid,'user_id':uid,'plan':data.plan,'cents':plan['cents'],'state':'pending'})
-    result=await provider('POST','/checkout/preferences',{'items':[{'id':data.plan,'title':'ReprogrAme-se – '+plan['name'],'quantity':1,'currency_id':'BRL','unit_price':plan['cents']/100}], 'external_reference':oid,'back_urls':{'success':origin+'/pagamento/sucesso','pending':origin+'/pagamento/pendente','failure':origin+'/pagamento/recusado'},'auto_return':'approved','notification_url':origin+'/api/commercial/webhook'})
+    cents = plan['cents'] // 2 if promo == 'half' else plan['cents']
+    await db.commercial_orders.insert_one({'_id':oid,'user_id':uid,'plan':data.plan,'cents':cents,'state':'pending', **({'promo':promo} if promo else {})})
+    result=await provider('POST','/checkout/preferences',{'items':[{'id':data.plan,'title':'ReprogrAme-se – '+plan['name'],'quantity':1,'currency_id':'BRL','unit_price':cents/100}], 'external_reference':oid,'back_urls':{'success':origin+'/pagamento/sucesso','pending':origin+'/pagamento/pendente','failure':origin+'/pagamento/recusado'},'auto_return':'approved','notification_url':origin+'/api/commercial/webhook'})
     url=result.get('init_point','')
     from urllib.parse import urlparse
     parsed=urlparse(url)
