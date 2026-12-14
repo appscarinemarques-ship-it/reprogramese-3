@@ -21,7 +21,6 @@ import JejumInteligente from '@/pages/JejumInteligente';
 import MeuMomento from '@/pages/MeuMomento';
 import MeuProgresso from '@/pages/MeuProgresso';
 import FluxoConfiguracaoObrigatorio from '@/components/FluxoConfiguracaoObrigatorio';
-import InstallPWAPrompt from '@/components/InstallPWAPrompt';
 import JourneyEntry from '@/pages/JourneyEntry';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { PaymentProvider } from '@/context/PaymentContext';
@@ -181,7 +180,6 @@ function App() {
         <AuthProvider>
           <PaymentProvider>
             <AppContent />
-            <InstallPWAPrompt />
             <Toaster position="top-center" richColors />
           </PaymentProvider>
         </AuthProvider>

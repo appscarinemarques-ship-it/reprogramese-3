@@ -1,0 +1,110 @@
+--- /root/pacote-v31-original/frontend/src/hooks/usePWA.js	2026-12-06 10:15:24.000000000 +0000
++++ src/hooks/usePWA.js	2026-12-14 02:17:29.566652068 +0000
+@@ -1,8 +1,14 @@
+ import { useState, useEffect } from 'react';
+ 
++let earlyPrompt = null;
++if (typeof window !== 'undefined') {
++  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); earlyPrompt = e; });
++  window.addEventListener('appinstalled', () => { earlyPrompt = null; });
++}
++
+ export const usePWA = () => {
+-  const [deferredPrompt, setDeferredPrompt] = useState(null);
+-  const [isInstallable, setIsInstallable] = useState(false);
++  const [deferredPrompt, setDeferredPrompt] = useState(() => earlyPrompt);
++  const [isInstallable, setIsInstallable] = useState(() => !!earlyPrompt);
+   const [isInstalled, setIsInstalled] = useState(false);
+   const [isOnline, setIsOnline] = useState(navigator.onLine);
+ 
+@@ -50,6 +56,7 @@
+     const { outcome } = await deferredPrompt.userChoice;
+     
+     if (outcome === 'accepted') {
++      earlyPrompt = null;
+       setDeferredPrompt(null);
+       setIsInstallable(false);
+       return true;
+--- /root/pacote-v31-original/frontend/src/components/FluxoConfiguracaoObrigatorio.jsx	2026-12-13 10:04:58.000000000 +0000
++++ src/components/FluxoConfiguracaoObrigatorio.jsx	2026-12-14 02:17:29.568652068 +0000
+@@ -2,9 +2,22 @@
+ import React, { useState } from 'react';
+ import { toast } from 'sonner';
+ import TelaIntroducao from '@/components/TelaIntroducao';
++import usePWA from '@/hooks/usePWA';
+ 
+ const API_URL = process.env.REACT_APP_BACKEND_URL || '';
+ 
++const InstalarAppOpcional = () => {
++  const { isInstallable, isInstalled, installApp } = usePWA();
++  if (!isInstallable || isInstalled) return null;
++  return (
++    <div className="rp-perfil-instalar" data-testid="perfil-instalar-app" style={{ margin: '4px 0 16px', padding: '12px 14px', border: '1px solid var(--rp-line, #e5dfe7)', borderRadius: '12px' }}>
++      <strong style={{ display: 'block', fontSize: '15px' }}>Instale o App <span style={{ fontWeight: 400, opacity: 0.7 }}>(opcional)</span></strong>
++      <span style={{ display: 'block', fontSize: '13px', margin: '2px 0 10px', opacity: 0.8 }}>Acesse suas receitas e planejamento offline, direto da sua tela inicial!</span>
++      <button type="button" onClick={installApp} data-testid="perfil-instalar-app-button" style={{ padding: '8px 14px', borderRadius: '8px', border: '1px solid currentColor', background: 'transparent', color: 'inherit', cursor: 'pointer', fontWeight: 600 }}>Instalar agora</button>
++    </div>
++  );
++};
++
+ const OBJETIVOS = [
+   'Emagrecer com saúde',
+   'Manter o peso após emagrecer',
+@@ -156,6 +169,7 @@
+           <input type="tel" value={dados.whatsapp} onChange={e => set('whatsapp')(e.target.value)} placeholder="(00) 00000-0000" data-testid="input-whatsapp" />
+         </Campo>
+ 
++        <InstalarAppOpcional />
+         {erro && <p className="rp-perfil-erro" role="alert" data-testid="perfil-erro">{erro}</p>}
+         <button type="submit" className="rp-intro-cta" disabled={loading} data-testid="btn-salvar-perfil">
+           {loading ? 'Salvando…' : 'Continuar'}
+--- /root/pacote-v31-original/frontend/src/App.js	2026-12-13 22:51:34.000000000 +0000
++++ src/App.js	2026-12-14 02:17:33.640652111 +0000
+@@ -21,7 +21,6 @@
+ import MeuMomento from '@/pages/MeuMomento';
+ import MeuProgresso from '@/pages/MeuProgresso';
+ import FluxoConfiguracaoObrigatorio from '@/components/FluxoConfiguracaoObrigatorio';
+-import InstallPWAPrompt from '@/components/InstallPWAPrompt';
+ import JourneyEntry from '@/pages/JourneyEntry';
+ import { AuthProvider, useAuth } from '@/context/AuthContext';
+ import { PaymentProvider } from '@/context/PaymentContext';
+@@ -181,7 +180,6 @@
+         <AuthProvider>
+           <PaymentProvider>
+             <AppContent />
+-            <InstallPWAPrompt />
+             <Toaster position="top-center" richColors />
+           </PaymentProvider>
+         </AuthProvider>
+--- /root/pacote-v31-original/frontend/src/components/GlobalNavigation.jsx	2026-12-13 13:53:22.000000000 +0000
++++ src/components/GlobalNavigation.jsx	2026-12-14 02:17:29.569652068 +0000
+@@ -52,7 +52,6 @@
+     ['NutriScan', '/fluxo-4d?section=nutriscan', ScanLine, section === 'nutriscan'],
+     ['Meu Progresso', '/progresso', BarChart3, pathname === '/progresso'],
+     ['Biblioteca', '/biblioteca', BookOpen, pathname === '/biblioteca'],
+-    ['Minha conta', '/minha-conta', UserRound, pathname === '/minha-conta'],
+     ['Jejum Inteligente', '/jejum-inteligente', Clock, pathname === '/jejum-inteligente'],
+     ['Acompanhamento GLP-1', '/fluxo-4d?section=glp1', Pill, section === 'glp1' || pathname === '/glp1-seguranca'],
+   ];
+@@ -61,7 +60,8 @@
+   const tools = onLogout && <button type="button" className="rp-nav-link" onClick={onLogout}>Sair da conta</button>;
+   const themeLabel = theme === 'system' ? 'sistema' : theme === 'dark' ? 'escuro' : 'claro';
+   const themeButton = <button type="button" className="rp-theme-toggle" data-testid="theme-toggle" onClick={toggleTheme} aria-label={`Tema: ${themeLabel}. Alternar tema`} title={`Tema: ${themeLabel}`}>{theme === 'dark' ? <Moon size={18} aria-hidden="true"/> : theme === 'light' ? <Sun size={18} aria-hidden="true"/> : <SunMoon size={18} aria-hidden="true"/>}</button>;
++  const profileButton = <NavLink to="/minha-conta" className={'rp-profile-button' + (pathname === '/minha-conta' ? ' rp-profile-active' : '')} data-testid="profile-button" aria-label="Meu perfil" title="Meu perfil"><UserRound size={18} aria-hidden="true"/></NavLink>;
+   const mobileItems = items.slice(0, 4);
+   const mobileExtras = <>{items.slice(4).map(link)}{tools}</>;
+-  return <div className="rp-global-shell">{themeButton}<aside className="rp-desktop-nav"><NavLink to="/fluxo-4d?section=inicio" className="rp-nav-logo" aria-label="ReprogrAme-se · Início" data-testid="sidebar-logo"><LogoCompacto variant="light" showTagline={false} /></NavLink><nav aria-label="Menu principal">{items.map(link)}{tools}</nav></aside><div className="rp-global-content">{children}</div><nav className="rp-mobile-nav" aria-label="Menu principal móvel">{mobileItems.map(link)}<button type="button" className={'rp-nav-link' + (more || items.slice(4).some(item => item[3]) ? ' rp-nav-active' : '')} aria-expanded={more} aria-controls="rp-more-menu" onClick={() => setMore(v => !v)}><MoreHorizontal size={21} aria-hidden="true"/><span>Mais</span></button></nav>{more && <div className="rp-more-panel" id="rp-more-menu" role="region" aria-label="Mais opções">{mobileExtras}<button type="button" className="rp-nav-link" onClick={() => setMore(false)}>Fechar</button></div>}</div>;
++  return <div className="rp-global-shell">{profileButton}{themeButton}<aside className="rp-desktop-nav"><NavLink to="/fluxo-4d?section=inicio" className="rp-nav-logo" aria-label="ReprogrAme-se · Início" data-testid="sidebar-logo"><LogoCompacto variant="light" showTagline={false} /></NavLink><nav aria-label="Menu principal">{items.map(link)}{tools}</nav></aside><div className="rp-global-content">{children}</div><nav className="rp-mobile-nav" aria-label="Menu principal móvel">{mobileItems.map(link)}<button type="button" className={'rp-nav-link' + (more || items.slice(4).some(item => item[3]) ? ' rp-nav-active' : '')} aria-expanded={more} aria-controls="rp-more-menu" onClick={() => setMore(v => !v)}><MoreHorizontal size={21} aria-hidden="true"/><span>Mais</span></button></nav>{more && <div className="rp-more-panel" id="rp-more-menu" role="region" aria-label="Mais opções">{mobileExtras}<button type="button" className="rp-nav-link" onClick={() => setMore(false)}>Fechar</button></div>}</div>;
+ }
+--- /root/pacote-v31-original/frontend/src/components/GlobalNavigation.css	2026-12-13 22:01:40.000000000 +0000
++++ src/components/GlobalNavigation.css	2026-12-14 02:17:29.569652068 +0000
+@@ -28,6 +28,9 @@
+ .rp-theme-toggle { position:fixed; top:14px; right:16px; z-index:95; width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--rp-line); border-radius:50%; background:color-mix(in srgb,var(--rp-surface) 85%,transparent); color:var(--rp-muted); backdrop-filter:blur(8px); cursor:pointer; opacity:.75; transition:opacity .2s,color .2s,border-color .2s; }
+ .rp-theme-toggle:hover,.rp-theme-toggle:focus-visible { opacity:1; color:var(--rp-plum); border-color:var(--rp-plum); }
+ .rp-theme-toggle:focus-visible { outline:2px solid var(--rp-plum); outline-offset:2px; }
++.rp-profile-button { position:fixed; top:14px; right:68px; z-index:95; width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--rp-line); border-radius:50%; background:color-mix(in srgb,var(--rp-surface) 85%,transparent); color:var(--rp-muted); backdrop-filter:blur(8px); opacity:.75; transition:opacity .2s,color .2s,border-color .2s; }
++.rp-profile-button:hover,.rp-profile-button:focus-visible,.rp-profile-button.rp-profile-active { opacity:1; color:var(--rp-plum); border-color:var(--rp-plum); }
++.rp-profile-button:focus-visible { outline:2px solid var(--rp-plum); outline-offset:2px; }
+ 
+ .rp-nav-logo { display:block; padding:4px 6px 18px; margin-bottom:8px; border-bottom:1px solid var(--rp-line); }
+ .rp-nav-logo img, .rp-nav-logo svg { max-width:100%; height:auto; }

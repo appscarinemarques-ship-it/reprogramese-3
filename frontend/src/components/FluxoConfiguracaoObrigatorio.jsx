@@ -2,8 +2,21 @@ import { accountStorage } from '@/utils/accountStorage';
 import React, { useState } from 'react';
 import { toast } from 'sonner';
 import TelaIntroducao from '@/components/TelaIntroducao';
+import usePWA from '@/hooks/usePWA';
 
 const API_URL = process.env.REACT_APP_BACKEND_URL || '';
+
+const InstalarAppOpcional = () => {
+  const { isInstallable, isInstalled, installApp } = usePWA();
+  if (!isInstallable || isInstalled) return null;
+  return (
+    <div className="rp-perfil-instalar" data-testid="perfil-instalar-app" style={{ margin: '4px 0 16px', padding: '12px 14px', border: '1px solid var(--rp-line, #e5dfe7)', borderRadius: '12px' }}>
+      <strong style={{ display: 'block', fontSize: '15px' }}>Instale o App <span style={{ fontWeight: 400, opacity: 0.7 }}>(opcional)</span></strong>
+      <span style={{ display: 'block', fontSize: '13px', margin: '2px 0 10px', opacity: 0.8 }}>Acesse suas receitas e planejamento offline, direto da sua tela inicial!</span>
+      <button type="button" onClick={installApp} data-testid="perfil-instalar-app-button" style={{ padding: '8px 14px', borderRadius: '8px', border: '1px solid currentColor', background: 'transparent', color: 'inherit', cursor: 'pointer', fontWeight: 600 }}>Instalar agora</button>
+    </div>
+  );
+};
 
 const OBJETIVOS = [
   'Emagrecer com saúde',
@@ -156,6 +169,7 @@ const FluxoConfiguracaoObrigatorio = ({ userId, etapasCompletas, onComplete }) =
           <input type="tel" value={dados.whatsapp} onChange={e => set('whatsapp')(e.target.value)} placeholder="(00) 00000-0000" data-testid="input-whatsapp" />
         </Campo>
 
+        <InstalarAppOpcional />
         {erro && <p className="rp-perfil-erro" role="alert" data-testid="perfil-erro">{erro}</p>}
         <button type="submit" className="rp-intro-cta" disabled={loading} data-testid="btn-salvar-perfil">
           {loading ? 'Salvando…' : 'Continuar'}

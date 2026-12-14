@@ -1,8 +1,14 @@
 import { useState, useEffect } from 'react';
 
+let earlyPrompt = null;
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); earlyPrompt = e; });
+  window.addEventListener('appinstalled', () => { earlyPrompt = null; });
+}
+
 export const usePWA = () => {
-  const [deferredPrompt, setDeferredPrompt] = useState(null);
-  const [isInstallable, setIsInstallable] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState(() => earlyPrompt);
+  const [isInstallable, setIsInstallable] = useState(() => !!earlyPrompt);
   const [isInstalled, setIsInstalled] = useState(false);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
 
@@ -50,6 +56,7 @@ export const usePWA = () => {
     const { outcome } = await deferredPrompt.userChoice;
     
     if (outcome === 'accepted') {
+      earlyPrompt = null;
       setDeferredPrompt(null);
       setIsInstallable(false);
       return true;

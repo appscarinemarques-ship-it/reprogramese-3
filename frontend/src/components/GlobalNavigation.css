@@ -28,6 +28,9 @@
 .rp-theme-toggle { position:fixed; top:14px; right:16px; z-index:95; width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--rp-line); border-radius:50%; background:color-mix(in srgb,var(--rp-surface) 85%,transparent); color:var(--rp-muted); backdrop-filter:blur(8px); cursor:pointer; opacity:.75; transition:opacity .2s,color .2s,border-color .2s; }
 .rp-theme-toggle:hover,.rp-theme-toggle:focus-visible { opacity:1; color:var(--rp-plum); border-color:var(--rp-plum); }
 .rp-theme-toggle:focus-visible { outline:2px solid var(--rp-plum); outline-offset:2px; }
+.rp-profile-button { position:fixed; top:14px; right:68px; z-index:95; width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--rp-line); border-radius:50%; background:color-mix(in srgb,var(--rp-surface) 85%,transparent); color:var(--rp-muted); backdrop-filter:blur(8px); opacity:.75; transition:opacity .2s,color .2s,border-color .2s; }
+.rp-profile-button:hover,.rp-profile-button:focus-visible,.rp-profile-button.rp-profile-active { opacity:1; color:var(--rp-plum); border-color:var(--rp-plum); }
+.rp-profile-button:focus-visible { outline:2px solid var(--rp-plum); outline-offset:2px; }
 
 .rp-nav-logo { display:block; padding:4px 6px 18px; margin-bottom:8px; border-bottom:1px solid var(--rp-line); }
 .rp-nav-logo img, .rp-nav-logo svg { max-width:100%; height:auto; }
