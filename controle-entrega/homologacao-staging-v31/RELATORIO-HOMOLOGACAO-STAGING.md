@@ -1,7 +1,7 @@
 # Relatório de homologação em staging — ReprogrAme-se v31 (2026.12.13.31-movimento)
 
 **Data:** 14/12/2026 (UTC) · **Status: NÃO aprovado para publicação.** Este relatório vai para aprovação humana.
-**URL de staging:** https://reprogramese--2tfguh60.preview.emergentagent.com (acesso restrito por senha de staging; ver `memory/test_credentials.md`)
+**URL de staging:** https://reprogramese--2tfguh60.preview.emergentagent.com (senha de staging desativada a pedido em 14/12; acesso protegido apenas pelo login do app)
 
 ## Ambiente
 - Pacote: `ReprogrameSe_Atualizado_31.zip`. Teste do ZIP: sem erros. `sha256sum -c INVENTARIO-SHA256.txt`: 1318/1318 OK.

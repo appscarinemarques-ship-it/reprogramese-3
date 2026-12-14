@@ -15,6 +15,7 @@ const cfgFile = path.join(root, '.env.staging-gateway');
 const cfg = Object.fromEntries((fs.existsSync(cfgFile) ? fs.readFileSync(cfgFile, 'utf8') : '')
   .split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#') && l.includes('='))
   .map(l => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).replace(/^"|"$/g, '')]));
+const GATE_ENABLED = (cfg.STAGING_GATE_ENABLED || 'true') !== 'false';
 const PASSWORD = cfg.STAGING_ACCESS_PASSWORD || '';
 const SECRET = cfg.STAGING_COOKIE_SECRET || crypto.randomBytes(32).toString('hex');
 const TOKEN = crypto.createHmac('sha256', SECRET).update('rp-staging-ok').digest('hex');
@@ -79,7 +80,7 @@ http.createServer((req, res) => {
     });
     return;
   }
-  if (!PASSWORD || !authed(req)) return send(res, 200, gatePage(PASSWORD ? '' : 'Gateway sem senha configurada.'), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+  if (GATE_ENABLED && (!PASSWORD || !authed(req))) return send(res, 200, gatePage(PASSWORD ? '' : 'Gateway sem senha configurada.'), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
   if (WEEKLY.test(p)) return proxy(req, res, '/api/content/weekly' + p + url.search);
   if (/\.(?:pdf|mp3)$/i.test(p) || p.split('/').some(s => s.startsWith('.'))) return send(res, 404, 'Not found');
   serveStatic(req, res, p);
