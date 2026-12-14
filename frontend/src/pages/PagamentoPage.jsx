@@ -33,7 +33,7 @@ export default function PagamentoPage() {
     try {
       const r = await commercial('redeem', user.token, {code});
       if (r.kind === 'free') { setCodeMsg('Acesso liberado por 12 meses.'); window.location.assign('/'); }
-      else { setDiscount(r.percent); setCodeMsg(`Desconto de ${r.percent}% aplicado.`); }
+      else { setDiscount(r.percent); setCodeMsg("Código aplicado."); }
     } catch { setDiscount(0); setCodeMsg('Código inválido ou já utilizado.'); } finally { setBusy(false); }
   };
   const loadPlans = () => { setCheckoutUnavailable(false); commercial('plans').then(data => { setCatalog(data); if (!data.founder_available && selected === 'founder') { setFounderUnavailable(true); select('annual'); } }).catch(() => setCheckoutUnavailable(true)); };
