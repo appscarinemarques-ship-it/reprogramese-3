@@ -62,6 +62,8 @@ export default function DashboardResumoHoje({ currentWeek = 1, userScope = 'gues
   const symptomToday = symptoms[new Date().toLocaleDateString('sv-SE', {timeZone:'America/Sao_Paulo'})] || '';
   const nome = formatarNome(accountStorage.getItem('nome_preferido') || '');
   const title = complete ? 'Jornada concluída · Minha continuidade' : dayAvailable ? `Sua atividade de hoje · Dia ${day} de 7` : waiting ? 'Por hoje, está feito' : 'Reveja sua jornada';
+  // Dia 1: até a primeira microação ser concluída, a atividade de hoje é o único passo em destaque.
+  const firstStep = !complete && total === 0 && dayAvailable && !returning;
   const hour = new Date().getHours();
   const greeting = hour >= 5 && hour < 12 ? "Bom dia" : hour >= 12 && hour < 18 ? "Boa tarde" : "Boa noite";
 
@@ -71,7 +73,7 @@ export default function DashboardResumoHoje({ currentWeek = 1, userScope = 'gues
   };
 
   return (
-    <section className="j12-today" aria-labelledby="j12-today-title">
+    <section className={`j12-today${firstStep ? " j12-today-first-step" : ""}`} data-first-step={firstStep ? "true" : undefined} aria-labelledby="j12-today-title">
       <header className="j12-home-hero">
         <p className="j12-home-kicker">REPROGRAME-SE · MÉTODO 4R</p>
         <h2 data-testid="inicio-saudacao">{greeting}{nome ? `, ${nome.split(' ')[0]}` : ''}!</h2>
@@ -85,6 +87,7 @@ export default function DashboardResumoHoje({ currentWeek = 1, userScope = 'gues
       <div className="j12-today-grid">
         <article className="j12-action-of-day">
           <p className="j12-card-kicker"><CalendarDays size={17}/> {complete ? "Minha continuidade" : "Minha jornada de hoje"}</p>
+          {firstStep && <p className="j12-first-step-badge" data-testid="inicio-primeiro-passo">Comece por aqui · seu primeiro passo</p>}
           <h2 id="j12-today-title" data-testid="inicio-titulo">{title}</h2>
           {returning && <div className="j12-return-note" data-testid="inicio-retomada">
             <h3>Que bom ter você de volta!</h3>

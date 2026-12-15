@@ -5,6 +5,10 @@ const OLD_APP_CACHE = /^(?:menopausa-|reprograme-|static-v1$|dynamic-v1$)/;
 const APP_CACHE_PATH = /^(?:\/$|\/index\.html$|\/offline\.html$|\/static\/|\/semana-\d+(?:[/?._-]|$)|\/(?:weekly-storage|semana-navegacao)\.js$|\/nutricao-|\/(?:jejum-inteligente|meu-momento)(?:[/?]|$)|\/api\/(?:receitas|planejamento|cora)(?:\/|$))/;
 
 const APP_SHELL_PATH = /^(?:\/$|\/(?:login|registo|recuperar-palavra-passe|recuperar-senha|nova-senha|minha-conta|fluxo-4d|nutricao|jejum-inteligente|meu-momento|glp1-seguranca|vendas|biblioteca|progresso)\/?$|\/(?:auth|pagamento)(?:\/|$)|\/semana-\d+(?:-[^/.]+)?\/?$|\/nutricao-(?:guiada|livre)(?:\/|$))/;
+// Uso offline: shell + arquivos do app desta versão (receitas e planejamento ficam no aparelho).
+const OFFLINE_CACHE = 'rp-offline-' + RELEASE;
+const OFFLINE_ROUTE = /^(?:\/$|\/(?:fluxo-4d|nutricao)\/?$|\/nutricao-(?:guiada|livre)(?:\/|$))/;
+const OFFLINE_ASSET = /^(?:\/static\/|\/(?:receitas|branding|icons|images|img|fonts)\/|\/[^/]+\.(?:webp|png|jpe?g|svg|ico|woff2?|css)$)/;
 const RELEASE_META = /<meta\s+name=["']?reprograme-release["']?\s+content=["']?([^"'\s/>]+)/i;
 
 async function hasCurrentShell(response) {
@@ -18,7 +22,8 @@ function isAppCacheEntry(request) {
 
 async function removeLegacyCaches() {
   for (const key of await caches.keys()) {
-    if (OLD_APP_CACHE.test(key)) {
+    if (key === OFFLINE_CACHE) continue;
+    if (OLD_APP_CACHE.test(key) || key.startsWith('rp-offline-')) {
       await caches.delete(key);
       continue;
     }
@@ -34,6 +39,7 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const response = await fetch(new URL('/index.html', self.location.origin), { cache: 'no-store' });
     if (!(await hasCurrentShell(response))) throw new Error('HTML incompatível com o service worker');
+    await precacheShell(response.clone());
     await self.skipWaiting();
   })());
 });
@@ -61,12 +67,43 @@ function neutralPage(reason = 'offline') {
   );
 }
 
+async function precacheShell(shellResponse) {
+  try {
+    const cache = await caches.open(OFFLINE_CACHE);
+    await cache.put('/index.html', shellResponse);
+    const manifest = await (await fetch('/asset-manifest.json', { cache: 'no-store' })).json();
+    const files = [...new Set([...(manifest.entrypoints || []).map(f => '/' + f.replace(/^\//, '')), '/manifest.json', '/reprograme-tokens.css', '/branding/reprograme-logo.svg'])];
+    await Promise.all(files.map(f => fetch(f, { cache: 'no-store' }).then(r => r.ok && cache.put(f, r)).catch(() => {})));
+  } catch { /* sem cache offline: o app continua funcionando online */ }
+}
+
+async function offlineShell(pathname) {
+  if (!OFFLINE_ROUTE.test(pathname)) return null;
+  const cached = await caches.match('/index.html', { cacheName: OFFLINE_CACHE });
+  return cached && await hasCurrentShell(cached) ? cached : null;
+}
+
 async function fetchNavigation(request) {
   try {
     const response = await fetch(request, { cache: 'no-store' });
-    return await hasCurrentShell(response) ? response : neutralPage('version');
+    if (!(await hasCurrentShell(response))) return neutralPage('version');
+    caches.open(OFFLINE_CACHE).then(cache => cache.put('/index.html', response.clone())).catch(() => {});
+    return response;
   } catch {
-    return neutralPage();
+    return (await offlineShell(new URL(request.url).pathname)) || neutralPage();
+  }
+}
+
+async function cachedAsset(request) {
+  const cache = await caches.open(OFFLINE_CACHE);
+  const hit = await cache.match(request, { ignoreSearch: true });
+  if (hit && new URL(request.url).pathname.startsWith('/static/')) return hit; // arquivos com hash: nunca mudam
+  try {
+    const response = await fetch(request);
+    if (response.ok && response.type === 'basic') cache.put(request, response.clone()).catch(() => {});
+    return response;
+  } catch {
+    return hit || Response.error();
   }
 }
 
@@ -79,6 +116,8 @@ self.addEventListener('fetch', event => {
     event.respondWith(fetchNavigation(request));
   } else if (url.pathname.startsWith('/api/') || /^\/semana-\d+-.*\.(?:html|js|css)$/.test(url.pathname) || url.pathname.endsWith('.html') || url.pathname === '/release.json' || ['/weekly-storage.js', '/semana-navegacao.js'].includes(url.pathname)) {
     event.respondWith(fetch(request, { cache: 'no-store' }));
+  } else if (request.mode !== 'navigate' && OFFLINE_ASSET.test(url.pathname)) {
+    event.respondWith(cachedAsset(request));
   }
 });
 

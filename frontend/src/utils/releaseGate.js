@@ -13,6 +13,12 @@ export function startReleaseGate() {
   };
 
   const verify = async () => {
+    if (shellVersion && !navigator.onLine && document.visibilityState !== 'hidden' && navigator.serviceWorker?.controller) {
+      pending?.abort();
+      pending = undefined;
+      setState('offline'); // versão já instalada neste aparelho; receitas e planejamento ficam disponíveis
+      return;
+    }
     if (!shellVersion || !navigator.onLine || document.visibilityState === 'hidden') {
       block();
       return;
@@ -37,7 +43,7 @@ export function startReleaseGate() {
     if (document.visibilityState === 'hidden') block();
     else void verify();
   };
-  window.addEventListener('offline', block);
+  window.addEventListener('offline', verify);
   window.addEventListener('online', verify);
   window.addEventListener('pagehide', block);
   window.addEventListener('pageshow', verify);
@@ -50,7 +56,7 @@ export function startReleaseGate() {
   return () => {
     block();
     window.clearInterval(timer);
-    window.removeEventListener('offline', block);
+    window.removeEventListener('offline', verify);
     window.removeEventListener('online', verify);
     window.removeEventListener('pagehide', block);
     window.removeEventListener('pageshow', verify);

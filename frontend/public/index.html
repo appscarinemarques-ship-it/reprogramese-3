@@ -3,7 +3,8 @@
     <head>
         <meta charset="utf-8" />
         <style>
-            html[data-release-state]:not([data-release-state="ready"]) #root { display: none; }
+            html[data-release-state]:not([data-release-state="ready"]):not([data-release-state="offline"]) #root { display: none; }
+            html[data-release-state="offline"] body::before { content: "Você está offline · receitas e planejamento salvos neste aparelho"; display: block; position: sticky; top: 0; z-index: 200; padding: 6px 12px; text-align: center; font: 600 .8rem/1.4 system-ui, sans-serif; background: #48324f; color: #fff; }
             #release-status { display: none; }
             html[data-release-state="blocked"] #release-status {
                 display: block; padding: 2rem; font: 1rem/1.5 system-ui, sans-serif;

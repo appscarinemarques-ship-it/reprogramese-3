@@ -113,9 +113,17 @@ async def get_summary(request: Request):
     daily_rows = await database.reprograme_daily.find(
         {"user_id": user_id, "weight": {"$type": "number"}}, {"_id": 0, "weight": 1, "date": 1}
     ).sort("date", -1).limit(1).to_list(1)
-    initial_weight = profile.get("peso_inicial") or v2_profile.get("weight_kg")
-    current_weight = (daily_rows[0].get("weight") if daily_rows else None) or profile.get("peso_atual") or v2_profile.get("weight_kg")
-    height_cm = profile.get("altura") or v2_profile.get("height_cm")
+    user_health = ((await database.users.find_one({"user_id": user_id}, {"_id": 0, "perfil_saude": 1})) or {}).get("perfil_saude") or {}
+    progress_rows = await database.reprograme_progress.find(
+        {"user_id": user_id, "weight": {"$type": "number"}}, {"_id": 0, "weight": 1, "date": 1}
+    ).sort("date", -1).limit(1).to_list(1)
+    first_progress = await database.reprograme_progress.find(
+        {"user_id": user_id, "weight": {"$type": "number"}}, {"_id": 0, "weight": 1}
+    ).sort("date", 1).limit(1).to_list(1)
+    latest = max(daily_rows + progress_rows, key=lambda r: str(r.get("date") or ""), default=None)
+    initial_weight = profile.get("peso_inicial") or v2_profile.get("weight_kg") or user_health.get("peso_inicial") or user_health.get("peso") or (first_progress[0]["weight"] if first_progress else None)
+    current_weight = (latest.get("weight") if latest else None) or profile.get("peso_atual") or v2_profile.get("weight_kg") or user_health.get("peso")
+    height_cm = profile.get("altura") or v2_profile.get("height_cm") or user_health.get("altura")
     initial_bmi = round(initial_weight / ((height_cm / 100) ** 2), 1) if isinstance(initial_weight, (int, float)) and isinstance(height_cm, (int, float)) and height_cm > 0 else None
     total_lost = round(initial_weight - current_weight, 1) if isinstance(initial_weight, (int, float)) and isinstance(current_weight, (int, float)) else None
     rows = await database.reprograme_glp1_applications.find(

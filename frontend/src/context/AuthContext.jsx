@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { clearSession, createCleanUserObject, getValidToken, isTokenExpired } from '@/utils/sanitize';
 import { bindAccount, accountStorage } from '@/utils/accountStorage';
+import { pullAccountState, startAccountSync, stopAccountSync } from '@/utils/accountSync';
 
 const AuthContext = createContext(null);
 const API = process.env.REACT_APP_BACKEND_URL || '';
@@ -27,6 +28,16 @@ async function request(path, body, token) {
   } finally { clearTimeout(timer); }
 }
 
+// Sessão já validada neste aparelho, usada só sem conexão (mesmo token, ainda não expirado).
+function offlineUser(token) {
+  try {
+    const cached = JSON.parse(localStorage.getItem('menopausa_user') || 'null');
+    if (!cached || cached.token !== token || isTokenExpired(token) || localStorage.getItem('menopausa_user_id') !== cached.user_id) return null;
+    if (!cached.config || cached.subscription?.required && !cached.subscription?.active) return null;
+    return cached;
+  } catch { return null; }
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [isLoading, setLoading] = useState(true);
@@ -35,6 +46,7 @@ export function AuthProvider({ children }) {
   const generation = useRef(0);
   const forget = useCallback(() => {
     generation.current++;
+    stopAccountSync();
     bindAccount(null);
     clearSession();
     setUser(null);
@@ -46,6 +58,7 @@ export function AuthProvider({ children }) {
     if (!me.user_id || !me.success) throw new Error('Sessão não confirmada.');
     const config = await request('/api/configuracao/status/' + encodeURIComponent(me.user_id), null, token);
     if (typeof config.config_complete !== 'boolean') throw new Error('Cadastro indisponível.');
+    await pullAccountState(me.user_id, token);
     if (epoch !== generation.current) return null;
     const next = {...createCleanUserObject({...me, token}), config, subscription: me.subscription};
     const id = next.user_id;
@@ -62,6 +75,7 @@ export function AuthProvider({ children }) {
       throw new Error('Libere espaço e permita o armazenamento neste navegador.');
     }
     setUser(next);
+    startAccountSync(id, token);
     return next;
   }, [forget]);
 
@@ -75,6 +89,7 @@ export function AuthProvider({ children }) {
     catch (e) {
       if (epoch !== generation.current) return;
       if ([401,403].includes(e.status)) forget();
+      else if (!navigator.onLine && offlineUser(token)) { const cached = offlineUser(token); bindAccount(cached.user_id); setUser({...cached, offline: true}); }
       else { setUser(null); setError('Não foi possível verificar sua sessão. Confira a conexão.'); }
     } finally { if (epoch === generation.current) setLoading(false); }
   }, [validate, forget]);

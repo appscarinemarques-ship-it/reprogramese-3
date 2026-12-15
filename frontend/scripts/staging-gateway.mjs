@@ -60,8 +60,9 @@ function serveStatic(req, res, pathname) {
   const noCache = name === 'index.html' || name === 'service-worker.js' || name === 'sw.js' || name.endsWith('.webmanifest') || name === 'manifest.json' || name === 'release.json';
   const headers = { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': noCache ? 'no-cache' : (rel.startsWith('/static/') ? 'public, max-age=31536000, immutable' : 'public, max-age=3600') };
   if (req.method === 'HEAD') return send(res, 200, '', headers);
-  res.writeHead(200, { ...BASE_HEADERS, ...headers });
-  fs.createReadStream(file).pipe(res);
+  const stream = fs.createReadStream(file);
+  stream.on('error', () => { if (!res.headersSent) send(res, 503, 'Atualizando, tente novamente em instantes.', { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }); else res.destroy(); });
+  stream.on('open', () => { res.writeHead(200, { ...BASE_HEADERS, ...headers }); stream.pipe(res); });
   void ext;
 }
 

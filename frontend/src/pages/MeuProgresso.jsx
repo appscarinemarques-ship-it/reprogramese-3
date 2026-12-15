@@ -71,7 +71,7 @@ function Editor({user,today,entries,date,close,save}) {
       <div className="pg-fields">{Object.entries(fields).map(([k,[min,max]])=><label key={k}>{metrics[k][0]} ({metrics[k][1]})<input name={k} type="number" min={min} max={max} step={k==='water'?1:0.1} inputMode="decimal" placeholder="—" value={draft[k]??''} onChange={e=>edit(k,e.target.value)}/></label>)}</div>
       <fieldset><legend>Como estava seu humor?</legend><div className="pg-moods">{moods.map((m,i)=><button key={m} type="button" aria-label={m} aria-pressed={draft.mood===i+1} onClick={()=>edit('mood',draft.mood===i+1?null:i+1)}>{i+1}</button>)}</div><small>{moods[draft.mood-1]||'1 · Muito baixo até 5 · Muito bom'}</small></fieldset>
       <label>Uma vitória que a balança não mostra<textarea name="win" rows="2" maxLength={240} placeholder="Ex. Voltei a usar um vestido que adoro." value={draft.win||''} onChange={e=>edit('win',e.target.value)}/></label>
-      {error&&<p role="alert">{error}</p>}
+    {error&&<p role="alert">{error}</p>}
       <button className="pg-primary" disabled={busy}>{busy?'Salvando…':'Salvar registro'}</button>
     </form>
   </dialog>;
@@ -119,6 +119,8 @@ function ProgressDashboard({user}){
   const today=remote?.today||day(new Date());
   const local=localSources(user.user_id,remote?.byWeek);
   const rows=combine(remote||{today,entries:[]},local).filter(r=>r.date>=shift(today,1-period));
+  const latestWeight=combine(remote||{today,entries:[]},local).filter(r=>Number(r.weight)>0&&!r.baseline).sort((x,y)=>String(y.date).localeCompare(String(x.date)))[0];
+  const currentWeight=latestWeight?{kg:latestWeight.weight,date:latestWeight.date}:remote?.initial?.weight>0?{kg:remote.initial.weight,date:null}:null;
   const current=rows.find(r=>r.date===today);
   const actions=rows.reduce((s,r)=>s+(r.actions||0),0);
   const wins=rows.filter(r=>r.win);
@@ -142,6 +144,7 @@ function ProgressDashboard({user}){
     <header><div><span className="pg-overline">Minha jornada · Método 4R</span><h1>Meu Progresso</h1></div>
       <button className="pg-primary" disabled={!remote||busy||!!error} onClick={()=>edit(today)}><Plus size={19}/>{current?.entry?'Atualizar meu dia':'Registrar meu dia'}</button>
     </header>
+      {currentWeight&&<p className="pg-current-weight" data-testid="progresso-peso-atual" style={{margin:'0 0 12px',color:'var(--rp-muted)'}}>Peso atual · <strong style={{color:'var(--rp-plum)'}}>{number(currentWeight.kg)} kg</strong>{currentWeight.date?` · registrado em ${String(currentWeight.date).slice(0,10).split('-').reverse().join('/')}`:' · do cadastro'}</p>}
     {error&&<p role="alert">{error} Os registros deste navegador continuam disponíveis; os dados da conta podem estar desatualizados. <button onClick={load}>Tentar novamente</button></p>}
     {!remote&&!error&&<p role="status">Buscando seus registros…</p>}
     {note&&<p role="status">{note}</p>}

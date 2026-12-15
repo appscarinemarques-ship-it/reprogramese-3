@@ -45,7 +45,7 @@ async def dashboard(request: Request, response: Response):
     query = {"user_id": uid, "date": {"$gte": start.isoformat(), "$lte": end.isoformat()}}
     entries = await db.reprograme_progress.find(query, {"_id":0, "user_id":0}).sort("date",-1).to_list(90)
     daily = await db.reprograme_daily.find(query, {"_id":0,"date":1,"weight":1,"water_glasses":1,"wellbeing":1}).to_list(90)
-    profile = await db.users.find_one({"user_id":uid}, {"_id":0,"perfil_saude.peso":1,"configuracao_inicial.data_conclusao":1}) or {}
+    profile = await db.users.find_one({"user_id":uid}, {"_id":0,"perfil_saude.peso":1,"perfil_saude.peso_inicial":1,"configuracao_inicial.data_conclusao":1}) or {}
     meals = await db.reprograme_nutrition_meals.find(
         {"user_id":uid, "created_at":{"$gte":start.isoformat()}},
         {"_id":0,"id":1,"created_at":1,"calories":1,"protein":1}).to_list(None)
@@ -55,7 +55,7 @@ async def dashboard(request: Request, response: Response):
     summary = await journey_summary_for_user(request, uid)
     response.headers["Cache-Control"] = "private, no-store"
     return {"byWeek":summary["by_week"],"entries":entries,"daily":daily,"meals":meals,"today":end.isoformat(),
-            "initial": {"weight":(profile.get("perfil_saude") or {}).get("peso"),
+            "initial": {"weight":(profile.get("perfil_saude") or {}).get("peso_inicial") or (profile.get("perfil_saude") or {}).get("peso"),
                         "date":(profile.get("configuracao_inicial") or {}).get("data_conclusao")}}
 
 
@@ -80,7 +80,24 @@ async def save(day: date, data: Entry, request: Request):
             await collection.insert_one(row)
     except DuplicateKeyError:
         raise HTTPException(409, "Já existe um registro nesta data. Atualize o histórico.")
+    if values.get("weight"):
+        await sync_profile_weight(request.app.state.db, key["user_id"], day.isoformat(), values["weight"])
     return {k:v for k,v in row.items() if k not in ("_id","user_id")}
+
+
+async def sync_profile_weight(db, uid, day_iso, weight):
+    """Peso unificado: o registro mais recente do Meu Progresso passa a ser o peso do perfil (o do cadastro fica em peso_inicial)."""
+    newer = await db.reprograme_progress.find_one({"user_id": uid, "date": {"$gt": day_iso}, "weight": {"$type": "number"}}, {"_id": 1})
+    if newer:
+        return
+    await db.users.update_one({"user_id": uid, "perfil_saude.peso": {"$exists": True}, "perfil_saude.peso_inicial": {"$exists": False}},
+                              [{"$set": {"perfil_saude.peso_inicial": "$perfil_saude.peso"}}])
+    user = await db.users.find_one({"user_id": uid}, {"_id": 0, "perfil_saude.altura": 1}) or {}
+    height = (user.get("perfil_saude") or {}).get("altura")
+    update = {"perfil_saude.peso": weight}
+    if isinstance(height, (int, float)) and height > 0:
+        update["perfil_saude.imc"] = round(weight / ((height / 100) ** 2), 1)
+    await db.users.update_one({"user_id": uid, "perfil_saude": {"$type": "object"}}, {"$set": update})
 
 
 @router.delete("/{day}")

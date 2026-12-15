@@ -1,0 +1,522 @@
+--- /root/pacote-v31-original/frontend/public/sw.js	2026-12-14 00:51:38.000000000 +0000
++++ frontend/public/sw.js	2026-12-15 00:14:12.987702682 +0000
+@@ -5,6 +5,10 @@
+ const APP_CACHE_PATH = /^(?:\/$|\/index\.html$|\/offline\.html$|\/static\/|\/semana-\d+(?:[/?._-]|$)|\/(?:weekly-storage|semana-navegacao)\.js$|\/nutricao-|\/(?:jejum-inteligente|meu-momento)(?:[/?]|$)|\/api\/(?:receitas|planejamento|cora)(?:\/|$))/;
+ 
+ const APP_SHELL_PATH = /^(?:\/$|\/(?:login|registo|recuperar-palavra-passe|recuperar-senha|nova-senha|minha-conta|fluxo-4d|nutricao|jejum-inteligente|meu-momento|glp1-seguranca|vendas|biblioteca|progresso)\/?$|\/(?:auth|pagamento)(?:\/|$)|\/semana-\d+(?:-[^/.]+)?\/?$|\/nutricao-(?:guiada|livre)(?:\/|$))/;
++// Uso offline: shell + arquivos do app desta versão (receitas e planejamento ficam no aparelho).
++const OFFLINE_CACHE = 'rp-offline-' + RELEASE;
++const OFFLINE_ROUTE = /^(?:\/$|\/(?:fluxo-4d|nutricao)\/?$|\/nutricao-(?:guiada|livre)(?:\/|$))/;
++const OFFLINE_ASSET = /^(?:\/static\/|\/(?:receitas|branding|icons|images|img|fonts)\/|\/[^/]+\.(?:webp|png|jpe?g|svg|ico|woff2?|css)$)/;
+ const RELEASE_META = /<meta\s+name=["']?reprograme-release["']?\s+content=["']?([^"'\s/>]+)/i;
+ 
+ async function hasCurrentShell(response) {
+@@ -18,7 +22,8 @@
+ 
+ async function removeLegacyCaches() {
+   for (const key of await caches.keys()) {
+-    if (OLD_APP_CACHE.test(key)) {
++    if (key === OFFLINE_CACHE) continue;
++    if (OLD_APP_CACHE.test(key) || key.startsWith('rp-offline-')) {
+       await caches.delete(key);
+       continue;
+     }
+@@ -34,6 +39,7 @@
+   event.waitUntil((async () => {
+     const response = await fetch(new URL('/index.html', self.location.origin), { cache: 'no-store' });
+     if (!(await hasCurrentShell(response))) throw new Error('HTML incompatível com o service worker');
++    await precacheShell(response.clone());
+     await self.skipWaiting();
+   })());
+ });
+@@ -61,12 +67,43 @@
+   );
+ }
+ 
++async function precacheShell(shellResponse) {
++  try {
++    const cache = await caches.open(OFFLINE_CACHE);
++    await cache.put('/index.html', shellResponse);
++    const manifest = await (await fetch('/asset-manifest.json', { cache: 'no-store' })).json();
++    const files = [...new Set([...(manifest.entrypoints || []).map(f => '/' + f.replace(/^\//, '')), '/manifest.json', '/reprograme-tokens.css', '/branding/reprograme-logo.svg'])];
++    await Promise.all(files.map(f => fetch(f, { cache: 'no-store' }).then(r => r.ok && cache.put(f, r)).catch(() => {})));
++  } catch { /* sem cache offline: o app continua funcionando online */ }
++}
++
++async function offlineShell(pathname) {
++  if (!OFFLINE_ROUTE.test(pathname)) return null;
++  const cached = await caches.match('/index.html', { cacheName: OFFLINE_CACHE });
++  return cached && await hasCurrentShell(cached) ? cached : null;
++}
++
+ async function fetchNavigation(request) {
+   try {
+     const response = await fetch(request, { cache: 'no-store' });
+-    return await hasCurrentShell(response) ? response : neutralPage('version');
++    if (!(await hasCurrentShell(response))) return neutralPage('version');
++    caches.open(OFFLINE_CACHE).then(cache => cache.put('/index.html', response.clone())).catch(() => {});
++    return response;
++  } catch {
++    return (await offlineShell(new URL(request.url).pathname)) || neutralPage();
++  }
++}
++
++async function cachedAsset(request) {
++  const cache = await caches.open(OFFLINE_CACHE);
++  const hit = await cache.match(request, { ignoreSearch: true });
++  if (hit && new URL(request.url).pathname.startsWith('/static/')) return hit; // arquivos com hash: nunca mudam
++  try {
++    const response = await fetch(request);
++    if (response.ok && response.type === 'basic') cache.put(request, response.clone()).catch(() => {});
++    return response;
+   } catch {
+-    return neutralPage();
++    return hit || Response.error();
+   }
+ }
+ 
+@@ -79,6 +116,8 @@
+     event.respondWith(fetchNavigation(request));
+   } else if (url.pathname.startsWith('/api/') || /^\/semana-\d+-.*\.(?:html|js|css)$/.test(url.pathname) || url.pathname.endsWith('.html') || url.pathname === '/release.json' || ['/weekly-storage.js', '/semana-navegacao.js'].includes(url.pathname)) {
+     event.respondWith(fetch(request, { cache: 'no-store' }));
++  } else if (request.mode !== 'navigate' && OFFLINE_ASSET.test(url.pathname)) {
++    event.respondWith(cachedAsset(request));
+   }
+ });
+ 
+--- /root/pacote-v31-original/frontend/public/index.html	2026-12-14 00:51:38.000000000 +0000
++++ frontend/public/index.html	2026-12-15 00:14:12.988702682 +0000
+@@ -3,7 +3,8 @@
+     <head>
+         <meta charset="utf-8" />
+         <style>
+-            html[data-release-state]:not([data-release-state="ready"]) #root { display: none; }
++            html[data-release-state]:not([data-release-state="ready"]):not([data-release-state="offline"]) #root { display: none; }
++            html[data-release-state="offline"] body::before { content: "Você está offline · receitas e planejamento salvos neste aparelho"; display: block; position: sticky; top: 0; z-index: 200; padding: 6px 12px; text-align: center; font: 600 .8rem/1.4 system-ui, sans-serif; background: #48324f; color: #fff; }
+             #release-status { display: none; }
+             html[data-release-state="blocked"] #release-status {
+                 display: block; padding: 2rem; font: 1rem/1.5 system-ui, sans-serif;
+--- /root/pacote-v31-original/frontend/src/utils/releaseGate.js	2026-12-06 10:15:24.000000000 +0000
++++ frontend/src/utils/releaseGate.js	2026-12-15 00:14:12.988702682 +0000
+@@ -13,6 +13,12 @@
+   };
+ 
+   const verify = async () => {
++    if (shellVersion && !navigator.onLine && document.visibilityState !== 'hidden' && navigator.serviceWorker?.controller) {
++      pending?.abort();
++      pending = undefined;
++      setState('offline'); // versão já instalada neste aparelho; receitas e planejamento ficam disponíveis
++      return;
++    }
+     if (!shellVersion || !navigator.onLine || document.visibilityState === 'hidden') {
+       block();
+       return;
+@@ -37,7 +43,7 @@
+     if (document.visibilityState === 'hidden') block();
+     else void verify();
+   };
+-  window.addEventListener('offline', block);
++  window.addEventListener('offline', verify);
+   window.addEventListener('online', verify);
+   window.addEventListener('pagehide', block);
+   window.addEventListener('pageshow', verify);
+@@ -50,7 +56,7 @@
+   return () => {
+     block();
+     window.clearInterval(timer);
+-    window.removeEventListener('offline', block);
++    window.removeEventListener('offline', verify);
+     window.removeEventListener('online', verify);
+     window.removeEventListener('pagehide', block);
+     window.removeEventListener('pageshow', verify);
+--- /root/pacote-v31-original/frontend/src/context/AuthContext.jsx	2026-12-13 13:45:24.000000000 +0000
++++ frontend/src/context/AuthContext.jsx	2026-12-15 00:13:47.227702738 +0000
+@@ -1,6 +1,7 @@
+ import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+ import { clearSession, createCleanUserObject, getValidToken, isTokenExpired } from '@/utils/sanitize';
+ import { bindAccount, accountStorage } from '@/utils/accountStorage';
++import { pullAccountState, startAccountSync, stopAccountSync } from '@/utils/accountSync';
+ 
+ const AuthContext = createContext(null);
+ const API = process.env.REACT_APP_BACKEND_URL || '';
+@@ -27,6 +28,16 @@
+   } finally { clearTimeout(timer); }
+ }
+ 
++// Sessão já validada neste aparelho, usada só sem conexão (mesmo token, ainda não expirado).
++function offlineUser(token) {
++  try {
++    const cached = JSON.parse(localStorage.getItem('menopausa_user') || 'null');
++    if (!cached || cached.token !== token || isTokenExpired(token) || localStorage.getItem('menopausa_user_id') !== cached.user_id) return null;
++    if (!cached.config || cached.subscription?.required && !cached.subscription?.active) return null;
++    return cached;
++  } catch { return null; }
++}
++
+ export function AuthProvider({ children }) {
+   const [user, setUser] = useState(null);
+   const [isLoading, setLoading] = useState(true);
+@@ -35,6 +46,7 @@
+   const generation = useRef(0);
+   const forget = useCallback(() => {
+     generation.current++;
++    stopAccountSync();
+     bindAccount(null);
+     clearSession();
+     setUser(null);
+@@ -46,6 +58,7 @@
+     if (!me.user_id || !me.success) throw new Error('Sessão não confirmada.');
+     const config = await request('/api/configuracao/status/' + encodeURIComponent(me.user_id), null, token);
+     if (typeof config.config_complete !== 'boolean') throw new Error('Cadastro indisponível.');
++    await pullAccountState(me.user_id, token);
+     if (epoch !== generation.current) return null;
+     const next = {...createCleanUserObject({...me, token}), config, subscription: me.subscription};
+     const id = next.user_id;
+@@ -62,6 +75,7 @@
+       throw new Error('Libere espaço e permita o armazenamento neste navegador.');
+     }
+     setUser(next);
++    startAccountSync(id, token);
+     return next;
+   }, [forget]);
+ 
+@@ -75,6 +89,7 @@
+     catch (e) {
+       if (epoch !== generation.current) return;
+       if ([401,403].includes(e.status)) forget();
++      else if (!navigator.onLine && offlineUser(token)) { const cached = offlineUser(token); bindAccount(cached.user_id); setUser({...cached, offline: true}); }
+       else { setUser(null); setError('Não foi possível verificar sua sessão. Confira a conexão.'); }
+     } finally { if (epoch === generation.current) setLoading(false); }
+   }, [validate, forget]);
+--- /root/pacote-v31-original/frontend/src/components/DashboardResumoHoje.jsx	2026-12-14 00:51:38.000000000 +0000
++++ frontend/src/components/DashboardResumoHoje.jsx	2026-12-15 00:12:50.497702859 +0000
+@@ -62,8 +62,10 @@
+   const symptomToday = symptoms[new Date().toLocaleDateString('sv-SE', {timeZone:'America/Sao_Paulo'})] || '';
+   const nome = formatarNome(accountStorage.getItem('nome_preferido') || '');
+   const title = complete ? 'Jornada concluída · Minha continuidade' : dayAvailable ? `Sua atividade de hoje · Dia ${day} de 7` : waiting ? 'Por hoje, está feito' : 'Reveja sua jornada';
++  // Dia 1: até a primeira microação ser concluída, a atividade de hoje é o único passo em destaque.
++  const firstStep = !complete && total === 0 && dayAvailable && !returning;
+   const hour = new Date().getHours();
+-  const greeting = hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite";
++  const greeting = hour >= 5 && hour < 12 ? "Bom dia" : hour >= 12 && hour < 18 ? "Boa tarde" : "Boa noite";
+ 
+   const saveSymptom = value => {
+     const next = { ...symptoms, [new Date().toLocaleDateString('sv-SE', {timeZone:'America/Sao_Paulo'})]: value };
+@@ -71,7 +73,7 @@
+   };
+ 
+   return (
+-    <section className="j12-today" aria-labelledby="j12-today-title">
++    <section className={`j12-today${firstStep ? " j12-today-first-step" : ""}`} data-first-step={firstStep ? "true" : undefined} aria-labelledby="j12-today-title">
+       <header className="j12-home-hero">
+         <p className="j12-home-kicker">REPROGRAME-SE · MÉTODO 4R</p>
+         <h2 data-testid="inicio-saudacao">{greeting}{nome ? `, ${nome.split(' ')[0]}` : ''}!</h2>
+@@ -85,6 +87,7 @@
+       <div className="j12-today-grid">
+         <article className="j12-action-of-day">
+           <p className="j12-card-kicker"><CalendarDays size={17}/> {complete ? "Minha continuidade" : "Minha jornada de hoje"}</p>
++          {firstStep && <p className="j12-first-step-badge" data-testid="inicio-primeiro-passo">Comece por aqui · seu primeiro passo</p>}
+           <h2 id="j12-today-title" data-testid="inicio-titulo">{title}</h2>
+           {returning && <div className="j12-return-note" data-testid="inicio-retomada">
+             <h3>Que bom ter você de volta!</h3>
+--- /root/pacote-v31-original/frontend/src/components/Jornada12Semanas.css	2026-12-14 00:51:14.000000000 +0000
++++ frontend/src/components/Jornada12Semanas.css	2026-12-15 00:12:50.497702859 +0000
+@@ -38,3 +38,9 @@
+ 
+ @media(min-width:1000px){.j12-home-shortcuts-movement{grid-template-columns:repeat(5,minmax(0,1fr))}}
+ @media(max-width:700px){.j12-home-shortcuts-movement button:last-child:nth-child(odd){grid-column:1/-1;min-height:60px;flex-direction:row;align-items:center}}
++
++/* Foco no Dia 1: atividade de hoje em destaque; demais ações atenuadas até a 1ª microação. */
++.j12-today-first-step .j12-action-of-day{box-shadow:0 0 0 2px var(--rp-plum),0 10px 28px color-mix(in srgb,var(--rp-plum) 18%,transparent)}
++.j12-first-step-badge{display:inline-block;margin:6px 0 0;padding:4px 10px;border-radius:999px;background:var(--rp-t1);color:var(--rp-plum);font-size:.78rem;font-weight:700}
++.j12-today-first-step .j12-home-recognition,.j12-today-first-step>.j12-today-grid~*{opacity:.55;transition:opacity .25s ease}
++.j12-today-first-step .j12-home-recognition:hover,.j12-today-first-step .j12-home-recognition:focus-within,.j12-today-first-step>.j12-today-grid~*:hover,.j12-today-first-step>.j12-today-grid~*:focus-within{opacity:1}
+--- /root/pacote-v31-original/frontend/src/pages/MeuProgresso.jsx	2026-12-14 00:51:14.000000000 +0000
++++ frontend/src/pages/MeuProgresso.jsx	2026-12-15 00:12:41.113702880 +0000
+@@ -71,7 +71,7 @@
+       <div className="pg-fields">{Object.entries(fields).map(([k,[min,max]])=><label key={k}>{metrics[k][0]} ({metrics[k][1]})<input name={k} type="number" min={min} max={max} step={k==='water'?1:0.1} inputMode="decimal" placeholder="—" value={draft[k]??''} onChange={e=>edit(k,e.target.value)}/></label>)}</div>
+       <fieldset><legend>Como estava seu humor?</legend><div className="pg-moods">{moods.map((m,i)=><button key={m} type="button" aria-label={m} aria-pressed={draft.mood===i+1} onClick={()=>edit('mood',draft.mood===i+1?null:i+1)}>{i+1}</button>)}</div><small>{moods[draft.mood-1]||'1 · Muito baixo até 5 · Muito bom'}</small></fieldset>
+       <label>Uma vitória que a balança não mostra<textarea name="win" rows="2" maxLength={240} placeholder="Ex. Voltei a usar um vestido que adoro." value={draft.win||''} onChange={e=>edit('win',e.target.value)}/></label>
+-      {error&&<p role="alert">{error}</p>}
++    {error&&<p role="alert">{error}</p>}
+       <button className="pg-primary" disabled={busy}>{busy?'Salvando…':'Salvar registro'}</button>
+     </form>
+   </dialog>;
+@@ -119,6 +119,8 @@
+   const today=remote?.today||day(new Date());
+   const local=localSources(user.user_id,remote?.byWeek);
+   const rows=combine(remote||{today,entries:[]},local).filter(r=>r.date>=shift(today,1-period));
++  const latestWeight=combine(remote||{today,entries:[]},local).filter(r=>Number(r.weight)>0&&!r.baseline).sort((x,y)=>String(y.date).localeCompare(String(x.date)))[0];
++  const currentWeight=latestWeight?{kg:latestWeight.weight,date:latestWeight.date}:remote?.initial?.weight>0?{kg:remote.initial.weight,date:null}:null;
+   const current=rows.find(r=>r.date===today);
+   const actions=rows.reduce((s,r)=>s+(r.actions||0),0);
+   const wins=rows.filter(r=>r.win);
+@@ -142,6 +144,7 @@
+     <header><div><span className="pg-overline">Minha jornada · Método 4R</span><h1>Meu Progresso</h1></div>
+       <button className="pg-primary" disabled={!remote||busy||!!error} onClick={()=>edit(today)}><Plus size={19}/>{current?.entry?'Atualizar meu dia':'Registrar meu dia'}</button>
+     </header>
++      {currentWeight&&<p className="pg-current-weight" data-testid="progresso-peso-atual" style={{margin:'0 0 12px',color:'var(--rp-muted)'}}>Peso atual · <strong style={{color:'var(--rp-plum)'}}>{number(currentWeight.kg)} kg</strong>{currentWeight.date?` · registrado em ${String(currentWeight.date).slice(0,10).split('-').reverse().join('/')}`:' · do cadastro'}</p>}
+     {error&&<p role="alert">{error} Os registros deste navegador continuam disponíveis; os dados da conta podem estar desatualizados. <button onClick={load}>Tentar novamente</button></p>}
+     {!remote&&!error&&<p role="status">Buscando seus registros…</p>}
+     {note&&<p role="status">{note}</p>}
+--- /root/pacote-v31-original/backend/routes/progresso.py	2026-12-13 10:18:32.000000000 +0000
++++ backend/routes/progresso.py	2026-12-15 00:12:24.348702916 +0000
+@@ -45,7 +45,7 @@
+     query = {"user_id": uid, "date": {"$gte": start.isoformat(), "$lte": end.isoformat()}}
+     entries = await db.reprograme_progress.find(query, {"_id":0, "user_id":0}).sort("date",-1).to_list(90)
+     daily = await db.reprograme_daily.find(query, {"_id":0,"date":1,"weight":1,"water_glasses":1,"wellbeing":1}).to_list(90)
+-    profile = await db.users.find_one({"user_id":uid}, {"_id":0,"perfil_saude.peso":1,"configuracao_inicial.data_conclusao":1}) or {}
++    profile = await db.users.find_one({"user_id":uid}, {"_id":0,"perfil_saude.peso":1,"perfil_saude.peso_inicial":1,"configuracao_inicial.data_conclusao":1}) or {}
+     meals = await db.reprograme_nutrition_meals.find(
+         {"user_id":uid, "created_at":{"$gte":start.isoformat()}},
+         {"_id":0,"id":1,"created_at":1,"calories":1,"protein":1}).to_list(None)
+@@ -55,7 +55,7 @@
+     summary = await journey_summary_for_user(request, uid)
+     response.headers["Cache-Control"] = "private, no-store"
+     return {"byWeek":summary["by_week"],"entries":entries,"daily":daily,"meals":meals,"today":end.isoformat(),
+-            "initial": {"weight":(profile.get("perfil_saude") or {}).get("peso"),
++            "initial": {"weight":(profile.get("perfil_saude") or {}).get("peso_inicial") or (profile.get("perfil_saude") or {}).get("peso"),
+                         "date":(profile.get("configuracao_inicial") or {}).get("data_conclusao")}}
+ 
+ 
+@@ -80,9 +80,26 @@
+             await collection.insert_one(row)
+     except DuplicateKeyError:
+         raise HTTPException(409, "Já existe um registro nesta data. Atualize o histórico.")
++    if values.get("weight"):
++        await sync_profile_weight(request.app.state.db, key["user_id"], day.isoformat(), values["weight"])
+     return {k:v for k,v in row.items() if k not in ("_id","user_id")}
+ 
+ 
++async def sync_profile_weight(db, uid, day_iso, weight):
++    """Peso unificado: o registro mais recente do Meu Progresso passa a ser o peso do perfil (o do cadastro fica em peso_inicial)."""
++    newer = await db.reprograme_progress.find_one({"user_id": uid, "date": {"$gt": day_iso}, "weight": {"$type": "number"}}, {"_id": 1})
++    if newer:
++        return
++    await db.users.update_one({"user_id": uid, "perfil_saude.peso": {"$exists": True}, "perfil_saude.peso_inicial": {"$exists": False}},
++                              [{"$set": {"perfil_saude.peso_inicial": "$perfil_saude.peso"}}])
++    user = await db.users.find_one({"user_id": uid}, {"_id": 0, "perfil_saude.altura": 1}) or {}
++    height = (user.get("perfil_saude") or {}).get("altura")
++    update = {"perfil_saude.peso": weight}
++    if isinstance(height, (int, float)) and height > 0:
++        update["perfil_saude.imc"] = round(weight / ((height / 100) ** 2), 1)
++    await db.users.update_one({"user_id": uid, "perfil_saude": {"$type": "object"}}, {"$set": update})
++
++
+ @router.delete("/{day}")
+ async def remove(day: date, revision: str, request: Request):
+     result = await request.app.state.db.reprograme_progress.delete_one({**identity(request, day),"revision":revision})
+--- /root/pacote-v31-original/backend/routes/glp1.py	2026-12-06 10:15:24.000000000 +0000
++++ backend/routes/glp1.py	2026-12-15 00:12:24.349702916 +0000
+@@ -113,9 +113,17 @@
+     daily_rows = await database.reprograme_daily.find(
+         {"user_id": user_id, "weight": {"$type": "number"}}, {"_id": 0, "weight": 1, "date": 1}
+     ).sort("date", -1).limit(1).to_list(1)
+-    initial_weight = profile.get("peso_inicial") or v2_profile.get("weight_kg")
+-    current_weight = (daily_rows[0].get("weight") if daily_rows else None) or profile.get("peso_atual") or v2_profile.get("weight_kg")
+-    height_cm = profile.get("altura") or v2_profile.get("height_cm")
++    user_health = ((await database.users.find_one({"user_id": user_id}, {"_id": 0, "perfil_saude": 1})) or {}).get("perfil_saude") or {}
++    progress_rows = await database.reprograme_progress.find(
++        {"user_id": user_id, "weight": {"$type": "number"}}, {"_id": 0, "weight": 1, "date": 1}
++    ).sort("date", -1).limit(1).to_list(1)
++    first_progress = await database.reprograme_progress.find(
++        {"user_id": user_id, "weight": {"$type": "number"}}, {"_id": 0, "weight": 1}
++    ).sort("date", 1).limit(1).to_list(1)
++    latest = max(daily_rows + progress_rows, key=lambda r: str(r.get("date") or ""), default=None)
++    initial_weight = profile.get("peso_inicial") or v2_profile.get("weight_kg") or user_health.get("peso_inicial") or user_health.get("peso") or (first_progress[0]["weight"] if first_progress else None)
++    current_weight = (latest.get("weight") if latest else None) or profile.get("peso_atual") or v2_profile.get("weight_kg") or user_health.get("peso")
++    height_cm = profile.get("altura") or v2_profile.get("height_cm") or user_health.get("altura")
+     initial_bmi = round(initial_weight / ((height_cm / 100) ** 2), 1) if isinstance(initial_weight, (int, float)) and isinstance(height_cm, (int, float)) and height_cm > 0 else None
+     total_lost = round(initial_weight - current_weight, 1) if isinstance(initial_weight, (int, float)) and isinstance(current_weight, (int, float)) else None
+     rows = await database.reprograme_glp1_applications.find(
+--- /root/pacote-v31-original/backend/server.py	2026-12-13 22:11:06.000000000 +0000
++++ backend/server.py	2026-12-15 00:13:43.213702746 +0000
+@@ -740,6 +740,8 @@
+ api_router.include_router(reprograme_v2_router)
+ from routes.progresso import router as progresso_router
+ api_router.include_router(progresso_router)
++from routes.account_sync import router as account_sync_router
++api_router.include_router(account_sync_router)
+ 
+ # NOTA: Auth router já importado e registrado na linha 626-628 (removida duplicação)
+ 
+@@ -793,6 +795,7 @@
+     await db.commercial_orders.create_index([("user_id",1),("state",1)])
+     await db.revoked_sessions.create_index("expires", expireAfterSeconds=0)
+     await db.reprograme_progress.create_index([("user_id", 1), ("date", -1)], unique=True)
++    await db.account_sync.create_index("user_id")
+     # Índices de apoio à consulta; não únicos para não falhar em bancos antigos
+     # que possam conter duplicatas legadas. A aplicação também deduplica inserções.
+     try:
+--- /dev/null	2026-12-14 23:49:39.912703820 +0000
++++ backend/routes/account_sync.py	2026-12-15 00:13:30.518702773 +0000
+@@ -0,0 +1,67 @@
++"""Sincronização entre aparelhos do diário NutriScan e do planejador semanal.
++Cada chave guarda o valor do aparelho mais recente (por chave, último registro vence)."""
++import re
++from datetime import datetime, timezone
++from typing import Dict, List
++from fastapi import APIRouter, HTTPException, Request, Response
++from pydantic import BaseModel, Field
++from routes.authz import authenticated_user_id
++
++router = APIRouter(prefix="/sync", tags=["sync"])
++MAX_VALUE = 2_000_000
++MAX_ITEMS = 60
++
++
++def allowed_key(key: str, uid: str) -> bool:
++    u = re.escape(uid)
++    patterns = (
++        rf"rp:v2:{u}:(?:nutriscan_history|nutriscan_today|receitas_favoritas)",
++        rf"reprograme:planejamento-[a-z-]{{1,30}}:\d{{1,2}}:profile:{u}",
++        rf"receitas_favoritas:profile:{u}",
++        rf"shopping_list_v7:{u}(?::week:\d{{1,2}})?",
++    )
++    return any(re.fullmatch(p, key) for p in patterns)
++
++
++class SyncItem(BaseModel):
++    key: str = Field(max_length=200)
++    value: str | None = Field(None, max_length=MAX_VALUE)  # None = removido
++    t: int = Field(gt=0)  # epoch ms do aparelho que alterou
++
++
++class SyncPush(BaseModel):
++    items: List[SyncItem] = Field(max_length=MAX_ITEMS)
++
++
++@router.get("/state")
++async def pull(request: Request, response: Response) -> Dict[str, list]:
++    uid = authenticated_user_id(request)
++    rows = await request.app.state.db.account_sync.find({"user_id": uid}, {"_id": 0, "key": 1, "value": 1, "t": 1}).to_list(500)
++    response.headers["Cache-Control"] = "private, no-store"
++    return {"items": rows}
++
++
++@router.put("/state")
++async def push(data: SyncPush, request: Request):
++    uid = authenticated_user_id(request)
++    db = request.app.state.db
++    accepted = 0
++    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
++    for item in data.items:
++        if not allowed_key(item.key, uid):
++            raise HTTPException(400, "Chave não sincronizável.")
++        t = min(item.t, now_ms + 60_000)  # relógio adiantado não "vence" para sempre
++        result = await db.account_sync.update_one(
++            {"_id": f"{uid}|{item.key}", "$or": [{"t": {"$lt": t}}, {"t": {"$exists": False}}]},
++            {"$set": {"user_id": uid, "key": item.key, "value": item.value, "t": t}},
++            upsert=False,
++        )
++        if result.matched_count:
++            accepted += 1
++            continue
++        try:
++            await db.account_sync.insert_one({"_id": f"{uid}|{item.key}", "user_id": uid, "key": item.key, "value": item.value, "t": t})
++            accepted += 1
++        except Exception:
++            pass  # já existe versão mais recente no servidor
++    return {"accepted": accepted}
+--- /dev/null	2026-12-14 23:49:39.912703820 +0000
++++ frontend/src/utils/accountSync.js	2026-12-15 00:13:30.516702773 +0000
+@@ -0,0 +1,99 @@
++// Sincroniza entre aparelhos o diário NutriScan e o planejador semanal (chaves locais da conta).
++// O armazenamento local continua sendo a fonte imediata (funciona offline); o servidor guarda a versão mais recente.
++const API_URL = process.env.REACT_APP_BACKEND_URL || '';
++const POLL_MS = 4000;
++let timer = null;
++let session = null;
++
++const syncable = (key, uid) => {
++  const u = encodeURIComponent(uid);
++  return key === `rp:v2:${u}:nutriscan_history` || key === `rp:v2:${u}:nutriscan_today` || key === `rp:v2:${u}:receitas_favoritas`
++    || key === `receitas_favoritas:profile:${u}`
++    || /^reprograme:planejamento-[a-z-]{1,30}:\d{1,2}:profile:/.test(key) && key.endsWith(`:profile:${u}`)
++    || key === `shopping_list_v7:${uid}` || (key.startsWith(`shopping_list_v7:${uid}:week:`) && /:week:\d{1,2}$/.test(key));
++};
++const hash = s => { if (s == null) return 'null'; let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return h + ':' + s.length; };
++const metaKey = uid => `rp:sync-meta:${uid}`;
++const readMeta = uid => { try { return JSON.parse(localStorage.getItem(metaKey(uid)) || '{}') || {}; } catch { return {}; } };
++const writeMeta = (uid, meta) => { try { localStorage.setItem(metaKey(uid), JSON.stringify(meta)); } catch {} };
++const localKeys = uid => { const out = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && syncable(k, uid)) out.push(k); } return out; };
++
++async function call(method, token, body, timeoutMs = 6000) {
++  const ctrl = new AbortController();
++  const t = setTimeout(() => ctrl.abort(), timeoutMs);
++  try {
++    const r = await fetch(`${API_URL}/api/sync/state`, { method, signal: ctrl.signal, keepalive: method === 'PUT', headers: { Authorization: `Bearer ${token}`, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
++    if (!r.ok) throw new Error('sync ' + r.status);
++    return await r.json();
++  } finally { clearTimeout(t); }
++}
++
++// Baixa a versão do servidor e aplica no aparelho o que for mais recente. Chamado no login, antes do painel abrir.
++export async function pullAccountState(uid, token) {
++  if (!uid || !token || !navigator.onLine) return false;
++  try {
++    const { items = [] } = await call('GET', token, null, 4000);
++    const meta = readMeta(uid);
++    let changed = false;
++    for (const item of items) {
++      if (!syncable(item.key, uid)) continue;
++      const local = meta[item.key];
++      const localValue = localStorage.getItem(item.key);
++      if (local && local.t >= item.t) continue;
++      if (!local && localValue != null && localValue !== item.value) continue; // dado local nunca enviado: será enviado e o servidor decide
++      if (item.value == null) localStorage.removeItem(item.key); else localStorage.setItem(item.key, item.value);
++      meta[item.key] = { h: hash(item.value), t: item.t };
++      changed = true;
++    }
++    writeMeta(uid, meta);
++    if (changed) window.dispatchEvent(new CustomEvent('rp:account-sync-pulled'));
++    return changed;
++  } catch { return false; }
++}
++
++async function pushChanges() {
++  if (!session || !navigator.onLine || localStorage.getItem('menopausa_user_id') !== session.uid) return;
++  const { uid, token } = session;
++  const meta = readMeta(uid);
++  const keys = new Set([...localKeys(uid), ...Object.keys(meta)]);
++  const items = [];
++  for (const key of keys) {
++    const value = localStorage.getItem(key);
++    const h = hash(value);
++    if (meta[key]?.h === h && meta[key]?.sent) continue;
++    if (value != null && value.length > 2_000_000) continue;
++    const t = meta[key]?.h === h ? meta[key].t : Date.now();
++    items.push({ key, value, t });
++    meta[key] = { h, t };
++  }
++  if (!items.length) return;
++  writeMeta(uid, meta);
++  try {
++    for (let i = 0; i < items.length; i += 50) await call('PUT', token, { items: items.slice(i, i + 50) });
++    const after = readMeta(uid);
++    for (const it of items) if (after[it.key]?.t === it.t) after[it.key].sent = true;
++    writeMeta(uid, after);
++  } catch { /* fica pendente; tenta de novo no próximo ciclo */ }
++}
++
++const onVisibility = () => { if (document.visibilityState === 'hidden') void pushChanges(); };
++
++export function startAccountSync(uid, token) {
++  stopAccountSync();
++  if (!uid || !token) return;
++  session = { uid, token };
++  timer = window.setInterval(() => { void pushChanges(); }, POLL_MS);
++  window.addEventListener('online', pushChanges);
++  document.addEventListener('visibilitychange', onVisibility);
++  window.addEventListener('pagehide', pushChanges);
++  void pushChanges();
++}
++
++export function stopAccountSync() {
++  if (timer) window.clearInterval(timer);
++  timer = null;
++  session = null;
++  window.removeEventListener('online', pushChanges);
++  document.removeEventListener('visibilitychange', onVisibility);
++  window.removeEventListener('pagehide', pushChanges);
++}

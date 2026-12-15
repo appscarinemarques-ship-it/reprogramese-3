@@ -16,3 +16,9 @@ Código oficial: pacote ReprogrameSe_Atualizado_31.zip importado sem mudanças e
 - POST /api/commercial/redeem {code} (autenticado): uma vez por conta; 10 tentativas inválidas/hora por conta (coleção promo_attempts). Códigos ignoram espaços e maiúsculas/minúsculas.
 - UI: campo "Tem um código?" no card de /pagamento (PagamentoPage.jsx).
 - VOUCHER_CODES em backend/.env não é usado pelo código (deixado como estava).
+
+## Offline / sincronização / Dia 1 / peso (15/12)
+- Offline: sw.js guarda shell + arquivos em `rp-offline-<RELEASE>`; sem conexão, abre /, /fluxo-4d, /nutricao*, com faixa "Você está offline". releaseGate tem estado 'offline'. AuthContext reaproveita a sessão validada sem conexão.
+- Sync: /api/sync/state (GET/PUT); chaves permitidas: nutriscan_history/today, receitas_favoritas, reprograme:planejamento-*, shopping_list_v7 da própria conta; por chave, a mais recente vence. utils/accountSync.js baixa no login e envia a cada 4s.
+- Dia 1: data-first-step na página inicial até a 1ª microação.
+- Peso: o registro mais recente do Meu Progresso atualiza perfil_saude.peso/imc (o do cadastro fica em peso_inicial); o resumo GLP-1 usa progresso/diário/perfil.

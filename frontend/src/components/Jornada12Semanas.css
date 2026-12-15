@@ -38,3 +38,9 @@
 
 @media(min-width:1000px){.j12-home-shortcuts-movement{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:700px){.j12-home-shortcuts-movement button:last-child:nth-child(odd){grid-column:1/-1;min-height:60px;flex-direction:row;align-items:center}}
+
+/* Foco no Dia 1: atividade de hoje em destaque; demais ações atenuadas até a 1ª microação. */
+.j12-today-first-step .j12-action-of-day{box-shadow:0 0 0 2px var(--rp-plum),0 10px 28px color-mix(in srgb,var(--rp-plum) 18%,transparent)}
+.j12-first-step-badge{display:inline-block;margin:6px 0 0;padding:4px 10px;border-radius:999px;background:var(--rp-t1);color:var(--rp-plum);font-size:.78rem;font-weight:700}
+.j12-today-first-step .j12-home-recognition,.j12-today-first-step>.j12-today-grid~*{opacity:.55;transition:opacity .25s ease}
+.j12-today-first-step .j12-home-recognition:hover,.j12-today-first-step .j12-home-recognition:focus-within,.j12-today-first-step>.j12-today-grid~*:hover,.j12-today-first-step>.j12-today-grid~*:focus-within{opacity:1}

@@ -740,6 +740,8 @@ set_reprograme_v2_db(db)
 api_router.include_router(reprograme_v2_router)
 from routes.progresso import router as progresso_router
 api_router.include_router(progresso_router)
+from routes.account_sync import router as account_sync_router
+api_router.include_router(account_sync_router)
 
 # NOTA: Auth router já importado e registrado na linha 626-628 (removida duplicação)
 
@@ -793,6 +795,7 @@ async def validate_security_configuration_and_indexes():
     await db.commercial_orders.create_index([("user_id",1),("state",1)])
     await db.revoked_sessions.create_index("expires", expireAfterSeconds=0)
     await db.reprograme_progress.create_index([("user_id", 1), ("date", -1)], unique=True)
+    await db.account_sync.create_index("user_id")
     # Índices de apoio à consulta; não únicos para não falhar em bancos antigos
     # que possam conter duplicatas legadas. A aplicação também deduplica inserções.
     try:
