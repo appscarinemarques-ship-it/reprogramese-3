@@ -12,8 +12,16 @@ MAX_VALUE = 2_000_000
 MAX_ITEMS = 60
 
 
+def audio_scope(uid: str) -> str:
+    import hashlib, hmac
+    from routes.biblioteca import media_key
+    return hmac.new(media_key(), uid.encode(), hashlib.sha256).hexdigest()[:32]
+
+
 def allowed_key(key: str, uid: str) -> bool:
     u = re.escape(uid)
+    if key.startswith('rp-audio-v1:'):
+        return re.fullmatch(rf"rp-audio-v1:{audio_scope(uid)}:[a-z0-9-]{{1,40}}", key) is not None
     patterns = (
         rf"rp:v2:{u}:(?:nutriscan_history|nutriscan_today|receitas_favoritas)",
         rf"reprograme:planejamento-[a-z-]{{1,30}}:\d{{1,2}}:profile:{u}",

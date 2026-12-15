@@ -160,6 +160,7 @@ export function AuthProvider({ children }) {
   }
   function logout() {
     const token = getValidToken();
+    try { window.caches?.delete('rp-audio-offline'); } catch {}
     forget();
     setError(null);
     if (token) return request('/api/auth/logout', {}, token).catch(() => null);

@@ -7,7 +7,7 @@ const APP_CACHE_PATH = /^(?:\/$|\/index\.html$|\/offline\.html$|\/static\/|\/sem
 const APP_SHELL_PATH = /^(?:\/$|\/(?:login|registo|recuperar-palavra-passe|recuperar-senha|nova-senha|minha-conta|fluxo-4d|nutricao|jejum-inteligente|meu-momento|glp1-seguranca|vendas|biblioteca|progresso)\/?$|\/(?:auth|pagamento)(?:\/|$)|\/semana-\d+(?:-[^/.]+)?\/?$|\/nutricao-(?:guiada|livre)(?:\/|$))/;
 // Uso offline: shell + arquivos do app desta versão (receitas e planejamento ficam no aparelho).
 const OFFLINE_CACHE = 'rp-offline-' + RELEASE;
-const OFFLINE_ROUTE = /^(?:\/$|\/(?:fluxo-4d|nutricao)\/?$|\/nutricao-(?:guiada|livre)(?:\/|$))/;
+const OFFLINE_ROUTE = /^(?:\/$|\/(?:fluxo-4d|nutricao|biblioteca)\/?$|\/nutricao-(?:guiada|livre)(?:\/|$))/;
 const OFFLINE_ASSET = /^(?:\/static\/|\/(?:receitas|branding|icons|images|img|fonts)\/|\/[^/]+\.(?:webp|png|jpe?g|svg|ico|woff2?|css)$)/;
 const RELEASE_META = /<meta\s+name=["']?reprograme-release["']?\s+content=["']?([^"'\s/>]+)/i;
 

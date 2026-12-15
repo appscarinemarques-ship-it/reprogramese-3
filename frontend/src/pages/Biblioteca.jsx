@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { getValidToken } from '../utils/sanitize';
 import books from './bibliotecaCatalog.json';
 import './Biblioteca.css';
-import AudiobookPlayer, { audioDuration } from './AudiobookPlayer';
+import AudiobookPlayer, { audioDuration, clearOfflineAudio } from './AudiobookPlayer';
 
 const api = process.env.REACT_APP_BACKEND_URL || '';
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -23,8 +23,16 @@ export default function Biblioteca() {
     const controller = new AbortController();
     setAccess(null); setListening(null);
     if (token) fetch(`${api}/api/biblioteca/acesso`, {headers:{Authorization:`Bearer ${token}`}, cache:'no-store',signal:controller.signal})
-      .then(r=>{if(!r.ok) throw Error(); return r.json();}).then(setAccess)
-      .catch(e=>{if(e.name!=='AbortError') setAccess({enabled:false,unavailable:true});});
+      .then(r=>{if(!r.ok) throw Error(); return r.json();}).then(data=>{
+        const uid=localStorage.getItem('menopausa_user_id');
+        try { if(uid){ localStorage.setItem(`rp-audio-scope:${uid}`, data.progress_scope||''); localStorage.setItem(`rp-library-access:${uid}`, JSON.stringify({...data, cachedAt:Date.now()})); } } catch {}
+        if(!data.enabled) clearOfflineAudio();
+        setAccess(data);
+      })
+      .catch(e=>{if(e.name==='AbortError') return;
+        const uid=localStorage.getItem('menopausa_user_id');
+        let cached=null; try { cached=!navigator.onLine && uid ? JSON.parse(localStorage.getItem(`rp-library-access:${uid}`)||'null') : null; } catch {}
+        setAccess(cached?.enabled ? {...cached, offline:true} : {enabled:false,unavailable:true});});
     return ()=>controller.abort();
   }, [token]);
   useEffect(() => () => { if(readerRef.current) URL.revokeObjectURL(readerRef.current); }, []);
@@ -62,7 +70,7 @@ export default function Biblioteca() {
       <label className="rp-book-search"><Search size={19} aria-hidden="true"/><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar por título ou assunto" aria-label="Buscar livros"/></label>
       <div className="rp-books-grid">{visible.map(book=><article key={book.id} className="rp-book-card"><img src={book.cover} alt={`Capa de ${book.title}`} loading="lazy" decoding="async"/><div className="rp-book-copy"><p className="rp-book-category">{book.category}</p><h3>{book.title}</h3><p>{book.description}</p><p className="rp-book-meta">Carine Marques · {book.pages} páginas</p></div>{action(book)}</article>)}</div>
       {visible.length===0 && <p role="status">Nenhum livro encontrado. Experimente outro assunto.</p>}</section>
-      {listening && access?.audiobooks?.[listening.id] && <AudiobookPlayer key={listening.id} book={listening} audio={access.audiobooks[listening.id]} scope={access.progress_scope} onClose={()=>setListening(null)}/> }
+      {listening && access?.audiobooks?.[listening.id] && <AudiobookPlayer key={listening.id} book={listening} audio={access.audiobooks[listening.id]} scope={access.progress_scope} offline={!!access.offline} onClose={()=>setListening(null)}/> }
       {reader && <section className="rp-page-card rp-book-reader" aria-label={`Leitura de ${reader.title}`}><h2 id="rp-reader-heading" tabIndex={-1}>{reader.title}</h2><div className="rp-reader-actions"><button className="rp-book-action" onClick={closeReader}>Fechar leitura</button><a href={reader.url} target="_blank" rel="noopener noreferrer">Abrir PDF em outra aba</a></div><iframe src={reader.url} title={`PDF de ${reader.title}`} /></section>}
     </main>
   );

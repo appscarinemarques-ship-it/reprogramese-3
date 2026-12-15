@@ -86,3 +86,6 @@ http.createServer((req, res) => {
   if (/\.(?:pdf|mp3)$/i.test(p) || p.split('/').some(s => s.startsWith('.'))) return send(res, 404, 'Not found');
   serveStatic(req, res, p);
 }).listen(PORT, '0.0.0.0', () => console.log(`staging gateway on :${PORT} serving ${BUILD}`));
+
+// Nunca derrubar o staging por um erro isolado de requisição.
+process.on('uncaughtException', err => console.error('gateway error:', err?.message || err));

@@ -10,6 +10,7 @@ const syncable = (key, uid) => {
   return key === `rp:v2:${u}:nutriscan_history` || key === `rp:v2:${u}:nutriscan_today` || key === `rp:v2:${u}:receitas_favoritas`
     || key === `receitas_favoritas:profile:${u}`
     || /^reprograme:planejamento-[a-z-]{1,30}:\d{1,2}:profile:/.test(key) && key.endsWith(`:profile:${u}`)
+    || (/^rp-audio-v1:[a-f0-9]{32}:[a-z0-9-]{1,40}$/.test(key) && key.startsWith(`rp-audio-v1:${localStorage.getItem(`rp-audio-scope:${uid}`)}:`))
     || key === `shopping_list_v7:${uid}` || (key.startsWith(`shopping_list_v7:${uid}:week:`) && /:week:\d{1,2}$/.test(key));
 };
 const hash = s => { if (s == null) return 'null'; let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return h + ':' + s.length; };
