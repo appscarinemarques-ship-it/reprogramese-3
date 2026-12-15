@@ -79,6 +79,7 @@ const MinhaContaPage = ({ onBack, userId }) => {
         peso: dadosPerfil.saude.peso,
         altura: dadosPerfil.saude.altura,
         terapia_hormonal: dadosPerfil.saude.terapia_hormonal,
+        uso_glp1: dadosPerfil.saude.uso_glp1 ?? null,
         medicacao: dadosPerfil.saude.medicacao || '',
         sintomas: dadosPerfil.saude.sintomas || [],
         meta_selecionada: dadosPerfil.metas.meta_principal
@@ -512,11 +513,11 @@ const MinhaContaPage = ({ onBack, userId }) => {
                 </div>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: '#6B7280', marginBottom: '0.5rem' }}>
-                    Altura (m)
+                    Altura (cm)
                   </label>
                   <input
                     type="number"
-                    step="0.01"
+                    step="1"
                     value={dadosEditados.altura}
                     onChange={(e) => setDadosEditados({ ...dadosEditados, altura: e.target.value })}
                     style={{
@@ -673,7 +674,7 @@ const MinhaContaPage = ({ onBack, userId }) => {
                 <div>
                   <p style={{ fontSize: '0.75rem', color: 'var(--rp-muted)', margin: 0 }}>Altura</p>
                   <p style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--rp-plum)', margin: 0 }}>
-                    {dadosPerfil?.saude?.altura || '-'} m
+                    {dadosPerfil?.saude?.altura || '-'} cm
                   </p>
                 </div>
               </div>
