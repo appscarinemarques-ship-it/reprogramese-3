@@ -29,6 +29,17 @@ async function call(method, token, body, timeoutMs = 6000) {
   } finally { clearTimeout(t); }
 }
 
+const mergeById = (a, b) => {
+  try {
+    const x = JSON.parse(a || '[]'), y = JSON.parse(b || '[]');
+    if (!Array.isArray(x) || !Array.isArray(y)) return null;
+    const seen = new Set(); const out = [];
+    for (const e of [...x, ...y]) { const id = e?.id ?? JSON.stringify(e); if (seen.has(id)) continue; seen.add(id); out.push(e); }
+    out.sort((p, q) => String(q?.timestamp || q?.date || '').localeCompare(String(p?.timestamp || p?.date || '')));
+    return JSON.stringify(out);
+  } catch { return null; }
+};
+
 // Baixa a versão do servidor e aplica no aparelho o que for mais recente. Chamado no login, antes do painel abrir.
 export async function pullAccountState(uid, token) {
   if (!uid || !token || !navigator.onLine) return false;
@@ -40,10 +51,19 @@ export async function pullAccountState(uid, token) {
       if (!syncable(item.key, uid)) continue;
       const local = meta[item.key];
       const localValue = localStorage.getItem(item.key);
-      if (local && local.t >= item.t) continue;
-      if (!local && localValue != null && localValue !== item.value) continue; // dado local nunca enviado: será enviado e o servidor decide
+      if (local && local.t >= item.t && local.sent) continue;
+      if (localValue === item.value) { meta[item.key] = { h: hash(item.value), t: item.t, sent: true }; continue; }
+      const dirty = localValue != null && (!local || local.h !== hash(localValue) || !local.sent);
+      if (dirty) {
+        // Diário: junta as refeições dos dois aparelhos (por id) em vez de descartar um lado.
+        if (item.key.endsWith(':nutriscan_history')) {
+          const merged = mergeById(localValue, item.value);
+          if (merged != null) { localStorage.setItem(item.key, merged); meta[item.key] = { h: hash(merged), t: Date.now() }; changed = true; }
+        }
+        continue; // demais chaves: a edição local pendente é enviada e passa a ser a mais recente
+      }
       if (item.value == null) localStorage.removeItem(item.key); else localStorage.setItem(item.key, item.value);
-      meta[item.key] = { h: hash(item.value), t: item.t };
+      meta[item.key] = { h: hash(item.value), t: item.t, sent: true };
       changed = true;
     }
     writeMeta(uid, meta);
@@ -77,7 +97,10 @@ async function pushChanges() {
   } catch { /* fica pendente; tenta de novo no próximo ciclo */ }
 }
 
-const onVisibility = () => { if (document.visibilityState === 'hidden') void pushChanges(); };
+const onVisibility = () => {
+  if (document.visibilityState === 'hidden') void pushChanges();
+  else if (session) void pullAccountState(session.uid, session.token); // traz o que foi feito em outro aparelho
+};
 
 export function startAccountSync(uid, token) {
   stopAccountSync();

@@ -109,6 +109,8 @@ async def salvar_etapa2_saude(user_id: str, dados: Etapa2Saude):
         if not all([dados.peso > 0, dados.altura > 0]):
             raise HTTPException(status_code=400, detail="Peso e altura são obrigatórios")
         
+        # Preserva o peso do cadastro (peso_inicial) quando o perfil de saúde é editado depois.
+        anterior = ((await db.users.find_one({"user_id": user_id}, {"_id": 0, "perfil_saude.peso_inicial": 1})) or {}).get("perfil_saude") or {}
         # Atualizar dados de saúde (NÃO finaliza - falta etapa 3)
         await db.users.update_one(
             {"user_id": user_id},
@@ -121,7 +123,8 @@ async def salvar_etapa2_saude(user_id: str, dados: Etapa2Saude):
                         "uso_glp1": dados.uso_glp1,
                         "imc": round(dados.peso / ((dados.altura / 100) ** 2), 1),
                         "medicacao": dados.medicacao,
-                        "sintomas": dados.sintomas
+                        "sintomas": dados.sintomas,
+                        **({"peso_inicial": anterior["peso_inicial"]} if anterior.get("peso_inicial") else {})
                     },
                     "configuracao_inicial.etapa2_completa": True,
                     "configuracao_inicial.etapa_atual": 3,

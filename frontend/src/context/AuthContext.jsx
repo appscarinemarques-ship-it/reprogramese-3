@@ -89,7 +89,7 @@ export function AuthProvider({ children }) {
     catch (e) {
       if (epoch !== generation.current) return;
       if ([401,403].includes(e.status)) forget();
-      else if (!navigator.onLine && offlineUser(token)) { const cached = offlineUser(token); bindAccount(cached.user_id); setUser({...cached, offline: true}); }
+      else if (!navigator.onLine && offlineUser(token)) { const cached = offlineUser(token); bindAccount(cached.user_id); setUser({...cached, offline: true}); startAccountSync(cached.user_id, token); }
       else { setUser(null); setError('Não foi possível verificar sua sessão. Confira a conexão.'); }
     } finally { if (epoch === generation.current) setLoading(false); }
   }, [validate, forget]);
