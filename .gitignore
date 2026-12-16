@@ -101,3 +101,4 @@ credentials.json
 # Artefatos gerados na implantação (não publicar os arquivos privados)
 /frontend/build/
 /backend/data/private_weekly/
+backend/data/audiobooks/reprograme-se/integral-f34f633d375404e3.mp3

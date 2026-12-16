@@ -2,7 +2,7 @@
   {
     "id": "reprograme-se",
     "title": "ReprogrAme-se",
-    "description": "A obra fundadora do Método 4R. Conheça a história, os princípios e as ferramentas que deram origem ao aplicativo e transforme conhecimento em prática ao longo das 12 semanas.",
+    "description": "Por que a maioria das dietas funciona por algumas semanas e cobra juros depois? A obra original que deu origem ao aplicativo e ao Método 4R: os princípios, a ciência e as ferramentas práticas de 12 semanas para emagrecer sem viver em guerra com o próprio corpo.",
     "category": "Obra fundadora",
     "author": "Carine Marques",
     "file": "reprograme-se.pdf",
@@ -18,7 +18,7 @@
   {
     "id": "cerebro-fome",
     "title": "O Cérebro Também Tem Fome",
-    "description": "Nem toda vontade de comer nasce no estômago. Descubra como o cérebro, as emoções, as memórias e o ambiente influenciam suas escolhas à mesa.",
+    "description": "Nem toda vontade de comer nasce no estômago. Entenda como emoções, memórias, estresse e o ambiente assumem o volante à mesa — e como reconhecer esses sinais sem depender apenas de força de vontade.",
     "category": "Comportamento alimentar",
     "author": "Carine Marques",
     "file": "cerebro-fome.pdf",
@@ -34,7 +34,7 @@
   {
     "id": "pele",
     "title": "A Pele Tem Memória",
-    "description": "Entenda como o tempo, os hormônios e o emagrecimento transformam a pele, os cabelos e o contorno corporal. Conhecimento para escolhas estéticas mais conscientes.",
+    "description": "Sua pele registra tudo o que você vive — inclusive a pressa de emagrecer. Descubra como tempo, hormônios e variações de peso transformam pele, cabelos e contorno corporal, e como fazer escolhas estéticas mais lúcidas.",
     "category": "Pele e estética",
     "author": "Carine Marques",
     "file": "pele.pdf",
@@ -50,7 +50,7 @@
   {
     "id": "musculos",
     "title": "Músculos São Patrimônio",
-    "description": "Mais do que aparência, os músculos representam força, saúde e autonomia. Aprenda por que preservar esse patrimônio importa durante o emagrecimento e ao longo da vida.",
+    "description": "Emagrecer perdendo força não é evolução — é empobrecimento. Veja o que a balança esconde e por que proteger a massa muscular hoje é o que garante metabolismo ativo, firmeza e liberdade física para viver os seus planos.",
     "category": "Força e longevidade",
     "author": "Carine Marques",
     "file": "musculos.pdf",
@@ -66,7 +66,7 @@
   {
     "id": "recomeco",
     "title": "Biologia de um Recomeço",
-    "description": "Uma viagem pela maturidade feminina: hormônios, sono, metabolismo, emoções e longevidade. Compreenda as mudanças do climatério e da menopausa.",
+    "description": "Quando as regras antigas do corpo mudam, insistir no mesmo roteiro cansa. Uma leitura clara e acolhedora sobre climatério e menopausa — como hormônios, sono, metabolismo e emoções se reorganizam e o que realmente importa nessa transição.",
     "category": "Saúde feminina",
     "author": "Carine Marques",
     "file": "recomeco.pdf",
@@ -82,7 +82,7 @@
   {
     "id": "prazer",
     "title": "Prazer Sem Prazo de Validade",
-    "description": "Sexualidade, desejo, intimidade e autoconhecimento depois dos 40. Descubra o que muda no corpo e como cuidar do prazer com informação e autonomia.",
+    "description": "Seu corpo muda depois dos 40 — o seu direito ao prazer e à intimidade não. Descubra o que se transforma no desejo e na sexualidade na maturidade e como cultivar autoestima, presença e autonomia sem tabus.",
     "category": "Intimidade e autoestima",
     "author": "Carine Marques",
     "file": "prazer.pdf",
@@ -98,7 +98,7 @@
   {
     "id": "caneta",
     "title": "O Que a Caneta Não Faz",
-    "description": "Compreenda o tratamento com GLP-1 e o que merece atenção além da balança: nutrição, força, segurança, hábitos e continuidade.",
+    "description": "A caneta pode reduzir o apetite — mas não constrói hábitos, força nem continuidade. Descubra o que acontece por trás da queda na balança no tratamento com GLP-1 e onde mora o risco silencioso de desnutrição, perda muscular e efeito rebote quando o foco é só o peso.",
     "category": "GLP-1 e emagrecimento",
     "author": "Carine Marques",
     "file": "caneta.pdf",
@@ -114,7 +114,7 @@
   {
     "id": "cerebro-idade",
     "title": "Seu Cérebro Também Envelhece?",
-    "description": "Descubra como memória, atenção e aprendizagem se transformam com a idade e por que novas descobertas continuam possíveis na maturidade.",
+    "description": "Esquecer um nome ou perder o fio da meada é idade — ou falta de estímulo certo? Entenda como memória, atenção e aprendizado evoluem com o tempo e por que a capacidade de descobrir e aprender continua viva na maturidade.",
     "category": "Cognição e maturidade",
     "author": "Carine Marques",
     "file": "cerebro-idade.pdf",
@@ -130,7 +130,7 @@
   {
     "id": "peso-invisivel",
     "title": "O Peso Invisível",
-    "description": "E quando emagrecer deixa de ser o projeto da sua vida? Uma leitura sobre identidade, manutenção, autonomia e a construção de uma vida além da balança.",
+    "description": "E quando emagrecer deixa de ser o projeto da sua vida? Uma leitura sobre o que fica quando a balança estabiliza: identidade, manutenção real, autonomia e como construir uma vida que não gire em torno de dieta.",
     "category": "Continuidade e identidade",
     "author": "Carine Marques",
     "file": "peso-invisivel.pdf",
