@@ -31,7 +31,7 @@ export default function Biblioteca() {
       })
       .catch(e=>{if(e.name==='AbortError') return;
         const uid=localStorage.getItem('menopausa_user_id');
-        let cached=null; try { cached=!navigator.onLine && uid ? JSON.parse(localStorage.getItem(`rp-library-access:${uid}`)||'null') : null; } catch {}
+        let cached=null; try { cached=uid ? JSON.parse(localStorage.getItem(`rp-library-access:${uid}`)||'null') : null; } catch {}
         setAccess(cached?.enabled ? {...cached, offline:true} : {enabled:false,unavailable:true});});
     return ()=>controller.abort();
   }, [token]);

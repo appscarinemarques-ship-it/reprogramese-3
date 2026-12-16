@@ -9,6 +9,7 @@ const syncable = (key, uid) => {
   const u = encodeURIComponent(uid);
   return key === `rp:v2:${u}:nutriscan_history` || key === `rp:v2:${u}:nutriscan_today` || key === `rp:v2:${u}:receitas_favoritas`
     || key === `receitas_favoritas:profile:${u}`
+    || (key.startsWith(`reprograme:nutricao-guiada:v1:${uid}:semana-`) && /:semana-\d{1,2}$/.test(key))
     || /^reprograme:planejamento-[a-z-]{1,30}:\d{1,2}:profile:/.test(key) && key.endsWith(`:profile:${u}`)
     || (/^rp-audio-v1:[a-f0-9]{32}:[a-z0-9-]{1,40}$/.test(key) && key.startsWith(`rp-audio-v1:${localStorage.getItem(`rp-audio-scope:${uid}`)}:`))
     || key === `shopping_list_v7:${uid}` || (key.startsWith(`shopping_list_v7:${uid}:week:`) && /:week:\d{1,2}$/.test(key));
@@ -23,7 +24,7 @@ async function call(method, token, body, timeoutMs = 6000) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const r = await fetch(`${API_URL}/api/sync/state`, { method, signal: ctrl.signal, keepalive: method === 'PUT', headers: { Authorization: `Bearer ${token}`, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+    const r = await fetch(`${API_URL}/api/sync/state`, { method, signal: ctrl.signal, keepalive: method === 'PUT' && !!body && JSON.stringify(body).length < 60000, headers: { Authorization: `Bearer ${token}`, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
     if (!r.ok) throw new Error('sync ' + r.status);
     return await r.json();
   } finally { clearTimeout(t); }

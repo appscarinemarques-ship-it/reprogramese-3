@@ -120,7 +120,8 @@ async def get_summary(request: Request):
     first_progress = await database.reprograme_progress.find(
         {"user_id": user_id, "weight": {"$type": "number"}}, {"_id": 0, "weight": 1}
     ).sort("date", 1).limit(1).to_list(1)
-    latest = max(daily_rows + progress_rows, key=lambda r: str(r.get("date") or ""), default=None)
+    # Mesmo critério do Meu Progresso: data mais recente; no empate, o registro do Meu Progresso.
+    latest = max([(str(r.get("date") or "")[:10], 0, r) for r in daily_rows] + [(str(r.get("date") or "")[:10], 1, r) for r in progress_rows], key=lambda x: (x[0], x[1]), default=(None, None, None))[2]
     initial_weight = profile.get("peso_inicial") or v2_profile.get("weight_kg") or user_health.get("peso_inicial") or user_health.get("peso") or (first_progress[0]["weight"] if first_progress else None)
     current_weight = (latest.get("weight") if latest else None) or profile.get("peso_atual") or v2_profile.get("weight_kg") or user_health.get("peso")
     height_cm = profile.get("altura") or v2_profile.get("height_cm") or user_health.get("altura")

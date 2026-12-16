@@ -34,6 +34,8 @@ function offlineUser(token) {
     const cached = JSON.parse(localStorage.getItem('menopausa_user') || 'null');
     if (!cached || cached.token !== token || isTokenExpired(token) || localStorage.getItem('menopausa_user_id') !== cached.user_id) return null;
     if (!cached.config || cached.subscription?.required && !cached.subscription?.active) return null;
+    const expires = Date.parse(cached.subscription?.expires_at || '');
+    if (cached.subscription?.required && Number.isFinite(expires) && expires < Date.now()) return null; // assinatura vencida não abre offline
     return cached;
   } catch { return null; }
 }
@@ -89,7 +91,7 @@ export function AuthProvider({ children }) {
     catch (e) {
       if (epoch !== generation.current) return;
       if ([401,403].includes(e.status)) forget();
-      else if (!navigator.onLine && offlineUser(token)) { const cached = offlineUser(token); bindAccount(cached.user_id); setUser({...cached, offline: true}); startAccountSync(cached.user_id, token); }
+      else if ((!e.status || e.status >= 500) && offlineUser(token)) { const cached = offlineUser(token); bindAccount(cached.user_id); setUser({...cached, offline: true}); startAccountSync(cached.user_id, token); }
       else { setUser(null); setError('Não foi possível verificar sua sessão. Confira a conexão.'); }
     } finally { if (epoch === generation.current) setLoading(false); }
   }, [validate, forget]);

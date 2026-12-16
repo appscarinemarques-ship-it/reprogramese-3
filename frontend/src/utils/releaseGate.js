@@ -12,6 +12,8 @@ export function startReleaseGate() {
     setState('blocked');
   };
 
+  const offlineOrBlocked = () => (navigator.serviceWorker?.controller ? 'offline' : 'blocked');
+
   const verify = async () => {
     if (shellVersion && !navigator.onLine && document.visibilityState !== 'hidden' && navigator.serviceWorker?.controller) {
       pending?.abort();
@@ -29,10 +31,11 @@ export function startReleaseGate() {
     const timeout = window.setTimeout(() => request.abort(), VERIFY_TIMEOUT_MS);
     try {
       const response = await fetch('/release.json', { cache: 'no-store', signal: request.signal });
-      const current = response.ok ? await response.json() : null;
-      if (pending === request) setState(current?.version === shellVersion ? 'ready' : 'blocked');
+      const current = response.ok ? await response.json().catch(() => null) : null;
+      // Versão diferente confirmada pelo servidor: bloqueia. Sem resposta válida (servidor fora, Wi-Fi sem internet): modo offline se a versão estiver instalada.
+      if (pending === request) setState(current?.version === shellVersion ? 'ready' : (current?.version ? 'blocked' : offlineOrBlocked()));
     } catch {
-      if (pending === request) setState('blocked');
+      if (pending === request) setState(offlineOrBlocked());
     } finally {
       window.clearTimeout(timeout);
       if (pending === request) pending = undefined;

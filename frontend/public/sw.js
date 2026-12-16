@@ -83,14 +83,24 @@ async function offlineShell(pathname) {
   return cached && await hasCurrentShell(cached) ? cached : null;
 }
 
+const NAV_TIMEOUT_MS = 8000;
 async function fetchNavigation(request) {
+  const pathname = new URL(request.url).pathname;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), NAV_TIMEOUT_MS);
   try {
-    const response = await fetch(request, { cache: 'no-store' });
-    if (!(await hasCurrentShell(response))) return neutralPage('version');
+    const response = await fetch(request, { cache: 'no-store', signal: ctrl.signal });
+    if (!(await hasCurrentShell(response))) {
+      // Outra versão publicada: pede atualização. Servidor fora do ar (5xx) ou Wi-Fi sem internet (página de terceiros): usa a cópia instalada.
+      const other = response.ok && RELEASE_META.test(await response.clone().text());
+      return other ? neutralPage('version') : ((await offlineShell(pathname)) || neutralPage(response.ok ? 'version' : undefined));
+    }
     caches.open(OFFLINE_CACHE).then(cache => cache.put('/index.html', response.clone())).catch(() => {});
     return response;
   } catch {
-    return (await offlineShell(new URL(request.url).pathname)) || neutralPage();
+    return (await offlineShell(pathname)) || neutralPage();
+  } finally {
+    clearTimeout(timer);
   }
 }
 

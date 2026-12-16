@@ -3,6 +3,7 @@ Cada chave guarda o valor do aparelho mais recente (por chave, último registro 
 import re
 from datetime import datetime, timezone
 from typing import Dict, List
+from pymongo.errors import DuplicateKeyError
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 from routes.authz import authenticated_user_id
@@ -26,9 +27,28 @@ def allowed_key(key: str, uid: str) -> bool:
         rf"rp:v2:{u}:(?:nutriscan_history|nutriscan_today|receitas_favoritas)",
         rf"reprograme:planejamento-[a-z-]{{1,30}}:\d{{1,2}}:profile:{u}",
         rf"receitas_favoritas:profile:{u}",
+        rf"reprograme:nutricao-guiada:v1:{u}:semana-\d{{1,2}}",
         rf"shopping_list_v7:{u}(?::week:\d{{1,2}})?",
     )
     return any(re.fullmatch(p, key) for p in patterns)
+
+
+def merge_meals(incoming, stored):
+    import json
+    try:
+        a = json.loads(incoming or "[]"); b = json.loads(stored or "[]")
+    except (TypeError, ValueError):
+        return None
+    if not isinstance(a, list) or not isinstance(b, list):
+        return None
+    seen, out = set(), []
+    for entry in a + b:
+        ident = entry.get("id") if isinstance(entry, dict) and entry.get("id") is not None else json.dumps(entry, sort_keys=True)
+        if ident in seen:
+            continue
+        seen.add(ident); out.append(entry)
+    out.sort(key=lambda e: str((e.get("timestamp") or e.get("date") or "") if isinstance(e, dict) else ""), reverse=True)
+    return json.dumps(out, ensure_ascii=False, separators=(",", ":"))
 
 
 class SyncItem(BaseModel):
@@ -59,6 +79,15 @@ async def push(data: SyncPush, request: Request):
         if not allowed_key(item.key, uid):
             raise HTTPException(400, "Chave não sincronizável.")
         t = min(item.t, now_ms + 60_000)  # relógio adiantado não "vence" para sempre
+        if item.key.endswith((":nutriscan_history", ":nutriscan_today")):
+            # Diário só recebe novas refeições: junta os aparelhos por id em vez de sobrescrever.
+            current = await db.account_sync.find_one({"_id": f"{uid}|{item.key}"}, {"value": 1, "t": 1})
+            merged = merge_meals(item.value, (current or {}).get("value"))
+            if current and merged is not None:
+                new_t = max(t, int(current.get("t") or 0)) + (0 if merged == item.value else 1)
+                await db.account_sync.update_one({"_id": current["_id"]}, {"$set": {"value": merged, "t": new_t}})
+                accepted += 1
+                continue
         result = await db.account_sync.update_one(
             {"_id": f"{uid}|{item.key}", "$or": [{"t": {"$lt": t}}, {"t": {"$exists": False}}]},
             {"$set": {"user_id": uid, "key": item.key, "value": item.value, "t": t}},
@@ -70,6 +99,6 @@ async def push(data: SyncPush, request: Request):
         try:
             await db.account_sync.insert_one({"_id": f"{uid}|{item.key}", "user_id": uid, "key": item.key, "value": item.value, "t": t})
             accepted += 1
-        except Exception:
-            pass  # já existe versão mais recente no servidor
+        except DuplicateKeyError:
+            pass  # já existe versão mais recente no servidor (outras falhas viram erro e o aparelho tenta de novo)
     return {"accepted": accepted}
