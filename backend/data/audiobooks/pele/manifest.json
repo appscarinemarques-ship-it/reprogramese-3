@@ -5,7 +5,69 @@
       "id": "integral",
       "title": "A Pele Tem Memória · Além do Óbvio",
       "file": "integral-b15b153068a5ac86.mp3",
-      "duration": 1708.704
+      "duration": 1708.704,
+      "chapters": [
+        {
+          "title": "Abertura e sumário",
+          "start": 0
+        },
+        {
+          "title": "1. O rosto que envelhece por dentro",
+          "start": 148.7
+        },
+        {
+          "title": "2. O sol que você tomou há 20 anos",
+          "start": 257.7
+        },
+        {
+          "title": "3. Quando o estrogênio sai de cena",
+          "start": 392.7
+        },
+        {
+          "title": "4. Emagreci. Por que minha pele não acompanhou?",
+          "start": 519.7
+        },
+        {
+          "title": "5. A caneta envelhece o rosto?",
+          "start": 658.7
+        },
+        {
+          "title": "6. O cabelo que cai meses depois",
+          "start": 781.7
+        },
+        {
+          "title": "7. Quando o açúcar encontra o colágeno",
+          "start": 898.7
+        },
+        {
+          "title": "8. Colágeno em pó. Ciência ou marketing?",
+          "start": 1011.7
+        },
+        {
+          "title": "9. Seu banheiro não precisa de uma farmácia",
+          "start": 1125.7
+        },
+        {
+          "title": "10. Nem toda flacidez é igual",
+          "start": 1221.7
+        },
+        {
+          "title": "11. O procedimento certo para o problema certo",
+          "start": 1266.7
+        },
+        {
+          "title": "12. A pele que mancha",
+          "start": 1374.7
+        },
+        {
+          "title": "13. Envelhecer bem não é parecer jovem",
+          "start": 1469.7
+        },
+        {
+          "title": "14. Meu projeto de saúde da pele",
+          "start": 1569.7
+        }
+      ]
     }
   ]
 }

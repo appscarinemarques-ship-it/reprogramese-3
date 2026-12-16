@@ -5,7 +5,45 @@
       "id": "integral",
       "title": "O Peso Foi Embora. E Agora?",
       "file": "integral-864126f600d4a134.mp3",
-      "duration": 1651.656
+      "duration": 1651.656,
+      "chapters": [
+        {
+          "title": "Abertura e sumário",
+          "start": 0
+        },
+        {
+          "title": "1. Quando a meta deixa de organizar seus dias",
+          "start": 97.2
+        },
+        {
+          "title": "2. O corpo que mudou e a imagem que ficou",
+          "start": 253.4
+        },
+        {
+          "title": "3. A balança não precisa dar notícias todos os dias",
+          "start": 420.8
+        },
+        {
+          "title": "4. O medo de recuperar peso",
+          "start": 589.8
+        },
+        {
+          "title": "5. O que fazer quando a rotina desanda",
+          "start": 826.8
+        },
+        {
+          "title": "6. Quando os outros ainda esperam que você emagreça",
+          "start": 955.8
+        },
+        {
+          "title": "7. A vida que estava esperando",
+          "start": 1087.3
+        },
+        {
+          "title": "9. Meu plano de continuidade",
+          "start": 1390.3
+        }
+      ]
     }
   ]
 }

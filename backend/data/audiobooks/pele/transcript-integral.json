@@ -1,0 +1,2476 @@
+{
+ "track": "integral",
+ "model": "whisper-1",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 7.0,
+   "text": "A pele tem memória. O que o tempo, os hormônios e o emagrecimento deixam escrito no corpo."
+  },
+  {
+   "start": 7.0,
+   "end": 12.0,
+   "text": "Um livro de Karine Marx, da série Além do Óbvio, volume 2."
+  },
+  {
+   "start": 12.0,
+   "end": 16.0,
+   "text": "Carta ao leitor. Uma conversa entre nós."
+  },
+  {
+   "start": 16.0,
+   "end": 19.0,
+   "text": "Existe uma pergunta que me acompanha na estética."
+  },
+  {
+   "start": 19.0,
+   "end": 25.0,
+   "text": "Por que tantas pessoas investem em tratamentos em saber exatamente o que estão tratando?"
+  },
+  {
+   "start": 25.0,
+   "end": 30.0,
+   "text": "Compram colágeno para combater a flacidez, cremes para recuperar volume facial"
+  },
+  {
+   "start": 30.0,
+   "end": 33.0,
+   "text": "e procedimentos para apagar os sinais do tempo."
+  },
+  {
+   "start": 33.0,
+   "end": 37.0,
+   "text": "O problema é que a pele não conhece as promessas do marketing."
+  },
+  {
+   "start": 37.0,
+   "end": 39.0,
+   "text": "Ela responde à fisiologia."
+  },
+  {
+   "start": 39.0,
+   "end": 45.0,
+   "text": "Como fisioterapeuta, gosto de investigar os mecanismos por trás daquilo que conseguimos enxergar."
+  },
+  {
+   "start": 45.0,
+   "end": 48.0,
+   "text": "Uma ruga nem sempre começa na pele."
+  },
+  {
+   "start": 48.0,
+   "end": 51.0,
+   "text": "Uma dobra abdominal nem sempre é gordura."
+  },
+  {
+   "start": 51.0,
+   "end": 57.0,
+   "text": "E uma mulher de 50 anos não precisa ter como projeto de vida parecer ter 30."
+  },
+  {
+   "start": 57.0,
+   "end": 62.0,
+   "text": "Escrevi este livro para compartilhar conhecimento que ajude você a fazer perguntas melhores,"
+  },
+  {
+   "start": 62.0,
+   "end": 67.0,
+   "text": "proteger sua saúde e escolher seus cuidados com mais autonomia."
+  },
+  {
+   "start": 67.0,
+   "end": 71.0,
+   "text": "A memória do título é uma metáfora das mudanças acumuladas no corpo."
+  },
+  {
+   "start": 71.0,
+   "end": 74.0,
+   "text": "Boa leitura. Este é um material educativo."
+  },
+  {
+   "start": 74.0,
+   "end": 81.0,
+   "text": "Não substitui avaliação médica, dermatológica, nutricional ou fisioterapêutica individual."
+  },
+  {
+   "start": 81.0,
+   "end": 83.0,
+   "text": "Os exemplos são ilustrativos."
+  },
+  {
+   "start": 83.0,
+   "end": 84.0,
+   "text": "Sumário."
+  },
+  {
+   "start": 84.0,
+   "end": 88.0,
+   "text": "Capítulo 1. O rosto que envelhece por dentro."
+  },
+  {
+   "start": 88.0,
+   "end": 92.0,
+   "text": "Capítulo 2. O sol que você tomou há 20 anos."
+  },
+  {
+   "start": 92.0,
+   "end": 96.0,
+   "text": "Capítulo 3. Quando o estrogênio sai de cena."
+  },
+  {
+   "start": 96.0,
+   "end": 100.0,
+   "text": "Capítulo 4. Emagreci. Por que minha pele não acompanhou?"
+  },
+  {
+   "start": 100.0,
+   "end": 103.0,
+   "text": "Capítulo 5. A caneta envelhece o rosto?"
+  },
+  {
+   "start": 103.0,
+   "end": 107.0,
+   "text": "Capítulo 6. O cabelo que cai meses depois."
+  },
+  {
+   "start": 107.0,
+   "end": 111.0,
+   "text": "Capítulo 7. Quando o açúcar encontra o colágeno."
+  },
+  {
+   "start": 111.0,
+   "end": 115.0,
+   "text": "Capítulo 8. Colágeno em pó. Ciência ou marketing?"
+  },
+  {
+   "start": 115.0,
+   "end": 119.0,
+   "text": "Capítulo 9. Seu banheiro não precisa de uma farmácia."
+  },
+  {
+   "start": 119.0,
+   "end": 122.0,
+   "text": "Capítulo 10. Nem toda flacidez é igual."
+  },
+  {
+   "start": 122.0,
+   "end": 127.0,
+   "text": "Capítulo 11. O procedimento certo para o problema certo."
+  },
+  {
+   "start": 127.0,
+   "end": 130.0,
+   "text": "Capítulo 12. A pele que mancha."
+  },
+  {
+   "start": 130.0,
+   "end": 134.0,
+   "text": "Capítulo 13. Envelhecer bem não é parecer jovem."
+  },
+  {
+   "start": 134.0,
+   "end": 138.0,
+   "text": "Capítulo 14. Meu projeto de saúde da pele."
+  },
+  {
+   "start": 138.0,
+   "end": 141.0,
+   "text": "Esquemas e diagramas são explicados em palavras."
+  },
+  {
+   "start": 141.0,
+   "end": 144.0,
+   "text": "Quando o original os identifica como ilustrativos,"
+  },
+  {
+   "start": 144.0,
+   "end": 149.0,
+   "text": "não devem ser entendidos como medidas clínicas nem como provas de eficácia."
+  },
+  {
+   "start": 149.0,
+   "end": 153.0,
+   "text": "Capítulo 1. O rosto que envelhece por dentro."
+  },
+  {
+   "start": 154.0,
+   "end": 158.0,
+   "text": "O espelho mostra a superfície, mas o envelhecimento não pede licença"
+  },
+  {
+   "start": 158.0,
+   "end": 162.0,
+   "text": "para começar nas camadas profundas. Antes de pensar em preencher uma dobra,"
+  },
+  {
+   "start": 162.0,
+   "end": 165.0,
+   "text": "precisamos perguntar de onde ela veio."
+  },
+  {
+   "start": 165.0,
+   "end": 169.0,
+   "text": "Em poucas palavras, a forma do rosto vem de várias camadas"
+  },
+  {
+   "start": 169.0,
+   "end": 172.0,
+   "text": "e cada uma muda no seu ritmo."
+  },
+  {
+   "start": 172.0,
+   "end": 175.0,
+   "text": "Numa foto antiga, a mandíbula parece outra,"
+  },
+  {
+   "start": 175.0,
+   "end": 179.0,
+   "text": "as têmporas ficam menos cheias e surgem sombras sob os olhos."
+  },
+  {
+   "start": 179.0,
+   "end": 184.0,
+   "text": "A epiderme protege. A derme guarda colágeno, elastina e vasos."
+  },
+  {
+   "start": 184.0,
+   "end": 189.0,
+   "text": "Abaixo ficam os compartimentos de gordura, os músculos, os ligamentos e o osso."
+  },
+  {
+   "start": 189.0,
+   "end": 193.0,
+   "text": "Com os anos, alguns compartimentos de gordura perdem volume,"
+  },
+  {
+   "start": 193.0,
+   "end": 197.0,
+   "text": "outros ficam mais evidentes e o esqueleto facial também se remodela."
+  },
+  {
+   "start": 197.0,
+   "end": 202.0,
+   "text": "Por isso, uma dobra ao lado da boca nem sempre indica a falta de colágeno ali."
+  },
+  {
+   "start": 202.0,
+   "end": 205.0,
+   "text": "Na derme, fibroblastos mantêm a matriz."
+  },
+  {
+   "start": 205.0,
+   "end": 209.0,
+   "text": "O colágeno resiste a atração, a elastina devolve a forma"
+  },
+  {
+   "start": 209.0,
+   "end": 211.0,
+   "text": "e os glicosaminoglicanos retém água."
+  },
+  {
+   "start": 211.0,
+   "end": 215.0,
+   "text": "Uma sombra pode vir da geometria dos tecidos e da luz,"
+  },
+  {
+   "start": 215.0,
+   "end": 217.0,
+   "text": "não de uma deficiência local."
+  },
+  {
+   "start": 217.0,
+   "end": 222.0,
+   "text": "A ilustração apresenta cinco estruturas, epiderme, derme, gordura,"
+  },
+  {
+   "start": 222.0,
+   "end": 227.0,
+   "text": "músculos e ligamentos e osso, que mudam em ritmos diferentes."
+  },
+  {
+   "start": 227.0,
+   "end": 230.0,
+   "text": "É um esquema didático, sem escala clínica."
+  },
+  {
+   "start": 230.0,
+   "end": 234.0,
+   "text": "Na prática, um creme melhora a hidratação da superfície,"
+  },
+  {
+   "start": 234.0,
+   "end": 237.0,
+   "text": "mas não repõe gordura profunda nem reposiciona o osso."
+  },
+  {
+   "start": 237.0,
+   "end": 242.0,
+   "text": "Descubra qual estrutura causa o incômodo antes de escolher um tratamento."
+  },
+  {
+   "start": 242.0,
+   "end": 245.0,
+   "text": "A avaliação em repouso e em movimento ajuda,"
+  },
+  {
+   "start": 245.0,
+   "end": 247.0,
+   "text": "mas não substitui o exame clínico."
+  },
+  {
+   "start": 247.0,
+   "end": 249.0,
+   "text": "Experimente ou reprograme-se."
+  },
+  {
+   "start": 249.0,
+   "end": 252.0,
+   "text": "Observe uma foto antiga e uma atual,"
+  },
+  {
+   "start": 252.0,
+   "end": 255.0,
+   "text": "sem atribuir automaticamente cada mudança à pele."
+  },
+  {
+   "start": 255.0,
+   "end": 258.0,
+   "text": "Anote uma pergunta sobre a estrutura que gostaria de compreender."
+  },
+  {
+   "start": 258.0,
+   "end": 263.0,
+   "text": "Capítulo 2. O sol que você tomou há 20 anos."
+  },
+  {
+   "start": 263.0,
+   "end": 265.0,
+   "text": "O sol de hoje não é o único que importa."
+  },
+  {
+   "start": 265.0,
+   "end": 269.0,
+   "text": "A pele guarda efeitos acumulados da exposição ao longo dos anos."
+  },
+  {
+   "start": 269.0,
+   "end": 273.0,
+   "text": "A proteção é um investimento, não uma borracha."
+  },
+  {
+   "start": 273.0,
+   "end": 278.0,
+   "text": "Em poucas palavras, o protetor solar previne, de forma acumulativa."
+  },
+  {
+   "start": 278.0,
+   "end": 280.0,
+   "text": "Não apaga o que já aconteceu."
+  },
+  {
+   "start": 280.0,
+   "end": 284.0,
+   "text": "Compare o antebraço com uma região sempre coberta pela roupa."
+  },
+  {
+   "start": 284.0,
+   "end": 287.0,
+   "text": "A diferença mostra o efeito acumulado do sol."
+  },
+  {
+   "start": 287.0,
+   "end": 290.0,
+   "text": "O envelhecimento acontece mesmo sem sol,"
+  },
+  {
+   "start": 290.0,
+   "end": 294.0,
+   "text": "mas a radiação ultravioleta acrescenta danos evitáveis."
+  },
+  {
+   "start": 294.0,
+   "end": 297.0,
+   "text": "A UVA penetra mais fundo, até a derme."
+  },
+  {
+   "start": 297.0,
+   "end": 301.0,
+   "text": "A UVB responde por boa parte das queimaduras."
+  },
+  {
+   "start": 301.0,
+   "end": 305.0,
+   "text": "Ambas lesam células e aumentam o risco de câncer de pele."
+  },
+  {
+   "start": 305.0,
+   "end": 309.0,
+   "text": "Na derme, a UVA gera espécies reativas de oxigênio,"
+  },
+  {
+   "start": 309.0,
+   "end": 313.0,
+   "text": "que estimulam o metaloproteinases, enzimas que degradam a matriz."
+  },
+  {
+   "start": 313.0,
+   "end": 318.0,
+   "text": "O FPS mede principalmente a proteção contra o vermelhom, eritema."
+  },
+  {
+   "start": 318.0,
+   "end": 321.0,
+   "text": "Por isso se recomenda o amplo espectro."
+  },
+  {
+   "start": 321.0,
+   "end": 325.0,
+   "text": "Um estudo australiano acompanhou adultos por cerca de 4 anos e meio."
+  },
+  {
+   "start": 325.0,
+   "end": 328.0,
+   "text": "Quem foi orientado a usar protetor todos os dias"
+  },
+  {
+   "start": 328.0,
+   "end": 331.0,
+   "text": "teve menos progressão do envelhecimento da pele"
+  },
+  {
+   "start": 331.0,
+   "end": 333.0,
+   "text": "do que quem usava quando queria."
+  },
+  {
+   "start": 333.0,
+   "end": 334.0,
+   "text": "Referência 1."
+  },
+  {
+   "start": 334.0,
+   "end": 337.0,
+   "text": "O achado apoia a prevenção regular."
+  },
+  {
+   "start": 337.0,
+   "end": 340.0,
+   "text": "Não há promessa de reverter danos já instalados."
+  },
+  {
+   "start": 340.0,
+   "end": 342.0,
+   "text": "O esquema resume a diferença."
+  },
+  {
+   "start": 342.0,
+   "end": 346.0,
+   "text": "A radiação ultravioleta B está associada às queimaduras."
+  },
+  {
+   "start": 346.0,
+   "end": 349.0,
+   "text": "A ultravioleta A penetra até a derme."
+  },
+  {
+   "start": 349.0,
+   "end": 352.0,
+   "text": "A sequência ilustrada mostra espécies reativas,"
+  },
+  {
+   "start": 352.0,
+   "end": 355.0,
+   "text": "metaloproteinases e degradação da matriz."
+  },
+  {
+   "start": 355.0,
+   "end": 358.0,
+   "text": "E destaca a prevenção de amplo espectro."
+  },
+  {
+   "start": 358.0,
+   "end": 363.0,
+   "text": "Na prática, escolha amplo espectro com fator de proteção solar 30 ou mais."
+  },
+  {
+   "start": 363.0,
+   "end": 367.0,
+   "text": "Use quantidade adequada e reaplique ao suar, nadar ou ficar ao ar livre."
+  },
+  {
+   "start": 367.0,
+   "end": 370.0,
+   "text": "Chapéu, roupa e sombra ajudam."
+  },
+  {
+   "start": 370.0,
+   "end": 372.0,
+   "text": "Não esqueça colo, orelhas e mãos."
+  },
+  {
+   "start": 372.0,
+   "end": 375.0,
+   "text": "Como elasma, produtos com cor e óxido de ferro"
+  },
+  {
+   "start": 375.0,
+   "end": 378.0,
+   "text": "protegem também de parte da luz visível."
+  },
+  {
+   "start": 378.0,
+   "end": 381.0,
+   "text": "Mancha que muda de tamanho, forma ou cor"
+  },
+  {
+   "start": 381.0,
+   "end": 383.0,
+   "text": "precisa de avaliação dermatológica."
+  },
+  {
+   "start": 383.0,
+   "end": 385.0,
+   "text": "Experimento reprograme-se."
+  },
+  {
+   "start": 385.0,
+   "end": 390.0,
+   "text": "Identifique momentos da rotina em que a proteção solar costuma ser esquecida."
+  },
+  {
+   "start": 390.0,
+   "end": 393.0,
+   "text": "Escolha uma forma prática de lembrar."
+  },
+  {
+   "start": 393.0,
+   "end": 394.0,
+   "text": "Capítulo 3."
+  },
+  {
+   "start": 394.0,
+   "end": 397.0,
+   "text": "Quando o estrogênio sai de cena."
+  },
+  {
+   "start": 397.0,
+   "end": 400.0,
+   "text": "Se a pele mudou mesmo sem você trocar de creme,"
+  },
+  {
+   "start": 400.0,
+   "end": 403.0,
+   "text": "talvez seja a hora de investigar o contexto hormonal"
+  },
+  {
+   "start": 403.0,
+   "end": 406.0,
+   "text": "e não multiplicar os cosméticos."
+  },
+  {
+   "start": 406.0,
+   "end": 409.0,
+   "text": "Em poucas palavras, na transição menopausal,"
+  },
+  {
+   "start": 409.0,
+   "end": 411.0,
+   "text": "a barreira da pele pode enfraquecer."
+  },
+  {
+   "start": 411.0,
+   "end": 416.0,
+   "text": "Simplificar a rotina costuma ajudar mais do que somar ativos."
+  },
+  {
+   "start": 416.0,
+   "end": 418.0,
+   "text": "Na transição para a menopausa,"
+  },
+  {
+   "start": 418.0,
+   "end": 422.0,
+   "text": "algumas mulheres sentem a pele mais seca, sensível ou fina."
+  },
+  {
+   "start": 422.0,
+   "end": 426.0,
+   "text": "A queda do estrogênio pode contribuir para mudanças na hidratação,"
+  },
+  {
+   "start": 426.0,
+   "end": 428.0,
+   "text": "no colágeno e na barreira,"
+  },
+  {
+   "start": 428.0,
+   "end": 430.0,
+   "text": "com grande variação entre pessoas."
+  },
+  {
+   "start": 430.0,
+   "end": 432.0,
+   "text": "Referência 2."
+  },
+  {
+   "start": 432.0,
+   "end": 434.0,
+   "text": "Isso não faz de toda alteração da pele"
+  },
+  {
+   "start": 434.0,
+   "end": 437.0,
+   "text": "um marcador confiável de deficiência hormonal."
+  },
+  {
+   "start": 437.0,
+   "end": 442.0,
+   "text": "Clima, medicamentos, dermatites e hábitos de limpeza também pesam."
+  },
+  {
+   "start": 442.0,
+   "end": 446.0,
+   "text": "A barreira funciona como uma parede de tijolos, os corneócitos,"
+  },
+  {
+   "start": 446.0,
+   "end": 448.0,
+   "text": "unidos por argamassa de lipídios,"
+  },
+  {
+   "start": 448.0,
+   "end": 452.0,
+   "text": "como ceramidas, colesterol e ácidos graxos."
+  },
+  {
+   "start": 452.0,
+   "end": 457.0,
+   "text": "Se ela falha, a água escapa e produtos antes bem tolerados passam a arder."
+  },
+  {
+   "start": 457.0,
+   "end": 462.0,
+   "text": "Acrescentar vários ácidos nessa fase pode piorar o desconforto."
+  },
+  {
+   "start": 462.0,
+   "end": 466.0,
+   "text": "Um bom hidratante combina humectantes, atraem água,"
+  },
+  {
+   "start": 466.0,
+   "end": 471.0,
+   "text": "emolientes, suavizam e oclusivos, reduzem a evaporação."
+  },
+  {
+   "start": 471.0,
+   "end": 476.0,
+   "text": "Formulação e tolerância importam mais que o número de ativos ou o preço."
+  },
+  {
+   "start": 476.0,
+   "end": 479.0,
+   "text": "A terapia hormonal pode influenciar a pele,"
+  },
+  {
+   "start": 479.0,
+   "end": 482.0,
+   "text": "mas depende de sintomas, riscos e benefícios individuais"
+  },
+  {
+   "start": 482.0,
+   "end": 486.0,
+   "text": "e não deve ser iniciada só como tratamento cosmético."
+  },
+  {
+   "start": 486.0,
+   "end": 489.0,
+   "text": "A figura compara uma barreira cutânea íntegra,"
+  },
+  {
+   "start": 489.0,
+   "end": 491.0,
+   "text": "em que lipídios ajudam a reter água,"
+  },
+  {
+   "start": 491.0,
+   "end": 493.0,
+   "text": "com uma barreira comprometida,"
+  },
+  {
+   "start": 493.0,
+   "end": 496.0,
+   "text": "em que a água escapa e a pele pode arder."
+  },
+  {
+   "start": 496.0,
+   "end": 500.0,
+   "text": "Ressecamento da barreira é diferente de perda de sustentação."
+  },
+  {
+   "start": 500.0,
+   "end": 504.0,
+   "text": "Na prática, ardor persistente ou descamação intensa"
+  },
+  {
+   "start": 504.0,
+   "end": 507.0,
+   "text": "pedem investigação, não novos ativos."
+  },
+  {
+   "start": 508.0,
+   "end": 510.0,
+   "text": "Experimente o reprograma-se."
+  },
+  {
+   "start": 510.0,
+   "end": 513.0,
+   "text": "Anote quando começou o ressecamento ou desconforto"
+  },
+  {
+   "start": 513.0,
+   "end": 516.0,
+   "text": "e o que mudou na rotina ou na saúde."
+  },
+  {
+   "start": 516.0,
+   "end": 518.0,
+   "text": "Leve a informação à consulta."
+  },
+  {
+   "start": 518.0,
+   "end": 520.0,
+   "text": "Se persistir?"
+  },
+  {
+   "start": 520.0,
+   "end": 521.0,
+   "text": "Capítulo 4."
+  },
+  {
+   "start": 521.0,
+   "end": 525.0,
+   "text": "Emagreci. Por que minha pele não acompanhou?"
+  },
+  {
+   "start": 525.0,
+   "end": 527.0,
+   "text": "A balança comemorou."
+  },
+  {
+   "start": 527.0,
+   "end": 530.0,
+   "text": "A pele, que precisou se adaptar ao volume anterior,"
+  },
+  {
+   "start": 530.0,
+   "end": 532.0,
+   "text": "pode ter outro ritmo."
+  },
+  {
+   "start": 532.0,
+   "end": 536.0,
+   "text": "Entender essa diferença evita expectativas impossíveis."
+  },
+  {
+   "start": 536.0,
+   "end": 540.0,
+   "text": "Em poucas palavras, a pele se adapta ao aumento de volume,"
+  },
+  {
+   "start": 540.0,
+   "end": 543.0,
+   "text": "mas pode não retrair por completo."
+  },
+  {
+   "start": 543.0,
+   "end": 547.0,
+   "text": "Músculo melhora a função, não remove excesso."
+  },
+  {
+   "start": 547.0,
+   "end": 550.0,
+   "text": "Imagine uma roupa que acompanhou o corpo por anos."
+  },
+  {
+   "start": 550.0,
+   "end": 552.0,
+   "text": "A comparação ajuda,"
+  },
+  {
+   "start": 552.0,
+   "end": 556.0,
+   "text": "embora a pele seja um tecido vivo, capaz de adaptação."
+  },
+  {
+   "start": 556.0,
+   "end": 558.0,
+   "text": "Ela é viscoelástica,"
+  },
+  {
+   "start": 558.0,
+   "end": 561.0,
+   "text": "responde à intensidade e ao tempo da força aplicada."
+  },
+  {
+   "start": 561.0,
+   "end": 563.0,
+   "text": "Após uma grande redução de volume,"
+  },
+  {
+   "start": 563.0,
+   "end": 565.0,
+   "text": "a retração pode ser incompleta."
+  },
+  {
+   "start": 565.0,
+   "end": 568.0,
+   "text": "O resultado depende da quantidade de peso perdido,"
+  },
+  {
+   "start": 568.0,
+   "end": 570.0,
+   "text": "do tempo de distensão,"
+  },
+  {
+   "start": 570.0,
+   "end": 571.0,
+   "text": "da idade,"
+  },
+  {
+   "start": 571.0,
+   "end": 572.0,
+   "text": "da genética"
+  },
+  {
+   "start": 572.0,
+   "end": 574.0,
+   "text": "e do sol acumulado."
+  },
+  {
+   "start": 574.0,
+   "end": 578.0,
+   "text": "Nenhum ritmo de emagrecimento garante ausência de excesso"
+  },
+  {
+   "start": 578.0,
+   "end": 581.0,
+   "text": "e nenhum suplemento garante retração completa."
+  },
+  {
+   "start": 581.0,
+   "end": 584.0,
+   "text": "Estrias não permitem prever o resultado."
+  },
+  {
+   "start": 584.0,
+   "end": 588.0,
+   "text": "É preciso distinguir pele excedente, gordura residual"
+  },
+  {
+   "start": 588.0,
+   "end": 591.0,
+   "text": "e perda de músculo, que podem coexistir."
+  },
+  {
+   "start": 591.0,
+   "end": 594.0,
+   "text": "Uma dobra abdominal pode conter pele e gordura"
+  },
+  {
+   "start": 594.0,
+   "end": 597.0,
+   "text": "e emagrecer mais nem sempre melhora o contorno,"
+  },
+  {
+   "start": 597.0,
+   "end": 602.0,
+   "text": "podendo até custar massa muscular se a alimentação for insuficiente."
+  },
+  {
+   "start": 602.0,
+   "end": 605.0,
+   "text": "Atrito e umidade nas dobras favorecem irritação."
+  },
+  {
+   "start": 605.0,
+   "end": 612.0,
+   "text": "Vermelhidão persistente, feridas, secreção ou dor exigem avaliação."
+  },
+  {
+   "start": 612.0,
+   "end": 614.0,
+   "text": "Em excessos importantes,"
+  },
+  {
+   "start": 614.0,
+   "end": 618.0,
+   "text": "a cirurgia reparadora pode ser considerada após avaliação individual,"
+  },
+  {
+   "start": 618.0,
+   "end": 621.0,
+   "text": "com peso estável e boas condições clínicas."
+  },
+  {
+   "start": 621.0,
+   "end": 626.0,
+   "text": "Aparelhos e cremes não equivalem à retirada cirúrgica de grandes excessos."
+  },
+  {
+   "start": 626.0,
+   "end": 629.0,
+   "text": "A comparação visual mostra o volume inicial,"
+  },
+  {
+   "start": 629.0,
+   "end": 633.0,
+   "text": "a pele excedente após uma grande redução de volume"
+  },
+  {
+   "start": 633.0,
+   "end": 636.0,
+   "text": "e o efeito do fortalecimento muscular."
+  },
+  {
+   "start": 636.0,
+   "end": 640.0,
+   "text": "Pode melhorar a forma, mas não elimina dobras grandes."
+  },
+  {
+   "start": 640.0,
+   "end": 644.0,
+   "text": "Na prática, mantenha as dobras limpas e secas,"
+  },
+  {
+   "start": 644.0,
+   "end": 646.0,
+   "text": "use roupas confortáveis"
+  },
+  {
+   "start": 646.0,
+   "end": 649.0,
+   "text": "e procure avaliação se houver dermatite recorrente."
+  },
+  {
+   "start": 649.0,
+   "end": 651.0,
+   "text": "Experimente o reprograma-se."
+  },
+  {
+   "start": 651.0,
+   "end": 655.0,
+   "text": "Liste o que mudou no contorno e o que afeta seu conforto."
+  },
+  {
+   "start": 655.0,
+   "end": 659.0,
+   "text": "Separe objetivos funcionais de objetivos estéticos."
+  },
+  {
+   "start": 659.0,
+   "end": 663.0,
+   "text": "Capítulo 5. A caneta envelhece o rosto."
+  },
+  {
+   "start": 663.0,
+   "end": 667.0,
+   "text": "O nome viralizou mais depressa que a explicação científica."
+  },
+  {
+   "start": 667.0,
+   "end": 669.0,
+   "text": "Antes de culpar uma medicação,"
+  },
+  {
+   "start": 669.0,
+   "end": 673.0,
+   "text": "precisamos entender o que acontece quando o volume facial diminui."
+  },
+  {
+   "start": 673.0,
+   "end": 676.0,
+   "text": "Em poucas palavras, não é um diagnóstico."
+  },
+  {
+   "start": 676.0,
+   "end": 678.0,
+   "text": "É perda de gordura facial,"
+  },
+  {
+   "start": 678.0,
+   "end": 681.0,
+   "text": "que ocorre com vários métodos de emagrecimento."
+  },
+  {
+   "start": 681.0,
+   "end": 683.0,
+   "text": "A expressão se popularizou nas redes"
+  },
+  {
+   "start": 683.0,
+   "end": 686.0,
+   "text": "e descreve bochechas menos preenchidas,"
+  },
+  {
+   "start": 686.0,
+   "end": 689.0,
+   "text": "sombras sob os olhos e dobras mais evidentes."
+  },
+  {
+   "start": 689.0,
+   "end": 693.0,
+   "text": "Não há evidência suficiente para atribuir esse conjunto"
+  },
+  {
+   "start": 693.0,
+   "end": 696.0,
+   "text": "a uma ação específica das canetas sobre a pele."
+  },
+  {
+   "start": 696.0,
+   "end": 698.0,
+   "text": "A evidência disponível é limitada."
+  },
+  {
+   "start": 698.0,
+   "end": 700.0,
+   "text": "A quantidade de peso perdido"
+  },
+  {
+   "start": 700.0,
+   "end": 704.0,
+   "text": "e as características prévias do rosto explicam parte do fenômeno."
+  },
+  {
+   "start": 704.0,
+   "end": 706.0,
+   "text": "O rosto tem compartimentos de gordura"
+  },
+  {
+   "start": 706.0,
+   "end": 709.0,
+   "text": "separados por septos e relacionados a ligamentos."
+  },
+  {
+   "start": 709.0,
+   "end": 714.0,
+   "text": "Ao perder volume, mudam a transição entre pálpebra e bochecha,"
+  },
+  {
+   "start": 714.0,
+   "end": 717.0,
+   "text": "a projeção malar e o contorno da mandíbula."
+  },
+  {
+   "start": 717.0,
+   "end": 721.0,
+   "text": "E a luz acentua ou suaviza essas transições."
+  },
+  {
+   "start": 721.0,
+   "end": 725.0,
+   "text": "Preencher tudo o que parece vazio pode gerar resultado desproporcional."
+  },
+  {
+   "start": 725.0,
+   "end": 728.0,
+   "text": "O planejamento deve considerar o rosto inteiro,"
+  },
+  {
+   "start": 728.0,
+   "end": 731.0,
+   "text": "a qualidade da pele, a evolução do peso"
+  },
+  {
+   "start": 731.0,
+   "end": 734.0,
+   "text": "e o que você quer preservar da sua expressão."
+  },
+  {
+   "start": 734.0,
+   "end": 737.0,
+   "text": "Se o peso ainda muda, a aparência também muda."
+  },
+  {
+   "start": 737.0,
+   "end": 740.0,
+   "text": "Converse sobre o momento certo para intervir."
+  },
+  {
+   "start": 740.0,
+   "end": 742.0,
+   "text": "Procedimentos injetáveis têm riscos,"
+  },
+  {
+   "start": 742.0,
+   "end": 745.0,
+   "text": "inclusive complicações vasculares graves,"
+  },
+  {
+   "start": 745.0,
+   "end": 749.0,
+   "text": "e exigem profissional habilitado e estrutura para intercorrências."
+  },
+  {
+   "start": 749.0,
+   "end": 750.0,
+   "text": "Referência 5"
+  },
+  {
+   "start": 750.0,
+   "end": 752.0,
+   "text": "O desenho mostra como a redução de gordura"
+  },
+  {
+   "start": 752.0,
+   "end": 756.0,
+   "text": "pode mudar a projeção das maçãs do rosto e o contorno."
+  },
+  {
+   "start": 756.0,
+   "end": 759.0,
+   "text": "Restaurar proporções não significa preencher toda sombra."
+  },
+  {
+   "start": 759.0,
+   "end": 763.0,
+   "text": "Na prática, separe o que é transitório do que persiste."
+  },
+  {
+   "start": 763.0,
+   "end": 765.0,
+   "text": "Dor intensa, alteração visual"
+  },
+  {
+   "start": 765.0,
+   "end": 768.0,
+   "text": "ou mudança incomum de cor após preenchimento"
+  },
+  {
+   "start": 768.0,
+   "end": 770.0,
+   "text": "exige atendimento imediato."
+  },
+  {
+   "start": 770.0,
+   "end": 772.0,
+   "text": "Experimente o reprograma-se."
+  },
+  {
+   "start": 772.0,
+   "end": 775.0,
+   "text": "Registre a evolução do peso e suas dúvidas"
+  },
+  {
+   "start": 775.0,
+   "end": 777.0,
+   "text": "sobre o momento adequado para avaliar o rosto."
+  },
+  {
+   "start": 777.0,
+   "end": 782.0,
+   "text": "Não altere medicamentos por razões estéticas sem o prescritor."
+  },
+  {
+   "start": 782.0,
+   "end": 783.0,
+   "text": "Capítulo 6"
+  },
+  {
+   "start": 783.0,
+   "end": 786.0,
+   "text": "O cabelo que cai meses depois"
+  },
+  {
+   "start": 786.0,
+   "end": 788.0,
+   "text": "O cabelo não responde necessariamente"
+  },
+  {
+   "start": 788.0,
+   "end": 791.0,
+   "text": "no mesmo dia em que o corpo enfrenta uma mudança."
+  },
+  {
+   "start": 791.0,
+   "end": 795.0,
+   "text": "É por isso que a linha do tempo vale tanto na investigação."
+  },
+  {
+   "start": 795.0,
+   "end": 797.0,
+   "text": "Em poucas palavras,"
+  },
+  {
+   "start": 797.0,
+   "end": 801.0,
+   "text": "a queda costuma aparecer meses depois do evento que a provocou."
+  },
+  {
+   "start": 801.0,
+   "end": 804.0,
+   "text": "A queda pode aumentar alguns meses depois de uma doença,"
+  },
+  {
+   "start": 804.0,
+   "end": 807.0,
+   "text": "cirurgia ou grande perda de peso."
+  },
+  {
+   "start": 807.0,
+   "end": 809.0,
+   "text": "Cada fio passa por três fases"
+  },
+  {
+   "start": 809.0,
+   "end": 813.0,
+   "text": "anágena, produção, catágena, regressão"
+  },
+  {
+   "start": 813.0,
+   "end": 816.0,
+   "text": "e telógena, repouso, antes da queda."
+  },
+  {
+   "start": 816.0,
+   "end": 820.0,
+   "text": "Um estresse fisiológico pode empurrar muitos folículos para o repouso"
+  },
+  {
+   "start": 820.0,
+   "end": 824.0,
+   "text": "e a queda se torna perceptível semanas ou meses depois."
+  },
+  {
+   "start": 824.0,
+   "end": 826.0,
+   "text": "É o efluvio telógeno."
+  },
+  {
+   "start": 826.0,
+   "end": 829.0,
+   "text": "Nem toda queda após emagrecer vem daí."
+  },
+  {
+   "start": 829.0,
+   "end": 832.0,
+   "text": "Considere tireoide, deficiência de ferro,"
+  },
+  {
+   "start": 832.0,
+   "end": 834.0,
+   "text": "alopécia de padrão feminino,"
+  },
+  {
+   "start": 834.0,
+   "end": 837.0,
+   "text": "doenças do couro cabeludo e medicamentos."
+  },
+  {
+   "start": 837.0,
+   "end": 839.0,
+   "text": "Mais de uma causa pode coexistir."
+  },
+  {
+   "start": 839.0,
+   "end": 842.0,
+   "text": "Suplementos não resolvem automaticamente."
+  },
+  {
+   "start": 842.0,
+   "end": 846.0,
+   "text": "Excesso de vitamina A ou selênio pode até contribuir para a queda."
+  },
+  {
+   "start": 846.0,
+   "end": 850.0,
+   "text": "E biotina em dose alta interfere em exames de sangue."
+  },
+  {
+   "start": 850.0,
+   "end": 852.0,
+   "text": "Não há um painel de exames universal."
+  },
+  {
+   "start": 852.0,
+   "end": 854.0,
+   "text": "Referência 6."
+  },
+  {
+   "start": 854.0,
+   "end": 858.0,
+   "text": "A linha do tempo mostra que após uma doença, cirurgia ou perda de peso,"
+  },
+  {
+   "start": 858.0,
+   "end": 862.0,
+   "text": "a queda pode tornar-se perceptível semanas ou meses depois."
+  },
+  {
+   "start": 862.0,
+   "end": 865.0,
+   "text": "A fase de produção do fio dura anos."
+  },
+  {
+   "start": 865.0,
+   "end": 867.0,
+   "text": "O período de repouso antecede a queda."
+  },
+  {
+   "start": 867.0,
+   "end": 870.0,
+   "text": "As durações no esquema são ilustrativas."
+  },
+  {
+   "start": 870.0,
+   "end": 874.0,
+   "text": "Na prática, leve a consulta quando a queda começou."
+  },
+  {
+   "start": 874.0,
+   "end": 879.0,
+   "text": "A evolução do peso, mudanças alimentares, medicamentos e sintomas."
+  },
+  {
+   "start": 879.0,
+   "end": 885.0,
+   "text": "Falhas localizadas, coceira, dor, descamação ou perda de sobrancelhas pedem atenção."
+  },
+  {
+   "start": 885.0,
+   "end": 890.0,
+   "text": "A tricoscopia, quando indicada, ajuda a distinguir os padrões."
+  },
+  {
+   "start": 890.0,
+   "end": 892.0,
+   "text": "Experimente o reprograma-se."
+  },
+  {
+   "start": 892.0,
+   "end": 894.0,
+   "text": "Construa uma linha do tempo dos últimos meses."
+  },
+  {
+   "start": 894.0,
+   "end": 899.0,
+   "text": "Doenças, mudanças de peso, alimentação e medicamentos."
+  },
+  {
+   "start": 899.0,
+   "end": 900.0,
+   "text": "Capítulo 7."
+  },
+  {
+   "start": 900.0,
+   "end": 903.0,
+   "text": "Quando o açúcar encontra o colágeno."
+  },
+  {
+   "start": 903.0,
+   "end": 906.0,
+   "text": "Uma molécula não conhece o calendário da dieta."
+  },
+  {
+   "start": 906.0,
+   "end": 912.0,
+   "text": "A glicação é um processo bioquímico, não um julgamento sobre o pudim de domingo."
+  },
+  {
+   "start": 912.0,
+   "end": 916.0,
+   "text": "Em poucas palavras, a glicação existe e acumula com o tempo."
+  },
+  {
+   "start": 916.0,
+   "end": 919.0,
+   "text": "Mas uma sobremesa não destrói a pele."
+  },
+  {
+   "start": 919.0,
+   "end": 924.0,
+   "text": "E cosméticos anti-glicação não provaram reverter nada."
+  },
+  {
+   "start": 924.0,
+   "end": 927.0,
+   "text": "A glicação é uma reação entre açúcares e proteínas."
+  },
+  {
+   "start": 927.0,
+   "end": 932.0,
+   "text": "Parte dos produtos evolui para os produtos finais de glicação avançada,"
+  },
+  {
+   "start": 932.0,
+   "end": 936.0,
+   "text": "que se acumulam em tecidos de renovação lenta, como o colágeno,"
+  },
+  {
+   "start": 936.0,
+   "end": 939.0,
+   "text": "formam ligações cruzadas e alteram sua mecânica."
+  },
+  {
+   "start": 939.0,
+   "end": 945.0,
+   "text": "Alguns produtos finais de glicação avançada também se ligam ao receptor RAGE,"
+  },
+  {
+   "start": 945.0,
+   "end": 947.0,
+   "text": "associado à inflamação."
+  },
+  {
+   "start": 947.0,
+   "end": 952.0,
+   "text": "O processo faz parte do envelhecimento e é favorecido por hiperglicemia persistente,"
+  },
+  {
+   "start": 952.0,
+   "end": 956.0,
+   "text": "conforme um mecanismo plausível indicado na referência 3."
+  },
+  {
+   "start": 956.0,
+   "end": 961.0,
+   "text": "Não confunda glicação com glicoasilação, processo enzimático normal e necessário."
+  },
+  {
+   "start": 961.0,
+   "end": 965.0,
+   "text": "Nenhum alimento desfaz sozinho as ligações formadas ao longo dos anos."
+  },
+  {
+   "start": 965.0,
+   "end": 969.0,
+   "text": "Controlar a glicemia, quando necessário, e comer de forma variada"
+  },
+  {
+   "start": 969.0,
+   "end": 972.0,
+   "text": "pesa mais que promessas de produtos anti-glicação."
+  },
+  {
+   "start": 972.0,
+   "end": 976.0,
+   "text": "A ilustração compara fibras de colágeno flexíveis"
+  },
+  {
+   "start": 976.0,
+   "end": 980.0,
+   "text": "com fibras que formam ligações cruzadas e ficam mais rígidas."
+  },
+  {
+   "start": 980.0,
+   "end": 985.0,
+   "text": "É um mecanismo plausível, não a comprovação de um tratamento anti-glicação."
+  },
+  {
+   "start": 985.0,
+   "end": 989.0,
+   "text": "Na prática, a pele precisa de proteínas, aminoácidos,"
+  },
+  {
+   "start": 989.0,
+   "end": 993.0,
+   "text": "vitamina C, síntese de colágeno e zinco, entre outros."
+  },
+  {
+   "start": 993.0,
+   "end": 998.0,
+   "text": "Com canetas emagrecedoras, a redução intensa do apetite pode dificultar essa ingestão,"
+  },
+  {
+   "start": 998.0,
+   "end": 1001.0,
+   "text": "então avalia a alimentação como um todo,"
+  },
+  {
+   "start": 1001.0,
+   "end": 1004.0,
+   "text": "sem transformar uma sobremesa em ameaça moral ou estética."
+  },
+  {
+   "start": 1004.0,
+   "end": 1006.0,
+   "text": "Experimento reprograme-se."
+  },
+  {
+   "start": 1006.0,
+   "end": 1009.0,
+   "text": "Observe como está a variedade das refeições,"
+  },
+  {
+   "start": 1009.0,
+   "end": 1012.0,
+   "text": "sem contabilizar sobremesas como falhas."
+  },
+  {
+   "start": 1012.0,
+   "end": 1016.0,
+   "text": "Capítulo 8. Colágeno em pó. Ciência ou marketing?"
+  },
+  {
+   "start": 1016.0,
+   "end": 1019.0,
+   "text": "Se o colágeno tivesse endereço de entrega,"
+  },
+  {
+   "start": 1019.0,
+   "end": 1022.0,
+   "text": "seria fácil escolher em qual ruga ele deveria chegar."
+  },
+  {
+   "start": 1022.0,
+   "end": 1026.0,
+   "text": "A fisiologia, porém, não funciona como um aplicativo de entregas."
+  },
+  {
+   "start": 1026.0,
+   "end": 1030.0,
+   "text": "Em poucas palavras, ele é digerido como qualquer proteína."
+  },
+  {
+   "start": 1030.0,
+   "end": 1033.0,
+   "text": "Não há entrega direta para as rugas."
+  },
+  {
+   "start": 1033.0,
+   "end": 1037.0,
+   "text": "O colágeno ingerido é quebrado em aminoácidos e pequenos peptídeos,"
+  },
+  {
+   "start": 1037.0,
+   "end": 1039.0,
+   "text": "que podem ser absorvidos."
+  },
+  {
+   "start": 1039.0,
+   "end": 1043.0,
+   "text": "Alguns peptídeos derivados de colágeno são detectados no sangue,"
+  },
+  {
+   "start": 1043.0,
+   "end": 1047.0,
+   "text": "mas isso não prova que se incorporem às fibras da derme."
+  },
+  {
+   "start": 1047.0,
+   "end": 1049.0,
+   "text": "A evidência é variável."
+  },
+  {
+   "start": 1049.0,
+   "end": 1055.0,
+   "text": "Ensaios e revisões encontraram possíveis melhoras de hidratação e elasticidade"
+  },
+  {
+   "start": 1055.0,
+   "end": 1057.0,
+   "text": "com alguns colágenos hidrolisados,"
+  },
+  {
+   "start": 1057.0,
+   "end": 1062.0,
+   "text": "mas variam em duração, formulação, qualidade e financiamento."
+  },
+  {
+   "start": 1062.0,
+   "end": 1065.0,
+   "text": "Não mostram que qualquer produto faça o mesmo,"
+  },
+  {
+   "start": 1065.0,
+   "end": 1068.0,
+   "text": "nem que suplementos removam excesso de pele."
+  },
+  {
+   "start": 1068.0,
+   "end": 1070.0,
+   "text": "Referência 4."
+  },
+  {
+   "start": 1070.0,
+   "end": 1075.0,
+   "text": "Colágeno também não é uma proteína completa que substitua outras fontes."
+  },
+  {
+   "start": 1075.0,
+   "end": 1081.0,
+   "text": "O esquema acompanha o colágeno ingerido pela digestão, absorção e distribuição pelo corpo"
+  },
+  {
+   "start": 1081.0,
+   "end": 1083.0,
+   "text": "até possíveis efeitos medidos."
+  },
+  {
+   "start": 1083.0,
+   "end": 1086.0,
+   "text": "A cada etapa diminui a certeza."
+  },
+  {
+   "start": 1086.0,
+   "end": 1090.0,
+   "text": "Absorção não significa necessariamente mudança visível no espelho."
+  },
+  {
+   "start": 1091.0,
+   "end": 1096.0,
+   "text": "Na prática, antes de comprar, pergunte qual benefício foi estudado,"
+  },
+  {
+   "start": 1096.0,
+   "end": 1099.0,
+   "text": "por quanto tempo e comparado a quê."
+  },
+  {
+   "start": 1099.0,
+   "end": 1105.0,
+   "text": "Veja se houve placebo, mascaramento, perdas de participantes e financiamento comercial."
+  },
+  {
+   "start": 1105.0,
+   "end": 1109.0,
+   "text": "Uma melhora medida por aparelho não é necessariamente visível"
+  },
+  {
+   "start": 1109.0,
+   "end": 1113.0,
+   "text": "e uma diferença estatística pode ser pequena demais para ser percebida."
+  },
+  {
+   "start": 1113.0,
+   "end": 1118.0,
+   "text": "No emagrecimento, a prioridade é a adequação nutricional global."
+  },
+  {
+   "start": 1118.0,
+   "end": 1120.0,
+   "text": "Experimento reprograme-se."
+  },
+  {
+   "start": 1120.0,
+   "end": 1126.0,
+   "text": "Escolha uma promessa de suplemento e procure qual resultado foi efetivamente estudado."
+  },
+  {
+   "start": 1126.0,
+   "end": 1128.0,
+   "text": "Capítulo 9."
+  },
+  {
+   "start": 1128.0,
+   "end": 1131.0,
+   "text": "Seu banheiro não precisa de uma farmácia."
+  },
+  {
+   "start": 1131.0,
+   "end": 1135.0,
+   "text": "Uma prateleira cheia não é sinônimo de uma pele bem cuidada."
+  },
+  {
+   "start": 1135.0,
+   "end": 1139.0,
+   "text": "O melhor começo é entender o que cada produto precisa fazer."
+  },
+  {
+   "start": 1139.0,
+   "end": 1145.0,
+   "text": "Em poucas palavras, limpar sem agredir, hidratar e proteger do sol."
+  },
+  {
+   "start": 1145.0,
+   "end": 1147.0,
+   "text": "O resto precisa de um motivo."
+  },
+  {
+   "start": 1147.0,
+   "end": 1150.0,
+   "text": "Uma rotina básica tem três funções."
+  },
+  {
+   "start": 1150.0,
+   "end": 1154.0,
+   "text": "Produtos adicionais devem responder a uma necessidade concreta"
+  },
+  {
+   "start": 1154.0,
+   "end": 1160.0,
+   "text": "e a pele que arde após a lavagem precisa de simplificação antes de receber novos ativos."
+  },
+  {
+   "start": 1160.0,
+   "end": 1165.0,
+   "text": "Retinoides tópicos, sobretudo a tretinoína, têm evidência contra sinais de fotoenvelhecimento,"
+  },
+  {
+   "start": 1165.0,
+   "end": 1168.0,
+   "text": "mas irritam e exigem orientação profissional."
+  },
+  {
+   "start": 1168.0,
+   "end": 1172.0,
+   "text": "Devem ser evitados na gravidez e no planejamento gestacional."
+  },
+  {
+   "start": 1172.0,
+   "end": 1177.0,
+   "text": "A vitamina C tópica pode complementar desde que a formulação seja estável."
+  },
+  {
+   "start": 1177.0,
+   "end": 1179.0,
+   "text": "A niacinamida pode apoiar a barreira."
+  },
+  {
+   "start": 1179.0,
+   "end": 1183.0,
+   "text": "Ácidos esfoliantes ajudam em textura e pigmentação,"
+  },
+  {
+   "start": 1183.0,
+   "end": 1186.0,
+   "text": "mas vários ao mesmo tempo aumentam a irritação."
+  },
+  {
+   "start": 1186.0,
+   "end": 1190.0,
+   "text": "E a escolha errada pode agravar manchas, especialmente o melasma."
+  },
+  {
+   "start": 1190.0,
+   "end": 1193.0,
+   "text": "Nenhum ativo substitui o protetor solar."
+  },
+  {
+   "start": 1193.0,
+   "end": 1195.0,
+   "text": "O esquema destaca três passos básicos."
+  },
+  {
+   "start": 1195.0,
+   "end": 1199.0,
+   "text": "Limpar sem agredir, hidratar e proteger do sol."
+  },
+  {
+   "start": 1199.0,
+   "end": 1202.0,
+   "text": "Os ativos extras devem responder a uma necessidade concreta."
+  },
+  {
+   "start": 1202.0,
+   "end": 1204.0,
+   "text": "Retinoides exigem orientação profissional"
+  },
+  {
+   "start": 1204.0,
+   "end": 1208.0,
+   "text": "e devem ser evitados na gravidez e no planejamento gestacional."
+  },
+  {
+   "start": 1208.0,
+   "end": 1213.0,
+   "text": "Na prática, introduza um produto por vez para reconhecer a causa de uma irritação."
+  },
+  {
+   "start": 1213.0,
+   "end": 1215.0,
+   "text": "Experimente o reprograma-se."
+  },
+  {
+   "start": 1215.0,
+   "end": 1218.0,
+   "text": "Revise seus produtos. Qual função cada um cumpre?"
+  },
+  {
+   "start": 1218.0,
+   "end": 1222.0,
+   "text": "Se houver irritação persistente, procure orientação."
+  },
+  {
+   "start": 1222.0,
+   "end": 1223.0,
+   "text": "Capítulo 10"
+  },
+  {
+   "start": 1223.0,
+   "end": 1225.0,
+   "text": "Nem toda flacidez é igual."
+  },
+  {
+   "start": 1225.0,
+   "end": 1228.0,
+   "text": "Uma dobra não revela sozinha qual estrutura mudou."
+  },
+  {
+   "start": 1228.0,
+   "end": 1232.0,
+   "text": "A aparência pode resultar da combinação de pele, gordura e músculo."
+  },
+  {
+   "start": 1232.0,
+   "end": 1236.0,
+   "text": "Fortalecer músculos pode melhorar capacidade funcional e contorno,"
+  },
+  {
+   "start": 1236.0,
+   "end": 1239.0,
+   "text": "mas não elimina necessariamente pele excedente."
+  },
+  {
+   "start": 1239.0,
+   "end": 1244.0,
+   "text": "Uma técnica voltada ao tecido adiposo não repõe a sustentação de todas as outras camadas."
+  },
+  {
+   "start": 1244.0,
+   "end": 1247.0,
+   "text": "A avaliação individual é o ponto de partida."
+  },
+  {
+   "start": 1247.0,
+   "end": 1251.0,
+   "text": "O mapa conceitual separa alterações da pele, gordura residual,"
+  },
+  {
+   "start": 1251.0,
+   "end": 1254.0,
+   "text": "músculo e excesso cutâneo, que podem coexistir."
+  },
+  {
+   "start": 1254.0,
+   "end": 1257.0,
+   "text": "Não é uma ferramenta de diagnóstico."
+  },
+  {
+   "start": 1257.0,
+   "end": 1259.0,
+   "text": "Experimente o reprograma-se."
+  },
+  {
+   "start": 1259.0,
+   "end": 1261.0,
+   "text": "Antes de escolher uma técnica, pergunte."
+  },
+  {
+   "start": 1261.0,
+   "end": 1263.0,
+   "text": "Qual estrutura queremos tratar?"
+  },
+  {
+   "start": 1263.0,
+   "end": 1265.0,
+   "text": "Qual mudança é plausível?"
+  },
+  {
+   "start": 1265.0,
+   "end": 1267.0,
+   "text": "E como avaliaremos o resultado?"
+  },
+  {
+   "start": 1267.0,
+   "end": 1268.0,
+   "text": "Capítulo 11"
+  },
+  {
+   "start": 1268.0,
+   "end": 1271.0,
+   "text": "O procedimento certo para o problema certo."
+  },
+  {
+   "start": 1271.0,
+   "end": 1275.0,
+   "text": "O nome do procedimento não deveria ser o ponto de partida."
+  },
+  {
+   "start": 1275.0,
+   "end": 1278.0,
+   "text": "Primeiro vem a estrutura que queremos tratar."
+  },
+  {
+   "start": 1278.0,
+   "end": 1280.0,
+   "text": "Depois, a escolha da técnica."
+  },
+  {
+   "start": 1280.0,
+   "end": 1285.0,
+   "text": "Em poucas palavras, rejuvenescimento esconde objetivos diferentes."
+  },
+  {
+   "start": 1285.0,
+   "end": 1288.0,
+   "text": "O alvo anatômico define a técnica."
+  },
+  {
+   "start": 1288.0,
+   "end": 1293.0,
+   "text": "A toxina botulínica reduz a contração muscular e pode suavizar linhas de expressão."
+  },
+  {
+   "start": 1293.0,
+   "end": 1296.0,
+   "text": "Preenchedores modificam volume e contorno."
+  },
+  {
+   "start": 1296.0,
+   "end": 1302.0,
+   "text": "Bioestimuladores, como certas formulações de ácido polialilático e hidroxiapatita de cálcio,"
+  },
+  {
+   "start": 1302.0,
+   "end": 1305.0,
+   "text": "induzem respostas tecidoais que dependem do produto."
+  },
+  {
+   "start": 1305.0,
+   "end": 1310.0,
+   "text": "Lasers usam a interação da luz com cromóforos e atuam em pigmento,"
+  },
+  {
+   "start": 1310.0,
+   "end": 1314.0,
+   "text": "vasos, textura ou derme, conforme o equipamento."
+  },
+  {
+   "start": 1314.0,
+   "end": 1317.0,
+   "text": "A radiofrequência aquece por mecanismos elétricos."
+  },
+  {
+   "start": 1317.0,
+   "end": 1322.0,
+   "text": "Microagulhamento e peelings provocam lesão controlada, em profundidades variáveis."
+  },
+  {
+   "start": 1322.0,
+   "end": 1325.0,
+   "text": "Nenhum recurso serve para todas as pessoas."
+  },
+  {
+   "start": 1325.0,
+   "end": 1331.0,
+   "text": "Fototipo, histórico de manchas, doenças, medicamentos e cicatrização pesam."
+  },
+  {
+   "start": 1331.0,
+   "end": 1335.0,
+   "text": "A evidência de uma tecnologia não se transfere automaticamente para outra."
+  },
+  {
+   "start": 1335.0,
+   "end": 1336.0,
+   "text": "Referência 5"
+  },
+  {
+   "start": 1336.0,
+   "end": 1340.0,
+   "text": "A figura associa objetivos diferentes a estratégias diferentes."
+  },
+  {
+   "start": 1340.0,
+   "end": 1343.0,
+   "text": "Movimento, volume, textura e pigmento."
+  },
+  {
+   "start": 1343.0,
+   "end": 1349.0,
+   "text": "Os riscos podem incluir queimaduras, infecção, alterações de pigmentação e cicatrizes."
+  },
+  {
+   "start": 1349.0,
+   "end": 1355.0,
+   "text": "Na prática, troque qual é o melhor procedimento por qual alteração queremos tratar,"
+  },
+  {
+   "start": 1355.0,
+   "end": 1358.0,
+   "text": "qual resultado é plausível e que riscos aceito."
+  },
+  {
+   "start": 1358.0,
+   "end": 1364.0,
+   "text": "Peça alternativas, recuperação, manutenção e como as complicações serão atendidas."
+  },
+  {
+   "start": 1364.0,
+   "end": 1366.0,
+   "text": "Não decida por fotos de antes e depois."
+  },
+  {
+   "start": 1366.0,
+   "end": 1368.0,
+   "text": "Experimento o reprograma-se."
+  },
+  {
+   "start": 1368.0,
+   "end": 1375.0,
+   "text": "Antes de contratar um procedimento, escreva o alvo, o benefício plausível, os riscos e o custo total."
+  },
+  {
+   "start": 1375.0,
+   "end": 1376.0,
+   "text": "Capítulo 12"
+  },
+  {
+   "start": 1376.0,
+   "end": 1378.0,
+   "text": "A pele que mancha."
+  },
+  {
+   "start": 1378.0,
+   "end": 1381.0,
+   "text": "Uma mancha é uma manifestação, não um diagnóstico."
+  },
+  {
+   "start": 1381.0,
+   "end": 1385.0,
+   "text": "Clarear sem entender a origem pode ser uma péssima estratégia."
+  },
+  {
+   "start": 1385.0,
+   "end": 1392.0,
+   "text": "Em poucas palavras, uma mancha castanha pode ser melasma, lentigo solar ou marca de inflamação."
+  },
+  {
+   "start": 1392.0,
+   "end": 1394.0,
+   "text": "A aparência isolada nem sempre distingue."
+  },
+  {
+   "start": 1395.0,
+   "end": 1401.0,
+   "text": "Melanócitos produzem melanina em melanosomos e a transferem aos queratinócitos."
+  },
+  {
+   "start": 1401.0,
+   "end": 1404.0,
+   "text": "A tirosinase participa da síntese."
+  },
+  {
+   "start": 1404.0,
+   "end": 1410.0,
+   "text": "No melasma, hormônios, radiação ultravioleta e luz visível podem aumentar essa atividade"
+  },
+  {
+   "start": 1410.0,
+   "end": 1413.0,
+   "text": "e a condição costuma ser recorrente."
+  },
+  {
+   "start": 1413.0,
+   "end": 1421.0,
+   "text": "A hiperpigmentação pós-inflamatória surge depois de inflamação ou lesão e exige olhar para a causa."
+  },
+  {
+   "start": 1421.0,
+   "end": 1428.0,
+   "text": "Em peles com tendência à pigmentação pós-inflamatória, procedimentos agressivos podem deixar marcas persistentes"
+  },
+  {
+   "start": 1428.0,
+   "end": 1431.0,
+   "text": "e aumentar a intensidade nem sempre melhora o resultado."
+  },
+  {
+   "start": 1431.0,
+   "end": 1433.0,
+   "text": "Referência 7"
+  },
+  {
+   "start": 1433.0,
+   "end": 1437.0,
+   "text": "A fotoproteção com cor complementa o manejo do melasma."
+  },
+  {
+   "start": 1437.0,
+   "end": 1445.0,
+   "text": "A figura organiza fatores que influenciam a pigmentação, radiação ultravioleta, luz visível, hormônios e inflamação"
+  },
+  {
+   "start": 1445.0,
+   "end": 1447.0,
+   "text": "em um esquema explicativo."
+  },
+  {
+   "start": 1447.0,
+   "end": 1454.0,
+   "text": "Na prática, lesão nova que cresce, sangra, não cicatriza ou tem assimetria e mudança de cor"
+  },
+  {
+   "start": 1454.0,
+   "end": 1457.0,
+   "text": "precisa de avaliação dermatológica."
+  },
+  {
+   "start": 1457.0,
+   "end": 1460.0,
+   "text": "Não tente clareá-la antes de esclarecer o que é."
+  },
+  {
+   "start": 1460.0,
+   "end": 1462.0,
+   "text": "Experimento reprograme-se."
+  },
+  {
+   "start": 1462.0,
+   "end": 1465.0,
+   "text": "Anote quando a mancha apareceu e se mudou."
+  },
+  {
+   "start": 1465.0,
+   "end": 1470.0,
+   "text": "Lesões suspeitas precisam de avaliação antes de tratamento cosmético."
+  },
+  {
+   "start": 1470.0,
+   "end": 1472.0,
+   "text": "Capítulo 13"
+  },
+  {
+   "start": 1472.0,
+   "end": 1474.0,
+   "text": "Envelhecer bem não é parecer jovem."
+  },
+  {
+   "start": 1474.0,
+   "end": 1480.0,
+   "text": "A estética pode ser uma escolha de cuidado, mas não deveria ser uma obrigação de esconder o tempo."
+  },
+  {
+   "start": 1480.0,
+   "end": 1486.0,
+   "text": "Em poucas palavras, uma pele madura pode ter manchas e linhas sem que isso seja doença."
+  },
+  {
+   "start": 1486.0,
+   "end": 1489.0,
+   "text": "Comece pelo que realmente interfere na sua vida."
+  },
+  {
+   "start": 1489.0,
+   "end": 1496.0,
+   "text": "Observe se o incômodo é ressecamento, pigmentação, perda de volume, flacidez ou excesso de pele."
+  },
+  {
+   "start": 1496.0,
+   "end": 1502.0,
+   "text": "Registre quando percebeu a mudança, se o peso ainda varia e se há sintomas associados."
+  },
+  {
+   "start": 1502.0,
+   "end": 1506.0,
+   "text": "Priorize problemas de saúde antes de objetivos cosméticos"
+  },
+  {
+   "start": 1506.0,
+   "end": 1512.0,
+   "text": "e anote medicamentos, mudanças de peso, procedimentos anteriores e reações."
+  },
+  {
+   "start": 1512.0,
+   "end": 1518.0,
+   "text": "Fotos com iluminação semelhante, se forem confortáveis para você, ajudam a acompanhar um tratamento,"
+  },
+  {
+   "start": 1518.0,
+   "end": 1520.0,
+   "text": "sem virar inspeção diária."
+  },
+  {
+   "start": 1520.0,
+   "end": 1523.0,
+   "text": "Cada técnica tem seu prazo de avaliação."
+  },
+  {
+   "start": 1523.0,
+   "end": 1529.0,
+   "text": "Defina com o profissional o resultado esperado, as alternativas, os riscos, o prazo e o custo total,"
+  },
+  {
+   "start": 1529.0,
+   "end": 1531.0,
+   "text": "incluindo a manutenção."
+  },
+  {
+   "start": 1531.0,
+   "end": 1536.0,
+   "text": "A pele protege, ajuda a regular a temperatura e permite sentir o mundo pelo toque."
+  },
+  {
+   "start": 1536.0,
+   "end": 1539.0,
+   "text": "Cuidar dela é preservar essas funções."
+  },
+  {
+   "start": 1539.0,
+   "end": 1545.0,
+   "text": "Você pode fazer ou não um procedimento por preferência própria, sem obrigação de apagar os sinais da idade."
+  },
+  {
+   "start": 1545.0,
+   "end": 1551.0,
+   "text": "O cuidado pode ser simples, recuperar conforto, proteger do sol e investigar o que persiste."
+  },
+  {
+   "start": 1551.0,
+   "end": 1557.0,
+   "text": "O esquema organiza a decisão em etapas, identificar o incômodo, priorizar a saúde,"
+  },
+  {
+   "start": 1558.0,
+   "end": 1563.0,
+   "text": "combinar expectativas e riscos e reavaliar no prazo apropriado para cada técnica."
+  },
+  {
+   "start": 1563.0,
+   "end": 1565.0,
+   "text": "Experimento reprograme-se."
+  },
+  {
+   "start": 1565.0,
+   "end": 1570.0,
+   "text": "Escolha um cuidado que melhore conforto ou saúde, independentemente da aparência."
+  },
+  {
+   "start": 1570.0,
+   "end": 1574.0,
+   "text": "Capítulo 14 – Meu projeto de saúde da pele."
+  },
+  {
+   "start": 1574.0,
+   "end": 1578.0,
+   "text": "Use estas perguntas para preparar uma conversa com seu profissional."
+  },
+  {
+   "start": 1578.0,
+   "end": 1582.0,
+   "text": "Não é um teste de beleza nem uma ferramenta de autodiagnóstico."
+  },
+  {
+   "start": 1582.0,
+   "end": 1586.0,
+   "text": "Se desejar, pause a reprodução para pensar ou anotar as respostas."
+  },
+  {
+   "start": 1586.0,
+   "end": 1589.0,
+   "text": "O que mudou e quando percebi?"
+  },
+  {
+   "start": 1589.0,
+   "end": 1592.0,
+   "text": "Quais sintomas ou desconfortos merecem atenção?"
+  },
+  {
+   "start": 1592.0,
+   "end": 1596.0,
+   "text": "Quais medicamentos, mudanças de peso ou de saúde ocorreram?"
+  },
+  {
+   "start": 1596.0,
+   "end": 1599.0,
+   "text": "Quais produtos e procedimentos já utilizei?"
+  },
+  {
+   "start": 1599.0,
+   "end": 1601.0,
+   "text": "O que desejo preservar ou melhorar?"
+  },
+  {
+   "start": 1601.0,
+   "end": 1603.0,
+   "text": "Quais perguntas levarei à consulta?"
+  },
+  {
+   "start": 1603.0,
+   "end": 1605.0,
+   "text": "Glossário."
+  },
+  {
+   "start": 1605.0,
+   "end": 1609.0,
+   "text": "Epiderme e derme – as camadas externa e média da pele."
+  },
+  {
+   "start": 1609.0,
+   "end": 1613.0,
+   "text": "Fibroblasto – célula que produz a matriz da derme."
+  },
+  {
+   "start": 1613.0,
+   "end": 1617.0,
+   "text": "Barreira cutânea – corneócitos e lipídios que retém água."
+  },
+  {
+   "start": 1617.0,
+   "end": 1621.0,
+   "text": "Eflúvio telógeno – queda difusa de fios que entram em repouso."
+  },
+  {
+   "start": 1621.0,
+   "end": 1626.0,
+   "text": "Produtos finais de glicação avançada, abreviados AGES."
+  },
+  {
+   "start": 1626.0,
+   "end": 1630.0,
+   "text": "Melanossomo – estrutura que carrega a melanina."
+  },
+  {
+   "start": 1630.0,
+   "end": 1634.0,
+   "text": "Fototipo – classificação da resposta da pele ao sol."
+  },
+  {
+   "start": 1634.0,
+   "end": 1636.0,
+   "text": "Referências e leituras."
+  },
+  {
+   "start": 1636.0,
+   "end": 1639.0,
+   "text": "Referência 1 – Hygge e colaboradores."
+  },
+  {
+   "start": 1639.0,
+   "end": 1642.0,
+   "text": "Sunscreen and prevention of skin aging."
+  },
+  {
+   "start": 1642.0,
+   "end": 1645.0,
+   "text": "Sobre protetor solar e prevenção do envelhecimento cutâneo."
+  },
+  {
+   "start": 1645.0,
+   "end": 1647.0,
+   "text": "Ano 2013."
+  },
+  {
+   "start": 1647.0,
+   "end": 1650.0,
+   "text": "Referência 2 – Thornton."
+  },
+  {
+   "start": 1650.0,
+   "end": 1652.0,
+   "text": "Estrogens and aging skin."
+  },
+  {
+   "start": 1652.0,
+   "end": 1655.0,
+   "text": "Sobre estrogênios e envelhecimento da pele."
+  },
+  {
+   "start": 1655.0,
+   "end": 1657.0,
+   "text": "Ano 2013."
+  },
+  {
+   "start": 1657.0,
+   "end": 1660.0,
+   "text": "Referência 3 – Kikokolo e Balm."
+  },
+  {
+   "start": 1660.0,
+   "end": 1663.0,
+   "text": "Advanced glycation end products."
+  },
+  {
+   "start": 1663.0,
+   "end": 1666.0,
+   "text": "Sobre produtos finais de glicação avançada."
+  },
+  {
+   "start": 1666.0,
+   "end": 1668.0,
+   "text": "Ano 2012."
+  },
+  {
+   "start": 1668.0,
+   "end": 1671.0,
+   "text": "Referência 4 – De Miranda e colaboradores."
+  },
+  {
+   "start": 1671.0,
+   "end": 1674.0,
+   "text": "Hydrolyzed collagen supplementation."
+  },
+  {
+   "start": 1674.0,
+   "end": 1677.0,
+   "text": "Sobre suplementação com colágeno hidrolisado."
+  },
+  {
+   "start": 1677.0,
+   "end": 1679.0,
+   "text": "Ano 2021."
+  },
+  {
+   "start": 1679.0,
+   "end": 1684.0,
+   "text": "Referência 5 – Administração de alimentos e medicamentos dos Estados Unidos."
+  },
+  {
+   "start": 1684.0,
+   "end": 1685.0,
+   "text": "FDA."
+  },
+  {
+   "start": 1685.0,
+   "end": 1687.0,
+   "text": "Preenchedores dérmicos."
+  },
+  {
+   "start": 1687.0,
+   "end": 1689.0,
+   "text": "Riscos e segurança."
+  },
+  {
+   "start": 1689.0,
+   "end": 1692.0,
+   "text": "Referência 6 – Academia Americana de Dermatologia."
+  },
+  {
+   "start": 1692.0,
+   "end": 1694.0,
+   "text": "Queda de cabelo."
+  },
+  {
+   "start": 1694.0,
+   "end": 1697.0,
+   "text": "Referência 7 – Academia Americana de Dermatologia."
+  },
+  {
+   "start": 1697.0,
+   "end": 1698.0,
+   "text": "Melasma."
+  },
+  {
+   "start": 1698.0,
+   "end": 1701.0,
+   "text": "Para terminar, o tempo não é um defeito."
+  },
+  {
+   "start": 1701.0,
+   "end": 1704.0,
+   "text": "O objetivo não é apagar sua história,"
+  },
+  {
+   "start": 1704.0,
+   "end": 1707.0,
+   "text": "mas escolher como cuidar da pele que a carrega."
+  },
+  {
+   "start": 1707.0,
+   "end": 1709.0,
+   "text": "Karine Marques."
+  }
+ ]
+}

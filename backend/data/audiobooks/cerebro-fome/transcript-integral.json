@@ -1,0 +1,2971 @@
+{
+ "track": "integral",
+ "model": "whisper-1",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.28,
+   "text": "O cérebro também tem fome."
+  },
+  {
+   "start": 2.28,
+   "end": 5.4,
+   "text": "Por que você pensa em comida mesmo depois de comer?"
+  },
+  {
+   "start": 5.4,
+   "end": 9.12,
+   "text": "E como compreender os desejos que comandam suas escolhas?"
+  },
+  {
+   "start": 9.12,
+   "end": 10.68,
+   "text": "De Karine Marx."
+  },
+  {
+   "start": 10.68,
+   "end": 12.36,
+   "text": "Emagrecer é uma fase."
+  },
+  {
+   "start": 12.36,
+   "end": 14.88,
+   "text": "Cuidar de você é para a vida."
+  },
+  {
+   "start": 14.88,
+   "end": 16.28,
+   "text": "Carta ao leitor."
+  },
+  {
+   "start": 16.28,
+   "end": 17.96,
+   "text": "Antes de começarmos."
+  },
+  {
+   "start": 17.96,
+   "end": 22.08,
+   "text": "Trabalhar com estética, saúde e autoestima por mais de duas décadas"
+  },
+  {
+   "start": 22.08,
+   "end": 24.96,
+   "text": "me ensinou a olhar além do que aparece no espelho."
+  },
+  {
+   "start": 24.96,
+   "end": 28.64,
+   "text": "Como fisioterapeuta, aprendi a investigar mecanismos."
+  },
+  {
+   "start": 28.8,
+   "end": 32.84,
+   "text": "Nem sempre a origem de um problema está no lugar em que ele se manifesta."
+  },
+  {
+   "start": 32.84,
+   "end": 36.72,
+   "text": "Quando falamos de emagrecimento, essa lógica faz todo sentido."
+  },
+  {
+   "start": 36.72,
+   "end": 38.72,
+   "text": "Se saber o que fazer fosse suficiente,"
+  },
+  {
+   "start": 38.72,
+   "end": 42.2,
+   "text": "não haveria tanta gente prometendo começar na segunda-feira."
+  },
+  {
+   "start": 42.2,
+   "end": 46.4,
+   "text": "Aliás, a segunda-feira não tem nenhuma propriedade metabólica extraordinária."
+  },
+  {
+   "start": 46.4,
+   "end": 51.2,
+   "text": "O que me interessa neste livro é a distância entre saber e conseguir fazer."
+  },
+  {
+   "start": 51.2,
+   "end": 53.76,
+   "text": "Por que alguém capaz de resolver problemas complexos"
+  },
+  {
+   "start": 53.76,
+   "end": 57.48,
+   "text": "pode encontrar tanta dificuldade diante de um pacote de biscoitos?"
+  },
+  {
+   "start": 57.52,
+   "end": 61.16,
+   "text": "Por que uma refeição termina, mas a vontade de comer continua?"
+  },
+  {
+   "start": 61.16,
+   "end": 64.56,
+   "text": "Quero convidar você a investigar, e não a julgar."
+  },
+  {
+   "start": 64.56,
+   "end": 67.44,
+   "text": "A ciência nos ajuda a formular perguntas melhores."
+  },
+  {
+   "start": 67.44,
+   "end": 71.0,
+   "text": "A vida real nos mostra quais respostas cabem na rotina."
+  },
+  {
+   "start": 71.0,
+   "end": 75.72,
+   "text": "Não vamos transformar a comida em inimiga, nem confundir emagrecimento com punição."
+  },
+  {
+   "start": 75.72,
+   "end": 76.92,
+   "text": "Boa leitura."
+  },
+  {
+   "start": 76.92,
+   "end": 78.28,
+   "text": "Karine Marx"
+  },
+  {
+   "start": 78.28,
+   "end": 79.44,
+   "text": "Sumário"
+  },
+  {
+   "start": 79.44,
+   "end": 81.64,
+   "text": "Uma jornada em quatro partes."
+  },
+  {
+   "start": 81.64,
+   "end": 82.76,
+   "text": "Parte 1"
+  },
+  {
+   "start": 82.76,
+   "end": 84.88,
+   "text": "Quem está realmente com fome?"
+  },
+  {
+   "start": 84.88,
+   "end": 86.12,
+   "text": "Capítulo 1"
+  },
+  {
+   "start": 86.12,
+   "end": 88.6,
+   "text": "A geladeira não tem todas as respostas."
+  },
+  {
+   "start": 88.6,
+   "end": 90.0,
+   "text": "Capítulo 2"
+  },
+  {
+   "start": 90.0,
+   "end": 92.08,
+   "text": "O estômago não decide sozinho."
+  },
+  {
+   "start": 92.08,
+   "end": 93.48,
+   "text": "Capítulo 3"
+  },
+  {
+   "start": 93.48,
+   "end": 95.32,
+   "text": "O mistério da sobremesa."
+  },
+  {
+   "start": 95.32,
+   "end": 96.76,
+   "text": "Capítulo 4"
+  },
+  {
+   "start": 96.76,
+   "end": 99.08,
+   "text": "Querer não é o mesmo que gostar."
+  },
+  {
+   "start": 99.08,
+   "end": 100.32,
+   "text": "Parte 2"
+  },
+  {
+   "start": 100.32,
+   "end": 102.68,
+   "text": "As fomes que aprendemos a sentir."
+  },
+  {
+   "start": 102.68,
+   "end": 104.12,
+   "text": "Capítulo 5"
+  },
+  {
+   "start": 104.12,
+   "end": 106.16,
+   "text": "O sabor das nossas memórias."
+  },
+  {
+   "start": 106.16,
+   "end": 107.64,
+   "text": "Capítulo 6"
+  },
+  {
+   "start": 107.64,
+   "end": 109.84,
+   "text": "Quando comer oferece alívio."
+  },
+  {
+   "start": 109.84,
+   "end": 111.28,
+   "text": "Capítulo 7"
+  },
+  {
+   "start": 111.28,
+   "end": 113.6,
+   "text": "O cansaço também tem apetite."
+  },
+  {
+   "start": 113.6,
+   "end": 114.92,
+   "text": "Capítulo 8"
+  },
+  {
+   "start": 114.92,
+   "end": 117.04,
+   "text": "Seu ambiente também escolhe."
+  },
+  {
+   "start": 117.04,
+   "end": 118.28,
+   "text": "Parte 3"
+  },
+  {
+   "start": 118.28,
+   "end": 120.44,
+   "text": "As armadilhas do comportamento."
+  },
+  {
+   "start": 120.44,
+   "end": 121.84,
+   "text": "Capítulo 9"
+  },
+  {
+   "start": 121.84,
+   "end": 123.28,
+   "text": "O pão proibido."
+  },
+  {
+   "start": 123.28,
+   "end": 124.64,
+   "text": "Capítulo 10"
+  },
+  {
+   "start": 124.64,
+   "end": 126.28,
+   "text": "O piloto automático."
+  },
+  {
+   "start": 126.28,
+   "end": 127.72,
+   "text": "Capítulo 11"
+  },
+  {
+   "start": 127.72,
+   "end": 129.72,
+   "text": "Quando o barulho da comida diminui."
+  },
+  {
+   "start": 129.72,
+   "end": 131.16,
+   "text": "Capítulo 12"
+  },
+  {
+   "start": 131.16,
+   "end": 133.8,
+   "text": "Quando a vontade ultrapassa a escolha."
+  },
+  {
+   "start": 133.8,
+   "end": 134.84,
+   "text": "Parte 4"
+  },
+  {
+   "start": 134.84,
+   "end": 137.44,
+   "text": "Reprogramar sem guerrear consigo."
+  },
+  {
+   "start": 137.44,
+   "end": 138.76,
+   "text": "Capítulo 13"
+  },
+  {
+   "start": 138.76,
+   "end": 141.52,
+   "text": "Autonomia não é ausência de estrutura."
+  },
+  {
+   "start": 141.52,
+   "end": 142.96,
+   "text": "Capítulo 14"
+  },
+  {
+   "start": 142.96,
+   "end": 144.88,
+   "text": "O mapa das suas fomes."
+  },
+  {
+   "start": 144.88,
+   "end": 146.16,
+   "text": "Capítulo 15"
+  },
+  {
+   "start": 146.16,
+   "end": 148.32,
+   "text": "Sete dias de descobertas."
+  },
+  {
+   "start": 148.32,
+   "end": 149.88,
+   "text": "Capítulo 16"
+  },
+  {
+   "start": 149.88,
+   "end": 152.64,
+   "text": "Quando a comida volta a ser comida."
+  },
+  {
+   "start": 152.64,
+   "end": 153.96,
+   "text": "Capítulo 1"
+  },
+  {
+   "start": 153.96,
+   "end": 156.84,
+   "text": "A geladeira não tem todas as respostas."
+  },
+  {
+   "start": 156.84,
+   "end": 160.84,
+   "text": "Quando procuramos alguma coisa sem saber exatamente o quê."
+  },
+  {
+   "start": 160.84,
+   "end": 164.56,
+   "text": "Você abre a geladeira, olha tudo, fecha a porta"
+  },
+  {
+   "start": 164.56,
+   "end": 167.6,
+   "text": "e cinco minutos depois volta para conferir."
+  },
+  {
+   "start": 167.6,
+   "end": 171.36,
+   "text": "Como se tivesse ocorrido uma reposição milagrosa de alimentos."
+  },
+  {
+   "start": 171.36,
+   "end": 174.96,
+   "text": "O curioso é que às vezes nem sabemos o que estamos procurando."
+  },
+  {
+   "start": 174.96,
+   "end": 179.36,
+   "text": "A necessidade de energia é apenas uma das razões pelas quais comemos."
+  },
+  {
+   "start": 179.36,
+   "end": 184.08,
+   "text": "Prazer, hábitos, celebração, disponibilidade e busca de alívio"
+  },
+  {
+   "start": 184.08,
+   "end": 185.88,
+   "text": "também entram nessa história."
+  },
+  {
+   "start": 185.88,
+   "end": 187.88,
+   "text": "E podem aparecer juntos."
+  },
+  {
+   "start": 187.88,
+   "end": 190.8,
+   "text": "Uma pessoa que passou a tarde sem almoçar adequadamente"
+  },
+  {
+   "start": 190.8,
+   "end": 192.8,
+   "text": "e recebeu uma notícia desagradável"
+  },
+  {
+   "start": 192.8,
+   "end": 195.88,
+   "text": "pode sentir fome e buscar conforto ao mesmo tempo."
+  },
+  {
+   "start": 195.88,
+   "end": 199.24,
+   "text": "Por isso, desconfio do famoso teste da maçã."
+  },
+  {
+   "start": 199.24,
+   "end": 203.08,
+   "text": "Se você não aceita uma maçã, dizem que sua fome não é verdadeira."
+  },
+  {
+   "start": 203.08,
+   "end": 205.28,
+   "text": "Ora, depois de horas sem comer,"
+  },
+  {
+   "start": 205.28,
+   "end": 208.92,
+   "text": "desejar arroz e feijão em vez de uma fruta não invalida a fome."
+  },
+  {
+   "start": 208.92,
+   "end": 211.32,
+   "text": "Preferência não é diagnóstico."
+  },
+  {
+   "start": 211.32,
+   "end": 213.36,
+   "text": "Dá ciência à vida real."
+  },
+  {
+   "start": 213.36,
+   "end": 215.88,
+   "text": "Como o cérebro interpreta os sinais?"
+  },
+  {
+   "start": 215.88,
+   "end": 217.68,
+   "text": "Imagine o painel de um carro."
+  },
+  {
+   "start": 217.68,
+   "end": 220.32,
+   "text": "A luz da reserva avisa que é hora de abastecer."
+  },
+  {
+   "start": 220.32,
+   "end": 223.36,
+   "text": "O organismo não dispõe de um indicador tão simples."
+  },
+  {
+   "start": 223.36,
+   "end": 227.44,
+   "text": "A interocepção é a percepção e interpretação de sinais internos."
+  },
+  {
+   "start": 227.44,
+   "end": 229.92,
+   "text": "A ínsula participa dessa integração."
+  },
+  {
+   "start": 229.92,
+   "end": 232.84,
+   "text": "Tensão, desconforto e necessidades energéticas"
+  },
+  {
+   "start": 232.84,
+   "end": 235.28,
+   "text": "podem ser percebidos de maneiras diferentes."
+  },
+  {
+   "start": 235.28,
+   "end": 240.92,
+   "text": "Fome, apetite, desejo, saciação e saciedade não são sinônimos."
+  },
+  {
+   "start": 240.92,
+   "end": 243.2,
+   "text": "Apetite é a disposição para comer."
+  },
+  {
+   "start": 243.2,
+   "end": 246.4,
+   "text": "Desejo pode se dirigir a um alimento específico."
+  },
+  {
+   "start": 246.4,
+   "end": 249.12,
+   "text": "Saciação ajuda a encerrar a refeição."
+  },
+  {
+   "start": 249.12,
+   "end": 253.32,
+   "text": "Saciedade descreve o período posterior em que a vontade diminui."
+  },
+  {
+   "start": 253.32,
+   "end": 255.76,
+   "text": "Experimento Reprograma-se número 1."
+  },
+  {
+   "start": 255.76,
+   "end": 257.72,
+   "text": "O detetive da própria fome."
+  },
+  {
+   "start": 257.72,
+   "end": 261.0,
+   "text": "Escolha uma ocasião que despertou curiosidade."
+  },
+  {
+   "start": 261.0,
+   "end": 262.84,
+   "text": "Como estavam suas refeições?"
+  },
+  {
+   "start": 262.84,
+   "end": 265.6,
+   "text": "Seu descanso e seu estado emocional?"
+  },
+  {
+   "start": 265.6,
+   "end": 268.4,
+   "text": "O que aconteceu imediatamente antes?"
+  },
+  {
+   "start": 268.4,
+   "end": 270.76,
+   "text": "Não há dia e uma refeição para responder."
+  },
+  {
+   "start": 270.76,
+   "end": 274.32,
+   "text": "Investigar é diferente de se fiscalizar."
+  },
+  {
+   "start": 274.32,
+   "end": 278.6,
+   "text": "Em síntese, corpo, experiência e contexto,"
+  },
+  {
+   "start": 278.6,
+   "end": 280.84,
+   "text": "energia e sinais internos,"
+  },
+  {
+   "start": 280.84,
+   "end": 282.8,
+   "text": "memória e emoção,"
+  },
+  {
+   "start": 282.8,
+   "end": 284.56,
+   "text": "horário e ambiente"
+  },
+  {
+   "start": 284.6,
+   "end": 287.64,
+   "text": "interagem na percepção da vontade de comer."
+  },
+  {
+   "start": 287.64,
+   "end": 290.24,
+   "text": "Não se trata de uma sequência obrigatória."
+  },
+  {
+   "start": 290.24,
+   "end": 291.68,
+   "text": "Capítulo 2"
+  },
+  {
+   "start": 291.68,
+   "end": 294.08,
+   "text": "O estômago não decide sozinho."
+  },
+  {
+   "start": 294.08,
+   "end": 297.04,
+   "text": "Seu corpo conversa com o cérebro o tempo todo."
+  },
+  {
+   "start": 297.04,
+   "end": 301.68,
+   "text": "Se bastasse fechar a boca para resolver todos os problemas relacionados ao peso,"
+  },
+  {
+   "start": 301.68,
+   "end": 304.44,
+   "text": "a fisiologia teria muito pouco trabalho."
+  },
+  {
+   "start": 304.44,
+   "end": 306.88,
+   "text": "O que acontece é bem mais interessante."
+  },
+  {
+   "start": 306.88,
+   "end": 310.48,
+   "text": "O aparelho digestivo, o tecido adiposo e o cérebro"
+  },
+  {
+   "start": 310.48,
+   "end": 313.12,
+   "text": "trocam informações continuamente."
+  },
+  {
+   "start": 313.12,
+   "end": 316.4,
+   "text": "A grelina costuma aumentar antes de refeições."
+  },
+  {
+   "start": 316.4,
+   "end": 319.88,
+   "text": "A leptina, produzida principalmente pelo tecido adiposo,"
+  },
+  {
+   "start": 319.88,
+   "end": 323.08,
+   "text": "comunica informações sobre reservas energéticas."
+  },
+  {
+   "start": 323.08,
+   "end": 328.16,
+   "text": "A insulina participa da regulação da glicose e da sinalização de energia."
+  },
+  {
+   "start": 328.16,
+   "end": 330.8,
+   "text": "O GLP-1 e o PYY,"
+  },
+  {
+   "start": 330.8,
+   "end": 332.56,
+   "text": "liberados pelo intestino,"
+  },
+  {
+   "start": 332.56,
+   "end": 334.44,
+   "text": "participam da saciação."
+  },
+  {
+   "start": 334.44,
+   "end": 337.4,
+   "text": "O nervo vago também transmite sinais."
+  },
+  {
+   "start": 337.4,
+   "end": 341.04,
+   "text": "Esses mecanismos não funcionam como botões independentes."
+  },
+  {
+   "start": 341.04,
+   "end": 344.04,
+   "text": "Horários habituais, experiências e contexto"
+  },
+  {
+   "start": 344.04,
+   "end": 347.56,
+   "text": "alteram a forma como o cérebro integra as informações."
+  },
+  {
+   "start": 347.56,
+   "end": 352.32,
+   "text": "É por isso que uma rotina pode influenciar o momento em que você percebe vontade de comer."
+  },
+  {
+   "start": 352.32,
+   "end": 355.28,
+   "text": "Por que manter o peso pode ser difícil?"
+  },
+  {
+   "start": 355.28,
+   "end": 356.52,
+   "text": "No hipotálamo,"
+  },
+  {
+   "start": 356.52,
+   "end": 361.0,
+   "text": "neurônios AGRP-NPY e POMC"
+  },
+  {
+   "start": 361.0,
+   "end": 364.4,
+   "text": "participam de circuitos de regulação da ingestão."
+  },
+  {
+   "start": 364.4,
+   "end": 367.2,
+   "text": "Grande parte da descrição celular detalhada"
+  },
+  {
+   "start": 367.2,
+   "end": 370.56,
+   "text": "vem de estudos animais, referência número 12."
+  },
+  {
+   "start": 370.56,
+   "end": 373.12,
+   "text": "Não podemos deduzir a atividade desses circuitos"
+  },
+  {
+   "start": 373.12,
+   "end": 375.44,
+   "text": "a partir de um desejo individual."
+  },
+  {
+   "start": 375.44,
+   "end": 378.28,
+   "text": "Em um estudo de Sumitran e colaboradores,"
+  },
+  {
+   "start": 378.28,
+   "end": 381.56,
+   "text": "alterações hormonais e de fome persistiram por um ano"
+  },
+  {
+   "start": 381.56,
+   "end": 385.48,
+   "text": "após uma intervenção de perda de peso, referência número 1."
+  },
+  {
+   "start": 385.48,
+   "end": 387.92,
+   "text": "A resposta varia entre indivíduos."
+  },
+  {
+   "start": 387.92,
+   "end": 392.24,
+   "text": "Isso ajuda a entender por que suporte continuado pode ser importante."
+  },
+  {
+   "start": 392.24,
+   "end": 394.96,
+   "text": "A microbiota intestinal também produz substâncias"
+  },
+  {
+   "start": 394.96,
+   "end": 398.0,
+   "text": "envolvidas na comunicação intestino-cérebro."
+  },
+  {
+   "start": 398.0,
+   "end": 401.2,
+   "text": "Ainda não sabemos atribuir a vontade de um doce específico"
+  },
+  {
+   "start": 401.2,
+   "end": 405.92,
+   "text": "às bactérias intestinais, nem prometer que probióticos a eliminarão."
+  },
+  {
+   "start": 405.92,
+   "end": 408.08,
+   "text": "Experimento reprograme-se."
+  },
+  {
+   "start": 408.08,
+   "end": 409.16,
+   "text": "Número 2."
+  },
+  {
+   "start": 409.16,
+   "end": 410.8,
+   "text": "Uma pergunta melhor."
+  },
+  {
+   "start": 410.8,
+   "end": 414.12,
+   "text": "Se a fome volta frequentemente logo após as refeições,"
+  },
+  {
+   "start": 414.12,
+   "end": 417.64,
+   "text": "observe se elas estão sendo suficientes e satisfatórias."
+  },
+  {
+   "start": 417.64,
+   "end": 419.04,
+   "text": "Se o padrão persistir,"
+  },
+  {
+   "start": 419.04,
+   "end": 421.08,
+   "text": "converse com um profissional de saúde."
+  },
+  {
+   "start": 421.08,
+   "end": 424.12,
+   "text": "A resposta pode não ser uma questão de disciplina."
+  },
+  {
+   "start": 424.12,
+   "end": 425.16,
+   "text": "Em síntese,"
+  },
+  {
+   "start": 425.16,
+   "end": 429.2,
+   "text": "sinais do intestino e sinais neurais comunicam-se com o cérebro,"
+  },
+  {
+   "start": 429.2,
+   "end": 433.88,
+   "text": "enquanto as reservas energéticas também participam desta rede integrada."
+  },
+  {
+   "start": 433.88,
+   "end": 435.12,
+   "text": "Capítulo 3."
+  },
+  {
+   "start": 435.12,
+   "end": 437.12,
+   "text": "O mistério da sobremesa."
+  },
+  {
+   "start": 437.12,
+   "end": 440.24,
+   "text": "O pudim não reorganiza a anatomia humana."
+  },
+  {
+   "start": 440.24,
+   "end": 443.72,
+   "text": "Você termina de almoçar e recusa mais uma colher de arroz."
+  },
+  {
+   "start": 443.72,
+   "end": 445.44,
+   "text": "Mas alguém anuncia a sobremesa"
+  },
+  {
+   "start": 445.44,
+   "end": 449.56,
+   "text": "e, de repente, parece surgir um compartimento secreto no estômago."
+  },
+  {
+   "start": 449.56,
+   "end": 450.8,
+   "text": "O que mudou?"
+  },
+  {
+   "start": 450.8,
+   "end": 452.28,
+   "text": "Não foi a anatomia."
+  },
+  {
+   "start": 452.28,
+   "end": 455.28,
+   "text": "Foi a experiência sensorial oferecida."
+  },
+  {
+   "start": 455.28,
+   "end": 459.88,
+   "text": "Barbara Rose e colaboradores investigaram a saciedade sensorial específica."
+  },
+  {
+   "start": 459.88,
+   "end": 461.56,
+   "text": "Referência número 2."
+  },
+  {
+   "start": 461.56,
+   "end": 465.64,
+   "text": "A atratividade do alimento consumido tende a diminuir durante a refeição,"
+  },
+  {
+   "start": 465.64,
+   "end": 469.32,
+   "text": "enquanto sabores diferentes podem continuar interessantes."
+  },
+  {
+   "start": 469.32,
+   "end": 472.44,
+   "text": "É uma explicação para o apelo de um buffet variado."
+  },
+  {
+   "start": 472.44,
+   "end": 474.68,
+   "text": "A novidade pode renovar o interesse,"
+  },
+  {
+   "start": 474.68,
+   "end": 477.76,
+   "text": "sem que tenha aumentado a necessidade energética."
+  },
+  {
+   "start": 477.76,
+   "end": 480.08,
+   "text": "Isso não torna a sobremesa um erro."
+  },
+  {
+   "start": 480.12,
+   "end": 482.84,
+   "text": "O importante é compreender a experiência,"
+  },
+  {
+   "start": 482.84,
+   "end": 485.4,
+   "text": "não criar uma regra para proibi-la."
+  },
+  {
+   "start": 485.4,
+   "end": 487.72,
+   "text": "Da ciência à vida real,"
+  },
+  {
+   "start": 487.72,
+   "end": 490.0,
+   "text": "o cérebro gosta de novidade."
+  },
+  {
+   "start": 490.0,
+   "end": 495.28,
+   "text": "Observe como a primeira garfada pode ter uma intensidade diferente da última."
+  },
+  {
+   "start": 495.28,
+   "end": 498.52,
+   "text": "A experiência muda enquanto comemos."
+  },
+  {
+   "start": 498.52,
+   "end": 503.76,
+   "text": "Um novo aroma, textura ou sabor pode despertar interesse outra vez."
+  },
+  {
+   "start": 503.76,
+   "end": 507.6,
+   "text": "O gráfico abaixo representa essa ideia de forma simplificada."
+  },
+  {
+   "start": 507.6,
+   "end": 512.76,
+   "text": "Ele não determina quanto alguém comerá, nem indica um ponto ideal para parar."
+  },
+  {
+   "start": 512.76,
+   "end": 515.6,
+   "text": "Experimento reprograme-se, número 3."
+  },
+  {
+   "start": 515.6,
+   "end": 518.08,
+   "text": "A primeira e a última garfada."
+  },
+  {
+   "start": 518.08,
+   "end": 523.08,
+   "text": "Em uma refeição de que gosta, perceba como o sabor muda ao longo da experiência."
+  },
+  {
+   "start": 523.08,
+   "end": 527.12,
+   "text": "Não precisa comer devagar de propósito, nem alterar a quantidade."
+  },
+  {
+   "start": 527.12,
+   "end": 529.68,
+   "text": "Se quiser continuar, continue."
+  },
+  {
+   "start": 529.68,
+   "end": 531.2,
+   "text": "O gráfico é conceptual."
+  },
+  {
+   "start": 531.2,
+   "end": 536.2,
+   "text": "Representa como a atratividade do alimento consumido pode diminuir ao longo da refeição,"
+  },
+  {
+   "start": 536.2,
+   "end": 539.4,
+   "text": "enquanto outro sabor pode continuar interessante."
+  },
+  {
+   "start": 539.4,
+   "end": 541.76,
+   "text": "Não são medidas experimentais."
+  },
+  {
+   "start": 541.76,
+   "end": 543.16,
+   "text": "Capítulo 4."
+  },
+  {
+   "start": 543.16,
+   "end": 545.92,
+   "text": "Querer não é o mesmo que gostar."
+  },
+  {
+   "start": 545.92,
+   "end": 548.8,
+   "text": "A expectativa pode ser maior que o prazer."
+  },
+  {
+   "start": 548.8,
+   "end": 552.44,
+   "text": "Quantas vezes você desejou um chocolate durante horas"
+  },
+  {
+   "start": 552.44,
+   "end": 554.92,
+   "text": "e depois da primeira mordida pensou,"
+  },
+  {
+   "start": 554.92,
+   "end": 557.04,
+   "text": "nem era tão maravilhoso assim."
+  },
+  {
+   "start": 557.04,
+   "end": 559.84,
+   "text": "A expectativa fez uma propaganda excelente."
+  },
+  {
+   "start": 559.84,
+   "end": 562.8,
+   "text": "O produto nem sempre entregou tudo."
+  },
+  {
+   "start": 562.8,
+   "end": 568.12,
+   "text": "Kent Barrett e Terry Robinson distinguem processos de motivação para obter uma recompensa,"
+  },
+  {
+   "start": 568.12,
+   "end": 571.6,
+   "text": "wanting, e de prazer ao recebê-la, liking."
+  },
+  {
+   "start": 571.6,
+   "end": 573.24,
+   "text": "Referência número 3."
+  },
+  {
+   "start": 573.24,
+   "end": 576.96,
+   "text": "O desejo e a satisfação podem seguir caminhos diferentes."
+  },
+  {
+   "start": 576.96,
+   "end": 580.52,
+   "text": "A dopamina participa da motivação e da aprendizagem."
+  },
+  {
+   "start": 580.52,
+   "end": 585.64,
+   "text": "Chamá-la simplesmente de hormônio do prazer, apaga parte importante da história."
+  },
+  {
+   "start": 585.64,
+   "end": 590.68,
+   "text": "Sistemas opioides e outros circuitos também participam da experiência prazerosa."
+  },
+  {
+   "start": 590.68,
+   "end": 592.76,
+   "text": "Da ciência à vida real."
+  },
+  {
+   "start": 592.76,
+   "end": 594.8,
+   "text": "O que uma pista promete?"
+  },
+  {
+   "start": 594.8,
+   "end": 599.48,
+   "text": "Um cheiro, uma embalagem ou uma lembrança podem adquirir importância"
+  },
+  {
+   "start": 599.48,
+   "end": 602.8,
+   "text": "porque foram associados a experiências anteriores."
+  },
+  {
+   "start": 602.8,
+   "end": 607.88,
+   "text": "Isso ajuda a explicar por que a vontade aparece antes de provar o alimento."
+  },
+  {
+   "start": 607.88,
+   "end": 611.12,
+   "text": "As evidências mecanísticas incluem experimentos animais."
+  },
+  {
+   "start": 611.12,
+   "end": 612.84,
+   "text": "Referência número 3."
+  },
+  {
+   "start": 612.84,
+   "end": 616.96,
+   "text": "A intensidade da vontade não permite medir a dopamina de uma pessoa."
+  },
+  {
+   "start": 616.96,
+   "end": 621.28,
+   "text": "O conceito serve para investigar por que buscar uma recompensa e apreciá-la"
+  },
+  {
+   "start": 621.28,
+   "end": 623.56,
+   "text": "nem sempre caminham juntos."
+  },
+  {
+   "start": 623.56,
+   "end": 626.2,
+   "text": "Experimento reprogrâmice número 4."
+  },
+  {
+   "start": 626.2,
+   "end": 629.0,
+   "text": "Expectativa versus experiência."
+  },
+  {
+   "start": 629.0,
+   "end": 634.08,
+   "text": "Quando escolher um alimento que desejou intensamente, observe o prazer que imaginava,"
+  },
+  {
+   "start": 634.08,
+   "end": 637.84,
+   "text": "o que sentiu ao comer e o que permaneceu depois."
+  },
+  {
+   "start": 637.84,
+   "end": 642.56,
+   "text": "O objetivo não é comer menos, mas conhecer melhor sua experiência."
+  },
+  {
+   "start": 642.56,
+   "end": 646.6,
+   "text": "Em síntese, uma pista, como um cheiro ou uma lembrança,"
+  },
+  {
+   "start": 646.6,
+   "end": 649.72,
+   "text": "pode despertar a motivação para procurar um alimento."
+  },
+  {
+   "start": 649.72,
+   "end": 653.72,
+   "text": "Essa motivação não é o mesmo que sentir prazer ao comê-lo."
+  },
+  {
+   "start": 653.72,
+   "end": 654.96,
+   "text": "Capítulo 5."
+  },
+  {
+   "start": 654.96,
+   "end": 657.52,
+   "text": "O sabor das nossas memórias."
+  },
+  {
+   "start": 657.52,
+   "end": 660.88,
+   "text": "Há receitas que guardam muito mais do que ingredientes."
+  },
+  {
+   "start": 660.88,
+   "end": 665.72,
+   "text": "O cheiro de um bolo pode transportar você para uma cozinha que não visita há décadas."
+  },
+  {
+   "start": 665.72,
+   "end": 669.16,
+   "text": "A lembrança talvez seja de uma mesa, uma conversa"
+  },
+  {
+   "start": 669.16,
+   "end": 672.32,
+   "text": "ou de alguém que demonstrava carinho oferecendo comida."
+  },
+  {
+   "start": 672.32,
+   "end": 676.08,
+   "text": "Aprendemos associações entre estímulos e acontecimentos."
+  },
+  {
+   "start": 676.08,
+   "end": 679.24,
+   "text": "Quando certos alimentos acompanham momentos de acolhimento,"
+  },
+  {
+   "start": 679.24,
+   "end": 682.16,
+   "text": "podem adquirir significados afetivos."
+  },
+  {
+   "start": 682.16,
+   "end": 684.12,
+   "text": "A cultura também participa."
+  },
+  {
+   "start": 684.12,
+   "end": 689.08,
+   "text": "Em algumas famílias, recusar uma segunda porção parece recusar carinho."
+  },
+  {
+   "start": 689.08,
+   "end": 691.48,
+   "text": "Nem toda preferência esconde um trauma."
+  },
+  {
+   "start": 691.48,
+   "end": 694.72,
+   "text": "Às vezes o bolo é desejado simplesmente porque é bom."
+  },
+  {
+   "start": 694.72,
+   "end": 699.4,
+   "text": "Não precisamos transformar uma memória bonita em um problema a ser corrigido."
+  },
+  {
+   "start": 699.4,
+   "end": 701.16,
+   "text": "Da ciência à vida real."
+  },
+  {
+   "start": 701.16,
+   "end": 703.8,
+   "text": "Como o aroma encontra a memória?"
+  },
+  {
+   "start": 703.8,
+   "end": 707.6,
+   "text": "O hipocampo participa da organização de memórias episódicas."
+  },
+  {
+   "start": 707.6,
+   "end": 711.64,
+   "text": "A amígdala contribui para a aprendizagem da relevância emocional."
+  },
+  {
+   "start": 711.64,
+   "end": 716.12,
+   "text": "Regiões olfatórias se comunicam com redes envolvidas em memória e emoção."
+  },
+  {
+   "start": 716.12,
+   "end": 720.44,
+   "text": "Essas associações podem ser preservadas ou modificadas."
+  },
+  {
+   "start": 720.44,
+   "end": 725.4,
+   "text": "Visitar alguém querido e comer um bolo pode ser uma experiência legítima de convivência."
+  },
+  {
+   "start": 725.4,
+   "end": 729.36,
+   "text": "Recusar o bolo também não precisa significar rejeitar o afeto."
+  },
+  {
+   "start": 729.36,
+   "end": 732.12,
+   "text": "Experimente o reprograma-se número 5."
+  },
+  {
+   "start": 732.12,
+   "end": 734.52,
+   "text": "Uma receita ou uma história?"
+  },
+  {
+   "start": 734.52,
+   "end": 737.48,
+   "text": "Escolha um alimento de significado afetivo."
+  },
+  {
+   "start": 737.48,
+   "end": 739.0,
+   "text": "O que você aprecia?"
+  },
+  {
+   "start": 739.0,
+   "end": 743.36,
+   "text": "O sabor, o ritual, a companhia ou a lembrança?"
+  },
+  {
+   "start": 743.36,
+   "end": 746.36,
+   "text": "Que partes dessa experiência deseja preservar?"
+  },
+  {
+   "start": 746.36,
+   "end": 752.4,
+   "text": "Em síntese, um aroma familiar pode evocar uma memória e com ela um significado emocional."
+  },
+  {
+   "start": 752.4,
+   "end": 756.68,
+   "text": "É um exemplo de associação aprendida, não uma cadeia inevitável."
+  },
+  {
+   "start": 756.68,
+   "end": 758.16,
+   "text": "Capítulo 6."
+  },
+  {
+   "start": 758.16,
+   "end": 760.48,
+   "text": "Quando comer oferece alívio."
+  },
+  {
+   "start": 760.48,
+   "end": 762.36,
+   "text": "A comida pode confortar."
+  },
+  {
+   "start": 762.36,
+   "end": 764.84,
+   "text": "O problema é quando não há outras saídas."
+  },
+  {
+   "start": 764.84,
+   "end": 769.12,
+   "text": "Depois de um dia difícil, comer algo agradável pode reduzir a tensão."
+  },
+  {
+   "start": 769.12,
+   "end": 772.32,
+   "text": "O alívio pode ser verdadeiro, ainda que breve."
+  },
+  {
+   "start": 772.32,
+   "end": 777.4,
+   "text": "Se essa resposta se repete, o cérebro aprende que comer é uma possibilidade quando o desconforto"
+  },
+  {
+   "start": 777.4,
+   "end": 778.52,
+   "text": "aparece."
+  },
+  {
+   "start": 778.52,
+   "end": 783.2,
+   "text": "Na psicologia, a retirada de uma sensação desagradável pode reforçar o comportamento"
+  },
+  {
+   "start": 783.2,
+   "end": 784.44,
+   "text": "que a precedeu."
+  },
+  {
+   "start": 784.44,
+   "end": 786.96,
+   "text": "Chamamos isso de reforço negativo."
+  },
+  {
+   "start": 786.96,
+   "end": 790.64,
+   "text": "O termo não quer dizer que o comportamento seja moralmente ruim."
+  },
+  {
+   "start": 790.64,
+   "end": 793.16,
+   "text": "O estresse não produz uma resposta única."
+  },
+  {
+   "start": 793.16,
+   "end": 796.76,
+   "text": "Algumas pessoas comem mais, outras perdem o apetite."
+  },
+  {
+   "start": 796.76,
+   "end": 802.52,
+   "text": "Sono, intensidade do estresse, disponibilidade alimentar e necessidade energética ajudam"
+  },
+  {
+   "start": 802.52,
+   "end": 804.04,
+   "text": "a explicar diferenças."
+  },
+  {
+   "start": 804.04,
+   "end": 807.76,
+   "text": "E emoções agradáveis também podem despertar a vontade de comer."
+  },
+  {
+   "start": 807.76,
+   "end": 811.04,
+   "text": "O experimento dos ultraprocessados."
+  },
+  {
+   "start": 811.04,
+   "end": 816.76,
+   "text": "Hal e colaboradores acompanharam 20 adultos em um ensaio cruzado."
+  },
+  {
+   "start": 816.76,
+   "end": 823.08,
+   "text": "Cada dieta foi oferecida por 14 dias, com ingestão livre, referência número 5."
+  },
+  {
+   "start": 823.2,
+   "end": 830.76,
+   "text": "Na fase ultraprocessada, a ingestão média foi 508 kcal por dia a mais e houve ganho"
+  },
+  {
+   "start": 830.76,
+   "end": 833.96,
+   "text": "médio de cerca de 0,9 kg."
+  },
+  {
+   "start": 833.96,
+   "end": 837.84,
+   "text": "Na outra, perda de cerca de 0,9 kg."
+  },
+  {
+   "start": 837.84,
+   "end": 840.12,
+   "text": "O estudo não separa um mecanismo único."
+  },
+  {
+   "start": 840.12,
+   "end": 846.76,
+   "text": "Textura, densidade energética e velocidade de ingestão são possibilidades."
+  },
+  {
+   "start": 846.76,
+   "end": 852.96,
+   "text": "O Guia Alimentar Brasileiro, referência número 13, favorece alimentos in natura e minimamente"
+  },
+  {
+   "start": 853.0,
+   "end": 857.0,
+   "text": "processados, considerando acesso e orçamento."
+  },
+  {
+   "start": 857.0,
+   "end": 860.16,
+   "text": "Experimento Reprograme-se, número 8."
+  },
+  {
+   "start": 860.16,
+   "end": 862.56,
+   "text": "Facilite a escolha possível."
+  },
+  {
+   "start": 862.56,
+   "end": 864.28,
+   "text": "Observe sua cozinha."
+  },
+  {
+   "start": 864.28,
+   "end": 866.96,
+   "text": "Quais opções exigem menos esforço?"
+  },
+  {
+   "start": 866.96,
+   "end": 870.36,
+   "text": "Organize uma refeição prática que você aprecia."
+  },
+  {
+   "start": 870.36,
+   "end": 876.4,
+   "text": "Não precisa esconder alimentos prazerosos, nem transformar uma compra em prova de caráter."
+  },
+  {
+   "start": 876.4,
+   "end": 883.0,
+   "text": "A ingestão média adicional na fase ultraprocessada foi de 508 kcal por dia."
+  },
+  {
+   "start": 883.0,
+   "end": 889.56,
+   "text": "O ponto representa a média e o segmento acrescenta um erro padrão de 106 kcal, segundo Hall"
+  },
+  {
+   "start": 889.56,
+   "end": 891.24,
+   "text": "e colaboradores."
+  },
+  {
+   "start": 891.24,
+   "end": 892.84,
+   "text": "Capítulo 9."
+  },
+  {
+   "start": 892.84,
+   "end": 894.84,
+   "text": "O pão proibido."
+  },
+  {
+   "start": 894.84,
+   "end": 898.76,
+   "text": "Quando uma regra ocupa mais espaço que o alimento."
+  },
+  {
+   "start": 898.76,
+   "end": 902.08,
+   "text": "Uma pessoa decide que nunca mais comerá pão."
+  },
+  {
+   "start": 902.16,
+   "end": 907.32,
+   "text": "De repente, todas as padarias parecem ter inaugurado uma vitrine especialmente para"
+  },
+  {
+   "start": 907.32,
+   "end": 908.32,
+   "text": "ela."
+  },
+  {
+   "start": 908.32,
+   "end": 911.8,
+   "text": "Quando come um pão, pensa que estragou o dia inteiro."
+  },
+  {
+   "start": 911.8,
+   "end": 917.24,
+   "text": "Regras rígidas podem aumentar a preocupação alimentar em algumas pessoas, mas essa resposta"
+  },
+  {
+   "start": 917.24,
+   "end": 918.84,
+   "text": "não é universal."
+  },
+  {
+   "start": 918.84,
+   "end": 925.0,
+   "text": "Restrições necessárias por doença celíaca, alergias ou outras condições têm uma finalidade"
+  },
+  {
+   "start": 925.0,
+   "end": 928.68,
+   "text": "clínica e não devem ser confundidas com punição."
+  },
+  {
+   "start": 928.68,
+   "end": 933.36,
+   "text": "A privação energética também pode intensificar a motivação para comer."
+  },
+  {
+   "start": 933.36,
+   "end": 937.62,
+   "text": "Não adianta tentar distrair o cérebro de uma necessidade fisiológica que continua"
+  },
+  {
+   "start": 937.62,
+   "end": 939.16,
+   "text": "sem resposta."
+  },
+  {
+   "start": 939.16,
+   "end": 941.36,
+   "text": "Da ciência à vida real."
+  },
+  {
+   "start": 941.36,
+   "end": 944.4,
+   "text": "O problema do tudo ou nada."
+  },
+  {
+   "start": 944.4,
+   "end": 949.36,
+   "text": "Restrição cognitiva é a intenção de controlar a alimentação e não equivale necessariamente"
+  },
+  {
+   "start": 949.36,
+   "end": 951.68,
+   "text": "a ingerir energia insuficiente."
+  },
+  {
+   "start": 951.68,
+   "end": 955.6,
+   "text": "Estudos que medem restrição podem estudar fenômenos diferentes."
+  },
+  {
+   "start": 955.6,
+   "end": 959.68,
+   "text": "O pensamento dicotômico transforma uma escolha em fracasso global."
+  },
+  {
+   "start": 959.68,
+   "end": 966.0,
+   "text": "A sequência de regra rígida, quebra percebida, culpa e compensação pode manter sofrimento,"
+  },
+  {
+   "start": 966.0,
+   "end": 967.44,
+   "text": "mas não é inevitável."
+  },
+  {
+   "start": 967.44,
+   "end": 970.92,
+   "text": "Uma refeição não cria uma dívida a ser paga na próxima."
+  },
+  {
+   "start": 970.92,
+   "end": 973.96,
+   "text": "Experimento Reprograme-se nº 9."
+  },
+  {
+   "start": 973.96,
+   "end": 975.72,
+   "text": "Recomece na próxima refeição."
+  },
+  {
+   "start": 975.72,
+   "end": 979.6,
+   "text": "Se uma refeição saiu do planejado, retome a rotina habitual."
+  },
+  {
+   "start": 979.6,
+   "end": 984.04,
+   "text": "Não recorra a jejum compensatório, punição ou exercício obrigatório."
+  },
+  {
+   "start": 984.12,
+   "end": 989.2,
+   "text": "Se regras e culpa ocupam grande parte do seu dia, procure apoio especializado."
+  },
+  {
+   "start": 989.2,
+   "end": 995.64,
+   "text": "Em síntese, um ciclo possível, mas não universal é regra rígida, culpa percebida"
+  },
+  {
+   "start": 995.64,
+   "end": 997.04,
+   "text": "e nova restrição."
+  },
+  {
+   "start": 997.04,
+   "end": 1000.72,
+   "text": "A saída pode ser retomar a rotina sem compensação."
+  },
+  {
+   "start": 1000.72,
+   "end": 1002.04,
+   "text": "Capítulo 10."
+  },
+  {
+   "start": 1002.04,
+   "end": 1003.76,
+   "text": "O piloto automático."
+  },
+  {
+   "start": 1003.76,
+   "end": 1008.0,
+   "text": "O sofá pode lembrar você de comer antes mesmo da televisão ligar."
+  },
+  {
+   "start": 1008.0,
+   "end": 1011.2,
+   "text": "Toda noite alguém liga a televisão e prepara pipoca."
+  },
+  {
+   "start": 1011.24,
+   "end": 1015.68,
+   "text": "Um dia acabou de jantar, mas a ideia da pipoca aparece mesmo assim."
+  },
+  {
+   "start": 1015.68,
+   "end": 1018.52,
+   "text": "O contexto já aprendeu a anunciar o ritual."
+  },
+  {
+   "start": 1018.52,
+   "end": 1023.72,
+   "text": "Hábitos são respostas aprendidas que podem ser acionadas por circunstâncias recorrentes."
+  },
+  {
+   "start": 1023.72,
+   "end": 1028.88,
+   "text": "Wendy Wood e Dennis Runger descrevem como a repetição em contextos estáveis favorece"
+  },
+  {
+   "start": 1028.88,
+   "end": 1030.16,
+   "text": "essas associações."
+  },
+  {
+   "start": 1030.16,
+   "end": 1031.76,
+   "text": "Referência nº 7."
+  },
+  {
+   "start": 1031.76,
+   "end": 1035.68,
+   "text": "Decidir que nunca mais fará algo não apaga a associação aprendida."
+  },
+  {
+   "start": 1035.68,
+   "end": 1040.28,
+   "text": "Mudar o contexto ou repetir outra resposta pode criar possibilidades."
+  },
+  {
+   "start": 1040.28,
+   "end": 1044.4,
+   "text": "E um hábito prazeroso não precisa ser eliminado apenas por existir."
+  },
+  {
+   "start": 1044.4,
+   "end": 1046.4,
+   "text": "Dá ciência à vida real."
+  },
+  {
+   "start": 1046.4,
+   "end": 1048.52,
+   "text": "O mito dos 21 dias."
+  },
+  {
+   "start": 1048.52,
+   "end": 1052.24,
+   "text": "Lally e colaboradores acompanharam 96 voluntários."
+  },
+  {
+   "start": 1052.24,
+   "end": 1057.84,
+   "text": "Nos casos com curvas adequadamente ajustadas, a estimativa de tempo até 95% do platô de"
+  },
+  {
+   "start": 1057.84,
+   "end": 1064.28,
+   "text": "automaticidade variou de 18 a 254 dias, com mediana de 66 dias."
+  },
+  {
+   "start": 1064.28,
+   "end": 1065.84,
+   "text": "Referência nº 8."
+  },
+  {
+   "start": 1065.84,
+   "end": 1069.76,
+   "text": "Parte das estimativas extrapola as 12 semanas de acompanhamento."
+  },
+  {
+   "start": 1069.76,
+   "end": 1073.44,
+   "text": "Não existe um prazo universal para adquirir hábitos."
+  },
+  {
+   "start": 1073.44,
+   "end": 1078.88,
+   "text": "Circuitos corticoestreatais participam da aprendizagem de ações e hábitos, mas a"
+  },
+  {
+   "start": 1078.88,
+   "end": 1083.32,
+   "text": "ciência não determina quantos dias serão necessários para cada pessoa."
+  },
+  {
+   "start": 1083.32,
+   "end": 1085.48,
+   "text": "Experimento reprograme-se."
+  },
+  {
+   "start": 1085.48,
+   "end": 1086.48,
+   "text": "Número 10."
+  },
+  {
+   "start": 1086.48,
+   "end": 1089.52,
+   "text": "Um plano que cabe na vida."
+  },
+  {
+   "start": 1089.52,
+   "end": 1091.32,
+   "text": "Complete a frase."
+  },
+  {
+   "start": 1091.32,
+   "end": 1097.44,
+   "text": "Quando acontecer determinada situação, vou fazer uma ação pequena."
+  },
+  {
+   "start": 1097.44,
+   "end": 1101.84,
+   "text": "Por exemplo, organizar uma opção de jantar depois do trabalho."
+  },
+  {
+   "start": 1101.84,
+   "end": 1106.48,
+   "text": "Se não funcionar, ajuste o contexto em vez de declarar fracasso."
+  },
+  {
+   "start": 1106.48,
+   "end": 1113.08,
+   "text": "No estudo, o tempo estimado para atingir 95% do patamar de automaticidade teve mediana"
+  },
+  {
+   "start": 1113.08,
+   "end": 1114.92,
+   "text": "de 66 dias."
+  },
+  {
+   "start": 1114.92,
+   "end": 1120.8,
+   "text": "A amplitude dos casos ajustados variou de 18 a 254 dias."
+  },
+  {
+   "start": 1120.8,
+   "end": 1122.4,
+   "text": "Capítulo 11."
+  },
+  {
+   "start": 1122.4,
+   "end": 1124.88,
+   "text": "Quando o barulho da comida diminui."
+  },
+  {
+   "start": 1124.88,
+   "end": 1128.88,
+   "text": "O que as canetas emagrecedoras podem e não podem fazer."
+  },
+  {
+   "start": 1128.88,
+   "end": 1133.32,
+   "text": "Algumas pessoas descrevem uma espécie de rádio ligado o dia inteiro."
+  },
+  {
+   "start": 1133.32,
+   "end": 1134.72,
+   "text": "O que vou comer?"
+  },
+  {
+   "start": 1134.72,
+   "end": 1136.08,
+   "text": "Quando vou comer?"
+  },
+  {
+   "start": 1136.08,
+   "end": 1137.08,
+   "text": "Como vou resistir?"
+  },
+  {
+   "start": 1137.08,
+   "end": 1142.48,
+   "text": "A expressão food noise tornou-se popular para essa experiência, mas não é um diagnóstico"
+  },
+  {
+   "start": 1142.48,
+   "end": 1144.36,
+   "text": "clínico padronizado."
+  },
+  {
+   "start": 1144.36,
+   "end": 1151.0,
+   "text": "Medicamentos que atuam no receptor de GLP-1 podem reduzir o apetite e modificar a ingestão."
+  },
+  {
+   "start": 1151.08,
+   "end": 1156.8,
+   "text": "Blundell e colaboradores observaram alterações na ingestão e no controle percebido da alimentação"
+  },
+  {
+   "start": 1156.8,
+   "end": 1159.24,
+   "text": "após 12 semanas de semaglutida."
+  },
+  {
+   "start": 1159.24,
+   "end": 1161.12,
+   "text": "Referência número 9."
+  },
+  {
+   "start": 1161.12,
+   "end": 1164.64,
+   "text": "Não significa que todos experimentarão silêncio alimentar."
+  },
+  {
+   "start": 1164.64,
+   "end": 1169.0,
+   "text": "Quando a fome diminui, a necessidade de cuidar da alimentação permanece."
+  },
+  {
+   "start": 1169.0,
+   "end": 1175.16,
+   "text": "A dificuldade de ingerir energia, proteínas e líquidos suficientes, náuseas e vômitos"
+  },
+  {
+   "start": 1175.16,
+   "end": 1177.48,
+   "text": "merecem atenção da equipe responsável."
+  },
+  {
+   "start": 1177.48,
+   "end": 1179.64,
+   "text": "Da ciência à vida real."
+  },
+  {
+   "start": 1179.68,
+   "end": 1182.8,
+   "text": "O que acontece quando o tratamento termina?"
+  },
+  {
+   "start": 1182.8,
+   "end": 1188.88,
+   "text": "Na extensão do STEP-1, participantes recuperaram, em média, cerca de dois terços do peso perdido"
+  },
+  {
+   "start": 1188.88,
+   "end": 1193.48,
+   "text": "durante o ano após a retirada da semaglutida e da intervenção estruturada de estilo de"
+  },
+  {
+   "start": 1193.48,
+   "end": 1194.48,
+   "text": "vida."
+  },
+  {
+   "start": 1194.48,
+   "end": 1196.04,
+   "text": "Referência número 10."
+  },
+  {
+   "start": 1196.04,
+   "end": 1199.44,
+   "text": "O estudo não isola o efeito de cada componente retirado."
+  },
+  {
+   "start": 1199.44,
+   "end": 1202.2,
+   "text": "Esse resultado não é uma previsão individual."
+  },
+  {
+   "start": 1202.2,
+   "end": 1207.44,
+   "text": "A decisão sobre indicação, dose, continuidade ou interrupção cabe ao médico."
+  },
+  {
+   "start": 1207.44,
+   "end": 1212.64,
+   "text": "Medicamentos também não substituem tratamento especializado de transtornos alimentares."
+  },
+  {
+   "start": 1212.64,
+   "end": 1213.8,
+   "text": "Experimento."
+  },
+  {
+   "start": 1213.8,
+   "end": 1214.88,
+   "text": "Reprograme-se."
+  },
+  {
+   "start": 1214.88,
+   "end": 1216.12,
+   "text": "Número 11."
+  },
+  {
+   "start": 1216.12,
+   "end": 1218.16,
+   "text": "Leve informação à consulta."
+  },
+  {
+   "start": 1218.16,
+   "end": 1224.26,
+   "text": "Relate mudanças de apetite, sintomas digestivos, dificuldade para comer ou beber e sofrimento"
+  },
+  {
+   "start": 1224.26,
+   "end": 1225.96,
+   "text": "relacionado à comida."
+  },
+  {
+   "start": 1225.96,
+   "end": 1230.08,
+   "text": "Vômitos persistentes e sinais de desidratação requerem avaliação."
+  },
+  {
+   "start": 1230.08,
+   "end": 1232.68,
+   "text": "Não ajuste a medicação por conta própria."
+  },
+  {
+   "start": 1232.72,
+   "end": 1238.92,
+   "text": "Após um ano, o grupo recuperou, em média, cerca de 67% do peso anteriormente perdido."
+  },
+  {
+   "start": 1238.92,
+   "end": 1242.2,
+   "text": "É uma média de grupo, não uma previsão individual."
+  },
+  {
+   "start": 1242.2,
+   "end": 1243.72,
+   "text": "Capítulo 12."
+  },
+  {
+   "start": 1243.72,
+   "end": 1245.92,
+   "text": "Quando a vontade ultrapassa a escolha."
+  },
+  {
+   "start": 1245.92,
+   "end": 1249.92,
+   "text": "Compulsão alimentar não é simplesmente gostar muito de comida."
+  },
+  {
+   "start": 1249.92,
+   "end": 1254.72,
+   "text": "Comer além da saciedade em uma festa não caracteriza por si só compulsão alimentar."
+  },
+  {
+   "start": 1254.72,
+   "end": 1256.44,
+   "text": "Comer por conforto também não."
+  },
+  {
+   "start": 1256.44,
+   "end": 1261.16,
+   "text": "O que merece atenção é a perda de controle, sobretudo quando recorrente e acompanhada de"
+  },
+  {
+   "start": 1261.16,
+   "end": 1262.36,
+   "text": "sofrimento."
+  },
+  {
+   "start": 1262.36,
+   "end": 1266.68,
+   "text": "Clinicamente, um episódio de compulsão envolve ingestão de quantidade incomumente"
+  },
+  {
+   "start": 1266.68,
+   "end": 1271.36,
+   "text": "grande, em um período delimitado, com sensação de perda de controle."
+  },
+  {
+   "start": 1271.36,
+   "end": 1274.68,
+   "text": "Mesmo episódios que não preencham todos os critérios merecem atenção."
+  },
+  {
+   "start": 1274.68,
+   "end": 1280.64,
+   "text": "Vergonha, comer escondido, restrição intensa e tentativas de compensar o que se comeu por"
+  },
+  {
+   "start": 1280.64,
+   "end": 1287.44,
+   "text": "vômitos, laxantes, jejuns ou exercício excessivo são sinais que justificam buscar cuidado."
+  },
+  {
+   "start": 1287.44,
+   "end": 1290.6,
+   "text": "Transtornos alimentares podem ocorrer em qualquer peso."
+  },
+  {
+   "start": 1290.6,
+   "end": 1294.4,
+   "text": "Da ciência à vida real, quando procurar tratamento?"
+  },
+  {
+   "start": 1294.4,
+   "end": 1300.48,
+   "text": "O transtorno de compulsão alimentar envolve outros critérios, incluindo sofrimento significativo"
+  },
+  {
+   "start": 1300.48,
+   "end": 1306.48,
+   "text": "e recorrência, habitualmente ao menos uma vez por semana durante três meses, sem comportamentos"
+  },
+  {
+   "start": 1306.48,
+   "end": 1309.36,
+   "text": "compensatórios recorrentes, típicos da bulimia."
+  },
+  {
+   "start": 1309.36,
+   "end": 1310.72,
+   "text": "O diagnóstico exige avaliação."
+  },
+  {
+   "start": 1310.74,
+   "end": 1312.14,
+   "text": "são profissional."
+  },
+  {
+   "start": 1312.14,
+   "end": 1315.3,
+   "text": "Diretrizes NICE, referência número 11,"
+  },
+  {
+   "start": 1315.3,
+   "end": 1318.3,
+   "text": "recomendam intervenções psicológicas específicas,"
+  },
+  {
+   "start": 1318.3,
+   "end": 1321.66,
+   "text": "como autoajuda guiada e terapia cognitivo-comportamental"
+  },
+  {
+   "start": 1321.66,
+   "end": 1323.34,
+   "text": "focada no transtorno."
+  },
+  {
+   "start": 1323.34,
+   "end": 1326.42,
+   "text": "O foco inicial é tratar a compulsão e o sofrimento,"
+  },
+  {
+   "start": 1326.42,
+   "end": 1328.3,
+   "text": "não impor perda de peso."
+  },
+  {
+   "start": 1328.3,
+   "end": 1331.34,
+   "text": "Experimento reprograme-se, número 12."
+  },
+  {
+   "start": 1331.34,
+   "end": 1333.66,
+   "text": "Uma conversa que pode abrir portas."
+  },
+  {
+   "start": 1333.66,
+   "end": 1335.1,
+   "text": "Você pode dizer,"
+  },
+  {
+   "start": 1335.1,
+   "end": 1338.54,
+   "text": "tenho episódios em que sinto que não consigo controlar o que como"
+  },
+  {
+   "start": 1338.54,
+   "end": 1340.62,
+   "text": "e isso está me causando sofrimento."
+  },
+  {
+   "start": 1340.62,
+   "end": 1343.5,
+   "text": "Desmaio, dor no peito, vômito com sangue"
+  },
+  {
+   "start": 1343.5,
+   "end": 1347.3,
+   "text": "ou risco imediato à segurança exigem atendimento de urgência."
+  },
+  {
+   "start": 1347.3,
+   "end": 1349.9,
+   "text": "Em síntese, perda de controle recorrente,"
+  },
+  {
+   "start": 1349.9,
+   "end": 1351.98,
+   "text": "sofrimento e impacto na vida"
+  },
+  {
+   "start": 1351.98,
+   "end": 1354.7,
+   "text": "são sinais para procurar avaliação especializada,"
+  },
+  {
+   "start": 1354.7,
+   "end": 1357.1,
+   "text": "não critérios para autodiagnóstico."
+  },
+  {
+   "start": 1357.1,
+   "end": 1358.66,
+   "text": "Capítulo 13."
+  },
+  {
+   "start": 1358.66,
+   "end": 1361.58,
+   "text": "Autonomia não é ausência de estrutura."
+  },
+  {
+   "start": 1361.58,
+   "end": 1364.9,
+   "text": "Organizar a alimentação não significa perder a liberdade."
+  },
+  {
+   "start": 1364.9,
+   "end": 1368.34,
+   "text": "Uma refeição rápida no trabalho pode cumprir muito bem sua função,"
+  },
+  {
+   "start": 1368.34,
+   "end": 1369.82,
+   "text": "sem ser memorável."
+  },
+  {
+   "start": 1369.82,
+   "end": 1373.02,
+   "text": "Nem todas as refeições precisam ser experiências gastronômicas"
+  },
+  {
+   "start": 1373.02,
+   "end": 1375.06,
+   "text": "ou demonstrações de autocontrole."
+  },
+  {
+   "start": 1375.06,
+   "end": 1378.18,
+   "text": "Perceber sinais internos é uma habilidade variável."
+  },
+  {
+   "start": 1378.18,
+   "end": 1382.82,
+   "text": "Medicamentos, estresse e história alimentar podem dificultar essa percepção."
+  },
+  {
+   "start": 1382.82,
+   "end": 1385.46,
+   "text": "Horários estruturados ajudam algumas pessoas,"
+  },
+  {
+   "start": 1385.46,
+   "end": 1388.02,
+   "text": "outras se beneficiam de flexibilidade."
+  },
+  {
+   "start": 1388.02,
+   "end": 1391.46,
+   "text": "Comer com atenção pode ajudar a perceber sabor e conforto,"
+  },
+  {
+   "start": 1391.46,
+   "end": 1395.94,
+   "text": "mas não exige silêncio absoluto, lentidão extrema ou ausência de companhia."
+  },
+  {
+   "start": 1395.94,
+   "end": 1399.66,
+   "text": "Não precisamos transformar a mesa em um laboratório de desempenho."
+  },
+  {
+   "start": 1399.66,
+   "end": 1401.66,
+   "text": "Da ciência à vida real."
+  },
+  {
+   "start": 1401.66,
+   "end": 1404.14,
+   "text": "Uma estrutura que serve à vida."
+  },
+  {
+   "start": 1404.14,
+   "end": 1407.26,
+   "text": "Planejar refeições pode reduzir períodos de privação"
+  },
+  {
+   "start": 1407.26,
+   "end": 1409.98,
+   "text": "e liberar atenção para outras atividades."
+  },
+  {
+   "start": 1409.98,
+   "end": 1413.82,
+   "text": "A composição e a quantidade precisam respeitar condições clínicas,"
+  },
+  {
+   "start": 1413.82,
+   "end": 1416.66,
+   "text": "necessidades e preferências individuais."
+  },
+  {
+   "start": 1416.66,
+   "end": 1420.18,
+   "text": "Intervenções de atenção plena variam em duração e componentes"
+  },
+  {
+   "start": 1420.18,
+   "end": 1422.1,
+   "text": "e não garantem emagrecimento."
+  },
+  {
+   "start": 1422.1,
+   "end": 1424.54,
+   "text": "Em pessoas com história de transtorno alimentar,"
+  },
+  {
+   "start": 1424.54,
+   "end": 1427.82,
+   "text": "a prática precisa ser adaptada com apoio profissional."
+  },
+  {
+   "start": 1427.82,
+   "end": 1430.5,
+   "text": "Experimento Reprograme-se número 13."
+  },
+  {
+   "start": 1430.5,
+   "end": 1433.3,
+   "text": "Três situações, três respostas."
+  },
+  {
+   "start": 1433.3,
+   "end": 1437.3,
+   "text": "Com fome e cansado, uma refeição prática pode ajudar."
+  },
+  {
+   "start": 1437.3,
+   "end": 1441.7,
+   "text": "Satisfeito e com vontade de sobremesa, você pode desfrutá-la."
+  },
+  {
+   "start": 1441.7,
+   "end": 1445.1,
+   "text": "Procurando comida repetidamente para aliviar sofrimento?"
+  },
+  {
+   "start": 1445.1,
+   "end": 1447.7,
+   "text": "Investigue também outras formas de apoio."
+  },
+  {
+   "start": 1447.7,
+   "end": 1451.22,
+   "text": "Em síntese, uma relação mais tranquila com a alimentação"
+  },
+  {
+   "start": 1451.22,
+   "end": 1455.02,
+   "text": "pode integrar refeições suficientes, sabor e convivência"
+  },
+  {
+   "start": 1455.02,
+   "end": 1456.98,
+   "text": "e uma estrutura flexível."
+  },
+  {
+   "start": 1456.98,
+   "end": 1460.46,
+   "text": "Capítulo 14. O mapa das suas fomes."
+  },
+  {
+   "start": 1460.46,
+   "end": 1463.02,
+   "text": "Autoconhecimento não é vigilância."
+  },
+  {
+   "start": 1463.02,
+   "end": 1466.9,
+   "text": "Não quero que você transforme este livro em mais um caderno de cobranças."
+  },
+  {
+   "start": 1466.9,
+   "end": 1471.3,
+   "text": "O objetivo é reconhecer situações, não contabilizar cada alimento."
+  },
+  {
+   "start": 1471.3,
+   "end": 1474.34,
+   "text": "Escolha uma experiência que despertou curiosidade."
+  },
+  {
+   "start": 1474.34,
+   "end": 1479.1,
+   "text": "Uma refeição agradável, uma vontade inesperada ou um momento difícil."
+  },
+  {
+   "start": 1479.1,
+   "end": 1480.78,
+   "text": "O que estava acontecendo?"
+  },
+  {
+   "start": 1480.78,
+   "end": 1483.46,
+   "text": "Como estavam suas refeições e seu descanso?"
+  },
+  {
+   "start": 1483.46,
+   "end": 1485.14,
+   "text": "O que você desejava?"
+  },
+  {
+   "start": 1485.14,
+   "end": 1486.58,
+   "text": "Como se sentiu?"
+  },
+  {
+   "start": 1486.58,
+   "end": 1489.74,
+   "text": "Depois de algumas observações, procure padrões."
+  },
+  {
+   "start": 1489.74,
+   "end": 1493.02,
+   "text": "Uma vontade após reuniões pode envolver fome acumulada,"
+  },
+  {
+   "start": 1493.02,
+   "end": 1496.06,
+   "text": "tensão, hábito ou uma combinação."
+  },
+  {
+   "start": 1496.06,
+   "end": 1500.46,
+   "text": "Observar não prova causalidade, mas ajuda a formular hipóteses."
+  },
+  {
+   "start": 1500.46,
+   "end": 1502.42,
+   "text": "Da ciência à vida real."
+  },
+  {
+   "start": 1502.42,
+   "end": 1504.42,
+   "text": "Uma hipótese de cada vez."
+  },
+  {
+   "start": 1504.42,
+   "end": 1508.78,
+   "text": "Se você suspeita que chegar em casa exausto torna a alimentação difícil,"
+  },
+  {
+   "start": 1508.78,
+   "end": 1511.34,
+   "text": "teste uma mudança que facilite a rotina."
+  },
+  {
+   "start": 1511.34,
+   "end": 1514.86,
+   "text": "Se não ajudar, a experiência também oferece informação."
+  },
+  {
+   "start": 1514.86,
+   "end": 1516.94,
+   "text": "Nem todo padrão precisa mudar."
+  },
+  {
+   "start": 1516.94,
+   "end": 1521.98,
+   "text": "Um café com bolo na casa de uma amiga pode ser exatamente o ritual que você deseja preservar."
+  },
+  {
+   "start": 1521.98,
+   "end": 1528.58,
+   "text": "O objetivo é distinguir prazer, sofrimento e possibilidades de apoio."
+  },
+  {
+   "start": 1528.58,
+   "end": 1532.42,
+   "text": "Experimento Reprograme-se número 14."
+  },
+  {
+   "start": 1532.42,
+   "end": 1534.22,
+   "text": "Seu mapa pessoal."
+  },
+  {
+   "start": 1534.22,
+   "end": 1536.98,
+   "text": "Registre uma situação que se repete,"
+  },
+  {
+   "start": 1536.98,
+   "end": 1540.78,
+   "text": "uma necessidade que talvez esteja passando despercebida,"
+  },
+  {
+   "start": 1540.78,
+   "end": 1543.3,
+   "text": "uma experiência que deseja preservar"
+  },
+  {
+   "start": 1543.3,
+   "end": 1545.1,
+   "text": "e uma mudança possível."
+  },
+  {
+   "start": 1545.1,
+   "end": 1548.42,
+   "text": "Se registrar aumentar ansiedade, interrompa."
+  },
+  {
+   "start": 1548.42,
+   "end": 1553.62,
+   "text": "Quem está em tratamento de transtorno alimentar deve combinar o monitoramento com a equipe."
+  },
+  {
+   "start": 1553.62,
+   "end": 1557.9,
+   "text": "Em síntese, observe o contexto e as necessidades."
+  },
+  {
+   "start": 1557.9,
+   "end": 1561.94,
+   "text": "Experimente uma mudança possível e aprenda com o resultado."
+  },
+  {
+   "start": 1561.94,
+   "end": 1565.1,
+   "text": "Não é obrigatório controlar ou pontuar."
+  },
+  {
+   "start": 1565.1,
+   "end": 1566.66,
+   "text": "Capítulo 15."
+  },
+  {
+   "start": 1566.66,
+   "end": 1569.18,
+   "text": "Sete dias de descobertas."
+  },
+  {
+   "start": 1569.18,
+   "end": 1572.62,
+   "text": "Aprender a comer começa com experiências possíveis."
+  },
+  {
+   "start": 1572.62,
+   "end": 1577.62,
+   "text": "A proposta não é passar sete dias testando sua capacidade de resistir à comida."
+  },
+  {
+   "start": 1577.62,
+   "end": 1581.14,
+   "text": "É observar o que facilita uma rotina mais satisfatória."
+  },
+  {
+   "start": 1581.14,
+   "end": 1584.06,
+   "text": "Escolha apenas as atividades úteis pra você."
+  },
+  {
+   "start": 1584.06,
+   "end": 1589.18,
+   "text": "No Reprograme-se, compreender os sinais do corpo e construir respostas sustentáveis"
+  },
+  {
+   "start": 1589.18,
+   "end": 1591.18,
+   "text": "são partes de uma mesma jornada."
+  },
+  {
+   "start": 1591.18,
+   "end": 1594.62,
+   "text": "Pequenas ações repetidas podem favorecer a aprendizagem,"
+  },
+  {
+   "start": 1594.62,
+   "end": 1597.9,
+   "text": "sem promessa de transformação em um prazo determinado."
+  },
+  {
+   "start": 1597.9,
+   "end": 1604.26,
+   "text": "Não registre calorias, não pese porções como parte deste exercício e não adie refeições."
+  },
+  {
+   "start": 1604.26,
+   "end": 1609.34,
+   "text": "Se houver sofrimento ou preocupação crescente, interrompa e converse com um profissional."
+  },
+  {
+   "start": 1609.34,
+   "end": 1611.26,
+   "text": "Da ciência à vida real."
+  },
+  {
+   "start": 1611.26,
+   "end": 1613.58,
+   "text": "Uma semana de experiências."
+  },
+  {
+   "start": 1613.58,
+   "end": 1614.62,
+   "text": "Dia 1."
+  },
+  {
+   "start": 1614.62,
+   "end": 1615.58,
+   "text": "Contexto."
+  },
+  {
+   "start": 1615.58,
+   "end": 1619.3,
+   "text": "Observe uma vontade inesperada e o que aconteceu antes."
+  },
+  {
+   "start": 1619.3,
+   "end": 1620.34,
+   "text": "Dia 2."
+  },
+  {
+   "start": 1620.34,
+   "end": 1621.5,
+   "text": "Refeição."
+  },
+  {
+   "start": 1621.5,
+   "end": 1624.98,
+   "text": "Pense no que tornou uma refeição suficiente e agradável."
+  },
+  {
+   "start": 1624.98,
+   "end": 1626.06,
+   "text": "Dia 3."
+  },
+  {
+   "start": 1626.06,
+   "end": 1627.1,
+   "text": "Prazer."
+  },
+  {
+   "start": 1627.1,
+   "end": 1630.42,
+   "text": "Compare a expectativa e experiência de um alimento."
+  },
+  {
+   "start": 1630.42,
+   "end": 1631.42,
+   "text": "Dia 4."
+  },
+  {
+   "start": 1631.42,
+   "end": 1632.5,
+   "text": "Descanso."
+  },
+  {
+   "start": 1632.5,
+   "end": 1635.7,
+   "text": "Identifique um obstáculo ao sono ou ao descanso."
+  },
+  {
+   "start": 1635.7,
+   "end": 1636.7,
+   "text": "Dia 5."
+  },
+  {
+   "start": 1636.7,
+   "end": 1637.94,
+   "text": "Ambiente."
+  },
+  {
+   "start": 1637.94,
+   "end": 1640.78,
+   "text": "Facilite o acesso a uma opção de refeição."
+  },
+  {
+   "start": 1640.78,
+   "end": 1641.86,
+   "text": "Dia 6."
+  },
+  {
+   "start": 1641.86,
+   "end": 1642.74,
+   "text": "Apoio."
+  },
+  {
+   "start": 1642.74,
+   "end": 1646.38,
+   "text": "Escolha uma maneira de pedir ajuda ou compartilhar uma tarefa."
+  },
+  {
+   "start": 1646.38,
+   "end": 1647.38,
+   "text": "Dia 7."
+  },
+  {
+   "start": 1647.38,
+   "end": 1648.58,
+   "text": "Aprendizagem."
+  },
+  {
+   "start": 1648.58,
+   "end": 1649.94,
+   "text": "O que vale manter?"
+  },
+  {
+   "start": 1649.94,
+   "end": 1651.82,
+   "text": "O que merece ser ajustado?"
+  },
+  {
+   "start": 1651.82,
+   "end": 1654.46,
+   "text": "Experimente o Reprograme-se número 15."
+  },
+  {
+   "start": 1654.46,
+   "end": 1659.42,
+   "text": "Ao final da semana, escolha uma ação que fez sentido e que gostaria de repetir."
+  },
+  {
+   "start": 1659.42,
+   "end": 1663.46,
+   "text": "Não a nota, ranking ou obrigação de completar todos os dias."
+  },
+  {
+   "start": 1663.46,
+   "end": 1665.14,
+   "text": "Capítulo 16."
+  },
+  {
+   "start": 1665.14,
+   "end": 1667.38,
+   "text": "Quando a comida volta a ser comida."
+  },
+  {
+   "start": 1667.38,
+   "end": 1670.54,
+   "text": "O verdadeiro avanço é ter mais espaço para viver."
+  },
+  {
+   "start": 1670.54,
+   "end": 1673.54,
+   "text": "Talvez você tenha reconhecido algumas cenas deste livro."
+  },
+  {
+   "start": 1673.54,
+   "end": 1676.18,
+   "text": "Talvez outras não tenham relação com sua vida."
+  },
+  {
+   "start": 1676.18,
+   "end": 1679.42,
+   "text": "O comportamento alimentar não segue uma fórmula única."
+  },
+  {
+   "start": 1679.42,
+   "end": 1685.14,
+   "text": "Uma vontade pode nascer da fome, do desejo de um sabor, da busca de conforto ou de uma"
+  },
+  {
+   "start": 1685.14,
+   "end": 1686.58,
+   "text": "situação familiar."
+  },
+  {
+   "start": 1686.58,
+   "end": 1689.26,
+   "text": "Muitas vezes essas experiências se misturam."
+  },
+  {
+   "start": 1689.26,
+   "end": 1692.82,
+   "text": "Entender isso permite abandonar explicações apressadas."
+  },
+  {
+   "start": 1692.82,
+   "end": 1698.06,
+   "text": "A comida pode continuar presente nas festas, na casa de pessoas queridas e nos momentos"
+  },
+  {
+   "start": 1698.06,
+   "end": 1699.3,
+   "text": "de descanso."
+  },
+  {
+   "start": 1699.3,
+   "end": 1703.98,
+   "text": "Ela não precisa perder seu significado afetivo para que você desenvolva uma relação mais"
+  },
+  {
+   "start": 1703.98,
+   "end": 1705.42,
+   "text": "tranquila com ela."
+  },
+  {
+   "start": 1705.42,
+   "end": 1707.3,
+   "text": "Da ciência à vida real."
+  },
+  {
+   "start": 1707.3,
+   "end": 1710.74,
+   "text": "Conhecer, experimentar, sustentar."
+  },
+  {
+   "start": 1710.74,
+   "end": 1717.34,
+   "text": "O método 4R organiza a jornada em desinflamar, reequilibrar, fortalecer e sustentar."
+  },
+  {
+   "start": 1717.34,
+   "end": 1723.5,
+   "text": "Este livro dialoga com essas etapas ao abordar sono e sinais fisiológicos, padrões de comportamento,"
+  },
+  {
+   "start": 1723.5,
+   "end": 1726.02,
+   "text": "construção de hábitos e autonomia."
+  },
+  {
+   "start": 1726.02,
+   "end": 1729.62,
+   "text": "Não espero que você termine a leitura com todas as respostas."
+  },
+  {
+   "start": 1729.62,
+   "end": 1734.62,
+   "text": "Espero que termine com perguntas melhores e com menos necessidade de passar o dia negociando"
+  },
+  {
+   "start": 1734.62,
+   "end": 1735.62,
+   "text": "consigo."
+  },
+  {
+   "start": 1735.62,
+   "end": 1738.5,
+   "text": "Experimente o Reprograme-se, número 16."
+  },
+  {
+   "start": 1738.5,
+   "end": 1739.5,
+   "text": "A última pergunta."
+  },
+  {
+   "start": 1739.5,
+   "end": 1744.98,
+   "text": "O que você gostaria que ocupasse mais espaço na sua vida, se pensar em comida ocupasse"
+  },
+  {
+   "start": 1744.98,
+   "end": 1746.98,
+   "text": "um pouco menos?"
+  },
+  {
+   "start": 1746.98,
+   "end": 1753.54,
+   "text": "Em síntese, compreender os sinais, experimentar ações possíveis e sustentar autonomia com"
+  },
+  {
+   "start": 1753.54,
+   "end": 1754.96,
+   "text": "apoio."
+  },
+  {
+   "start": 1754.96,
+   "end": 1756.82,
+   "text": "Caderno de observação."
+  },
+  {
+   "start": 1756.82,
+   "end": 1758.58,
+   "text": "Uma página para você."
+  },
+  {
+   "start": 1758.58,
+   "end": 1760.38,
+   "text": "Use apenas se for útil."
+  },
+  {
+   "start": 1760.54,
+   "end": 1765.22,
+   "text": "Não é necessário registrar quantidades, calorias ou todas as refeições."
+  },
+  {
+   "start": 1765.22,
+   "end": 1769.62,
+   "text": "Se a observação aumentar a preocupação alimentar, interrompa."
+  },
+  {
+   "start": 1769.62,
+   "end": 1772.14,
+   "text": "O que estava acontecendo antes?"
+  },
+  {
+   "start": 1772.14,
+   "end": 1774.78,
+   "text": "Como estavam minhas refeições e meu descanso?"
+  },
+  {
+   "start": 1774.78,
+   "end": 1776.78,
+   "text": "O que eu desejava?"
+  },
+  {
+   "start": 1776.78,
+   "end": 1778.7,
+   "text": "Como foi a experiência?"
+  },
+  {
+   "start": 1778.7,
+   "end": 1781.1,
+   "text": "Uma experiência que quero preservar."
+  },
+  {
+   "start": 1781.1,
+   "end": 1785.22,
+   "text": "Uma mudança possível ou uma necessidade de apoio."
+  },
+  {
+   "start": 1785.22,
+   "end": 1787.3,
+   "text": "Referências científicas."
+  },
+  {
+   "start": 1787.3,
+   "end": 1789.22,
+   "text": "Para quem quer ir além."
+  },
+  {
+   "start": 1789.22,
+   "end": 1790.58,
+   "text": "Referência 1."
+  },
+  {
+   "start": 1790.58,
+   "end": 1792.86,
+   "text": "Sumitram e colaboradores."
+  },
+  {
+   "start": 1792.86,
+   "end": 1796.94,
+   "text": "Long-term persistence of hormonal adaptations to weight loss."
+  },
+  {
+   "start": 1796.94,
+   "end": 1806.46,
+   "text": "New England Journal of Medicine, 2011, volume 365, páginas 1597 a 1604."
+  },
+  {
+   "start": 1806.46,
+   "end": 1807.9,
+   "text": "Referência 2."
+  },
+  {
+   "start": 1807.9,
+   "end": 1809.94,
+   "text": "Rawls e colaboradores."
+  },
+  {
+   "start": 1809.94,
+   "end": 1812.58,
+   "text": "Sensory-specific satiety in men."
+  },
+  {
+   "start": 1812.58,
+   "end": 1818.98,
+   "text": "Physiology and behavior, 1981, volume 27, página 137,"
+  },
+  {
+   "start": 1818.98,
+   "end": 1820.78,
+   "text": "a 142."
+  },
+  {
+   "start": 1820.78,
+   "end": 1822.22,
+   "text": "Referência 3."
+  },
+  {
+   "start": 1822.22,
+   "end": 1824.02,
+   "text": "Berridge e Robinson."
+  },
+  {
+   "start": 1824.02,
+   "end": 1825.46,
+   "text": "Parsing Reward."
+  },
+  {
+   "start": 1825.46,
+   "end": 1832.42,
+   "text": "Trends in Neurosciences, 2003, volume 26, páginas 507 a 513."
+  }
+ ]
+}

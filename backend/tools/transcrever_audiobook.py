@@ -1,5 +1,5 @@
 """Transcrição única (whisper-1, segmentos com tempo) de um audiobook, para marcar capítulos.
-Uso: PYTHONPATH=/tmp/ei22 python tools/transcrever_audiobook.py reprograme-se
+Uso: PYTHONPATH=/tmp/ei22 python tools/transcrever_audiobook.py <livro> [faixa]
 Grava data/audiobooks/<livro>/transcript.json; se o arquivo já existir, nada é reenviado à IA."""
 import asyncio, json, os, sys, tempfile
 from pathlib import Path
@@ -24,12 +24,13 @@ def next_frame(data, pos):
     return pos
 
 
-async def main(book):
+async def main(book, track_id=None):
     folder = ROOT / 'data' / 'audiobooks' / book
-    out = folder / 'transcript.json'
+    out = folder / (f'transcript-{track_id}.json' if track_id else 'transcript.json')
     if out.exists():
         print('transcript.json já existe; nada a fazer.'); return
-    track = json.loads((folder / 'manifest.json').read_text())['tracks'][0]
+    tracks = json.loads((folder / 'manifest.json').read_text())['tracks']
+    track = next(t for t in tracks if t['id'] == track_id) if track_id else tracks[0]
     path = folder / track['file']
     info = MP3(path).info
     data = path.read_bytes()
@@ -56,4 +57,4 @@ async def main(book):
 
 
 if __name__ == '__main__':
-    asyncio.run(main(sys.argv[1]))
+    asyncio.run(main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None))

@@ -1,0 +1,3431 @@
+{
+ "track": "integral",
+ "model": "whisper-1",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 6.5,
+   "text": "Prazer sem prazo de validade, o que ninguém contou sobre a sexualidade feminina, depois dos 40."
+  },
+  {
+   "start": 7.0,
+   "end": 10.5,
+   "text": "Um livro de Karine Marx, da série Reprograme-se."
+  },
+  {
+   "start": 11.0,
+   "end": 14.5,
+   "text": "Emagrecer é uma fase, cuidar de você é pra vida."
+  },
+  {
+   "start": 15.0,
+   "end": 18.5,
+   "text": "Uma conversa entre nós, o assunto que merece espaço."
+  },
+  {
+   "start": 19.0,
+   "end": 20.5,
+   "text": "Por que o desejo muda?"
+  },
+  {
+   "start": 21.0,
+   "end": 24.5,
+   "text": "Por que uma relação que antes era confortável pode começar a doer?"
+  },
+  {
+   "start": 25.0,
+   "end": 27.0,
+   "text": "O que realmente depende dos hormônios?"
+  },
+  {
+   "start": 27.0,
+   "end": 32.5,
+   "text": "E por que tantas mulheres acreditam que precisam aceitar o desconforto como parte inevitável do envelhecimento?"
+  },
+  {
+   "start": 33.0,
+   "end": 38.0,
+   "text": "Quero conversar sobre essas questões com a curiosidade de quem gosta de compreender mecanismos,"
+  },
+  {
+   "start": 38.5,
+   "end": 41.0,
+   "text": "mas também com o respeito que um tema tão íntimo exige."
+  },
+  {
+   "start": 41.5,
+   "end": 45.0,
+   "text": "Conhecer o próprio corpo não significa cumprir uma lista de metas,"
+  },
+  {
+   "start": 45.5,
+   "end": 50.0,
+   "text": "significa reconhecer possibilidades, limites e necessidades."
+  },
+  {
+   "start": 50.5,
+   "end": 52.5,
+   "text": "Este livro é um convite à descoberta,"
+  },
+  {
+   "start": 53.0,
+   "end": 56.5,
+   "text": "não uma obrigação de recuperar uma frequência ou uma resposta sexual."
+  },
+  {
+   "start": 57.0,
+   "end": 58.5,
+   "text": "A vida íntima pertence a você."
+  },
+  {
+   "start": 59.0,
+   "end": 61.0,
+   "text": "O prazer não tem prazo de validade."
+  },
+  {
+   "start": 61.5,
+   "end": 64.0,
+   "text": "E a liberdade de escolher, também não."
+  },
+  {
+   "start": 64.5,
+   "end": 65.5,
+   "text": "Boa leitura."
+  },
+  {
+   "start": 66.0,
+   "end": 71.0,
+   "text": "Este é um material educativo, não substitui avaliação médica, psicológica ou fisioterapêutica."
+  },
+  {
+   "start": 71.5,
+   "end": 75.0,
+   "text": "As situações descritas são ilustrativas, não relatos de pacientes."
+  },
+  {
+   "start": 75.5,
+   "end": 77.0,
+   "text": "Seu percurso."
+  },
+  {
+   "start": 77.5,
+   "end": 80.5,
+   "text": "Capítulo 1. E se o desejo não chegar primeiro?"
+  },
+  {
+   "start": 81.0,
+   "end": 84.0,
+   "text": "Capítulo 2. O prazer começa muito além da pele."
+  },
+  {
+   "start": 84.5,
+   "end": 88.0,
+   "text": "Capítulo 3. Hormônios não são botões mágicos."
+  },
+  {
+   "start": 88.5,
+   "end": 91.5,
+   "text": "Capítulo 4. Quando a intimidade começa a doer."
+  },
+  {
+   "start": 92.0,
+   "end": 95.5,
+   "text": "Capítulo 5. A musculatura que quase ninguém lembra."
+  },
+  {
+   "start": 96.0,
+   "end": 99.5,
+   "text": "Capítulo 6. Prazer não é prova de desempenho."
+  },
+  {
+   "start": 100.0,
+   "end": 103.0,
+   "text": "Capítulo 7. Quando o espelho entra no quarto."
+  },
+  {
+   "start": 103.5,
+   "end": 106.5,
+   "text": "Capítulo 8. O que não se conversa também pesa."
+  },
+  {
+   "start": 107.0,
+   "end": 110.0,
+   "text": "Capítulo 9. Onde foi parar minha vontade?"
+  },
+  {
+   "start": 110.5,
+   "end": 114.0,
+   "text": "Capítulo 10. A maturidade não aposenta a prevenção."
+  },
+  {
+   "start": 114.5,
+   "end": 118.5,
+   "text": "Capítulo 11. O direito de descobrir novas possibilidades."
+  },
+  {
+   "start": 119.0,
+   "end": 122.0,
+   "text": "Ao final, caderno de autoconhecimento e referências."
+  },
+  {
+   "start": 122.5,
+   "end": 127.0,
+   "text": "As figuras do e-book são representações didáticas, sem escala ou medida experimental."
+  },
+  {
+   "start": 127.5,
+   "end": 133.0,
+   "text": "Quando uma informação visual acrescenta dados importantes, ela será explicada em palavras."
+  },
+  {
+   "start": 134.0,
+   "end": 138.0,
+   "text": "Capítulo 1. E se o desejo não chegar primeiro?"
+  },
+  {
+   "start": 138.0,
+   "end": 141.0,
+   "text": "Nem todo desejo começa com vontade espontânea."
+  },
+  {
+   "start": 142.0,
+   "end": 149.0,
+   "text": "Você já se perguntou por que a vontade, que antes aparecia sem aviso, agora parece depender de um momento de tranquilidade?"
+  },
+  {
+   "start": 150.0,
+   "end": 157.0,
+   "text": "Talvez a pergunta não seja simplesmente, onde foi parar minha libido, mas em que circunstâncias ela encontra espaço?"
+  },
+  {
+   "start": 158.0,
+   "end": 163.0,
+   "text": "A sexualidade não funciona como um despertador programado para tocar sempre no mesmo horário."
+  },
+  {
+   "start": 163.0,
+   "end": 167.0,
+   "text": "Desejo não é uma dívida e disponibilidade não é obrigação."
+  },
+  {
+   "start": 168.0,
+   "end": 174.0,
+   "text": "Durante muito tempo, a resposta sexual foi descrita como uma sequência que começava pelo desejo."
+  },
+  {
+   "start": 175.0,
+   "end": 178.0,
+   "text": "Esse modelo ajuda a entender algumas experiências, mas não explica todas."
+  },
+  {
+   "start": 179.0,
+   "end": 187.0,
+   "text": "A pesquisadora Rosemary Basson propôs um modelo em que a vontade pode surgir depois de estímulos agradáveis e de uma sensação de conexão."
+  },
+  {
+   "start": 188.0,
+   "end": 192.0,
+   "text": "Referência 1. Desejo espontâneo e responsivo."
+  },
+  {
+   "start": 193.0,
+   "end": 197.0,
+   "text": "O desejo espontâneo aparece antes de qualquer aproximação."
+  },
+  {
+   "start": 198.0,
+   "end": 202.0,
+   "text": "O responsivo pode surgir durante uma experiência que a pessoa escolheu viver."
+  },
+  {
+   "start": 203.0,
+   "end": 208.0,
+   "text": "Nenhum deles é superior e não sentir desejo em determinado momento também é uma resposta legítima."
+  },
+  {
+   "start": 209.0,
+   "end": 211.0,
+   "text": "Essa descoberta muda a interpretação de uma frase comum."
+  },
+  {
+   "start": 212.0,
+   "end": 214.0,
+   "text": "Eu nunca tenho vontade de começar."
+  },
+  {
+   "start": 215.0,
+   "end": 218.0,
+   "text": "Talvez a vontade dependa de condições que não estão presentes naquele momento."
+  },
+  {
+   "start": 218.0,
+   "end": 223.0,
+   "text": "Isso não significa que você deve aceitar uma relação esperando que a vontade apareça."
+  },
+  {
+   "start": 224.0,
+   "end": 227.0,
+   "text": "Consentimento e liberdade de interromper continuam essenciais."
+  },
+  {
+   "start": 228.0,
+   "end": 231.0,
+   "text": "Para compreender, o desejo como processo, não como interruptor."
+  },
+  {
+   "start": 232.0,
+   "end": 238.0,
+   "text": "O modelo de Basson, referência 1, desloca a atenção da sequência obrigatória, desejo, excitação e orgasmo,"
+  },
+  {
+   "start": 239.0,
+   "end": 242.0,
+   "text": "para uma experiência que pode começar pela disponibilidade voluntária."
+  },
+  {
+   "start": 242.0,
+   "end": 248.0,
+   "text": "A satisfação emocional e física pode alimentar a motivação futura, mas não existe obrigação de completar o ciclo."
+  },
+  {
+   "start": 249.0,
+   "end": 253.0,
+   "text": "O modelo não descreve todas as mulheres, nem todos os encontros."
+  },
+  {
+   "start": 254.0,
+   "end": 261.0,
+   "text": "A distinção clínica importante é entre a ausência de impulso inicial e a ausência de interesse, mesmo em condições desejadas."
+  },
+  {
+   "start": 262.0,
+   "end": 266.0,
+   "text": "Uma mulher pode reconhecer o primeiro padrão sem precisar de tratamento."
+  },
+  {
+   "start": 267.0,
+   "end": 269.0,
+   "text": "Experimento Reprograme-se, capítulo 1."
+  },
+  {
+   "start": 269.0,
+   "end": 272.0,
+   "text": "Uma conversa consigo mesma, para levar a vida."
+  },
+  {
+   "start": 273.0,
+   "end": 282.0,
+   "text": "Em vez de contar quantas vezes a vontade aparece, observe se há condições em que a curiosidade surge espontaneamente ou durante uma aproximação escolhida."
+  },
+  {
+   "start": 283.0,
+   "end": 285.0,
+   "text": "Se não houver interesse, respeite essa informação."
+  },
+  {
+   "start": 286.0,
+   "end": 288.0,
+   "text": "As perguntas a seguir são opcionais."
+  },
+  {
+   "start": 289.0,
+   "end": 295.0,
+   "text": "Não há obrigação de registrar informações íntimas, compartilhar respostas ou realizar qualquer atividade sexual."
+  },
+  {
+   "start": 295.0,
+   "end": 297.0,
+   "text": "O que esta leitura me ajudou a compreender?"
+  },
+  {
+   "start": 298.0,
+   "end": 301.0,
+   "text": "Existe algo que quero preservar, conversar ou investigar?"
+  },
+  {
+   "start": 302.0,
+   "end": 304.0,
+   "text": "Se preferir, reflita em pensamento."
+  },
+  {
+   "start": 305.0,
+   "end": 309.0,
+   "text": "Procure avaliação individual quando houver sintomas, sofrimento ou dúvidas clínicas."
+  },
+  {
+   "start": 310.0,
+   "end": 312.0,
+   "text": "Se quiser, pause a reprodução para refletir."
+  },
+  {
+   "start": 313.0,
+   "end": 315.0,
+   "text": "Não é necessário responder agora."
+  },
+  {
+   "start": 316.0,
+   "end": 317.0,
+   "text": "Capítulo 2."
+  },
+  {
+   "start": 318.0,
+   "end": 320.0,
+   "text": "O prazer começa muito além da pele."
+  },
+  {
+   "start": 320.0,
+   "end": 322.0,
+   "text": "O prazer começa muito além da pele."
+  },
+  {
+   "start": 323.0,
+   "end": 325.0,
+   "text": "O cérebro, os sentidos e o contexto."
+  },
+  {
+   "start": 326.0,
+   "end": 331.0,
+   "text": "Imagine tentar apreciar uma música enquanto alguém lhe faz perguntas sobre seu desempenho."
+  },
+  {
+   "start": 332.0,
+   "end": 335.0,
+   "text": "A música continua tocando, mas sua atenção está dividida."
+  },
+  {
+   "start": 336.0,
+   "end": 342.0,
+   "text": "Na intimidade, preocupações com aparência, dor e expectativas podem disputar espaço com as sensações."
+  },
+  {
+   "start": 343.0,
+   "end": 347.0,
+   "text": "Isso ajuda a entender por que uma reação física não conta a história inteira."
+  },
+  {
+   "start": 347.0,
+   "end": 350.0,
+   "text": "O corpo pode responder sem que exista vontade."
+  },
+  {
+   "start": 351.0,
+   "end": 354.0,
+   "text": "A vontade pode existir sem uma resposta física esperada."
+  },
+  {
+   "start": 355.0,
+   "end": 362.0,
+   "text": "A excitação envolve redes nervosas, circulação sanguínea e respostas do sistema nervoso autônomo."
+  },
+  {
+   "start": 363.0,
+   "end": 367.0,
+   "text": "Não existe um único botão cerebral responsável pelo prazer."
+  },
+  {
+   "start": 368.0,
+   "end": 370.0,
+   "text": "A atenção também importa."
+  },
+  {
+   "start": 371.0,
+   "end": 374.0,
+   "text": "Quando estamos preocupadas com a aparência ou com o desempenho,"
+  },
+  {
+   "start": 374.0,
+   "end": 378.0,
+   "text": "parte dela fica ocupada com a avaliação da própria experiência."
+  },
+  {
+   "start": 379.0,
+   "end": 383.0,
+   "text": "Quando o corpo e a vontade não coincidem."
+  },
+  {
+   "start": 384.0,
+   "end": 388.0,
+   "text": "Lubrificação e excitação subjetiva nem sempre acontecem juntas."
+  },
+  {
+   "start": 389.0,
+   "end": 392.0,
+   "text": "Uma pessoa pode sentir interesse e ter pouca lubrificação."
+  },
+  {
+   "start": 393.0,
+   "end": 398.0,
+   "text": "Também pode apresentar uma resposta genital involuntária sem desejar contato sexual."
+  },
+  {
+   "start": 398.0,
+   "end": 405.0,
+   "text": "Pesquisas que comparam respostas genitais e relatos de excitação mostram que essa concordância é variável."
+  },
+  {
+   "start": 406.0,
+   "end": 410.0,
+   "text": "Por isso, sinais físicos nunca substituem consentimento."
+  },
+  {
+   "start": 411.0,
+   "end": 415.0,
+   "text": "E a falta de lubrificação sozinha não revela a falta de atração."
+  },
+  {
+   "start": 416.0,
+   "end": 419.0,
+   "text": "Observe em quais circunstâncias você consegue estar presente."
+  },
+  {
+   "start": 420.0,
+   "end": 426.0,
+   "text": "Talvez seja quando tem tempo, quando não teme interrupções ou quando pode conversar sem constrangimento."
+  },
+  {
+   "start": 426.0,
+   "end": 431.0,
+   "text": "Essa informação pode ser mais útil do que tentar medir quantas vezes sente vontade."
+  },
+  {
+   "start": 432.0,
+   "end": 436.0,
+   "text": "Para compreender, o cérebro avalia significado e segurança."
+  },
+  {
+   "start": 437.0,
+   "end": 444.0,
+   "text": "A resposta sexual depende de redes de atenção, motivação, memória e processamento sensorial."
+  },
+  {
+   "start": 445.0,
+   "end": 451.0,
+   "text": "A dopamina participa da motivação e da aprendizagem de recompensa, mas não é uma medida direta de prazer."
+  },
+  {
+   "start": 451.0,
+   "end": 457.0,
+   "text": "A atividade autonômica e a circulação genital podem ocorrer sem uma experiência subjetiva correspondente."
+  },
+  {
+   "start": 458.0,
+   "end": 470.0,
+   "text": "A meta-análise de Chivers e colaboradores, referência 2, encontrou correlação média entre medidas genitais e autorrelato de aproximadamente 0,26 em mulheres e 0,66 em homens."
+  },
+  {
+   "start": 471.0,
+   "end": 474.0,
+   "text": "Correlação não significa porcentagem de pessoas excitadas."
+  },
+  {
+   "start": 475.0,
+   "end": 477.0,
+   "text": "Tampouco permite inferir o consentimento de um indivíduo."
+  },
+  {
+   "start": 478.0,
+   "end": 481.0,
+   "text": "Experimento. Reprograme-se. Capítulo 2."
+  },
+  {
+   "start": 482.0,
+   "end": 483.0,
+   "text": "Uma conversa consigo mesma."
+  },
+  {
+   "start": 484.0,
+   "end": 485.0,
+   "text": "Para levar à vida."
+  },
+  {
+   "start": 486.0,
+   "end": 493.0,
+   "text": "Observe se a atenção está voltada para sensações agradáveis ou para preocupações com desempenho, dor e interrupções."
+  },
+  {
+   "start": 494.0,
+   "end": 498.0,
+   "text": "O objetivo não é controlar o cérebro, mas reconhecer o contexto."
+  },
+  {
+   "start": 499.0,
+   "end": 501.0,
+   "text": "As perguntas a seguir são opcionais."
+  },
+  {
+   "start": 501.0,
+   "end": 508.0,
+   "text": "Não há obrigação de registrar informações íntimas, compartilhar respostas ou realizar qualquer atividade sexual."
+  },
+  {
+   "start": 509.0,
+   "end": 511.0,
+   "text": "O que esta leitura me ajudou a compreender?"
+  },
+  {
+   "start": 512.0,
+   "end": 516.0,
+   "text": "Existe algo que quero preservar, conversar ou investigar?"
+  },
+  {
+   "start": 517.0,
+   "end": 519.0,
+   "text": "Se preferir, reflita em pensamento."
+  },
+  {
+   "start": 520.0,
+   "end": 525.0,
+   "text": "Procure avaliação individual quando houver sintomas, sofrimento ou dúvidas clínicas."
+  },
+  {
+   "start": 526.0,
+   "end": 528.0,
+   "text": "Se quiser, pause a reprodução para refletir."
+  },
+  {
+   "start": 528.0,
+   "end": 530.0,
+   "text": "Não é necessário responder agora."
+  },
+  {
+   "start": 531.0,
+   "end": 532.0,
+   "text": "Capítulo 3."
+  },
+  {
+   "start": 533.0,
+   "end": 535.0,
+   "text": "Hormônios não são botões mágicos."
+  },
+  {
+   "start": 536.0,
+   "end": 537.0,
+   "text": "O que muda na maturidade?"
+  },
+  {
+   "start": 538.0,
+   "end": 542.0,
+   "text": "Quando se fala em libido feminina, a testosterona costuma ganhar o papel de protagonista."
+  },
+  {
+   "start": 543.0,
+   "end": 552.0,
+   "text": "Mas uma única substância não explica uma experiência que envolve tecidos, sistema nervoso, saúde, relações e história pessoal."
+  },
+  {
+   "start": 553.0,
+   "end": 555.0,
+   "text": "Um exame é uma peça do quebra-cabeça."
+  },
+  {
+   "start": 555.0,
+   "end": 556.0,
+   "text": "Não o quebra-cabeça inteiro."
+  },
+  {
+   "start": 557.0,
+   "end": 561.0,
+   "text": "Investigar a causa é mais importante do que procurar um hormônio da moda."
+  },
+  {
+   "start": 562.0,
+   "end": 568.0,
+   "text": "A testosterona participa da função sexual feminina, mas seu papel não pode ser reduzido a um número no exame de sangue."
+  },
+  {
+   "start": 569.0,
+   "end": 572.0,
+   "text": "Uma concentração isolada não diagnostica a falta de desejo."
+  },
+  {
+   "start": 573.0,
+   "end": 578.0,
+   "text": "A relação entre hormônios, saúde, medicamentos e experiência sexual é complexa."
+  },
+  {
+   "start": 579.0,
+   "end": 581.0,
+   "text": "Existe tratamento hormonal para libido?"
+  },
+  {
+   "start": 581.0,
+   "end": 588.0,
+   "text": "A terapia hormonal da menopausa pode melhorar sintomas que atrapalham a sexualidade, como ondas de calor e desconforto genital."
+  },
+  {
+   "start": 589.0,
+   "end": 591.0,
+   "text": "Seu uso depende de avaliação individual."
+  },
+  {
+   "start": 592.0,
+   "end": 600.0,
+   "text": "A testosterona tem evidência para situações específicas de transtorno do desejo sexual hipoativo em mulheres após a menopausa,"
+  },
+  {
+   "start": 601.0,
+   "end": 604.0,
+   "text": "depois de avaliação biopsicossocial, referências 3 e 4."
+  },
+  {
+   "start": 605.0,
+   "end": 608.0,
+   "text": "Isso não autoriza o uso indiscriminado de implantes,"
+  },
+  {
+   "start": 608.0,
+   "end": 610.0,
+   "text": "fórmulas manipuladas ou doses elevadas."
+  },
+  {
+   "start": 611.0,
+   "end": 618.0,
+   "text": "Excesso de androgênios pode causar acne, aumento de pelos e alterações de voz, entre outros efeitos."
+  },
+  {
+   "start": 619.0,
+   "end": 622.0,
+   "text": "A segurança de longo prazo tem limitações de evidência."
+  },
+  {
+   "start": 623.0,
+   "end": 628.0,
+   "text": "Uma consulta útil começa pela descrição da dificuldade, não pelo pedido de um hormônio específico."
+  },
+  {
+   "start": 629.0,
+   "end": 634.0,
+   "text": "Para compreender, hormônios, tecido, sintomas e contexto."
+  },
+  {
+   "start": 634.0,
+   "end": 637.0,
+   "text": "Receptores de estrogênio estão presentes em tecidos genito-urinários."
+  },
+  {
+   "start": 638.0,
+   "end": 644.0,
+   "text": "A queda estrogênica pode modificar a maturação epitelial, o ambiente vaginal e a elasticidade."
+  },
+  {
+   "start": 645.0,
+   "end": 647.0,
+   "text": "A testosterona participa da função sexual."
+  },
+  {
+   "start": 648.0,
+   "end": 654.0,
+   "text": "Mas a concentração sanguínea não distingue de forma confiável mulheres com e sem transtorno de desejo."
+  },
+  {
+   "start": 655.0,
+   "end": 660.0,
+   "text": "O consenso internacional, referência 4, restringe a indicação baseada em evidências,"
+  },
+  {
+   "start": 660.0,
+   "end": 664.0,
+   "text": "a avaliação de desejo sexual hipoativo em mulheres pós-menopáusicas."
+  },
+  {
+   "start": 665.0,
+   "end": 669.0,
+   "text": "Quando prescrita, a exposição deve permanecer na faixa fisiológica feminina,"
+  },
+  {
+   "start": 670.0,
+   "end": 672.0,
+   "text": "com acompanhamento de efeitos adversos."
+  },
+  {
+   "start": 673.0,
+   "end": 676.0,
+   "text": "A segurança, além de 24 meses, é insuficientemente estabelecida."
+  },
+  {
+   "start": 677.0,
+   "end": 681.0,
+   "text": "Terapia hormonal sistêmica exige avaliação de benefícios e riscos individuais."
+  },
+  {
+   "start": 682.0,
+   "end": 683.0,
+   "text": "Referência 3."
+  },
+  {
+   "start": 684.0,
+   "end": 685.0,
+   "text": "Experimento reprograme-se."
+  },
+  {
+   "start": 686.0,
+   "end": 687.0,
+   "text": "Capítulo 3."
+  },
+  {
+   "start": 687.0,
+   "end": 688.0,
+   "text": "Uma conversa consigo mesma."
+  },
+  {
+   "start": 689.0,
+   "end": 690.0,
+   "text": "Para levar à vida."
+  },
+  {
+   "start": 691.0,
+   "end": 696.0,
+   "text": "Leve à consulta uma descrição dos sintomas, do início e dos medicamentos utilizados,"
+  },
+  {
+   "start": 697.0,
+   "end": 700.0,
+   "text": "em vez de solicitar uma reposição hormonal com base apenas em um exame."
+  },
+  {
+   "start": 701.0,
+   "end": 702.0,
+   "text": "As perguntas a seguir são opcionais."
+  },
+  {
+   "start": 703.0,
+   "end": 709.0,
+   "text": "Não há obrigação de registrar informações íntimas, compartilhar respostas ou realizar qualquer atividade sexual."
+  },
+  {
+   "start": 710.0,
+   "end": 712.0,
+   "text": "O que esta leitura me ajudou a compreender?"
+  },
+  {
+   "start": 713.0,
+   "end": 714.0,
+   "text": "Existe algo que eu não entendi?"
+  },
+  {
+   "start": 714.0,
+   "end": 715.0,
+   "text": "O que esta leitura me ajudou a compreender?"
+  },
+  {
+   "start": 716.0,
+   "end": 719.0,
+   "text": "Existe algo que quero preservar, conversar ou investigar?"
+  },
+  {
+   "start": 720.0,
+   "end": 722.0,
+   "text": "Se preferir, reflita em pensamento."
+  },
+  {
+   "start": 723.0,
+   "end": 727.0,
+   "text": "Procure avaliação individual quando houver sintomas, sofrimento ou dúvidas clínicas."
+  },
+  {
+   "start": 728.0,
+   "end": 730.0,
+   "text": "Se quiser, pause a reprodução para refletir."
+  },
+  {
+   "start": 731.0,
+   "end": 732.0,
+   "text": "Não é necessário responder agora."
+  },
+  {
+   "start": 733.0,
+   "end": 734.0,
+   "text": "Capítulo 4."
+  },
+  {
+   "start": 735.0,
+   "end": 736.0,
+   "text": "Quando a intimidade começa a doer."
+  },
+  {
+   "start": 737.0,
+   "end": 738.0,
+   "text": "Conforto é parte da saúde."
+  },
+  {
+   "start": 739.0,
+   "end": 743.0,
+   "text": "Há desconfortos que muitas mulheres passam a considerar inevitáveis depois da menopausa."
+  },
+  {
+   "start": 744.0,
+   "end": 748.0,
+   "text": "Mas sentir dor repetidamente não precisa ser uma condição para manter a intimidade."
+  },
+  {
+   "start": 749.0,
+   "end": 754.0,
+   "text": "É importante entender o que mudou no tecido, na musculatura e no contexto antes de procurar soluções."
+  },
+  {
+   "start": 755.0,
+   "end": 758.0,
+   "text": "Dor merece investigação, não resistência silenciosa."
+  },
+  {
+   "start": 759.0,
+   "end": 763.0,
+   "text": "A redução do estrogênio pode deixar os tecidos mais finos e modificar o ambiente vaginal."
+  },
+  {
+   "start": 764.0,
+   "end": 769.0,
+   "text": "Diferentemente de algumas ondas de calor, os sintomas genitorinários podem persistir sem tratamento."
+  },
+  {
+   "start": 770.0,
+   "end": 771.0,
+   "text": "O que pode ajudar?"
+  },
+  {
+   "start": 771.0,
+   "end": 774.0,
+   "text": "Lubrificantes são usados durante o contato para reduzir atrito."
+  },
+  {
+   "start": 775.0,
+   "end": 779.0,
+   "text": "Hidratantes vaginais são utilizados regularmente, conforme orientação e instruções do produto."
+  },
+  {
+   "start": 780.0,
+   "end": 781.0,
+   "text": "São recursos diferentes."
+  },
+  {
+   "start": 782.0,
+   "end": 785.0,
+   "text": "Produtos perfumados ou irritantes podem piorar sintomas em algumas pessoas."
+  },
+  {
+   "start": 786.0,
+   "end": 789.0,
+   "text": "Lubrificantes oleosos podem danificar preservativos de látex."
+  },
+  {
+   "start": 790.0,
+   "end": 796.0,
+   "text": "Existem tratamentos prescritos, incluindo estrogênio vaginal em baixa dose, adequados para muitas mulheres."
+  },
+  {
+   "start": 796.0,
+   "end": 801.0,
+   "text": "Histórico de câncer hormônio dependente exige discussão individual com a equipe responsável."
+  },
+  {
+   "start": 802.0,
+   "end": 809.0,
+   "text": "Procedimentos com laser ou radiofrequência vaginal ainda têm limitações de evidência e não devem ser apresentados como rejuvenescimento garantido."
+  },
+  {
+   "start": 810.0,
+   "end": 817.0,
+   "text": "Sangramento após a menopausa, lesões, corrimento persistente ou dor nova merecem avaliação ginecológica."
+  },
+  {
+   "start": 818.0,
+   "end": 821.0,
+   "text": "Não atribua automaticamente todos os sintomas à idade."
+  },
+  {
+   "start": 822.0,
+   "end": 824.0,
+   "text": "Para compreender, por que o tecido muda?"
+  },
+  {
+   "start": 824.0,
+   "end": 830.0,
+   "text": "Na síndrome genitourinária da menopausa, o epitélio pode perder camadas superficiais e glicogênio."
+  },
+  {
+   "start": 831.0,
+   "end": 836.0,
+   "text": "A composição da microbiota pode mudar, com redução de lactobacilos e aumento do pH."
+  },
+  {
+   "start": 837.0,
+   "end": 839.0,
+   "text": "Isso não significa que toda mulher tenha infecção."
+  },
+  {
+   "start": 840.0,
+   "end": 847.0,
+   "text": "O diagnóstico é clínico e considera outras causas de dor, como dermatoses, infecções e alterações musculares."
+  },
+  {
+   "start": 848.0,
+   "end": 850.0,
+   "text": "Hidratantes e lubrificantes são opções não hormonais."
+  },
+  {
+   "start": 850.0,
+   "end": 856.0,
+   "text": "Estrogênio vaginal e outras terapias prescritas podem ser considerados, conforme história e disponibilidade."
+  },
+  {
+   "start": 857.0,
+   "end": 861.0,
+   "text": "Evidência insuficiente para dispositivos de energia não equivale à prova de eficácia."
+  },
+  {
+   "start": 862.0,
+   "end": 865.0,
+   "text": "Laser e radiofrequência não devem ser vendidos como solução garantida."
+  },
+  {
+   "start": 866.0,
+   "end": 867.0,
+   "text": "Referência 5"
+  },
+  {
+   "start": 868.0,
+   "end": 869.0,
+   "text": "Experimento reprograme-se."
+  },
+  {
+   "start": 870.0,
+   "end": 871.0,
+   "text": "Capítulo 4"
+  },
+  {
+   "start": 872.0,
+   "end": 873.0,
+   "text": "Uma conversa consigo mesma."
+  },
+  {
+   "start": 874.0,
+   "end": 875.0,
+   "text": "Para levar à vida."
+  },
+  {
+   "start": 876.0,
+   "end": 879.0,
+   "text": "Dor recorrente não deve ser enfrentada em uma situação de dor recorrente."
+  },
+  {
+   "start": 880.0,
+   "end": 881.0,
+   "text": "Não é necessário estar insistindo na penetração."
+  },
+  {
+   "start": 882.0,
+   "end": 886.0,
+   "text": "Sangramento após a menopausa requer avaliação, mesmo quando discreto."
+  },
+  {
+   "start": 887.0,
+   "end": 888.0,
+   "text": "As perguntas a seguir são opcionais."
+  },
+  {
+   "start": 889.0,
+   "end": 895.0,
+   "text": "Não há obrigação de registrar informações íntimas, compartilhar respostas ou realizar qualquer atividade sexual."
+  },
+  {
+   "start": 896.0,
+   "end": 898.0,
+   "text": "O que esta leitura me ajudou a compreender?"
+  },
+  {
+   "start": 899.0,
+   "end": 902.0,
+   "text": "Existe algo que quero preservar, conversar ou investigar?"
+  },
+  {
+   "start": 903.0,
+   "end": 905.0,
+   "text": "Se preferir, reflita em pensamento."
+  },
+  {
+   "start": 905.0,
+   "end": 910.0,
+   "text": "Procure avaliação individual quando houver sintomas, sofrimento ou dúvidas clínicas."
+  },
+  {
+   "start": 911.0,
+   "end": 913.0,
+   "text": "Se quiser, pause a reprodução para refletir."
+  },
+  {
+   "start": 914.0,
+   "end": 915.0,
+   "text": "Não é necessário responder agora."
+  },
+  {
+   "start": 916.0,
+   "end": 917.0,
+   "text": "Capítulo 6"
+  },
+  {
+   "start": 918.0,
+   "end": 919.0,
+   "text": "Prazer não é prova de desempenho."
+  },
+  {
+   "start": 920.0,
+   "end": 922.0,
+   "text": "Anatomia que merece ser conhecida."
+  },
+  {
+   "start": 923.0,
+   "end": 928.0,
+   "text": "O conhecimento da anatomia feminina não deveria ser reservado a consultórios e livros técnicos."
+  },
+  {
+   "start": 929.0,
+   "end": 934.0,
+   "text": "Compreender as estruturas envolvidas na resposta sexual ajuda a desfazer expectativas equivocadas."
+  },
+  {
+   "start": 935.0,
+   "end": 941.0,
+   "text": "O orgasmo não é uma nota atribuída a um encontro e a satisfação não precisa seguir um roteiro obrigatório."
+  },
+  {
+   "start": 942.0,
+   "end": 945.0,
+   "text": "A intimidade não é uma competição com o próprio corpo."
+  },
+  {
+   "start": 946.0,
+   "end": 952.0,
+   "text": "A intensidade, a duração e a facilidade de chegar a um orgasmo variam entre pessoas e ao longo da vida."
+  },
+  {
+   "start": 953.0,
+   "end": 960.0,
+   "text": "Alterações de sensibilidade, circulação, medicamentos, desconforto e atenção podem influenciar essa experiência."
+  },
+  {
+   "start": 961.0,
+   "end": 963.0,
+   "text": "O prazer não precisa de uma prova final."
+  },
+  {
+   "start": 963.0,
+   "end": 968.0,
+   "text": "Quando o orgasmo vira uma obrigação, a atenção pode se deslocar para a expectativa de alcançá-lo."
+  },
+  {
+   "start": 969.0,
+   "end": 976.0,
+   "text": "Uma experiência satisfatória pode incluir proximidade, conforto e prazer sem necessariamente terminar em orgasmo."
+  },
+  {
+   "start": 977.0,
+   "end": 980.0,
+   "text": "Se uma mudança persistente incomoda você, vale investigar."
+  },
+  {
+   "start": 981.0,
+   "end": 985.0,
+   "text": "Alguns antidepressivos, por exemplo, podem afetar desejo ou orgasmo."
+  },
+  {
+   "start": 986.0,
+   "end": 990.0,
+   "text": "Diabetes e outras condições também podem interferir na função sexual."
+  },
+  {
+   "start": 990.0,
+   "end": 994.0,
+   "text": "Nunca suspenda uma medicação por conta própria para tentar recuperar a resposta sexual."
+  },
+  {
+   "start": 995.0,
+   "end": 1001.0,
+   "text": "Conhecer preferências, comunicar limites e respeitar o próprio ritmo são possibilidades de cuidado."
+  },
+  {
+   "start": 1002.0,
+   "end": 1006.0,
+   "text": "Não existe frequência sexual ideal que sirva para todas as mulheres."
+  },
+  {
+   "start": 1007.0,
+   "end": 1010.0,
+   "text": "Para compreender, há anatomia que ficou fora dos livros."
+  },
+  {
+   "start": 1011.0,
+   "end": 1018.0,
+   "text": "O clitóris inclui glândeo, corpo e dois ramos internos associados a estruturas eréteis vestibulares próprias."
+  },
+  {
+   "start": 1018.0,
+   "end": 1020.0,
+   "text": "A glândia é apenas a porção externa visível."
+  },
+  {
+   "start": 1021.0,
+   "end": 1027.0,
+   "text": "Durante a excitação, alterações de fluxo sanguíneo e atividade neural participam da resposta genital."
+  },
+  {
+   "start": 1028.0,
+   "end": 1035.0,
+   "text": "A anatomia descrita por O'Connell e colaboradores, referência 6, ajuda a compreender por que a resposta ao estímulo varia"
+  },
+  {
+   "start": 1036.0,
+   "end": 1039.0,
+   "text": "e por que a penetração não constitui uma medida universal de prazer."
+  },
+  {
+   "start": 1039.0,
+   "end": 1044.0,
+   "text": "Orgasmo é uma experiência integrada, com componentes sensoriais, autonômicos e musculares."
+  },
+  {
+   "start": 1048.58,
+   "end": 1051.58,
+   "text": "Não há uma única resposta obrigatória."
+  },
+  {
+   "start": 1051.58,
+   "end": 1055.58,
+   "text": "Experimento Reprograme-se, capítulo 6."
+  },
+  {
+   "start": 1055.58,
+   "end": 1057.58,
+   "text": "Uma conversa consigo mesma."
+  },
+  {
+   "start": 1057.58,
+   "end": 1059.58,
+   "text": "Para levar à vida."
+  },
+  {
+   "start": 1059.58,
+   "end": 1064.58,
+   "text": "Se a resposta mudou após o início de um medicamento, cirurgia ou doença,"
+  },
+  {
+   "start": 1064.58,
+   "end": 1068.58,
+   "text": "registre a sequência temporal e converse com a equipe de saúde."
+  },
+  {
+   "start": 1068.58,
+   "end": 1071.58,
+   "text": "As perguntas a seguir são opcionais."
+  },
+  {
+   "start": 1071.58,
+   "end": 1074.58,
+   "text": "Não há obrigação de registrar informações íntimas,"
+  },
+  {
+   "start": 1074.58,
+   "end": 1078.58,
+   "text": "compartilhar respostas ou realizar qualquer atividade sexual."
+  },
+  {
+   "start": 1078.58,
+   "end": 1081.58,
+   "text": "O que esta leitura me ajudou a compreender?"
+  },
+  {
+   "start": 1081.58,
+   "end": 1086.58,
+   "text": "Existe algo que quero preservar, conversar ou investigar?"
+  },
+  {
+   "start": 1086.58,
+   "end": 1089.58,
+   "text": "Se preferir, reflita em pensamento."
+  },
+  {
+   "start": 1089.58,
+   "end": 1094.58,
+   "text": "Procure avaliação individual quando houver sintomas, sofrimento ou dúvidas clínicas."
+  },
+  {
+   "start": 1094.58,
+   "end": 1097.58,
+   "text": "Se quiser, pause a reprodução para refletir."
+  },
+  {
+   "start": 1097.58,
+   "end": 1100.58,
+   "text": "Não é necessário responder agora."
+  },
+  {
+   "start": 1100.58,
+   "end": 1103.58,
+   "text": "Capítulo 7. Quando o espelho entra no quarto."
+  },
+  {
+   "start": 1103.58,
+   "end": 1106.58,
+   "text": "A imagem corporal e a atenção."
+  },
+  {
+   "start": 1106.58,
+   "end": 1111.58,
+   "text": "O espelho pode ficar do lado de fora do quarto e ainda assim entrar conosco."
+  },
+  {
+   "start": 1111.58,
+   "end": 1114.58,
+   "text": "É o olhar que aprendemos a dirigir ao próprio corpo."
+  },
+  {
+   "start": 1114.58,
+   "end": 1120.58,
+   "text": "Depois de emagrecer, essa percepção pode não mudar na mesma velocidade que as medidas"
+  },
+  {
+   "start": 1120.58,
+   "end": 1125.58,
+   "text": "e o desconforto com a aparência pode dividir a atenção entre sentir e avaliar."
+  },
+  {
+   "start": 1125.58,
+   "end": 1130.58,
+   "text": "Cuidar da aparência é uma escolha, não é um ingresso para merecer intimidade."
+  },
+  {
+   "start": 1130.58,
+   "end": 1136.58,
+   "text": "Após emagrecer, a imagem corporal nem sempre acompanha imediatamente as mudanças físicas."
+  },
+  {
+   "start": 1136.58,
+   "end": 1141.58,
+   "text": "Comentários sobre o corpo podem aumentar a sensação de estar sendo observada."
+  },
+  {
+   "start": 1141.58,
+   "end": 1145.58,
+   "text": "A sexualidade pode melhorar, piorar ou permanecer semelhante."
+  },
+  {
+   "start": 1145.58,
+   "end": 1149.58,
+   "text": "O resultado não é previsível apenas pela balança."
+  },
+  {
+   "start": 1149.58,
+   "end": 1151.58,
+   "text": "Privacidade para existir."
+  },
+  {
+   "start": 1151.58,
+   "end": 1158.58,
+   "text": "É possível escolher condições que favoreçam conforto, como iluminação, roupas ou momentos de maior tranquilidade."
+  },
+  {
+   "start": 1158.58,
+   "end": 1163.58,
+   "text": "Essas escolhas não precisam virar exigências permanentes para esconder o corpo."
+  },
+  {
+   "start": 1163.58,
+   "end": 1167.58,
+   "text": "Se a preocupação com a aparência ocupa quase toda a experiência,"
+  },
+  {
+   "start": 1167.58,
+   "end": 1171.58,
+   "text": "conversar com uma psicóloga ou profissional de saúde sexual pode ajudar."
+  },
+  {
+   "start": 1171.58,
+   "end": 1177.58,
+   "text": "A estética pode fazer parte do desejado, mas não é requisito para merecer intimidade."
+  },
+  {
+   "start": 1177.58,
+   "end": 1179.58,
+   "text": "Uma pergunta concreta."
+  },
+  {
+   "start": 1179.58,
+   "end": 1185.58,
+   "text": "O que você gostaria de sentir durante um encontro íntimo, além de se considerar bonita?"
+  },
+  {
+   "start": 1185.58,
+   "end": 1191.58,
+   "text": "Talvez segurança, curiosidade, proximidade ou liberdade."
+  },
+  {
+   "start": 1191.58,
+   "end": 1197.58,
+   "text": "A resposta ajuda a identificar necessidades que nenhum procedimento estético consegue resolver sozinho."
+  },
+  {
+   "start": 1197.58,
+   "end": 1199.58,
+   "text": "Para compreender."
+  },
+  {
+   "start": 1199.58,
+   "end": 1202.58,
+   "text": "A atenção dividida pelo olhar externo."
+  },
+  {
+   "start": 1202.58,
+   "end": 1207.58,
+   "text": "A auto-observação durante a intimidade pode competir com a atenção às sensações."
+  },
+  {
+   "start": 1207.58,
+   "end": 1212.58,
+   "text": "Emagrecer não garante que a representação mental do corpo mude na mesma velocidade."
+  },
+  {
+   "start": 1212.58,
+   "end": 1217.58,
+   "text": "Evitar situações por vergonha pode reduzir oportunidades de experiências positivas,"
+  },
+  {
+   "start": 1217.58,
+   "end": 1221.58,
+   "text": "mas a escolha de privacidade também pode ser uma preferência legítima."
+  },
+  {
+   "start": 1221.58,
+   "end": 1225.58,
+   "text": "A diferença está no sofrimento e na liberdade de escolha."
+  },
+  {
+   "start": 1225.58,
+   "end": 1229.58,
+   "text": "A imagem corporal deve ser abordada sem impor exposição"
+  },
+  {
+   "start": 1229.58,
+   "end": 1232.58,
+   "text": "ou transformar a aceitação em mais uma meta de desempenho."
+  },
+  {
+   "start": 1232.58,
+   "end": 1235.58,
+   "text": "Experimento. Reprograme-se capítulo 7."
+  },
+  {
+   "start": 1235.58,
+   "end": 1237.58,
+   "text": "Uma conversa consigo mesma."
+  },
+  {
+   "start": 1237.58,
+   "end": 1239.58,
+   "text": "Para levar à vida."
+  },
+  {
+   "start": 1239.58,
+   "end": 1242.58,
+   "text": "Identifique uma condição de conforto que dependa de você"
+  },
+  {
+   "start": 1242.58,
+   "end": 1245.58,
+   "text": "e uma necessidade que gostaria de comunicar."
+  },
+  {
+   "start": 1245.58,
+   "end": 1249.58,
+   "text": "Não é necessário modificar o corpo para merecer respeito."
+  },
+  {
+   "start": 1249.58,
+   "end": 1251.58,
+   "text": "As perguntas a seguir são opcionais."
+  },
+  {
+   "start": 1251.58,
+   "end": 1254.58,
+   "text": "Não há obrigação de registrar informações íntimas,"
+  },
+  {
+   "start": 1254.58,
+   "end": 1258.58,
+   "text": "compartilhar respostas ou realizar qualquer atividade sexual."
+  },
+  {
+   "start": 1258.58,
+   "end": 1261.58,
+   "text": "O que esta leitura me ajudou a compreender?"
+  },
+  {
+   "start": 1261.58,
+   "end": 1265.58,
+   "text": "Existe algo que quero preservar, conversar ou investigar?"
+  },
+  {
+   "start": 1265.58,
+   "end": 1267.58,
+   "text": "Se preferir, reflita em pensamento."
+  },
+  {
+   "start": 1267.58,
+   "end": 1270.58,
+   "text": "Procure avaliação individual quando houver sintomas,"
+  },
+  {
+   "start": 1270.58,
+   "end": 1272.58,
+   "text": "sofrimento ou dúvidas clínicas."
+  },
+  {
+   "start": 1272.58,
+   "end": 1275.58,
+   "text": "Se quiser, pause a reprodução para refletir."
+  },
+  {
+   "start": 1275.58,
+   "end": 1277.58,
+   "text": "Não é necessário responder agora."
+  },
+  {
+   "start": 1277.58,
+   "end": 1280.58,
+   "text": "Capítulo 8. O que não se conversa também pesa."
+  },
+  {
+   "start": 1280.58,
+   "end": 1283.58,
+   "text": "Intimidade, limites e segurança."
+  },
+  {
+   "start": 1283.58,
+   "end": 1287.58,
+   "text": "Há conversas que ficam para depois porque parecem constrangedoras."
+  },
+  {
+   "start": 1287.58,
+   "end": 1291.58,
+   "text": "Mas esperar que outra pessoa adivinhe nossas necessidades"
+  },
+  {
+   "start": 1291.58,
+   "end": 1294.58,
+   "text": "pode criar mais distância do que uma conversa cuidadosa."
+  },
+  {
+   "start": 1294.58,
+   "end": 1299.58,
+   "text": "Falar de conforto, limites e disponibilidade fora do momento íntimo"
+  },
+  {
+   "start": 1299.58,
+   "end": 1302.58,
+   "text": "pode abrir espaço para escolhas mais tranquilas."
+  },
+  {
+   "start": 1302.58,
+   "end": 1304.58,
+   "text": "Afeto não cria obrigação."
+  },
+  {
+   "start": 1304.58,
+   "end": 1307.58,
+   "text": "Consentimento precisa continuar existindo."
+  },
+  {
+   "start": 1307.58,
+   "end": 1311.58,
+   "text": "Conversar fora do momento sexual permite explicar necessidades"
+  },
+  {
+   "start": 1311.58,
+   "end": 1313.58,
+   "text": "sem a pressão de decidir imediatamente."
+  },
+  {
+   "start": 1313.58,
+   "end": 1317.58,
+   "text": "É possível dizer que determinada forma de contato é agradável,"
+  },
+  {
+   "start": 1317.58,
+   "end": 1319.58,
+   "text": "que outra provoca desconforto"
+  },
+  {
+   "start": 1319.58,
+   "end": 1322.58,
+   "text": "ou que naquele dia você prefere descansar."
+  },
+  {
+   "start": 1322.58,
+   "end": 1324.58,
+   "text": "Quando a aproximação vira cobrança."
+  },
+  {
+   "start": 1324.58,
+   "end": 1328.58,
+   "text": "Consentimento deve ser livre, específico e reversível."
+  },
+  {
+   "start": 1328.58,
+   "end": 1332.58,
+   "text": "Aceitar um abraço não implica aceitar outras formas de contato."
+  },
+  {
+   "start": 1332.58,
+   "end": 1335.58,
+   "text": "Estar em um relacionamento não cria obrigação sexual."
+  },
+  {
+   "start": 1335.58,
+   "end": 1338.58,
+   "text": "A intimidade pode incluir conversas, afeto,"
+  },
+  {
+   "start": 1338.58,
+   "end": 1342.58,
+   "text": "contato físico desejado e momentos compartilhados."
+  },
+  {
+   "start": 1342.58,
+   "end": 1344.58,
+   "text": "Para quem não tem parceria,"
+  },
+  {
+   "start": 1344.58,
+   "end": 1347.58,
+   "text": "a sexualidade também pode fazer parte do autoconhecimento."
+  },
+  {
+   "start": 1347.58,
+   "end": 1351.58,
+   "text": "E a pessoa satisfeita também pode fazer parte do relacionamento."
+  },
+  {
+   "start": 1351.58,
+   "end": 1354.58,
+   "text": "E a pessoa satisfeita sem atividade sexual."
+  },
+  {
+   "start": 1354.58,
+   "end": 1358.58,
+   "text": "Se existe medo de recusar, ameaça ou coerção,"
+  },
+  {
+   "start": 1358.58,
+   "end": 1360.58,
+   "text": "a prioridade é a segurança."
+  },
+  {
+   "start": 1360.58,
+   "end": 1362.58,
+   "text": "No Brasil, o Ligue para os 180"
+  },
+  {
+   "start": 1362.58,
+   "end": 1365.58,
+   "text": "oferece orientação sobre violência contra a mulher."
+  },
+  {
+   "start": 1365.58,
+   "end": 1367.58,
+   "text": "Em emergência, Ligue 190."
+  },
+  {
+   "start": 1367.58,
+   "end": 1371.58,
+   "text": "Para compreender, segurança emocional e negociação."
+  },
+  {
+   "start": 1371.58,
+   "end": 1376.58,
+   "text": "Diferenças de desejo são comuns e não constituem, por si, diagnóstico."
+  },
+  {
+   "start": 1376.58,
+   "end": 1379.58,
+   "text": "Quando a aproximação se torna um teste de amor,"
+  },
+  {
+   "start": 1379.58,
+   "end": 1381.58,
+   "text": "pode surgir antecipação de conflito."
+  },
+  {
+   "start": 1381.58,
+   "end": 1383.58,
+   "text": "Uma conversa em momento neutro"
+  },
+  {
+   "start": 1383.58,
+   "end": 1387.58,
+   "text": "permite separar afeto, interesse sexual e disponibilidade."
+  },
+  {
+   "start": 1387.58,
+   "end": 1391.58,
+   "text": "O consentimento é contínuo e pode ser retirado a qualquer momento."
+  },
+  {
+   "start": 1391.58,
+   "end": 1393.58,
+   "text": "Em situações de coerção,"
+  },
+  {
+   "start": 1393.58,
+   "end": 1397.58,
+   "text": "terapia de casal não substitui medidas de proteção e apoio individual."
+  },
+  {
+   "start": 1397.58,
+   "end": 1400.58,
+   "text": "Experimento Reprograme-se capítulo 8."
+  },
+  {
+   "start": 1400.58,
+   "end": 1402.58,
+   "text": "Uma conversa consigo mesma."
+  },
+  {
+   "start": 1402.58,
+   "end": 1403.58,
+   "text": "Para levar à vida."
+  },
+  {
+   "start": 1403.58,
+   "end": 1405.58,
+   "text": "Uma frase possível."
+  },
+  {
+   "start": 1405.58,
+   "end": 1407.58,
+   "text": "Gosto de estar perto de você,"
+  },
+  {
+   "start": 1407.58,
+   "end": 1409.58,
+   "text": "Gosto que possamos escolher juntos o tipo de contato."
+  },
+  {
+   "start": 1409.58,
+   "end": 1410.58,
+   "text": "Sem cobrança."
+  },
+  {
+   "start": 1410.58,
+   "end": 1413.58,
+   "text": "As perguntas a seguir são opcionais."
+  },
+  {
+   "start": 1413.58,
+   "end": 1416.58,
+   "text": "Não há obrigação de registrar informações íntimas,"
+  },
+  {
+   "start": 1416.58,
+   "end": 1418.58,
+   "text": "compartilhar respostas"
+  },
+  {
+   "start": 1418.58,
+   "end": 1421.58,
+   "text": "ou realizar qualquer atividade sexual."
+  },
+  {
+   "start": 1421.58,
+   "end": 1424.58,
+   "text": "O que esta leitura me ajudou a compreender?"
+  },
+  {
+   "start": 1424.58,
+   "end": 1429.58,
+   "text": "Existe algo que quero preservar, conversar ou investigar?"
+  },
+  {
+   "start": 1429.58,
+   "end": 1431.58,
+   "text": "Se preferir, reflita em pensamento."
+  },
+  {
+   "start": 1431.58,
+   "end": 1434.58,
+   "text": "Procure avaliação individual quando houver sintomas,"
+  },
+  {
+   "start": 1434.58,
+   "end": 1436.58,
+   "text": "sofrimento ou dúvidas clínicas."
+  },
+  {
+   "start": 1436.58,
+   "end": 1439.58,
+   "text": "Se quiser, pause a reprodução para refletir."
+  },
+  {
+   "start": 1439.58,
+   "end": 1441.58,
+   "text": "Não é necessário responder agora."
+  },
+  {
+   "start": 1441.58,
+   "end": 1443.58,
+   "text": "Capítulo 9."
+  },
+  {
+   "start": 1443.58,
+   "end": 1445.58,
+   "text": "Onde foi parar minha vontade?"
+  },
+  {
+   "start": 1445.58,
+   "end": 1447.58,
+   "text": "Investigar antes de concluir."
+  },
+  {
+   "start": 1447.58,
+   "end": 1449.58,
+   "text": "Se a vontade mudou,"
+  },
+  {
+   "start": 1449.58,
+   "end": 1452.58,
+   "text": "o primeiro impulso pode ser procurar uma explicação única."
+  },
+  {
+   "start": 1452.58,
+   "end": 1456.58,
+   "text": "A idade, o hormônio, o relacionamento."
+  },
+  {
+   "start": 1456.58,
+   "end": 1461.58,
+   "text": "Mas o organismo e a vida raramente trabalham em departamentos isolados."
+  },
+  {
+   "start": 1461.58,
+   "end": 1463.58,
+   "text": "Uma mudança de medicamento,"
+  },
+  {
+   "start": 1463.58,
+   "end": 1465.58,
+   "text": "uma noite mal dormida,"
+  },
+  {
+   "start": 1465.58,
+   "end": 1468.58,
+   "text": "dor e ansiedade podem coexistir."
+  },
+  {
+   "start": 1468.58,
+   "end": 1470.58,
+   "text": "A pergunta clínica é"
+  },
+  {
+   "start": 1470.58,
+   "end": 1472.58,
+   "text": "o que mudou, em que contexto"
+  },
+  {
+   "start": 1472.58,
+   "end": 1475.58,
+   "text": "e se isso causa sofrimento para você."
+  },
+  {
+   "start": 1475.58,
+   "end": 1478.58,
+   "text": "A avaliação pode considerar sintomas da menopausa,"
+  },
+  {
+   "start": 1478.58,
+   "end": 1480.58,
+   "text": "saúde cardiovascular,"
+  },
+  {
+   "start": 1480.58,
+   "end": 1482.58,
+   "text": "diabetes, depressão,"
+  },
+  {
+   "start": 1482.58,
+   "end": 1484.58,
+   "text": "ansiedade, medicamentos,"
+  },
+  {
+   "start": 1484.58,
+   "end": 1486.58,
+   "text": "qualidade do relacionamento"
+  },
+  {
+   "start": 1486.58,
+   "end": 1488.58,
+   "text": "e experiências de dor."
+  },
+  {
+   "start": 1488.58,
+   "end": 1491.58,
+   "text": "Não existe um painel hormonal capaz de explicar sozinho"
+  },
+  {
+   "start": 1491.58,
+   "end": 1493.58,
+   "text": "toda dificuldade sexual."
+  },
+  {
+   "start": 1493.58,
+   "end": 1496.58,
+   "text": "Quando a falta de desejo é um problema clínico,"
+  },
+  {
+   "start": 1496.58,
+   "end": 1500.58,
+   "text": "ter pouco interesse sexual não é necessariamente uma disfunção."
+  },
+  {
+   "start": 1500.58,
+   "end": 1503.58,
+   "text": "O sofrimento pessoal, a persistência da mudança"
+  },
+  {
+   "start": 1503.58,
+   "end": 1505.58,
+   "text": "e o contexto são relevantes."
+  },
+  {
+   "start": 1505.58,
+   "end": 1508.58,
+   "text": "A insatisfação de outra pessoa não basta para definir"
+  },
+  {
+   "start": 1508.58,
+   "end": 1510.58,
+   "text": "que você tem um transtorno."
+  },
+  {
+   "start": 1510.58,
+   "end": 1513.58,
+   "text": "Se a mudança incomoda, procure avaliação."
+  },
+  {
+   "start": 1513.58,
+   "end": 1515.58,
+   "text": "Anotar quando começou,"
+  },
+  {
+   "start": 1515.58,
+   "end": 1517.58,
+   "text": "se houve mudanças de medicamentos"
+  },
+  {
+   "start": 1517.58,
+   "end": 1520.58,
+   "text": "e se existe dor pode facilitar a conversa."
+  },
+  {
+   "start": 1520.58,
+   "end": 1522.58,
+   "text": "Não é necessário apresentar uma descrição íntima"
+  },
+  {
+   "start": 1522.58,
+   "end": 1524.58,
+   "text": "que ultrapasse seus limites"
+  },
+  {
+   "start": 1524.58,
+   "end": 1526.58,
+   "text": "para receber atendimento respeitoso."
+  },
+  {
+   "start": 1526.58,
+   "end": 1528.58,
+   "text": "Para compreender,"
+  },
+  {
+   "start": 1528.58,
+   "end": 1530.58,
+   "text": "investigação biopsicossocial."
+  },
+  {
+   "start": 1530.58,
+   "end": 1533.58,
+   "text": "Uma avaliação clínica diferencia mudanças adquiridas"
+  },
+  {
+   "start": 1533.58,
+   "end": 1535.58,
+   "text": "ou presentes desde sempre,"
+  },
+  {
+   "start": 1535.58,
+   "end": 1538.58,
+   "text": "generalizadas ou situacionais"
+  },
+  {
+   "start": 1538.58,
+   "end": 1540.58,
+   "text": "e verifica sofrimento pessoal."
+  },
+  {
+   "start": 1540.58,
+   "end": 1542.58,
+   "text": "Dor, depressão, ansiedade,"
+  },
+  {
+   "start": 1542.58,
+   "end": 1544.58,
+   "text": "alterações de sono"
+  },
+  {
+   "start": 1544.58,
+   "end": 1546.58,
+   "text": "e efeitos medicamentosos"
+  },
+  {
+   "start": 1546.58,
+   "end": 1548.58,
+   "text": "podem coexistir."
+  },
+  {
+   "start": 1548.58,
+   "end": 1550.58,
+   "text": "Antidepressivos serotoninérgicos"
+  },
+  {
+   "start": 1550.58,
+   "end": 1552.58,
+   "text": "podem interferir no desejo e no orgasmo."
+  },
+  {
+   "start": 1552.58,
+   "end": 1554.58,
+   "text": "A própria depressão"
+  },
+  {
+   "start": 1554.58,
+   "end": 1556.58,
+   "text": "também pode fazê-lo."
+  },
+  {
+   "start": 1556.58,
+   "end": 1558.58,
+   "text": "A revisão da medicação deve ser conduzida"
+  },
+  {
+   "start": 1558.58,
+   "end": 1560.58,
+   "text": "pelo prescritor."
+  },
+  {
+   "start": 1560.58,
+   "end": 1562.58,
+   "text": "Psicoterapia, terapia sexual,"
+  },
+  {
+   "start": 1562.58,
+   "end": 1564.58,
+   "text": "tratamento da dor e intervenções"
+  },
+  {
+   "start": 1564.58,
+   "end": 1566.58,
+   "text": "hormonais ou não hormonais"
+  },
+  {
+   "start": 1566.58,
+   "end": 1568.58,
+   "text": "podem ter papéis distintos,"
+  },
+  {
+   "start": 1568.58,
+   "end": 1570.58,
+   "text": "conforme a causa."
+  },
+  {
+   "start": 1570.58,
+   "end": 1572.58,
+   "text": "O objetivo é tratar a dificuldade que importa à pessoa,"
+  },
+  {
+   "start": 1572.58,
+   "end": 1574.58,
+   "text": "não normalizar uma frequência."
+  },
+  {
+   "start": 1574.58,
+   "end": 1576.58,
+   "text": "Experimento Reprograme-se."
+  },
+  {
+   "start": 1576.58,
+   "end": 1578.58,
+   "text": "Capítulo 9."
+  },
+  {
+   "start": 1578.58,
+   "end": 1580.58,
+   "text": "Uma conversa consigo mesma."
+  },
+  {
+   "start": 1580.58,
+   "end": 1582.58,
+   "text": "Para levar à vida."
+  },
+  {
+   "start": 1582.58,
+   "end": 1584.58,
+   "text": "Prepare uma linha do tempo de sintomas,"
+  },
+  {
+   "start": 1584.58,
+   "end": 1586.58,
+   "text": "mudanças de saúde e medicamentos."
+  },
+  {
+   "start": 1586.58,
+   "end": 1588.58,
+   "text": "Se houver sofrimento persistente,"
+  },
+  {
+   "start": 1588.58,
+   "end": 1590.58,
+   "text": "procure avaliação individual."
+  },
+  {
+   "start": 1590.58,
+   "end": 1592.58,
+   "text": "As perguntas a seguir são opcionais."
+  },
+  {
+   "start": 1592.58,
+   "end": 1594.58,
+   "text": "Não há obrigação de registrar informações"
+  },
+  {
+   "start": 1594.58,
+   "end": 1596.58,
+   "text": "íntimas, compartilhar respostas"
+  },
+  {
+   "start": 1596.58,
+   "end": 1598.58,
+   "text": "ou realizar qualquer atividade sexual."
+  },
+  {
+   "start": 1598.58,
+   "end": 1600.58,
+   "text": "O que esta leitura me ajudou"
+  },
+  {
+   "start": 1600.58,
+   "end": 1602.58,
+   "text": "a compreender?"
+  },
+  {
+   "start": 1602.58,
+   "end": 1604.58,
+   "text": "Existe algo que quero preservar,"
+  },
+  {
+   "start": 1604.58,
+   "end": 1606.58,
+   "text": "ou investigar?"
+  },
+  {
+   "start": 1606.58,
+   "end": 1608.58,
+   "text": "Se preferir, reflita em pensamento."
+  },
+  {
+   "start": 1608.58,
+   "end": 1610.58,
+   "text": "Procure avaliação individual quando houver sintomas,"
+  },
+  {
+   "start": 1610.58,
+   "end": 1612.58,
+   "text": "sofrimento ou dúvidas clínicas."
+  },
+  {
+   "start": 1612.58,
+   "end": 1614.58,
+   "text": "Se quiser,"
+  },
+  {
+   "start": 1614.58,
+   "end": 1616.58,
+   "text": "pause a reprodução para refletir."
+  },
+  {
+   "start": 1616.58,
+   "end": 1618.58,
+   "text": "Não é necessário responder agora."
+  },
+  {
+   "start": 1618.58,
+   "end": 1620.58,
+   "text": "Capítulo 10."
+  },
+  {
+   "start": 1620.58,
+   "end": 1622.58,
+   "text": "A maturidade não aposenta a prevenção."
+  },
+  {
+   "start": 1622.58,
+   "end": 1624.58,
+   "text": "Fertilidade e proteção"
+  },
+  {
+   "start": 1624.58,
+   "end": 1626.58,
+   "text": "são assuntos diferentes."
+  },
+  {
+   "start": 1626.58,
+   "end": 1628.58,
+   "text": "Existe uma confusão bastante comum."
+  },
+  {
+   "start": 1628.58,
+   "end": 1630.58,
+   "text": "Imaginar que o fim da fertilidade"
+  },
+  {
+   "start": 1630.58,
+   "end": 1632.58,
+   "text": "significa o fim da necessidade de proteção."
+  },
+  {
+   "start": 1632.58,
+   "end": 1634.58,
+   "text": "São questões diferentes."
+  },
+  {
+   "start": 1634.58,
+   "end": 1636.58,
+   "text": "E durante a transição menopausal,"
+  },
+  {
+   "start": 1636.58,
+   "end": 1638.58,
+   "text": "a própria possibilidade de gravidez"
+  },
+  {
+   "start": 1638.58,
+   "end": 1640.58,
+   "text": "precisa ser discutida como a profissional de saúde."
+  },
+  {
+   "start": 1640.58,
+   "end": 1642.58,
+   "text": "Cuidar da intimidade"
+  },
+  {
+   "start": 1642.58,
+   "end": 1644.58,
+   "text": "também é cuidar da segurança."
+  },
+  {
+   "start": 1644.58,
+   "end": 1646.58,
+   "text": "A terapia hormonal da menopausa"
+  },
+  {
+   "start": 1646.58,
+   "end": 1648.58,
+   "text": "não funciona como contraceptivo."
+  },
+  {
+   "start": 1648.58,
+   "end": 1650.58,
+   "text": "Se existe possibilidade de gravidez,"
+  },
+  {
+   "start": 1650.58,
+   "end": 1652.58,
+   "text": "converse com a ginecologista"
+  },
+  {
+   "start": 1652.58,
+   "end": 1654.58,
+   "text": "sobre métodos adequados à sua saúde."
+  },
+  {
+   "start": 1654.58,
+   "end": 1656.58,
+   "text": "Novas relações,"
+  },
+  {
+   "start": 1656.58,
+   "end": 1658.58,
+   "text": "novos cuidados."
+  },
+  {
+   "start": 1658.58,
+   "end": 1660.58,
+   "text": "Infecções sexualmente transmissíveis"
+  },
+  {
+   "start": 1660.58,
+   "end": 1662.58,
+   "text": "podem ocorrer em qualquer idade."
+  },
+  {
+   "start": 1662.58,
+   "end": 1664.58,
+   "text": "Preservativos externos ou internos,"
+  },
+  {
+   "start": 1664.58,
+   "end": 1666.58,
+   "text": "testagem e vacinação,"
+  },
+  {
+   "start": 1666.58,
+   "end": 1668.58,
+   "text": "quando indicada,"
+  },
+  {
+   "start": 1668.58,
+   "end": 1670.58,
+   "text": "continuam importantes."
+  },
+  {
+   "start": 1670.58,
+   "end": 1672.58,
+   "text": "A decisão de abandonar"
+  },
+  {
+   "start": 1672.58,
+   "end": 1674.58,
+   "text": "uma barreira de proteção"
+  },
+  {
+   "start": 1674.58,
+   "end": 1676.58,
+   "text": "deve considerar os riscos"
+  },
+  {
+   "start": 1676.58,
+   "end": 1678.58,
+   "text": "e a situação de ambas as pessoas."
+  },
+  {
+   "start": 1678.58,
+   "end": 1680.58,
+   "text": "O SUS oferece testagem"
+  },
+  {
+   "start": 1680.58,
+   "end": 1682.58,
+   "text": "para HIV, sífilis e hepatites,"
+  },
+  {
+   "start": 1682.58,
+   "end": 1684.58,
+   "text": "além de orientações sobre prevenção."
+  },
+  {
+   "start": 1684.58,
+   "end": 1686.58,
+   "text": "A profilaxia pós-exposição"
+  },
+  {
+   "start": 1686.58,
+   "end": 1688.58,
+   "text": "ao HIV"
+  },
+  {
+   "start": 1688.58,
+   "end": 1690.58,
+   "text": "precisa ser avaliada rapidamente,"
+  },
+  {
+   "start": 1690.58,
+   "end": 1692.58,
+   "text": "em até 72 horas"
+  },
+  {
+   "start": 1692.58,
+   "end": 1694.58,
+   "text": "após uma exposição de risco."
+  },
+  {
+   "start": 1694.58,
+   "end": 1696.58,
+   "text": "Uma nova relação pode ser"
+  },
+  {
+   "start": 1696.58,
+   "end": 1698.58,
+   "text": "uma oportunidade de conversar"
+  },
+  {
+   "start": 1698.58,
+   "end": 1700.58,
+   "text": "sobre proteção com naturalidade"
+  },
+  {
+   "start": 1700.58,
+   "end": 1702.58,
+   "text": "antes de surgir uma situação"
+  },
+  {
+   "start": 1702.58,
+   "end": 1704.58,
+   "text": "em que seja difícil negociar."
+  },
+  {
+   "start": 1704.58,
+   "end": 1706.58,
+   "text": "Para compreender,"
+  },
+  {
+   "start": 1706.58,
+   "end": 1708.58,
+   "text": "fertilidade e prevenção são decisões diferentes."
+  },
+  {
+   "start": 1708.58,
+   "end": 1710.58,
+   "text": "A reserva ovariana"
+  },
+  {
+   "start": 1710.58,
+   "end": 1712.58,
+   "text": "diminui com a idade,"
+  },
+  {
+   "start": 1712.58,
+   "end": 1714.58,
+   "text": "mas a ovulação pode ocorrer"
+  },
+  {
+   "start": 1714.58,
+   "end": 1716.58,
+   "text": "de maneira imprevisível durante a perimenopausa."
+  },
+  {
+   "start": 1716.58,
+   "end": 1718.58,
+   "text": "A menopausa natural"
+  },
+  {
+   "start": 1718.58,
+   "end": 1720.58,
+   "text": "é reconhecida retrospectivamente"
+  },
+  {
+   "start": 1720.58,
+   "end": 1722.58,
+   "text": "após 12 meses sem menstruação,"
+  },
+  {
+   "start": 1722.58,
+   "end": 1724.58,
+   "text": "quando não há outra causa."
+  },
+  {
+   "start": 1724.58,
+   "end": 1726.58,
+   "text": "Métodos hormonais podem dificultar"
+  },
+  {
+   "start": 1726.58,
+   "end": 1728.58,
+   "text": "essa interpretação."
+  },
+  {
+   "start": 1728.58,
+   "end": 1730.58,
+   "text": "A suspensão de contracepção"
+  },
+  {
+   "start": 1730.58,
+   "end": 1732.58,
+   "text": "depende de avaliação específica."
+  },
+  {
+   "start": 1732.58,
+   "end": 1734.58,
+   "text": "A prevenção de infecções sexualmente transmissíveis"
+  },
+  {
+   "start": 1734.58,
+   "end": 1736.58,
+   "text": "não termina com a fertilidade."
+  },
+  {
+   "start": 1736.58,
+   "end": 1738.58,
+   "text": "Preservativos,"
+  },
+  {
+   "start": 1738.58,
+   "end": 1740.58,
+   "text": "testagem, vacinação indicada"
+  },
+  {
+   "start": 1740.58,
+   "end": 1742.58,
+   "text": "e estratégias de prevenção do HIV"
+  },
+  {
+   "start": 1742.58,
+   "end": 1744.58,
+   "text": "continuam relevantes."
+  },
+  {
+   "start": 1744.58,
+   "end": 1746.58,
+   "text": "A PEP deve ser iniciada o mais cedo possível,"
+  },
+  {
+   "start": 1746.58,
+   "end": 1748.58,
+   "text": "no máximo em 72 horas"
+  },
+  {
+   "start": 1748.58,
+   "end": 1750.58,
+   "text": "após exposição de risco."
+  },
+  {
+   "start": 1750.58,
+   "end": 1752.58,
+   "text": "Experimente."
+  },
+  {
+   "start": 1752.58,
+   "end": 1754.58,
+   "text": "Reprograme-se."
+  },
+  {
+   "start": 1754.58,
+   "end": 1756.58,
+   "text": "Capítulo 10. Uma conversa consigo mesma."
+  },
+  {
+   "start": 1756.58,
+   "end": 1758.58,
+   "text": "Para levar à vida,"
+  },
+  {
+   "start": 1758.58,
+   "end": 1760.58,
+   "text": "converse sobre contracepção"
+  },
+  {
+   "start": 1760.58,
+   "end": 1762.58,
+   "text": "e prevenção de infecções sexualmente transmissíveis"
+  },
+  {
+   "start": 1762.58,
+   "end": 1764.58,
+   "text": "como duas perguntas independentes."
+  },
+  {
+   "start": 1764.58,
+   "end": 1766.58,
+   "text": "Em caso de exposição de risco,"
+  },
+  {
+   "start": 1766.58,
+   "end": 1768.58,
+   "text": "procure imediatamente"
+  },
+  {
+   "start": 1768.58,
+   "end": 1770.58,
+   "text": "um serviço de saúde."
+  },
+  {
+   "start": 1770.58,
+   "end": 1772.58,
+   "text": "As perguntas a seguir são opcionais."
+  },
+  {
+   "start": 1772.58,
+   "end": 1774.58,
+   "text": "Não há obrigação de registrar informações íntimas,"
+  },
+  {
+   "start": 1774.58,
+   "end": 1776.58,
+   "text": "compartilhar respostas"
+  },
+  {
+   "start": 1776.58,
+   "end": 1778.58,
+   "text": "ou realizar qualquer atividade sexual."
+  },
+  {
+   "start": 1778.58,
+   "end": 1780.58,
+   "text": "O que esta leitura me ajudou a compreender?"
+  },
+  {
+   "start": 1780.58,
+   "end": 1782.58,
+   "text": "Existe algo"
+  },
+  {
+   "start": 1782.58,
+   "end": 1784.58,
+   "text": "que quero preservar, conversar"
+  },
+  {
+   "start": 1784.58,
+   "end": 1786.58,
+   "text": "ou investigar?"
+  },
+  {
+   "start": 1786.58,
+   "end": 1788.58,
+   "text": "Bem,"
+  },
+  {
+   "start": 1788.58,
+   "end": 1790.58,
+   "text": "procure avaliação individual"
+  },
+  {
+   "start": 1790.58,
+   "end": 1792.58,
+   "text": "quando houver sintomas, sofrimento"
+  },
+  {
+   "start": 1792.58,
+   "end": 1794.58,
+   "text": "ou dúvidas clínicas."
+  },
+  {
+   "start": 1794.58,
+   "end": 1796.58,
+   "text": "Se quiser, pause a reprodução para refletir."
+  },
+  {
+   "start": 1796.58,
+   "end": 1798.58,
+   "text": "Não é necessário responder agora."
+  },
+  {
+   "start": 1798.58,
+   "end": 1800.58,
+   "text": "Capítulo 11."
+  },
+  {
+   "start": 1800.58,
+   "end": 1802.58,
+   "text": "O direito de descobrir"
+  },
+  {
+   "start": 1802.58,
+   "end": 1804.58,
+   "text": "novas possibilidades."
+  },
+  {
+   "start": 1804.58,
+   "end": 1806.58,
+   "text": "Autonomia na maturidade."
+  },
+  {
+   "start": 1806.58,
+   "end": 1808.58,
+   "text": "Você não precisa reproduzir a sexualidade"
+  },
+  {
+   "start": 1808.58,
+   "end": 1810.58,
+   "text": "de 20 anos atrás"
+  },
+  {
+   "start": 1810.58,
+   "end": 1812.58,
+   "text": "para considerar sua vida íntima satisfatória."
+  },
+  {
+   "start": 1812.58,
+   "end": 1814.58,
+   "text": "Tampouco precisa abrir mão"
+  },
+  {
+   "start": 1814.58,
+   "end": 1816.58,
+   "text": "dela por causa da idade."
+  },
+  {
+   "start": 1816.58,
+   "end": 1818.58,
+   "text": "O que faz sentido pode mudar."
+  },
+  {
+   "start": 1818.58,
+   "end": 1820.58,
+   "text": "E o conhecimento permite distinguir"
+  },
+  {
+   "start": 1820.58,
+   "end": 1822.58,
+   "text": "uma dificuldade tratável"
+  },
+  {
+   "start": 1822.58,
+   "end": 1824.58,
+   "text": "de uma preferência legítima."
+  },
+  {
+   "start": 1824.58,
+   "end": 1826.58,
+   "text": "A maturidade não exige provar nada."
+  },
+  {
+   "start": 1826.58,
+   "end": 1828.58,
+   "text": "Ela pode abrir espaço para escolher."
+  },
+  {
+   "start": 1828.58,
+   "end": 1830.58,
+   "text": "A sexualidade não precisa"
+  },
+  {
+   "start": 1830.58,
+   "end": 1832.58,
+   "text": "ocupar o mesmo espaço que ocupava"
+  },
+  {
+   "start": 1832.58,
+   "end": 1834.58,
+   "text": "aos 20 anos. Também não precisa"
+  },
+  {
+   "start": 1834.58,
+   "end": 1836.58,
+   "text": "desaparecer. É possível descobrir"
+  },
+  {
+   "start": 1836.58,
+   "end": 1838.58,
+   "text": "preferências diferentes,"
+  },
+  {
+   "start": 1838.58,
+   "end": 1840.58,
+   "text": "buscar tratamento para sintomas"
+  },
+  {
+   "start": 1840.58,
+   "end": 1842.58,
+   "text": "e decidir quanto espaço deseja"
+  },
+  {
+   "start": 1842.58,
+   "end": 1844.58,
+   "text": "dar à intimidade."
+  },
+  {
+   "start": 1844.58,
+   "end": 1846.58,
+   "text": "Uma conversa que vale ter consigo mesma."
+  },
+  {
+   "start": 1846.58,
+   "end": 1848.58,
+   "text": "O que mudou e realmente"
+  },
+  {
+   "start": 1848.58,
+   "end": 1850.58,
+   "text": "me incomoda? O que mudou,"
+  },
+  {
+   "start": 1850.58,
+   "end": 1852.58,
+   "text": "mas não considera um problema?"
+  },
+  {
+   "start": 1852.58,
+   "end": 1854.58,
+   "text": "Existe algo que gostaria de conversar"
+  },
+  {
+   "start": 1854.58,
+   "end": 1856.58,
+   "text": "com minha parceria ou com um profissional?"
+  },
+  {
+   "start": 1856.58,
+   "end": 1858.58,
+   "text": "Essas perguntas ajudam a"
+  },
+  {
+   "start": 1858.58,
+   "end": 1860.58,
+   "text": "separar necessidades próprias"
+  },
+  {
+   "start": 1860.58,
+   "end": 1862.58,
+   "text": "de expectativas externas."
+  },
+  {
+   "start": 1862.58,
+   "end": 1864.58,
+   "text": "Você pode respondê-las em pensamento,"
+  },
+  {
+   "start": 1864.58,
+   "end": 1866.58,
+   "text": "sem transformar a sexualidade em mais"
+  },
+  {
+   "start": 1866.58,
+   "end": 1868.58,
+   "text": "uma tarefa de desempenho."
+  },
+  {
+   "start": 1868.58,
+   "end": 1870.58,
+   "text": "Se houver uma dificuldade tratável,"
+  },
+  {
+   "start": 1870.58,
+   "end": 1872.58,
+   "text": "procurar ajuda é uma possibilidade concreta."
+  },
+  {
+   "start": 1872.58,
+   "end": 1874.58,
+   "text": "Se estiver satisfeita com sua"
+  },
+  {
+   "start": 1874.58,
+   "end": 1876.58,
+   "text": "vida íntima, não precisa mudar"
+  },
+  {
+   "start": 1876.58,
+   "end": 1878.58,
+   "text": "para atender a uma expectativa de frequência,"
+  },
+  {
+   "start": 1878.58,
+   "end": 1880.58,
+   "text": "aparência ou idade."
+  },
+  {
+   "start": 1880.58,
+   "end": 1882.58,
+   "text": "Para compreender,"
+  },
+  {
+   "start": 1882.58,
+   "end": 1884.58,
+   "text": "um mapa de autonomia, não de desempenho."
+  },
+  {
+   "start": 1884.58,
+   "end": 1886.58,
+   "text": "Uma vida sexual"
+  },
+  {
+   "start": 1886.58,
+   "end": 1888.58,
+   "text": "satisfatória não exige uma frequência,"
+  },
+  {
+   "start": 1888.58,
+   "end": 1890.58,
+   "text": "uma parceria ou um tipo"
+  },
+  {
+   "start": 1890.58,
+   "end": 1892.58,
+   "text": "de prática. A autonomia"
+  },
+  {
+   "start": 1892.58,
+   "end": 1894.58,
+   "text": "envolve conhecer opções,"
+  },
+  {
+   "start": 1894.58,
+   "end": 1896.58,
+   "text": "reconhecer sintomas tratáveis"
+  },
+  {
+   "start": 1896.58,
+   "end": 1898.58,
+   "text": "e poder decidir sem pressão."
+  },
+  {
+   "start": 1898.58,
+   "end": 1900.58,
+   "text": "A sexualidade pode ganhar ou perder"
+  },
+  {
+   "start": 1900.58,
+   "end": 1902.58,
+   "text": "importância ao longo da vida."
+  },
+  {
+   "start": 1902.58,
+   "end": 1904.58,
+   "text": "O cuidado inclui acesso à informação,"
+  },
+  {
+   "start": 1904.58,
+   "end": 1906.58,
+   "text": "privacidade, segurança"
+  },
+  {
+   "start": 1906.58,
+   "end": 1908.58,
+   "text": "e atendimento respeitoso."
+  },
+  {
+   "start": 1908.58,
+   "end": 1910.58,
+   "text": "O que muda com a maturidade"
+  },
+  {
+   "start": 1910.58,
+   "end": 1912.58,
+   "text": "não é necessariamente uma perda."
+  },
+  {
+   "start": 1912.58,
+   "end": 1914.58,
+   "text": "Pode ser uma oportunidade de"
+  },
+  {
+   "start": 1914.58,
+   "end": 1916.58,
+   "text": "redefinir prioridades."
+  },
+  {
+   "start": 1916.58,
+   "end": 1918.58,
+   "text": "Experimento Reprograme-se,"
+  },
+  {
+   "start": 1918.58,
+   "end": 1920.58,
+   "text": "capítulo 11. Uma conversa"
+  },
+  {
+   "start": 1920.58,
+   "end": 1922.58,
+   "text": "consigo mesma."
+  },
+  {
+   "start": 1922.58,
+   "end": 1924.58,
+   "text": "Para levar a vida. Escolha"
+  },
+  {
+   "start": 1924.58,
+   "end": 1926.58,
+   "text": "uma pergunta para levar à próxima consulta"
+  },
+  {
+   "start": 1926.58,
+   "end": 1928.58,
+   "text": "ou conversa."
+  },
+  {
+   "start": 1928.58,
+   "end": 1930.58,
+   "text": "Se não existe sofrimento nem necessidade"
+  },
+  {
+   "start": 1930.58,
+   "end": 1932.58,
+   "text": "de mudança, não há tarefa obrigatória."
+  },
+  {
+   "start": 1932.58,
+   "end": 1934.58,
+   "text": "As perguntas a seguir"
+  },
+  {
+   "start": 1934.58,
+   "end": 1936.58,
+   "text": "são opcionais. Não há obrigação"
+  },
+  {
+   "start": 1936.58,
+   "end": 1938.58,
+   "text": "de registrar informações íntimas,"
+  },
+  {
+   "start": 1938.58,
+   "end": 1940.58,
+   "text": "compartilhar respostas"
+  },
+  {
+   "start": 1940.58,
+   "end": 1942.58,
+   "text": "ou realizar qualquer atividade sexual."
+  },
+  {
+   "start": 1942.58,
+   "end": 1944.58,
+   "text": "O que esta leitura me ajudou"
+  },
+  {
+   "start": 1944.58,
+   "end": 1946.58,
+   "text": "a compreender? Existe algo"
+  },
+  {
+   "start": 1946.58,
+   "end": 1948.58,
+   "text": "que quero preservar, conversar"
+  },
+  {
+   "start": 1948.58,
+   "end": 1950.58,
+   "text": "ou investigar?"
+  },
+  {
+   "start": 1950.58,
+   "end": 1952.58,
+   "text": "Se preferir, reflita em pensamento."
+  },
+  {
+   "start": 1952.58,
+   "end": 1954.58,
+   "text": "Procure avaliação individual quando"
+  },
+  {
+   "start": 1954.58,
+   "end": 1956.58,
+   "text": "houver sintomas, sofrimento"
+  },
+  {
+   "start": 1956.58,
+   "end": 1958.58,
+   "text": "ou dúvidas clínicas."
+  },
+  {
+   "start": 1958.58,
+   "end": 1960.58,
+   "text": "Se quiser, pause a reprodução para"
+  },
+  {
+   "start": 1960.58,
+   "end": 1962.58,
+   "text": "refletir. Não é necessário responder"
+  },
+  {
+   "start": 1962.58,
+   "end": 1964.58,
+   "text": "agora. Caderno de"
+  },
+  {
+   "start": 1964.58,
+   "end": 1966.58,
+   "text": "autoconhecimento. Meu mapa"
+  },
+  {
+   "start": 1966.58,
+   "end": 1968.58,
+   "text": "de cuidado. Este espaço é"
+  },
+  {
+   "start": 1968.58,
+   "end": 1970.58,
+   "text": "privado e opcional. Use apenas"
+  },
+  {
+   "start": 1970.58,
+   "end": 1972.58,
+   "text": "as perguntas que lhe forem úteis."
+  },
+  {
+   "start": 1972.58,
+   "end": 1974.58,
+   "text": "O que mudou e quando percebi?"
+  },
+  {
+   "start": 1974.58,
+   "end": 1976.58,
+   "text": "Sintomas ou desconfortos"
+  },
+  {
+   "start": 1976.58,
+   "end": 1978.58,
+   "text": "que gostaria de investigar?"
+  },
+  {
+   "start": 1978.58,
+   "end": 1980.58,
+   "text": "Mudanças de saúde ou medicamentos?"
+  },
+  {
+   "start": 1980.58,
+   "end": 1982.58,
+   "text": "O que desejo"
+  },
+  {
+   "start": 1982.58,
+   "end": 1984.58,
+   "text": "preservar ou descobrir?"
+  },
+  {
+   "start": 1984.58,
+   "end": 1986.58,
+   "text": "Perguntas para uma consulta."
+  },
+  {
+   "start": 1986.58,
+   "end": 1988.58,
+   "text": "Você pode pausar a reprodução"
+  },
+  {
+   "start": 1988.58,
+   "end": 1990.58,
+   "text": "ou apenas refletir em pensamento."
+  },
+  {
+   "start": 1990.58,
+   "end": 1992.58,
+   "text": "Para continuar investigando."
+  },
+  {
+   "start": 1992.58,
+   "end": 1994.58,
+   "text": "Referências e leituras."
+  },
+  {
+   "start": 1994.58,
+   "end": 1996.58,
+   "text": "Referência 1. Rosemary Basson"
+  },
+  {
+   "start": 1996.58,
+   "end": 1998.58,
+   "text": "Modelo de resposta"
+  },
+  {
+   "start": 1998.58,
+   "end": 2000.58,
+   "text": "sexual feminina. Referência"
+  },
+  {
+   "start": 2000.58,
+   "end": 2002.58,
+   "text": "2. Chivers e colaboradores"
+  },
+  {
+   "start": 2002.58,
+   "end": 2004.58,
+   "text": "Agreement of self-reported"
+  },
+  {
+   "start": 2004.58,
+   "end": 2006.58,
+   "text": "and genital measures of sexual"
+  },
+  {
+   "start": 2006.58,
+   "end": 2008.58,
+   "text": "arousal in men and women."
+  },
+  {
+   "start": 2008.58,
+   "end": 2010.58,
+   "text": "A meta-analysis. Archives"
+  },
+  {
+   "start": 2010.58,
+   "end": 2012.58,
+   "text": "of sexual behavior, volume"
+  },
+  {
+   "start": 2012.58,
+   "end": 2014.58,
+   "text": "39, páginas 5 a"
+  },
+  {
+   "start": 2014.58,
+   "end": 2016.58,
+   "text": "56, ano 2010."
+  },
+  {
+   "start": 2016.58,
+   "end": 2018.58,
+   "text": "Referência 3."
+  },
+  {
+   "start": 2018.58,
+   "end": 2020.58,
+   "text": "Sociedade norte-americana de"
+  },
+  {
+   "start": 2020.58,
+   "end": 2022.58,
+   "text": "menopausa. Declaração de posicionamento"
+  },
+  {
+   "start": 2022.58,
+   "end": 2024.58,
+   "text": "sobre terapia hormonal, ano"
+  },
+  {
+   "start": 2024.58,
+   "end": 2026.58,
+   "text": "2022. Publicada"
+  },
+  {
+   "start": 2026.58,
+   "end": 2028.58,
+   "text": "na revista Menopause, volume"
+  },
+  {
+   "start": 2028.58,
+   "end": 2030.58,
+   "text": "29, páginas 767"
+  },
+  {
+   "start": 2030.58,
+   "end": 2032.58,
+   "text": "a 794."
+  },
+  {
+   "start": 2032.58,
+   "end": 2034.58,
+   "text": "Referência 4."
+  },
+  {
+   "start": 2034.58,
+   "end": 2036.58,
+   "text": "Davis e colaboradores."
+  },
+  {
+   "start": 2036.58,
+   "end": 2038.58,
+   "text": "Declaração de consenso global"
+  },
+  {
+   "start": 2038.58,
+   "end": 2040.58,
+   "text": "sobre o uso de terapia com testosterona"
+  },
+  {
+   "start": 2040.58,
+   "end": 2042.58,
+   "text": "para mulheres. Journal of Clinical"
+  },
+  {
+   "start": 2042.58,
+   "end": 2044.58,
+   "text": "Endocrinology and Metabolism,"
+  },
+  {
+   "start": 2044.58,
+   "end": 2046.58,
+   "text": "volume 104, páginas"
+  },
+  {
+   "start": 2046.58,
+   "end": 2048.58,
+   "text": "4.660 a"
+  },
+  {
+   "start": 2048.58,
+   "end": 2050.58,
+   "text": "4.666,"
+  },
+  {
+   "start": 2050.58,
+   "end": 2052.58,
+   "text": "ano 2019."
+  },
+  {
+   "start": 2052.58,
+   "end": 2054.58,
+   "text": "Referência 5. Sociedade"
+  },
+  {
+   "start": 2054.58,
+   "end": 2056.58,
+   "text": "norte-americana de menopausa."
+  },
+  {
+   "start": 2056.58,
+   "end": 2058.58,
+   "text": "Declaração de posicionamento sobre a síndrome"
+  },
+  {
+   "start": 2058.58,
+   "end": 2060.58,
+   "text": "genitourinária da menopausa,"
+  },
+  {
+   "start": 2060.58,
+   "end": 2062.58,
+   "text": "ano 2020. Menopause,"
+  },
+  {
+   "start": 2062.58,
+   "end": 2064.58,
+   "text": "volume 27, páginas"
+  },
+  {
+   "start": 2064.58,
+   "end": 2066.58,
+   "text": "976 a"
+  },
+  {
+   "start": 2066.58,
+   "end": 2068.58,
+   "text": "992."
+  },
+  {
+   "start": 2068.58,
+   "end": 2070.58,
+   "text": "Referência 6. O'Connell e"
+  },
+  {
+   "start": 2070.58,
+   "end": 2072.58,
+   "text": "colaboradores. Anatomia do"
+  },
+  {
+   "start": 2072.58,
+   "end": 2074.58,
+   "text": "clitóris. Journal of Urology,"
+  },
+  {
+   "start": 2074.58,
+   "end": 2076.58,
+   "text": "volume 174,"
+  },
+  {
+   "start": 2076.58,
+   "end": 2078.58,
+   "text": "páginas 1189"
+  },
+  {
+   "start": 2078.58,
+   "end": 2080.58,
+   "text": "a 1195, ano"
+  },
+  {
+   "start": 2080.58,
+   "end": 2082.58,
+   "text": "2005. Instituto Nacional"
+  },
+  {
+   "start": 2082.58,
+   "end": 2084.58,
+   "text": "para Excelência em Saúde e Cuidados,"
+  },
+  {
+   "start": 2084.58,
+   "end": 2086.58,
+   "text": "NAIS, diretriz"
+  },
+  {
+   "start": 2086.58,
+   "end": 2088.58,
+   "text": "NG23. Menopausa,"
+  },
+  {
+   "start": 2088.58,
+   "end": 2090.58,
+   "text": "identificação e manejo."
+  },
+  {
+   "start": 2090.58,
+   "end": 2092.58,
+   "text": "Instituto Nacional para Excelência em"
+  },
+  {
+   "start": 2092.58,
+   "end": 2094.58,
+   "text": "Saúde e Cuidados, NAIS,"
+  },
+  {
+   "start": 2094.58,
+   "end": 2096.58,
+   "text": "diretriz NG123."
+  },
+  {
+   "start": 2096.58,
+   "end": 2098.58,
+   "text": "Em continuação..."
+  },
+  {
+   "start": 2097.17,
+   "end": 2100.17,
+   "text": "e prolapso de órgãos pélvicos em mulheres."
+  },
+  {
+   "start": 2100.17,
+   "end": 2102.17,
+   "text": "Ministério da Saúde do Brasil."
+  },
+  {
+   "start": 2102.17,
+   "end": 2106.17,
+   "text": "Prevenção combinada, testagem e profilaxia pós-exposição."
+  },
+  {
+   "start": 2106.17,
+   "end": 2108.17,
+   "text": "Uma última reflexão."
+  },
+  {
+   "start": 2108.17,
+   "end": 2110.17,
+   "text": "O tempo não encerra as possibilidades."
+  },
+  {
+   "start": 2110.17,
+   "end": 2113.17,
+   "text": "O corpo muda, as circunstâncias mudam."
+  },
+  {
+   "start": 2113.17,
+   "end": 2115.17,
+   "text": "O desejo pode mudar."
+  },
+  {
+   "start": 2115.17,
+   "end": 2118.17,
+   "text": "E você continua tendo o direito de decidir o que quer descobrir,"
+  },
+  {
+   "start": 2118.17,
+   "end": 2121.17,
+   "text": "preservar ou transformar."
+  },
+  {
+   "start": 2121.17,
+   "end": 2124.17,
+   "text": "Que o conhecimento lhe permita fazer escolhas com mais liberdade,"
+  },
+  {
+   "start": 2124.17,
+   "end": 2127.17,
+   "text": "conforto e respeito."
+  },
+  {
+   "start": 2127.17,
+   "end": 2130.17,
+   "text": "Karine Marques. Reprograme-se."
+  },
+  {
+   "start": 2130.17,
+   "end": 2134.17,
+   "text": "Emagrecer é uma fase. Cuidar de você é para a vida."
+  }
+ ]
+}

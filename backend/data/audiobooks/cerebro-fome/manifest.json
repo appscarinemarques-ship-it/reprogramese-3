@@ -5,13 +5,133 @@
       "id": "integral",
       "title": "Audiobook integral",
       "file": "integral.mp3",
-      "duration": 1832.616
+      "duration": 1832.616,
+      "chapters": [
+        {
+          "title": "Abertura e sumário",
+          "start": 0
+        },
+        {
+          "title": "1. A geladeira não tem todas as respostas",
+          "start": 153.7
+        },
+        {
+          "title": "2. O estômago não decide sozinho",
+          "start": 289.9
+        },
+        {
+          "title": "3. O mistério da sobremesa",
+          "start": 433.6
+        },
+        {
+          "title": "4. Querer não é o mesmo que gostar",
+          "start": 541.5
+        },
+        {
+          "title": "5. O sabor das nossas memórias",
+          "start": 653.4
+        },
+        {
+          "title": "6. Quando comer oferece alívio",
+          "start": 756.4
+        },
+        {
+          "title": "9. O pão proibido",
+          "start": 890.9
+        },
+        {
+          "title": "10. O piloto automático",
+          "start": 1000.4
+        },
+        {
+          "title": "11. Quando o barulho da comida diminui",
+          "start": 1120.5
+        },
+        {
+          "title": "12. Quando a vontade ultrapassa a escolha",
+          "start": 1241.9
+        },
+        {
+          "title": "13. Autonomia não é ausência de estrutura",
+          "start": 1356.8
+        },
+        {
+          "title": "14. O mapa das suas fomes",
+          "start": 1456.7
+        },
+        {
+          "title": "15. Sete dias de descobertas",
+          "start": 1564.8
+        },
+        {
+          "title": "16. Quando a comida volta a ser comida",
+          "start": 1663.2
+        }
+      ]
     },
     {
       "id": "a-fome-que-nao-vem-do-estomago",
       "title": "A Fome que Não Vem do Estômago",
       "file": "a-fome-que-nao-vem-do-estomago-5308f68b010d1af4.mp3",
-      "duration": 3005.856
+      "duration": 3005.856,
+      "chapters": [
+        {
+          "title": "Abertura e sumário",
+          "start": 0
+        },
+        {
+          "title": "1. Você está com fome ou está procurando alguma coisa?",
+          "start": 189.2
+        },
+        {
+          "title": "2. O estômago não decide sozinho",
+          "start": 391.5
+        },
+        {
+          "title": "3. Por que sempre parece caber uma sobremesa?",
+          "start": 625.5
+        },
+        {
+          "title": "4. Existem sabores que carregam histórias",
+          "start": 819.8
+        },
+        {
+          "title": "5. Quando comer é a maneira mais rápida de se sentir melhor",
+          "start": 1002.7
+        },
+        {
+          "title": "6. Uma noite mal dormida pode mudar o que você deseja comer",
+          "start": 1206.0
+        },
+        {
+          "title": "7. Seu ambiente também escolhe o que você come",
+          "start": 1413.2
+        },
+        {
+          "title": "8. O efeito curioso de proibir aquilo que você deseja",
+          "start": 1609.0
+        },
+        {
+          "title": "9. Quando a vontade de comer chega no piloto automático",
+          "start": 1793.5
+        },
+        {
+          "title": "10. Quando o barulho da comida diminui",
+          "start": 1993.0
+        },
+        {
+          "title": "11. Quando comer deixa de ser uma escolha tranquila",
+          "start": 2190.2
+        },
+        {
+          "title": "12. Aprender a comer sem negociar consigo mesma",
+          "start": 2387.4
+        },
+        {
+          "title": "13. O mapa da minha fome",
+          "start": 2575.6
+        }
+      ]
     }
   ]
 }

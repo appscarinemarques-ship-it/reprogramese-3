@@ -1,0 +1,2861 @@
+{
+ "track": "integral",
+ "model": "whisper-1",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.2,
+   "text": "O que a caneta não faz?"
+  },
+  {
+   "start": 2.2,
+   "end": 7.3,
+   "text": "A ciência do emagrecimento e o que nenhum medicamento pode construir por você."
+  },
+  {
+   "start": 7.3,
+   "end": 9.1,
+   "text": "Karine Marques"
+  },
+  {
+   "start": 9.1,
+   "end": 11.5,
+   "text": "Enquanto o peso vai embora"
+  },
+  {
+   "start": 11.5,
+   "end": 14.9,
+   "text": "O que você deseja preservar enquanto emagrece?"
+  },
+  {
+   "start": 14.9,
+   "end": 20.1,
+   "text": "Parece uma pergunta simples, mas ela muda a maneira de olhar para o tratamento."
+  },
+  {
+   "start": 20.1,
+   "end": 23.9,
+   "text": "Porque perder peso não é o mesmo que construir saúde."
+  },
+  {
+   "start": 23.9,
+   "end": 28.9,
+   "text": "Como fisioterapeuta, meu olhar se volta para aquilo que o corpo consegue fazer."
+  },
+  {
+   "start": 28.9,
+   "end": 34.8,
+   "text": "A força, o movimento, a autonomia e as possibilidades de viver melhor."
+  },
+  {
+   "start": 34.8,
+   "end": 37.7,
+   "text": "A balança pode contar uma parte dessa história."
+  },
+  {
+   "start": 37.7,
+   "end": 39.7,
+   "text": "Não consegue contar todas."
+  },
+  {
+   "start": 39.7,
+   "end": 44.4,
+   "text": "Escrevi este livro para conversar com quem utiliza medicamentos para emagrecer."
+  },
+  {
+   "start": 44.4,
+   "end": 47.5,
+   "text": "Sem julgamento e sem promessas milagrosas."
+  },
+  {
+   "start": 47.5,
+   "end": 49.8,
+   "text": "Quero que você compreenda o tratamento."
+  },
+  {
+   "start": 49.8,
+   "end": 55.7,
+   "text": "Reconheça os sinais que merecem atenção e participe das decisões que envolvem sua saúde."
+  },
+  {
+   "start": 55.7,
+   "end": 58.8,
+   "text": "Não precisamos escolher entre ciência e hábitos."
+  },
+  {
+   "start": 58.8,
+   "end": 60.8,
+   "text": "Eles podem caminhar juntos."
+  },
+  {
+   "start": 60.8,
+   "end": 64.0,
+   "text": "A medicação pode ser parte de um cuidado legítimo."
+  },
+  {
+   "start": 64.0,
+   "end": 68.1,
+   "text": "Continuar um tratamento indicado não diminui sua autonomia."
+  },
+  {
+   "start": 68.1,
+   "end": 71.5,
+   "text": "Que esta leitura ajude você a fazer perguntas melhores."
+  },
+  {
+   "start": 71.5,
+   "end": 73.8,
+   "text": "A cuidado que merece permanecer."
+  },
+  {
+   "start": 73.8,
+   "end": 77.8,
+   "text": "E a construir uma vida que não gire apenas em torno do peso."
+  },
+  {
+   "start": 77.8,
+   "end": 79.5,
+   "text": "Karine Marques"
+  },
+  {
+   "start": 79.5,
+   "end": 81.0,
+   "text": "Material educativo."
+  },
+  {
+   "start": 81.0,
+   "end": 85.1,
+   "text": "Não orienta doses, prescrições ou interrupções de tratamento."
+  },
+  {
+   "start": 85.1,
+   "end": 90.4,
+   "text": "Não substitui avaliação médica, nutricional, psicológica ou fisioterapêutica."
+  },
+  {
+   "start": 90.4,
+   "end": 92.7,
+   "text": "Os exemplos são ilustrativos."
+  },
+  {
+   "start": 92.7,
+   "end": 94.4,
+   "text": "Seu caminho de leitura."
+  },
+  {
+   "start": 94.4,
+   "end": 96.9,
+   "text": "O livro está organizado em quatro partes."
+  },
+  {
+   "start": 96.9,
+   "end": 98.4,
+   "text": "Entender o tratamento."
+  },
+  {
+   "start": 98.4,
+   "end": 99.9,
+   "text": "Preservar a saúde."
+  },
+  {
+   "start": 99.9,
+   "end": 101.5,
+   "text": "Decisões e segurança."
+  },
+  {
+   "start": 101.5,
+   "end": 103.5,
+   "text": "E construir a continuidade."
+  },
+  {
+   "start": 103.5,
+   "end": 108.4,
+   "text": "Ao final, há um caderno de acompanhamento, glossário e referências."
+  },
+  {
+   "start": 108.4,
+   "end": 111.2,
+   "text": "01. Entender o tratamento."
+  },
+  {
+   "start": 111.2,
+   "end": 114.7,
+   "text": "A pequena caneta e a grande conversa hormonal."
+  },
+  {
+   "start": 114.7,
+   "end": 118.7,
+   "text": "Uma caneta parece um objeto pequeno para produzir tantas mudanças."
+  },
+  {
+   "start": 118.7,
+   "end": 121.7,
+   "text": "Mas do que importa não é o tamanho do dispositivo."
+  },
+  {
+   "start": 121.7,
+   "end": 124.3,
+   "text": "É a conversa biológica que ele modifica."
+  },
+  {
+   "start": 124.3,
+   "end": 127.6,
+   "text": "Antes de perguntar quantos quilos será possível perder,"
+  },
+  {
+   "start": 127.6,
+   "end": 130.9,
+   "text": "vale entender quais sinais estão sendo alterados."
+  },
+  {
+   "start": 130.9,
+   "end": 134.6,
+   "text": "Quando comemos, células do intestino liberam substâncias"
+  },
+  {
+   "start": 134.6,
+   "end": 138.7,
+   "text": "que ajudam a coordenar a digestão e o controle da glicose."
+  },
+  {
+   "start": 138.7,
+   "end": 141.0,
+   "text": "Uma delas é o GLP-1."
+  },
+  {
+   "start": 141.0,
+   "end": 142.7,
+   "text": "A sigla parece complicada,"
+  },
+  {
+   "start": 142.7,
+   "end": 146.1,
+   "text": "mas descreve um hormônio que o próprio organismo produz."
+  },
+  {
+   "start": 146.1,
+   "end": 149.2,
+   "text": "Medicamentos como liraglutida e semaglutida"
+  },
+  {
+   "start": 149.2,
+   "end": 151.5,
+   "text": "ativam o receptor desse hormônio."
+  },
+  {
+   "start": 151.5,
+   "end": 155.2,
+   "text": "A tirzepatida atua também no receptor de GIP,"
+  },
+  {
+   "start": 155.2,
+   "end": 157.1,
+   "text": "outro hormônio intestinal."
+  },
+  {
+   "start": 157.1,
+   "end": 159.2,
+   "text": "Essas substâncias foram desenvolvidas"
+  },
+  {
+   "start": 159.2,
+   "end": 163.1,
+   "text": "para produzir efeitos mais prolongados que os hormônios naturais."
+  },
+  {
+   "start": 163.1,
+   "end": 166.8,
+   "text": "Nem todas as apresentações têm indicação para emagrecimento."
+  },
+  {
+   "start": 166.8,
+   "end": 168.7,
+   "text": "Por que a fome muda?"
+  },
+  {
+   "start": 168.7,
+   "end": 171.3,
+   "text": "Os medicamentos influenciam circuitos cerebrais"
+  },
+  {
+   "start": 171.3,
+   "end": 174.2,
+   "text": "relacionados ao apetite e à saciedade."
+  },
+  {
+   "start": 174.2,
+   "end": 177.1,
+   "text": "Também podem retardar o esvaziamento do estômago"
+  },
+  {
+   "start": 177.1,
+   "end": 179.4,
+   "text": "e ajudar a regular a glicose."
+  },
+  {
+   "start": 179.4,
+   "end": 181.2,
+   "text": "A intensidade desses efeitos"
+  },
+  {
+   "start": 181.2,
+   "end": 184.4,
+   "text": "varia entre pessoas e ao longo do tratamento."
+  },
+  {
+   "start": 184.4,
+   "end": 188.1,
+   "text": "Uma pessoa pode sentir saciedade após poucas garfadas."
+  },
+  {
+   "start": 188.1,
+   "end": 189.8,
+   "text": "Outra percebe principalmente"
+  },
+  {
+   "start": 189.8,
+   "end": 192.7,
+   "text": "que deixou de procurar lanches entre as refeições."
+  },
+  {
+   "start": 192.7,
+   "end": 195.7,
+   "text": "Nenhuma dessas experiências permite determinar sozinha"
+  },
+  {
+   "start": 195.7,
+   "end": 197.5,
+   "text": "se a dose está adequada."
+  },
+  {
+   "start": 197.5,
+   "end": 200.7,
+   "text": "A escolha do medicamento depende de indicação clínica,"
+  },
+  {
+   "start": 200.7,
+   "end": 203.4,
+   "text": "histórico de saúde, contraindicações,"
+  },
+  {
+   "start": 203.4,
+   "end": 205.3,
+   "text": "tolerabilidade e acesso."
+  },
+  {
+   "start": 205.3,
+   "end": 206.9,
+   "text": "Não existe equivalência simples"
+  },
+  {
+   "start": 206.9,
+   "end": 209.1,
+   "text": "entre doses de produtos diferentes."
+  },
+  {
+   "start": 209.1,
+   "end": 210.9,
+   "text": "Por dentro do mecanismo,"
+  },
+  {
+   "start": 210.9,
+   "end": 214.2,
+   "text": "o GLP-1 é liberado por células enteroendócrinas"
+  },
+  {
+   "start": 214.2,
+   "end": 216.2,
+   "text": "após a chegada de nutrientes."
+  },
+  {
+   "start": 216.2,
+   "end": 220.2,
+   "text": "A enzima DPP-4 degrada rapidamente o hormônio natural."
+  },
+  {
+   "start": 220.2,
+   "end": 223.8,
+   "text": "Os agonistas foram desenvolvidos para prolongar a sinalização."
+  },
+  {
+   "start": 223.8,
+   "end": 226.6,
+   "text": "No pâncreas, a ação sobre a secreção de insulina"
+  },
+  {
+   "start": 226.6,
+   "end": 228.0,
+   "text": "depende da glicose,"
+  },
+  {
+   "start": 228.0,
+   "end": 229.2,
+   "text": "o que ajuda a explicar"
+  },
+  {
+   "start": 229.2,
+   "end": 232.1,
+   "text": "por que o risco de hipoglicemia isoladamente"
+  },
+  {
+   "start": 232.1,
+   "end": 236.2,
+   "text": "é menor do que quando associado à insulina ou sulfonilureias."
+  },
+  {
+   "start": 236.2,
+   "end": 240.5,
+   "text": "GIP e GLP-1 têm receptores distintos."
+  },
+  {
+   "start": 240.5,
+   "end": 244.3,
+   "text": "Ativar ambos não equivale simplesmente a dobrar o efeito."
+  },
+  {
+   "start": 244.3,
+   "end": 246.9,
+   "text": "Experimento. Reprograme-se."
+  },
+  {
+   "start": 246.9,
+   "end": 248.9,
+   "text": "Meu mapa do tratamento."
+  },
+  {
+   "start": 248.9,
+   "end": 251.2,
+   "text": "Anote o nome exato do medicamento,"
+  },
+  {
+   "start": 251.2,
+   "end": 253.4,
+   "text": "a indicação explicada pelo médico"
+  },
+  {
+   "start": 253.4,
+   "end": 256.2,
+   "text": "e três perguntas sobre seu funcionamento."
+  },
+  {
+   "start": 256.2,
+   "end": 258.4,
+   "text": "Leve o registro à próxima consulta."
+  },
+  {
+   "start": 258.4,
+   "end": 261.2,
+   "text": "Não faça equivalências entre produtos."
+  },
+  {
+   "start": 261.2,
+   "end": 264.2,
+   "text": "02 – Entender o tratamento."
+  },
+  {
+   "start": 264.2,
+   "end": 266.5,
+   "text": "Quando a comida deixa de gritar."
+  },
+  {
+   "start": 266.5,
+   "end": 269.4,
+   "text": "Imagine que a comida ocupasse uma estação de rádio"
+  },
+  {
+   "start": 269.4,
+   "end": 270.8,
+   "text": "ligada o dia inteiro."
+  },
+  {
+   "start": 270.8,
+   "end": 272.0,
+   "text": "Para algumas pessoas,"
+  },
+  {
+   "start": 272.0,
+   "end": 275.0,
+   "text": "o tratamento diminui o volume dessa estação."
+  },
+  {
+   "start": 275.0,
+   "end": 278.0,
+   "text": "O silêncio pode ser uma oportunidade para aprender,"
+  },
+  {
+   "start": 278.0,
+   "end": 281.6,
+   "text": "não uma obrigação de nunca mais sentir vontade de comer."
+  },
+  {
+   "start": 281.6,
+   "end": 283.8,
+   "text": "Imagine passar diante de uma padaria"
+  },
+  {
+   "start": 283.9,
+   "end": 286.4,
+   "text": "e perceber que o cheiro continua agradável,"
+  },
+  {
+   "start": 286.4,
+   "end": 289.6,
+   "text": "mas já não desperta a mesma urgência de comprar algo."
+  },
+  {
+   "start": 289.6,
+   "end": 293.5,
+   "text": "Algumas pessoas descrevem mudanças semelhantes durante o tratamento."
+  },
+  {
+   "start": 293.5,
+   "end": 295.8,
+   "text": "A expressão inglesa food noise"
+  },
+  {
+   "start": 295.8,
+   "end": 299.5,
+   "text": "descreve pensamentos frequentes ou intrusivos sobre comida."
+  },
+  {
+   "start": 299.5,
+   "end": 301.4,
+   "text": "Não é um diagnóstico médico."
+  },
+  {
+   "start": 301.4,
+   "end": 304.8,
+   "text": "Estudos com semaglutida observaram mudanças no apetite,"
+  },
+  {
+   "start": 304.8,
+   "end": 308.4,
+   "text": "na ingestão e no controle percebido da alimentação."
+  },
+  {
+   "start": 308.4,
+   "end": 309.8,
+   "text": "Referência número 1."
+  },
+  {
+   "start": 309.8,
+   "end": 313.9,
+   "text": "Isso não significa que todas as pessoas terão a mesma experiência."
+  },
+  {
+   "start": 313.9,
+   "end": 316.4,
+   "text": "Uma oportunidade de aprendizagem."
+  },
+  {
+   "start": 316.4,
+   "end": 318.4,
+   "text": "Se a pressão do apetite diminuiu,"
+  },
+  {
+   "start": 318.4,
+   "end": 321.7,
+   "text": "talvez fique mais fácil experimentar refeições diferentes,"
+  },
+  {
+   "start": 321.7,
+   "end": 325.5,
+   "text": "aprender a preparar alimentos ou organizar compras."
+  },
+  {
+   "start": 325.5,
+   "end": 327.6,
+   "text": "Observe o que se tornou possível."
+  },
+  {
+   "start": 327.6,
+   "end": 330.1,
+   "text": "Uma rotina que depende de não sentir fome"
+  },
+  {
+   "start": 330.1,
+   "end": 333.2,
+   "text": "pode ser difícil de sustentar quando o apetite muda."
+  },
+  {
+   "start": 333.2,
+   "end": 336.1,
+   "text": "O prazer de comer continua tendo valor."
+  },
+  {
+   "start": 336.1,
+   "end": 338.8,
+   "text": "Se a alimentação perdeu completamente o interesse,"
+  },
+  {
+   "start": 338.8,
+   "end": 342.8,
+   "text": "se você está evitando encontros ou se sente emocionalmente diferente,"
+  },
+  {
+   "start": 342.8,
+   "end": 344.7,
+   "text": "conte isso à equipe de saúde."
+  },
+  {
+   "start": 344.7,
+   "end": 347.5,
+   "text": "Não é necessário transformar uma experiência desagradável"
+  },
+  {
+   "start": 347.5,
+   "end": 350.3,
+   "text": "em prova de que o tratamento está funcionando."
+  },
+  {
+   "start": 350.3,
+   "end": 352.2,
+   "text": "Por dentro do mecanismo."
+  },
+  {
+   "start": 352.2,
+   "end": 356.1,
+   "text": "A fome homeostática responde às necessidades energéticas."
+  },
+  {
+   "start": 356.1,
+   "end": 358.7,
+   "text": "A recompensa alimentar envolve aprendizagem,"
+  },
+  {
+   "start": 358.7,
+   "end": 361.2,
+   "text": "estímulos sensoriais e expectativas."
+  },
+  {
+   "start": 361.2,
+   "end": 363.1,
+   "text": "Esses sistemas interagem."
+  },
+  {
+   "start": 363.1,
+   "end": 365.2,
+   "text": "Uma redução da urgência de comer"
+  },
+  {
+   "start": 365.2,
+   "end": 369.6,
+   "text": "pode abrir espaço para reconhecer padrões antes difíceis de observar,"
+  },
+  {
+   "start": 369.6,
+   "end": 372.2,
+   "text": "mas não apaga memórias ou hábitos."
+  },
+  {
+   "start": 372.2,
+   "end": 375.7,
+   "text": "Experimente registrar o contexto de uma vontade de comer,"
+  },
+  {
+   "start": 375.7,
+   "end": 378.2,
+   "text": "sem classificá-la como boa ou ruim."
+  },
+  {
+   "start": 378.2,
+   "end": 380.2,
+   "text": "Experimento reprograme-se."
+  },
+  {
+   "start": 380.2,
+   "end": 382.0,
+   "text": "O contexto da vontade."
+  },
+  {
+   "start": 382.0,
+   "end": 384.6,
+   "text": "Durante três dias, se for confortável,"
+  },
+  {
+   "start": 384.6,
+   "end": 389.0,
+   "text": "observe uma situação em que a vontade de comer apareceu ou diminuiu."
+  },
+  {
+   "start": 389.0,
+   "end": 393.4,
+   "text": "Registre o contexto sem contar calorias ou julgar a experiência."
+  },
+  {
+   "start": 393.4,
+   "end": 396.1,
+   "text": "03 – Entender o tratamento"
+  },
+  {
+   "start": 396.1,
+   "end": 398.4,
+   "text": "O que a balança não consegue enxergar?"
+  },
+  {
+   "start": 398.4,
+   "end": 400.3,
+   "text": "Se a balança fosse uma contadora,"
+  },
+  {
+   "start": 400.3,
+   "end": 402.3,
+   "text": "entregaria apenas o saldo total,"
+  },
+  {
+   "start": 402.3,
+   "end": 405.5,
+   "text": "sem explicar de onde vieram as entradas e saídas."
+  },
+  {
+   "start": 405.5,
+   "end": 408.3,
+   "text": "O problema começa quando confundimos esse saldo"
+  },
+  {
+   "start": 408.3,
+   "end": 410.7,
+   "text": "com um relatório completo de saúde."
+  },
+  {
+   "start": 410.7,
+   "end": 413.1,
+   "text": "Uma balança mede o conjunto do corpo."
+  },
+  {
+   "start": 413.1,
+   "end": 417.5,
+   "text": "Não distingue água, gordura, músculos, ossos e outros tecidos."
+  },
+  {
+   "start": 417.5,
+   "end": 418.9,
+   "text": "Durante o emagrecimento,"
+  },
+  {
+   "start": 418.9,
+   "end": 422.0,
+   "text": "essas parcelas podem mudar em proporções diferentes."
+  },
+  {
+   "start": 422.0,
+   "end": 424.4,
+   "text": "Massa magra não é sinônimo de músculo."
+  },
+  {
+   "start": 424.4,
+   "end": 426.5,
+   "text": "Inclui água e outros tecidos."
+  },
+  {
+   "start": 426.5,
+   "end": 430.2,
+   "text": "Uma alteração na bioimpedância pode refletir hidratação,"
+  },
+  {
+   "start": 430.2,
+   "end": 432.5,
+   "text": "horário ou condições da medição."
+  },
+  {
+   "start": 432.5,
+   "end": 436.1,
+   "text": "Por isso, comparar resultados obtidos em condições semelhantes"
+  },
+  {
+   "start": 436.1,
+   "end": 439.2,
+   "text": "é mais útil do que interpretar um número isolado."
+  },
+  {
+   "start": 439.2,
+   "end": 440.6,
+   "text": "O que acompanhar?"
+  },
+  {
+   "start": 440.6,
+   "end": 444.5,
+   "text": "Observe se levantar de uma cadeira, subir escadas e carregar compras"
+  },
+  {
+   "start": 444.5,
+   "end": 446.6,
+   "text": "ficou mais fácil ou difícil."
+  },
+  {
+   "start": 446.6,
+   "end": 449.5,
+   "text": "Registre mudanças importantes na disposição."
+  },
+  {
+   "start": 449.6,
+   "end": 452.6,
+   "text": "Se houver fraqueza progressiva, procure avaliação."
+  },
+  {
+   "start": 452.6,
+   "end": 455.8,
+   "text": "A equipe pode decidir se medidas de composição corporal"
+  },
+  {
+   "start": 455.8,
+   "end": 458.1,
+   "text": "ou testes funcionais são úteis."
+  },
+  {
+   "start": 458.1,
+   "end": 461.2,
+   "text": "A redução de gordura pode trazer benefícios metabólicos,"
+  },
+  {
+   "start": 461.2,
+   "end": 463.6,
+   "text": "mesmo sem atingir um peso idealizado."
+  },
+  {
+   "start": 463.6,
+   "end": 466.8,
+   "text": "O tratamento deve considerar também pressão arterial,"
+  },
+  {
+   "start": 466.8,
+   "end": 470.6,
+   "text": "glicemia, qualidade de vida e condições associadas,"
+  },
+  {
+   "start": 470.6,
+   "end": 473.5,
+   "text": "conforme o caso, por dentro do mecanismo."
+  },
+  {
+   "start": 473.5,
+   "end": 478.3,
+   "text": "A absorciometria por dupla energia estima compartimentos corporais,"
+  },
+  {
+   "start": 478.3,
+   "end": 480.8,
+   "text": "mas não mede diretamente força."
+  },
+  {
+   "start": 480.8,
+   "end": 485.5,
+   "text": "A bioimpedância estima composição a partir da condutividade elétrica"
+  },
+  {
+   "start": 485.5,
+   "end": 488.4,
+   "text": "e depende de pressupostos sobre hidratação."
+  },
+  {
+   "start": 488.4,
+   "end": 492.3,
+   "text": "Uma redução de massa magra não deve ser automaticamente interpretada"
+  },
+  {
+   "start": 492.3,
+   "end": 495.3,
+   "text": "como perda equivalente de músculo contrátil."
+  },
+  {
+   "start": 495.3,
+   "end": 499.6,
+   "text": "Compare tendências, capacidade funcional e contexto clínico."
+  },
+  {
+   "start": 499.6,
+   "end": 501.7,
+   "text": "Experimento reprograme-se."
+  },
+  {
+   "start": 501.7,
+   "end": 503.6,
+   "text": "Indicadores além do peso."
+  },
+  {
+   "start": 503.6,
+   "end": 508.4,
+   "text": "Escolha uma atividade habitual e registre como se sente ao realizá-la."
+  },
+  {
+   "start": 508.4,
+   "end": 512.3,
+   "text": "Compare o conforto e a disposição, sem testar limites."
+  },
+  {
+   "start": 512.3,
+   "end": 515.2,
+   "text": "Se houver fraqueza progressiva, procure avaliação."
+  },
+  {
+   "start": 515.2,
+   "end": 517.3,
+   "text": "4. Entender o tratamento."
+  },
+  {
+   "start": 517.3,
+   "end": 520.0,
+   "text": "Seu corpo não é uma média estatística."
+  },
+  {
+   "start": 520.0,
+   "end": 524.0,
+   "text": "Uma média de pesquisa não é um contrato assinado com seu organismo."
+  },
+  {
+   "start": 524.0,
+   "end": 526.4,
+   "text": "A comparação com o resultado de outra pessoa"
+  },
+  {
+   "start": 526.4,
+   "end": 529.0,
+   "text": "pode esconder diferenças de história clínica,"
+  },
+  {
+   "start": 529.0,
+   "end": 530.9,
+   "text": "tolerância e contexto."
+  },
+  {
+   "start": 530.9,
+   "end": 534.1,
+   "text": "O objetivo é compreender a sua trajetória."
+  },
+  {
+   "start": 534.1,
+   "end": 537.7,
+   "text": "Os resultados de ensaios clínicos são médias de grupos."
+  },
+  {
+   "start": 537.7,
+   "end": 540.7,
+   "text": "Dentro de cada grupo, há pessoas que perderam mais peso,"
+  },
+  {
+   "start": 540.7,
+   "end": 543.6,
+   "text": "menos peso ou interromperam o tratamento."
+  },
+  {
+   "start": 543.6,
+   "end": 547.5,
+   "text": "Uma fotografia de antes e depois não mostra essa diversidade."
+  },
+  {
+   "start": 547.5,
+   "end": 552.4,
+   "text": "No estudo STEP1, a semaglutida associada à intervenção de estilo de vida"
+  },
+  {
+   "start": 552.4,
+   "end": 557.6,
+   "text": "produziu redução média de peso de 14,9% em 68 semanas"
+  },
+  {
+   "start": 557.6,
+   "end": 560.4,
+   "text": "contra 2,4% com placebo,"
+  },
+  {
+   "start": 560.4,
+   "end": 562.0,
+   "text": "referência número 2."
+  },
+  {
+   "start": 562.0,
+   "end": 565.7,
+   "text": "Esses valores pertencem à população e ao protocolo estudados,"
+  },
+  {
+   "start": 565.7,
+   "end": 567.6,
+   "text": "não são metas individuais."
+  },
+  {
+   "start": 567.6,
+   "end": 570.8,
+   "text": "No SURMALT1, diferentes grupos de tirzepatida"
+  },
+  {
+   "start": 570.8,
+   "end": 574.3,
+   "text": "apresentaram reduções médias distintas em 72 semanas,"
+  },
+  {
+   "start": 574.3,
+   "end": 576.0,
+   "text": "referência número 3."
+  },
+  {
+   "start": 576.0,
+   "end": 580.2,
+   "text": "Comparar diretamente esses números com os de outros ensaios pode ser enganoso,"
+  },
+  {
+   "start": 580.2,
+   "end": 582.6,
+   "text": "pois as populações e métodos diferem."
+  },
+  {
+   "start": 582.6,
+   "end": 584.4,
+   "text": "Quando o peso estabiliza?"
+  },
+  {
+   "start": 584.4,
+   "end": 587.4,
+   "text": "Um corpo menor costuma gastar menos energia."
+  },
+  {
+   "start": 587.4,
+   "end": 591.4,
+   "text": "O apetite e o gasto energético também podem sofrer adaptações."
+  },
+  {
+   "start": 592.6,
+   "end": 596.8,
+   "text": "Peso não significa automaticamente que o medicamento perdeu todo o efeito."
+  },
+  {
+   "start": 596.8,
+   "end": 601.5,
+   "text": "Reveja com o médico a evolução, a tolerabilidade e os objetivos."
+  },
+  {
+   "start": 601.5,
+   "end": 604.0,
+   "text": "Não aumente a dose por conta própria."
+  },
+  {
+   "start": 604.0,
+   "end": 605.9,
+   "text": "Por dentro do mecanismo."
+  },
+  {
+   "start": 605.9,
+   "end": 608.8,
+   "text": "O gasto energético inclui metabolismo de repouso,"
+  },
+  {
+   "start": 608.8,
+   "end": 612.2,
+   "text": "atividade física e efeito térmico dos alimentos."
+  },
+  {
+   "start": 612.2,
+   "end": 615.6,
+   "text": "Com menor massa corporal, parte do gasto diminui."
+  },
+  {
+   "start": 615.6,
+   "end": 618.0,
+   "text": "Adaptações adicionais podem ocorrer."
+  },
+  {
+   "start": 618.0,
+   "end": 622.0,
+   "text": "Um platô pode representar um novo equilíbrio entre ingestão e gasto,"
+  },
+  {
+   "start": 622.0,
+   "end": 623.9,
+   "text": "não uma falha moral."
+  },
+  {
+   "start": 623.9,
+   "end": 629.7,
+   "text": "No STEP1, a diferença entre médias dos grupos foi de 12,5 pontos percentuais."
+  },
+  {
+   "start": 629.7,
+   "end": 632.4,
+   "text": "Isso não descreve a dispersão individual."
+  },
+  {
+   "start": 632.4,
+   "end": 634.3,
+   "text": "Referência número 2."
+  },
+  {
+   "start": 634.3,
+   "end": 637.8,
+   "text": "Experimente o Reprograme-se, minha própria trajetória."
+  },
+  {
+   "start": 637.8,
+   "end": 641.6,
+   "text": "Anote benefícios, dificuldades e mudanças recentes."
+  },
+  {
+   "start": 641.6,
+   "end": 645.3,
+   "text": "Leve à equipe uma pergunta sobre o objetivo atual do tratamento,"
+  },
+  {
+   "start": 645.3,
+   "end": 648.3,
+   "text": "em vez de comparar sua perda de peso com a de terceiros."
+  },
+  {
+   "start": 648.3,
+   "end": 651.1,
+   "text": "05. Preservar a saúde."
+  },
+  {
+   "start": 651.1,
+   "end": 654.2,
+   "text": "Menos fome não significa menos necessidades."
+  },
+  {
+   "start": 654.2,
+   "end": 657.7,
+   "text": "O apetite é um sinal, não um inventário de nutrientes."
+  },
+  {
+   "start": 657.7,
+   "end": 663.3,
+   "text": "Quando ele diminui, a organização das refeições pode precisar de mais atenção, não de menos."
+  },
+  {
+   "start": 663.3,
+   "end": 666.9,
+   "text": "A meta não é descobrir quanto tempo você consegue ficar sem comer."
+  },
+  {
+   "start": 666.9,
+   "end": 671.0,
+   "text": "Quando a fome diminui, pode acontecer de um café substituir o almoço"
+  },
+  {
+   "start": 671.0,
+   "end": 673.6,
+   "text": "e algumas bolachas substituírem o jantar."
+  },
+  {
+   "start": 673.6,
+   "end": 678.2,
+   "text": "A ausência de fome não demonstra que o corpo recebeu tudo de que precisava."
+  },
+  {
+   "start": 678.2,
+   "end": 682.5,
+   "text": "Proteínas fornecem aminoácidos usados na manutenção dos tecidos."
+  },
+  {
+   "start": 682.5,
+   "end": 688.4,
+   "text": "Frutas, legumes, feijões e cereais oferecem fibras e micronutrientes."
+  },
+  {
+   "start": 688.4,
+   "end": 691.2,
+   "text": "Gorduras também têm funções essenciais."
+  },
+  {
+   "start": 691.2,
+   "end": 696.4,
+   "text": "Uma alimentação muito limitada pode dificultar a ingestão adequada desses componentes."
+  },
+  {
+   "start": 696.4,
+   "end": 698.7,
+   "text": "Pequeno volume, boa variedade."
+  },
+  {
+   "start": 698.7,
+   "end": 701.6,
+   "text": "Se refeições grandes causam desconforto,"
+  },
+  {
+   "start": 701.6,
+   "end": 704.7,
+   "text": "converse com um nutricionista sobre porções menores"
+  },
+  {
+   "start": 704.7,
+   "end": 708.7,
+   "text": "e oportunidades de alimentação distribuídas ao longo do dia."
+  },
+  {
+   "start": 708.7,
+   "end": 712.8,
+   "text": "Exemplos possíveis são um iogurte natural com fruta e aveia,"
+  },
+  {
+   "start": 712.8,
+   "end": 714.7,
+   "text": "ovo com pão e tomate"
+  },
+  {
+   "start": 714.7,
+   "end": 719.1,
+   "text": "ou uma pequena refeição de arroz, feijão, frango e legumes."
+  },
+  {
+   "start": 719.1,
+   "end": 722.9,
+   "text": "Não existe obrigação de consumir todos esses alimentos."
+  },
+  {
+   "start": 722.9,
+   "end": 728.2,
+   "text": "A tolerância, as condições clínicas e as preferências devem orientar as escolhas."
+  },
+  {
+   "start": 728.2,
+   "end": 731.6,
+   "text": "Suplementos podem ser úteis em situações específicas,"
+  },
+  {
+   "start": 731.6,
+   "end": 734.3,
+   "text": "mas não substituem uma avaliação."
+  },
+  {
+   "start": 734.3,
+   "end": 738.6,
+   "text": "Fraqueza persistente, tonturas, ingestão muito reduzida"
+  },
+  {
+   "start": 738.6,
+   "end": 743.4,
+   "text": "ou dificuldade para beber líquidos merecem atenção profissional."
+  },
+  {
+   "start": 743.4,
+   "end": 745.3,
+   "text": "Por dentro do mecanismo."
+  },
+  {
+   "start": 745.3,
+   "end": 750.3,
+   "text": "Uma refeição pequena pode fornecer proteína, fibras e micronutrientes,"
+  },
+  {
+   "start": 750.3,
+   "end": 754.8,
+   "text": "mas não há garantia de adequação apenas porque parece saudável."
+  },
+  {
+   "start": 754.8,
+   "end": 757.8,
+   "text": "O acompanhamento deve investigar ingestão total,"
+  },
+  {
+   "start": 757.8,
+   "end": 762.3,
+   "text": "tolerância, restrições e condições como doença renal."
+  },
+  {
+   "start": 762.3,
+   "end": 766.5,
+   "text": "Aumentar fibras rapidamente pode agravar sintomas digestivos."
+  },
+  {
+   "start": 766.5,
+   "end": 771.8,
+   "text": "A ausência de fome não é um marcador confiável de suficiência nutricional."
+  },
+  {
+   "start": 771.8,
+   "end": 774.1,
+   "text": "Experimento reprograme-se."
+  },
+  {
+   "start": 774.1,
+   "end": 776.1,
+   "text": "Uma refeição possível."
+  },
+  {
+   "start": 776.1,
+   "end": 778.4,
+   "text": "Observe uma refeição habitual."
+  },
+  {
+   "start": 778.4,
+   "end": 782.1,
+   "text": "Quais alimentos você tolerou e quais ficaram difíceis?"
+  },
+  {
+   "start": 782.1,
+   "end": 785.2,
+   "text": "Anote também dificuldades para beber líquidos."
+  },
+  {
+   "start": 785.2,
+   "end": 789.3,
+   "text": "Converse com um nutricionista sobre suficiência e variedade."
+  },
+  {
+   "start": 789.3,
+   "end": 792.0,
+   "text": "6. Preservar a saúde."
+  },
+  {
+   "start": 792.0,
+   "end": 794.9,
+   "text": "O patrimônio que você não pode perder."
+  },
+  {
+   "start": 794.9,
+   "end": 800.5,
+   "text": "Imagine perder peso e ao mesmo tempo perder a capacidade de carregar as próprias compras."
+  },
+  {
+   "start": 800.5,
+   "end": 804.8,
+   "text": "O número pode agradar, mas a vida cotidiana conta outra história."
+  },
+  {
+   "start": 804.8,
+   "end": 809.4,
+   "text": "Preservar função é parte do tratamento, não um detalhe estético."
+  },
+  {
+   "start": 809.4,
+   "end": 814.3,
+   "text": "O músculo participa do movimento, do controle da glicose e da autonomia."
+  },
+  {
+   "start": 814.3,
+   "end": 821.3,
+   "text": "Durante a perda de peso, preservar a capacidade física merece tanta atenção quanto observar a balança."
+  },
+  {
+   "start": 821.3,
+   "end": 826.5,
+   "text": "O treinamento resistido oferece estímulo para manutenção e desenvolvimento muscular."
+  },
+  {
+   "start": 826.5,
+   "end": 832.4,
+   "text": "A alimentação precisa fornecer energia e nutrientes suficientes para responder a esse estímulo."
+  },
+  {
+   "start": 832.4,
+   "end": 838.6,
+   "text": "O programa de exercício deve respeitar limitações, experiência e condições de saúde."
+  },
+  {
+   "start": 838.6,
+   "end": 840.4,
+   "text": "7. Um indicador cotidiano."
+  },
+  {
+   "start": 840.4,
+   "end": 844.3,
+   "text": "Escolha uma atividade familiar, como subir um lance de escadas."
+  },
+  {
+   "start": 844.3,
+   "end": 851.4,
+   "text": "Observe ao longo das semanas se ela exige mais esforço, se você precisa de apoio ou se ficou mais confortável."
+  },
+  {
+   "start": 851.4,
+   "end": 855.3,
+   "text": "Não transforme essa observação em teste de esforço máximo."
+  },
+  {
+   "start": 855.3,
+   "end": 862.2,
+   "text": "O volume músculo-são-patrimônio aprofunda a relação entre força, envelhecimento e autonomia."
+  },
+  {
+   "start": 862.2,
+   "end": 866.4,
+   "text": "Aqui, a prioridade é reconhecer alterações durante o tratamento"
+  },
+  {
+   "start": 866.4,
+   "end": 869.8,
+   "text": "e discutir estratégias individualizadas com a equipe."
+  },
+  {
+   "start": 869.8,
+   "end": 871.6,
+   "text": "Por dentro do mecanismo."
+  },
+  {
+   "start": 871.6,
+   "end": 877.0,
+   "text": "O treinamento resistido ativa vias de sinalização que favorecem a síntese proteica."
+  },
+  {
+   "start": 877.0,
+   "end": 879.3,
+   "text": "Aminoácidos fornecem substrato."
+  },
+  {
+   "start": 879.3,
+   "end": 882.9,
+   "text": "Recuperação e energia suficiente permitem adaptação."
+  },
+  {
+   "start": 882.9,
+   "end": 888.3,
+   "text": "Durante restrição energética, preservar a função pode exigir ajustes individualizados."
+  },
+  {
+   "start": 888.3,
+   "end": 894.5,
+   "text": "Uma medida de força, quando orientada por profissional, acrescenta informação que o peso não oferece."
+  },
+  {
+   "start": 894.5,
+   "end": 896.8,
+   "text": "Experimento reprograme-se."
+  },
+  {
+   "start": 896.8,
+   "end": 898.4,
+   "text": "Força na vida real."
+  },
+  {
+   "start": 898.4,
+   "end": 902.8,
+   "text": "Escolha uma tarefa cotidiana segura, como levantar-se da cadeira habitual."
+  },
+  {
+   "start": 902.8,
+   "end": 906.7,
+   "text": "Observe conforto e autonomia sem repetir até a exaustão."
+  },
+  {
+   "start": 906.7,
+   "end": 910.1,
+   "text": "Discuta um plano de exercício adequado com a equipe."
+  },
+  {
+   "start": 910.1,
+   "end": 912.8,
+   "text": "07 barra preservar a saúde."
+  },
+  {
+   "start": 912.8,
+   "end": 915.0,
+   "text": "Quando o corpo pede atenção."
+  },
+  {
+   "start": 915.0,
+   "end": 917.8,
+   "text": "Um sintoma não é uma medalha de eficiência."
+  },
+  {
+   "start": 917.8,
+   "end": 921.4,
+   "text": "Sentir-se mal não comprova que o medicamento está funcionando melhor."
+  },
+  {
+   "start": 921.4,
+   "end": 924.4,
+   "text": "A diferença entre desconforto leve e sinais de alerta"
+  },
+  {
+   "start": 924.4,
+   "end": 928.0,
+   "text": "precisa fazer parte da informação que acompanha o tratamento."
+  },
+  {
+   "start": 928.0,
+   "end": 931.9,
+   "text": "Náusea, constipação, diarreia e desconforto abdominal"
+  },
+  {
+   "start": 931.9,
+   "end": 935.0,
+   "text": "estão entre os efeitos relatados com esses medicamentos."
+  },
+  {
+   "start": 935.0,
+   "end": 938.6,
+   "text": "Podem aparecer especialmente durante mudanças do tratamento."
+  },
+  {
+   "start": 938.6,
+   "end": 942.2,
+   "text": "Sintomas persistentes não devem ser simplesmente suportados."
+  },
+  {
+   "start": 942.2,
+   "end": 945.5,
+   "text": "Para desconfortos leves, pode ajudar a comer devagar,"
+  },
+  {
+   "start": 945.5,
+   "end": 950.3,
+   "text": "evitar refeições muito volumosas e observar alimentos que pioram os sintomas."
+  },
+  {
+   "start": 950.3,
+   "end": 954.6,
+   "text": "Pequenos goles de água ao longo do dia podem facilitar a hidratação."
+  },
+  {
+   "start": 954.6,
+   "end": 959.7,
+   "text": "A introdução de fibras deve considerar a tolerância e a ingestão de líquidos."
+  },
+  {
+   "start": 959.7,
+   "end": 961.8,
+   "text": "Quando procurar atendimento?"
+  },
+  {
+   "start": 961.8,
+   "end": 966.2,
+   "text": "Dor abdominal intensa ou persistente, especialmente com vômitos,"
+  },
+  {
+   "start": 966.2,
+   "end": 968.5,
+   "text": "precisa de avaliação urgente."
+  },
+  {
+   "start": 968.5,
+   "end": 973.3,
+   "text": "Vômitos repetidos, incapacidade de manter líquidos, desmaio,"
+  },
+  {
+   "start": 973.3,
+   "end": 977.0,
+   "text": "redução importante da urina ou distensão intensa"
+  },
+  {
+   "start": 977.0,
+   "end": 982.2,
+   "text": "Com incapacidade de evacuar ou eliminar gases também exigem atenção."
+  },
+  {
+   "start": 982.2,
+   "end": 987.4,
+   "text": "Dificuldade respiratória ou inchaço de face e garganta é emergência."
+  },
+  {
+   "start": 987.4,
+   "end": 991.4,
+   "text": "Pessoas que usam insulina ou determinados medicamentos para diabetes"
+  },
+  {
+   "start": 991.4,
+   "end": 993.4,
+   "text": "podem ter risco de hipoglicemia."
+  },
+  {
+   "start": 993.4,
+   "end": 997.1,
+   "text": "A equipe deve orientar como reconhecer e tratar esse quadro."
+  },
+  {
+   "start": 997.1,
+   "end": 1001.5,
+   "text": "Não altere medicamentos por conta própria, por dentro do mecanismo."
+  },
+  {
+   "start": 1001.5,
+   "end": 1005.8,
+   "text": "O esvaziamento gástrico e o trânsito intestinal não são o mesmo processo."
+  },
+  {
+   "start": 1005.8,
+   "end": 1011.6,
+   "text": "Náusea, plenitude e constipação podem coexistir, mas têm mecanismos diferentes."
+  },
+  {
+   "start": 1011.6,
+   "end": 1016.0,
+   "text": "Dor intensa persistente pode indicar condições que precisam de investigação,"
+  },
+  {
+   "start": 1016.0,
+   "end": 1018.8,
+   "text": "inclusive pancreatite ou doença biliar."
+  },
+  {
+   "start": 1018.8,
+   "end": 1022.0,
+   "text": "Não atribua automaticamente toda dor à medicação."
+  },
+  {
+   "start": 1022.0,
+   "end": 1024.0,
+   "text": "Experimente ou reprograme-se."
+  },
+  {
+   "start": 1024.0,
+   "end": 1025.8,
+   "text": "Meu registro de sintomas."
+  },
+  {
+   "start": 1025.8,
+   "end": 1030.8,
+   "text": "Anote início, duração, intensidade, alimentação e hidratação."
+  },
+  {
+   "start": 1030.8,
+   "end": 1034.0,
+   "text": "Não espere terminar o registro se houver sinais de alerta."
+  },
+  {
+   "start": 1034.0,
+   "end": 1037.8,
+   "text": "Em caso de dúvida ou sintomas persistentes, procure orientação."
+  },
+  {
+   "start": 1037.8,
+   "end": 1040.2,
+   "text": "08 barra preservar a saúde."
+  },
+  {
+   "start": 1040.2,
+   "end": 1042.6,
+   "text": "O espelho depois do emagrecimento."
+  },
+  {
+   "start": 1042.6,
+   "end": 1045.6,
+   "text": "O rosto não é uma fotografia impressa sobre a pele."
+  },
+  {
+   "start": 1045.6,
+   "end": 1049.8,
+   "text": "É uma arquitetura viva, com volumes e estruturas de sustentação."
+  },
+  {
+   "start": 1049.8,
+   "end": 1053.2,
+   "text": "Quando o volume corporal muda, a aparência também pode mudar,"
+  },
+  {
+   "start": 1053.2,
+   "end": 1055.7,
+   "text": "sem que isso tenha uma única explicação."
+  },
+  {
+   "start": 1055.7,
+   "end": 1058.9,
+   "text": "A gordura facial ajuda a compor o contorno do rosto."
+  },
+  {
+   "start": 1058.9,
+   "end": 1062.4,
+   "text": "Quando seu volume diminui, sulcos podem ficar mais evidentes."
+  },
+  {
+   "start": 1062.4,
+   "end": 1067.4,
+   "text": "A pele também pode apresentar sobra após uma redução importante de volume corporal."
+  },
+  {
+   "start": 1067.4,
+   "end": 1073.4,
+   "text": "Idade, genética, exposição solar e histórico de peso influenciam o resultado."
+  },
+  {
+   "start": 1073.4,
+   "end": 1077.6,
+   "text": "O termo popular ozempic face não descreve uma doença específica."
+  },
+  {
+   "start": 1077.6,
+   "end": 1081.6,
+   "text": "Mudanças semelhantes podem ocorrer após emagrecimento por outros métodos."
+  },
+  {
+   "start": 1081.6,
+   "end": 1086.6,
+   "text": "Não é possível atribuir toda alteração facial a uma ação direta do medicamento."
+  },
+  {
+   "start": 1086.6,
+   "end": 1087.8,
+   "text": "E os cabelos?"
+  },
+  {
+   "start": 1087.8,
+   "end": 1091.4,
+   "text": "Uma queda difusa pode aparecer meses após um período de perda de peso,"
+  },
+  {
+   "start": 1091.4,
+   "end": 1093.4,
+   "text": "doença ou estresse fisiológico."
+  },
+  {
+   "start": 1093.4,
+   "end": 1097.4,
+   "text": "O efluvio telógeno é uma possibilidade, mas não a única."
+  },
+  {
+   "start": 1097.4,
+   "end": 1103.4,
+   "text": "Deficiências nutricionais, alterações da tireoide e outras condições também precisam ser consideradas."
+  },
+  {
+   "start": 1103.4,
+   "end": 1108.4,
+   "text": "Evite comprar suplementos ou realizar procedimentos apenas com base em fotografias."
+  },
+  {
+   "start": 1108.4,
+   "end": 1113.4,
+   "text": "Uma avaliação permite identificar o tipo de alteração e discutir expectativas."
+  },
+  {
+   "start": 1113.4,
+   "end": 1117.4,
+   "text": "O volume, a pele tem memória, aprofunda esses cuidados."
+  },
+  {
+   "start": 1118.4,
+   "end": 1124.4,
+   "text": "A aparência facial resulta da interação entre osso, músculos, compartimentos de gordura e pele."
+  },
+  {
+   "start": 1124.4,
+   "end": 1131.4,
+   "text": "Perder volume pode tornar sulcos visíveis, sem que exista uma lesão direta do colágeno causada pelo medicamento."
+  },
+  {
+   "start": 1131.4,
+   "end": 1134.4,
+   "text": "O ciclo capilar tem uma fase de repouso."
+  },
+  {
+   "start": 1134.4,
+   "end": 1139.4,
+   "text": "Por isso, uma queda difusa pode surgir meses depois de um evento fisiológico."
+  },
+  {
+   "start": 1139.4,
+   "end": 1143.4,
+   "text": "Avaliar a causa precede qualquer tratamento estético."
+  },
+  {
+   "start": 1143.4,
+   "end": 1145.4,
+   "text": "Experimento reprograme-se."
+  },
+  {
+   "start": 1145.4,
+   "end": 1147.4,
+   "text": "Cuidar antes de corrigir."
+  },
+  {
+   "start": 1147.4,
+   "end": 1150.4,
+   "text": "Descreva a mudança que incomoda e quando começou."
+  },
+  {
+   "start": 1150.4,
+   "end": 1155.4,
+   "text": "Leve o registro à avaliação antes de comprar suplementos ou procedimentos."
+  },
+  {
+   "start": 1155.4,
+   "end": 1158.4,
+   "text": "Não é necessário fotografar ao expor o corpo."
+  },
+  {
+   "start": 1161.4,
+   "end": 1163.4,
+   "text": "O que a anestesia precisa saber?"
+  },
+  {
+   "start": 1163.4,
+   "end": 1168.4,
+   "text": "O que parece um detalhe na ficha pré-operatória pode mudar o planejamento da anestesia."
+  },
+  {
+   "start": 1168.4,
+   "end": 1174.4,
+   "text": "O medicamento que você utiliza precisa entrar na conversa antes do procedimento, não depois."
+  },
+  {
+   "start": 1175.4,
+   "end": 1180.4,
+   "text": "O esvaziamento gástrico pode estar mais lento em pessoas que utilizam esses medicamentos."
+  },
+  {
+   "start": 1180.4,
+   "end": 1183.4,
+   "text": "Isso importa durante a anestesia geral e sedação profunda,"
+  },
+  {
+   "start": 1183.4,
+   "end": 1188.4,
+   "text": "quando existe risco de conteúdo do estômago alcançar as vias respiratórias."
+  },
+  {
+   "start": 1188.4,
+   "end": 1192.4,
+   "text": "A orientação depende do medicamento, dos sintomas digestivos,"
+  },
+  {
+   "start": 1192.4,
+   "end": 1196.4,
+   "text": "da fase do tratamento, do procedimento e do risco individual."
+  },
+  {
+   "start": 1196.4,
+   "end": 1201.4,
+   "text": "Recomendações profissionais evoluíram e não existe uma regra única adequada para todos."
+  },
+  {
+   "start": 1201.4,
+   "end": 1203.4,
+   "text": "Referência número 4."
+  },
+  {
+   "start": 1203.4,
+   "end": 1205.4,
+   "text": "Prepare a conversa."
+  },
+  {
+   "start": 1205.4,
+   "end": 1210.4,
+   "text": "Informe antecipadamente o nome do medicamento, a última aplicação, mudanças recentes"
+  },
+  {
+   "start": 1210.4,
+   "end": 1215.4,
+   "text": "e sintomas como náusea, vômitos ou sensação prolongada de estômago cheio."
+  },
+  {
+   "start": 1215.4,
+   "end": 1219.4,
+   "text": "Inclua procedimentos odontológicos ou estéticos com sedação."
+  },
+  {
+   "start": 1219.4,
+   "end": 1222.4,
+   "text": "Não suspenda a medicação por conta própria."
+  },
+  {
+   "start": 1222.4,
+   "end": 1227.4,
+   "text": "A equipe responsável pela anestesia e o profissional prescritor devem definir o plano,"
+  },
+  {
+   "start": 1227.4,
+   "end": 1229.4,
+   "text": "inclusive quando houver diabetes."
+  },
+  {
+   "start": 1229.4,
+   "end": 1233.4,
+   "text": "Em situações de urgência, informe o uso assim que possível."
+  },
+  {
+   "start": 1233.4,
+   "end": 1235.4,
+   "text": "Por dentro do mecanismo."
+  },
+  {
+   "start": 1235.4,
+   "end": 1240.4,
+   "text": "O jejum habitual pode não garantir estômago vazio em todas as circunstâncias."
+  },
+  {
+   "start": 1240.4,
+   "end": 1244.4,
+   "text": "A equipe considera sintomas, fase de escalonamento"
+  },
+  {
+   "start": 1244.4,
+   "end": 1247.4,
+   "text": "e outras condições que retardam o esvaziamento."
+  },
+  {
+   "start": 1247.4,
+   "end": 1252.4,
+   "text": "A orientação multissocietária de 2024 favorece a avaliação individual,"
+  },
+  {
+   "start": 1252.4,
+   "end": 1254.4,
+   "text": "não suspensão indiscriminada."
+  },
+  {
+   "start": 1254.4,
+   "end": 1256.4,
+   "text": "Referência número 4."
+  },
+  {
+   "start": 1256.4,
+   "end": 1258.4,
+   "text": "Experimento Reprograme-se."
+  },
+  {
+   "start": 1258.4,
+   "end": 1260.4,
+   "text": "Ação para consulta pré-operatória."
+  },
+  {
+   "start": 1260.4,
+   "end": 1266.4,
+   "text": "Registre medicamento, última aplicação, mudanças recentes e sintomas digestivos."
+  },
+  {
+   "start": 1266.4,
+   "end": 1271.4,
+   "text": "Entregue a equipe de anestesia e confirme que recebeu um plano individual."
+  },
+  {
+   "start": 1271.4,
+   "end": 1274.4,
+   "text": "10. Decisões e segurança."
+  },
+  {
+   "start": 1274.4,
+   "end": 1276.4,
+   "text": "Quando o planejamento muda."
+  },
+  {
+   "start": 1276.4,
+   "end": 1278.4,
+   "text": "Fertilidade e proteção."
+  },
+  {
+   "start": 1278.4,
+   "end": 1283.4,
+   "text": "Planos de emagrecimento e planos de gestação podem se encontrar em momentos inesperados."
+  },
+  {
+   "start": 1283.4,
+   "end": 1287.4,
+   "text": "Por isso, a conversa sobre contracepção e saúde reprodutiva"
+  },
+  {
+   "start": 1287.4,
+   "end": 1290.4,
+   "text": "precisa acontecer antes de surgir uma urgência."
+  },
+  {
+   "start": 1290.4,
+   "end": 1295.4,
+   "text": "O emagrecimento pode coincidir com mudanças no ciclo menstrual e na fertilidade."
+  },
+  {
+   "start": 1295.4,
+   "end": 1299.4,
+   "text": "Isso não torna o medicamento um tratamento para a infertilidade."
+  },
+  {
+   "start": 1299.4,
+   "end": 1303.4,
+   "text": "A tirzepatida pode interferir na absorção de anticoncepcionais orais,"
+  },
+  {
+   "start": 1303.4,
+   "end": 1306.4,
+   "text": "especialmente no início e após aumentos de dose."
+  },
+  {
+   "start": 1306.4,
+   "end": 1312.4,
+   "text": "As orientações da bula podem incluir método não oral ou proteção adicional temporária."
+  },
+  {
+   "start": 1312.4,
+   "end": 1316.4,
+   "text": "Consulte o prescritor para saber o que se aplica ao seu produto."
+  },
+  {
+   "start": 1316.4,
+   "end": 1320.4,
+   "text": "Medicamentos para emagrecimento não são indicados durante a gravidez."
+  },
+  {
+   "start": 1320.4,
+   "end": 1325.4,
+   "text": "O planejamento de uma gestação exige conversar com antecedência sobre interrupção,"
+  },
+  {
+   "start": 1325.4,
+   "end": 1330.4,
+   "text": "intervalos recomendados e alternativas para condições como diabetes."
+  },
+  {
+   "start": 1330.4,
+   "end": 1333.4,
+   "text": "Esses intervalos diferem entre substâncias."
+  },
+  {
+   "start": 1333.4,
+   "end": 1338.4,
+   "text": "Se houver suspeita de gravidez, procure orientação médica prontamente."
+  },
+  {
+   "start": 1338.4,
+   "end": 1344.4,
+   "text": "Durante a amamentação, a avaliação também deve considerar o produto e as informações disponíveis."
+  },
+  {
+   "start": 1344.4,
+   "end": 1348.4,
+   "text": "Não use relatos de outras pessoas como garantia de segurança."
+  },
+  {
+   "start": 1348.4,
+   "end": 1353.4,
+   "text": "Por dentro do mecanismo, mudanças de peso e de resistência à insulina"
+  },
+  {
+   "start": 1353.4,
+   "end": 1356.4,
+   "text": "podem coincidir com alterações ovulatórias."
+  },
+  {
+   "start": 1356.4,
+   "end": 1360.4,
+   "text": "Isso não comprova benefício do medicamento para a infertilidade."
+  },
+  {
+   "start": 1360.4,
+   "end": 1364.4,
+   "text": "A tirzepatida pode reduzir a exposição a contraceptivos orais."
+  },
+  {
+   "start": 1364.4,
+   "end": 1370.4,
+   "text": "A bula específica orienta proteção adicional ou método não oral em períodos determinados."
+  },
+  {
+   "start": 1370.4,
+   "end": 1374.4,
+   "text": "Planeje a gestação com o prescritor, inclusive se houver diabetes."
+  },
+  {
+   "start": 1374.4,
+   "end": 1378.4,
+   "text": "Experimente o reprograme-se. Planejamento com antecedência."
+  },
+  {
+   "start": 1378.4,
+   "end": 1383.4,
+   "text": "Prepare perguntas sobre contracepção, desejo de gestação e amamentação."
+  },
+  {
+   "start": 1383.4,
+   "end": 1387.4,
+   "text": "Confirme as orientações da bula do seu produto com o prescritor."
+  },
+  {
+   "start": 1387.4,
+   "end": 1392.4,
+   "text": "11. Decisões e segurança. O barato que pode custar a saúde."
+  },
+  {
+   "start": 1392.4,
+   "end": 1395.4,
+   "text": "Uma embalagem bonita não é um laudo de qualidade."
+  },
+  {
+   "start": 1395.4,
+   "end": 1400.4,
+   "text": "A procedência faz parte do tratamento tanto quanto a escolha da substância."
+  },
+  {
+   "start": 1400.4,
+   "end": 1404.4,
+   "text": "Economizar a custa da rastreabilidade é uma aposta que não vale fazer."
+  },
+  {
+   "start": 1404.4,
+   "end": 1408.4,
+   "text": "Uma embalagem convincente não garante que o conteúdo seja autêntico."
+  },
+  {
+   "start": 1408.4,
+   "end": 1415.4,
+   "text": "Produtos falsificados podem conter substâncias diferentes, concentrações incorretas ou apresentar contaminação."
+  },
+  {
+   "start": 1415.4,
+   "end": 1421.4,
+   "text": "Uma caneta compartilhada também representa risco de transmissão de infecções, mesmo quando a agulha é trocada."
+  },
+  {
+   "start": 1421.4,
+   "end": 1426.4,
+   "text": "Adquira medicamentos por canais autorizados, com prescrição quando exigida."
+  },
+  {
+   "start": 1426.4,
+   "end": 1431.4,
+   "text": "Confira identificação, lote, validade e condições de armazenamento conforme a bula."
+  },
+  {
+   "start": 1431.4,
+   "end": 1437.4,
+   "text": "Não use produtos sem identificação clara ou cuja integridade esteja comprometida."
+  },
+  {
+   "start": 1437.4,
+   "end": 1440.4,
+   "text": "As regras brasileiras e alertas de segurança podem mudar."
+  },
+  {
+   "start": 1440.4,
+   "end": 1443.4,
+   "text": "Consulte a Anvisa e a bula oficial do produto."
+  },
+  {
+   "start": 1443.4,
+   "end": 1450.4,
+   "text": "Não aceite instruções de fracionamento, mistura ou conversão de doses fornecidas por vendedores informais."
+  },
+  {
+   "start": 1450.4,
+   "end": 1452.4,
+   "text": "Por dentro do mecanismo."
+  },
+  {
+   "start": 1452.4,
+   "end": 1458.4,
+   "text": "A cadeia de distribuição e as condições de conservação são parte da qualidade farmacêutica."
+  },
+  {
+   "start": 1458.4,
+   "end": 1463.4,
+   "text": "Aparência, preço ou relato de terceiros não comprovam autenticidade."
+  },
+  {
+   "start": 1463.4,
+   "end": 1467.4,
+   "text": "A bula oficial deve corresponder ao produto efetivamente adquirido."
+  },
+  {
+   "start": 1467.4,
+   "end": 1475.4,
+   "text": "Em caso de suspeita, não utilize o produto e procure orientação da farmácia, do prescritor ou da vigilância sanitária."
+  },
+  {
+   "start": 1475.4,
+   "end": 1476.4,
+   "text": "Experimente-o."
+  },
+  {
+   "start": 1476.4,
+   "end": 1477.4,
+   "text": "Reprograme-se."
+  },
+  {
+   "start": 1477.4,
+   "end": 1479.4,
+   "text": "Checklist de procedência."
+  },
+  {
+   "start": 1479.4,
+   "end": 1480.4,
+   "text": "Confira."
+  },
+  {
+   "start": 1480.4,
+   "end": 1487.4,
+   "text": "Canal autorizado, identificação, lote, validade, integridade e armazenamento segundo a bula."
+  },
+  {
+   "start": 1487.4,
+   "end": 1491.4,
+   "text": "Se houver suspeita de falsificação, não utilize o produto."
+  },
+  {
+   "start": 1491.4,
+   "end": 1494.4,
+   "text": "12. Construir a continuidade."
+  },
+  {
+   "start": 1494.4,
+   "end": 1496.4,
+   "text": "E se a fome voltar?"
+  },
+  {
+   "start": 1496.4,
+   "end": 1499.4,
+   "text": "A fome voltar não é uma sentença de fracasso."
+  },
+  {
+   "start": 1499.4,
+   "end": 1505.4,
+   "text": "O organismo não lê metas escritas na balança e não encerra suas adaptações quando chegamos ao peso desejado."
+  },
+  {
+   "start": 1505.4,
+   "end": 1508.4,
+   "text": "O acompanhamento deve considerar essa realidade."
+  },
+  {
+   "start": 1508.4,
+   "end": 1511.4,
+   "text": "A fome pode variar durante o tratamento."
+  },
+  {
+   "start": 1511.4,
+   "end": 1517.4,
+   "text": "Sono, rotina, ingestão alimentar e mudanças no próprio organismo influenciam essa experiência."
+  },
+  {
+   "start": 1517.4,
+   "end": 1522.4,
+   "text": "O retorno do apetite não significa necessariamente que você perdeu o controle."
+  },
+  {
+   "start": 1522.4,
+   "end": 1528.4,
+   "text": "Após emagrecer, o organismo pode apresentar alterações persistentes nos sinais de fome e saciedade."
+  },
+  {
+   "start": 1528.4,
+   "end": 1532.4,
+   "text": "Um estudo acompanhou essas adaptações após perda de peso por dieta."
+  },
+  {
+   "start": 1532.4,
+   "end": 1534.4,
+   "text": "Referência número 5."
+  },
+  {
+   "start": 1534.4,
+   "end": 1538.4,
+   "text": "Isso ajuda a compreender por que a manutenção pode exigir cuidado prolongado."
+  },
+  {
+   "start": 1538.4,
+   "end": 1540.4,
+   "text": "O que acontece após interromper?"
+  },
+  {
+   "start": 1540.4,
+   "end": 1546.4,
+   "text": "Na extensão do Step 1, participantes que haviam recebido semaglutida recuperaram, em média,"
+  },
+  {
+   "start": 1546.4,
+   "end": 1550.4,
+   "text": "cerca de dois terços do peso perdido no ano seguinte à retirada do tratamento."
+  },
+  {
+   "start": 1550.4,
+   "end": 1551.4,
+   "text": "Referência número 5."
+  },
+  {
+   "start": 1551.4,
+   "end": 1557.4,
+   "text": "O acompanhamento incluiu um subgrupo, e a intervenção estruturada de estilo de vida também foi encerrada."
+  },
+  {
+   "start": 1557.4,
+   "end": 1561.4,
+   "text": "O resultado não prevê a trajetória de uma pessoa específica."
+  },
+  {
+   "start": 1561.4,
+   "end": 1567.4,
+   "text": "No Surmont 4, a retirada da tirzepatida também esteve associada à recuperação de peso,"
+  },
+  {
+   "start": 1567.4,
+   "end": 1569.4,
+   "text": "em comparação com a continuidade."
+  },
+  {
+   "start": 1569.4,
+   "end": 1571.4,
+   "text": "Referência número 7."
+  },
+  {
+   "start": 1571.4,
+   "end": 1576.4,
+   "text": "Esses estudos reforçam a importância de discutir manutenção antes de alterar o tratamento."
+  },
+  {
+   "start": 1576.4,
+   "end": 1578.4,
+   "text": "Por dentro do mecanismo."
+  },
+  {
+   "start": 1578.4,
+   "end": 1584.4,
+   "text": "Após a perda de peso, alterações de leptina e outros sinais podem favorecer aumento do apetite."
+  },
+  {
+   "start": 1584.4,
+   "end": 1590.4,
+   "text": "O estudo de Sumitran avaliou perda de peso por dieta, não retirada de GLP-1."
+  },
+  {
+   "start": 1590.4,
+   "end": 1592.4,
+   "text": "Essa distinção importa."
+  },
+  {
+   "start": 1592.4,
+   "end": 1593.4,
+   "text": "Referência número 5."
+  },
+  {
+   "start": 1593.4,
+   "end": 1599.4,
+   "text": "A extensão do Step 1 e o Surmont 4 fornecem evidência específica sobre retirada de medicamentos,"
+  },
+  {
+   "start": 1599.4,
+   "end": 1602.4,
+   "text": "mas não estabelecem destino individual."
+  },
+  {
+   "start": 1602.4,
+   "end": 1604.4,
+   "text": "Referência número 6 e número 7."
+  },
+  {
+   "start": 1604.4,
+   "end": 1606.4,
+   "text": "Experimento reprogrâmese."
+  },
+  {
+   "start": 1606.4,
+   "end": 1608.4,
+   "text": "Plano antes da mudança."
+  },
+  {
+   "start": 1608.4,
+   "end": 1613.4,
+   "text": "Converse com a equipe sobre o que fazer se o apetite voltar, se o acesso ficar difícil"
+  },
+  {
+   "start": 1613.4,
+   "end": 1615.4,
+   "text": "ou se o tratamento precisar mudar."
+  },
+  {
+   "start": 1615.4,
+   "end": 1618.4,
+   "text": "Registre os contatos e os próximos passos."
+  },
+  {
+   "start": 1618.4,
+   "end": 1621.4,
+   "text": "13. Construir a continuidade."
+  },
+  {
+   "start": 1621.4,
+   "end": 1623.4,
+   "text": "Tratamento não é dependência moral."
+  },
+  {
+   "start": 1623.4,
+   "end": 1625.4,
+   "text": "Existe uma cobrança curiosa."
+  },
+  {
+   "start": 1625.4,
+   "end": 1629.4,
+   "text": "A de provar que somos capazes de cuidar da saúde sem ajuda."
+  },
+  {
+   "start": 1629.4,
+   "end": 1632.4,
+   "text": "Mas autonomia não significa dispensar todos os recursos."
+  },
+  {
+   "start": 1633.4,
+   "end": 1637.4,
+   "text": "Significa participar das decisões sobre quais recursos fazem sentido."
+  },
+  {
+   "start": 1637.4,
+   "end": 1640.4,
+   "text": "A obesidade é uma condição crônica e heterogênea."
+  },
+  {
+   "start": 1640.4,
+   "end": 1643.4,
+   "text": "Para algumas pessoas, o tratamento prolongado pode ser apropriado."
+  },
+  {
+   "start": 1643.4,
+   "end": 1649.4,
+   "text": "Para outras, efeitos adversos, custos, preferências ou mudanças clínicas exigem reavaliação."
+  },
+  {
+   "start": 1649.4,
+   "end": 1652.4,
+   "text": "A decisão não precisa ser uma prova de independência."
+  },
+  {
+   "start": 1652.4,
+   "end": 1655.4,
+   "text": "Continuar o medicamento indicado não representa fracasso."
+  },
+  {
+   "start": 1655.4,
+   "end": 1659.4,
+   "text": "Interromper também não deve ser uma decisão tomada por pressão social."
+  },
+  {
+   "start": 1659.4,
+   "end": 1661.4,
+   "text": "Perguntas para a consulta."
+  },
+  {
+   "start": 1661.4,
+   "end": 1664.4,
+   "text": "O emagrecimento pode ser uma etapa importante,"
+  },
+  {
+   "start": 1664.4,
+   "end": 1667.4,
+   "text": "mas não precisa se tornar a profissão da sua vida."
+  },
+  {
+   "start": 1667.4,
+   "end": 1672.4,
+   "text": "O que você aprende sobre alimentação, força, descanso e cuidado"
+  },
+  {
+   "start": 1672.4,
+   "end": 1676.4,
+   "text": "pode continuar útil mesmo quando o objetivo inicial mudar."
+  },
+  {
+   "start": 1676.4,
+   "end": 1680.4,
+   "text": "Uma pessoa pode descobrir que agora consegue caminhar com menos desconforto."
+  },
+  {
+   "start": 1680.4,
+   "end": 1683.4,
+   "text": "Outra percebe que precisa recuperar a força"
+  },
+  {
+   "start": 1683.4,
+   "end": 1686.4,
+   "text": "ou voltar a participar de refeições em família."
+  },
+  {
+   "start": 1686.4,
+   "end": 1692.4,
+   "text": "Essas observações ajudam a definir objetivos que a balança não consegue representar."
+  },
+  {
+   "start": 1692.4,
+   "end": 1696.4,
+   "text": "Reserve espaço para anotar mudanças que realmente importam."
+  },
+  {
+   "start": 1696.4,
+   "end": 1700.4,
+   "text": "Leve a consulta o que está funcionando e também o que ficou difícil."
+  },
+  {
+   "start": 1700.4,
+   "end": 1705.4,
+   "text": "Não é necessário registrar cada garfada ou pesar-se diariamente para participar do tratamento."
+  },
+  {
+   "start": 1705.4,
+   "end": 1709.4,
+   "text": "A continuidade será construída com decisões compatíveis com sua saúde,"
+  },
+  {
+   "start": 1709.4,
+   "end": 1712.4,
+   "text": "sua rotina e seus recursos."
+  },
+  {
+   "start": 1712.4,
+   "end": 1717.4,
+   "text": "O livro central Reprograme-se oferece ferramentas de reflexão e aprendizagem comportamental."
+  },
+  {
+   "start": 1717.4,
+   "end": 1723.4,
+   "text": "Este volume complementa essa jornada com informações específicas sobre o tratamento medicamentoso."
+  },
+  {
+   "start": 1723.4,
+   "end": 1728.4,
+   "text": "Por dentro do mecanismo, escolha indicadores que expressem saúde e qualidade de vida,"
+  },
+  {
+   "start": 1728.4,
+   "end": 1734.4,
+   "text": "tolerância alimentar, força, sono, participação social e condições clínicas."
+  },
+  {
+   "start": 1734.4,
+   "end": 1739.4,
+   "text": "Defina com equipe como agir diante de dificuldades de acesso ou efeitos adversos."
+  },
+  {
+   "start": 1739.4,
+   "end": 1743.4,
+   "text": "Não é necessário provar autonomia abandonando em tratamento eficaz."
+  },
+  {
+   "start": 1743.4,
+   "end": 1746.4,
+   "text": "Autonomia inclui participar de decisões informadas."
+  },
+  {
+   "start": 1746.4,
+   "end": 1748.4,
+   "text": "Experimento Reprograme-se."
+  },
+  {
+   "start": 1748.4,
+   "end": 1750.4,
+   "text": "Meu projeto de continuidade."
+  },
+  {
+   "start": 1750.4,
+   "end": 1757.4,
+   "text": "Escolha uma prioridade para 90 dias, uma ação pequena e um indicador que não dependa exclusivamente do peso."
+  },
+  {
+   "start": 1757.4,
+   "end": 1760.4,
+   "text": "Revise mensalmente o que funcionou e o que precisa mudar."
+  },
+  {
+   "start": 1760.4,
+   "end": 1762.4,
+   "text": "Meu ponto de partida."
+  },
+  {
+   "start": 1762.4,
+   "end": 1764.4,
+   "text": "Medicamento e mudanças recentes."
+  },
+  {
+   "start": 1764.4,
+   "end": 1767.4,
+   "text": "Sintomas e dificuldades para comer ou beber."
+  },
+  {
+   "start": 1767.4,
+   "end": 1770.4,
+   "text": "Mudanças na força e disposição."
+  },
+  {
+   "start": 1770.4,
+   "end": 1772.4,
+   "text": "Benefícios além do peso."
+  },
+  {
+   "start": 1772.4,
+   "end": 1774.4,
+   "text": "Dúvidas sobre manutenção e segurança."
+  },
+  {
+   "start": 1774.4,
+   "end": 1776.4,
+   "text": "Um projeto que continua."
+  },
+  {
+   "start": 1776.4,
+   "end": 1781.4,
+   "text": "Escolha uma prioridade de saúde e uma ação pequena, compatível com sua condição clínica."
+  },
+  {
+   "start": 1781.4,
+   "end": 1784.4,
+   "text": "Revise com a equipe quando necessário."
+  },
+  {
+   "start": 1784.4,
+   "end": 1788.4,
+   "text": "Dia 0. Minha prioridade, ação e indicador."
+  },
+  {
+   "start": 1788.4,
+   "end": 1791.4,
+   "text": "Dia 30. O que melhorou e o que dificultou."
+  },
+  {
+   "start": 1791.4,
+   "end": 1794.4,
+   "text": "Dia 60. Qual ajuste é possível?"
+  },
+  {
+   "start": 1795.4,
+   "end": 1797.4,
+   "text": "Dia 90. O que quero preservar."
+  },
+  {
+   "start": 1797.4,
+   "end": 1799.4,
+   "text": "Palavras para compreender."
+  },
+  {
+   "start": 1799.4,
+   "end": 1801.4,
+   "text": "GLP-1 e GIP."
+  },
+  {
+   "start": 1801.4,
+   "end": 1805.4,
+   "text": "Hormônios intestinais envolvidos na regulação metabólica."
+  },
+  {
+   "start": 1805.4,
+   "end": 1810.4,
+   "text": "DPP-4. Enzima que degrada rapidamente o GLP-1 natural."
+  },
+  {
+   "start": 1810.4,
+   "end": 1815.4,
+   "text": "Saciedade. Sensação de satisfação relacionada à alimentação."
+  },
+  {
+   "start": 1815.4,
+   "end": 1820.4,
+   "text": "Massa magra. Compartimento que inclui água e outros tecidos, não apenas músculo."
+  },
+  {
+   "start": 1821.4,
+   "end": 1824.4,
+   "text": "Platô. Período de estabilização do peso."
+  },
+  {
+   "start": 1824.4,
+   "end": 1830.4,
+   "text": "Eflúvio telógeno. Queda difusa de cabelo que pode surgir após um evento fisiológico."
+  },
+  {
+   "start": 1830.4,
+   "end": 1836.4,
+   "text": "Risco absoluto. Frequência de um evento em um grupo, não é a mesma coisa que redução relativa."
+  },
+  {
+   "start": 1836.4,
+   "end": 1841.4,
+   "text": "Food noise. Expressão para pensamentos recorrentes sobre comida. Não é diagnóstico."
+  },
+  {
+   "start": 1841.4,
+   "end": 1843.4,
+   "text": "Referências e leituras."
+  },
+  {
+   "start": 1843.4,
+   "end": 1845.4,
+   "text": "Referência número 1."
+  },
+  {
+   "start": 1845.4,
+   "end": 1847.4,
+   "text": "Blundell e colaboradores."
+  },
+  {
+   "start": 1847.4,
+   "end": 1853.4,
+   "text": "Estudo sobre efeitos da semaglutida semanal no apetite, na ingestão de energia, no controle alimentar,"
+  },
+  {
+   "start": 1853.4,
+   "end": 1856.4,
+   "text": "nas preferências alimentares e no peso corporal."
+  },
+  {
+   "start": 1856.4,
+   "end": 1860.4,
+   "text": "Publicado em Diabetes, Obesity and Metabolism, em 2017."
+  },
+  {
+   "start": 1860.4,
+   "end": 1862.4,
+   "text": "Referência número 2."
+  },
+  {
+   "start": 1862.4,
+   "end": 1864.4,
+   "text": "Wilding e colaboradores."
+  },
+  {
+   "start": 1864.4,
+   "end": 1868.4,
+   "text": "Estudo sobre semaglutida semanal em adultos com sobrepeso ou obesidade."
+  },
+  {
+   "start": 1868.4,
+   "end": 1872.4,
+   "text": "Publicado no New England Journal of Medicine, em 2021."
+  },
+  {
+   "start": 1872.4,
+   "end": 1874.4,
+   "text": "Referência número 3."
+  },
+  {
+   "start": 1874.4,
+   "end": 1876.4,
+   "text": "Astroboff e colaboradores."
+  },
+  {
+   "start": 1876.4,
+   "end": 1879.4,
+   "text": "Estudo sobre tirzepatida semanal para o tratamento da obesidade."
+  },
+  {
+   "start": 1879.4,
+   "end": 1883.4,
+   "text": "Publicado no New England Journal of Medicine, em 2022."
+  },
+  {
+   "start": 1883.4,
+   "end": 1885.4,
+   "text": "Referência número 4."
+  },
+  {
+   "start": 1885.4,
+   "end": 1890.4,
+   "text": "Orientação clínica multissocietária sobre o uso seguro de agonistas do receptor de GLP-1"
+  },
+  {
+   "start": 1890.4,
+   "end": 1893.4,
+   "text": "no período perioperatório. Publicado em 2024."
+  },
+  {
+   "start": 1893.4,
+   "end": 1895.4,
+   "text": "Referência número 5."
+  },
+  {
+   "start": 1895.4,
+   "end": 1897.4,
+   "text": "Sumitran e colaboradores."
+  },
+  {
+   "start": 1897.4,
+   "end": 1901.4,
+   "text": "Estudo sobre a persistência de adaptações hormonais após a perda de peso."
+  },
+  {
+   "start": 1901.4,
+   "end": 1904.4,
+   "text": "Publicado no New England Journal of Medicine, em 2011."
+  },
+  {
+   "start": 1904.4,
+   "end": 1906.4,
+   "text": "Referência número 6."
+  },
+  {
+   "start": 1906.4,
+   "end": 1908.4,
+   "text": "Wilding e colaboradores."
+  },
+  {
+   "start": 1908.4,
+   "end": 1913.4,
+   "text": "Estudo sobre recuperação de peso e efeitos cardiometabólicos após a retirada da semaglutida."
+  },
+  {
+   "start": 1913.4,
+   "end": 1917.4,
+   "text": "Publicado em Diabetes, Obesity and Metabolism, em 2022."
+  },
+  {
+   "start": 1917.4,
+   "end": 1919.4,
+   "text": "Referência número 7."
+  },
+  {
+   "start": 1919.4,
+   "end": 1921.4,
+   "text": "Aroni e colaboradores."
+  },
+  {
+   "start": 1921.4,
+   "end": 1926.4,
+   "text": "Estudo sobre a continuidade do tratamento com o tirzepatida para a manutenção da redução de peso."
+  },
+  {
+   "start": 1926.4,
+   "end": 1930.4,
+   "text": "Publicado no Journal of the American Medical Association, em 2024."
+  },
+  {
+   "start": 1930.4,
+   "end": 1932.4,
+   "text": "Referência número 8."
+  },
+  {
+   "start": 1932.4,
+   "end": 1934.4,
+   "text": "Linkoff e colaboradores."
+  },
+  {
+   "start": 1934.4,
+   "end": 1939.4,
+   "text": "Estudo sobre semaglutida e desfechos cardiovasculares em pessoas com obesidade sem diabetes."
+  },
+  {
+   "start": 1939.4,
+   "end": 1942.4,
+   "text": "Publicado no New England Journal of Medicine, em 2023."
+  },
+  {
+   "start": 1942.4,
+   "end": 1944.4,
+   "text": "Bulário eletrônico da Anvisa."
+  },
+  {
+   "start": 1944.4,
+   "end": 1949.4,
+   "text": "Consulte a bula vigente no site da Anvisa e a equipe responsável para decisões clínicas."
+  },
+  {
+   "start": 1949.4,
+   "end": 1951.4,
+   "text": "O cuidado permanece."
+  },
+  {
+   "start": 1951.4,
+   "end": 1954.4,
+   "text": "O medicamento pode transformar sua relação com a fome."
+  },
+  {
+   "start": 1954.4,
+   "end": 1958.4,
+   "text": "O cuidado com sua saúde precisa ir muito além dela."
+  },
+  {
+   "start": 1958.4,
+   "end": 1960.4,
+   "text": "O método 4Rs do Reprograme-se."
+  },
+  {
+   "start": 1960.4,
+   "end": 1964.4,
+   "text": "Desinflamar, reequilibrar, fortalecer e sustentar."
+  },
+  {
+   "start": 1964.4,
+   "end": 1969.4,
+   "text": "As práticas de aprendizagem e organização dos hábitos complementam o acompanhamento profissional."
+  },
+  {
+   "start": 1969.4,
+   "end": 1975.4,
+   "text": "As fases não são um protocolo para mudar doses nem um substituto do tratamento clínico."
+  },
+  {
+   "start": 1975.4,
+   "end": 1977.4,
+   "text": "Emagrecer é uma fase."
+  },
+  {
+   "start": 1977.4,
+   "end": 1979.4,
+   "text": "Cuidar de você é para a vida."
+  }
+ ]
+}

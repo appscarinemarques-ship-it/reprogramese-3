@@ -5,7 +5,53 @@
       "id": "integral",
       "title": "Prazer Sem Prazo de Validade",
       "file": "integral-6c0fcb2d715d85ff.mp3",
-      "duration": 2134.104
+      "duration": 2134.104,
+      "chapters": [
+        {
+          "title": "Abertura e sumário",
+          "start": 0
+        },
+        {
+          "title": "1. E se o desejo não chegar primeiro?",
+          "start": 133.7
+        },
+        {
+          "title": "2. O prazer começa muito além da pele",
+          "start": 315.7
+        },
+        {
+          "title": "3. Hormônios não são botões mágicos",
+          "start": 530.7
+        },
+        {
+          "title": "4. Quando a intimidade começa a doer",
+          "start": 732.7
+        },
+        {
+          "title": "6. Prazer não é prova de desempenho",
+          "start": 915.7
+        },
+        {
+          "title": "7. Quando o espelho entra no quarto",
+          "start": 1100.3
+        },
+        {
+          "title": "8. O que não se conversa também pesa",
+          "start": 1277.3
+        },
+        {
+          "title": "9. Onde foi parar minha vontade?",
+          "start": 1441.3
+        },
+        {
+          "title": "10. A maturidade não aposenta a prevenção",
+          "start": 1618.3
+        },
+        {
+          "title": "11. O direito de descobrir novas possibilidades",
+          "start": 1798.3
+        }
+      ]
     }
   ]
 }

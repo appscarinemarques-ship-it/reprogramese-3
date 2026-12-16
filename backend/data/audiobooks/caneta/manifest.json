@@ -5,7 +5,77 @@
       "id": "integral",
       "title": "O Que a Caneta Não Faz",
       "file": "integral-e8c4da3a602340d8.mp3",
-      "duration": 1979.208
+      "duration": 1979.208,
+      "chapters": [
+        {
+          "title": "Abertura e carta ao leitor",
+          "start": 0
+        },
+        {
+          "title": "1. A pequena caneta e a grande conversa hormonal",
+          "start": 108.1
+        },
+        {
+          "title": "2. Quando a comida deixa de gritar",
+          "start": 260.9
+        },
+        {
+          "title": "3. O que a balança não consegue enxergar",
+          "start": 393.1
+        },
+        {
+          "title": "4. Seu corpo não é uma média estatística",
+          "start": 514.9
+        },
+        {
+          "title": "5. Menos fome não significa menos necessidades",
+          "start": 648.0
+        },
+        {
+          "title": "6. O patrimônio que você não pode perder",
+          "start": 789.0
+        },
+        {
+          "title": "7. Quando o corpo pede atenção",
+          "start": 909.8
+        },
+        {
+          "title": "8. O espelho depois do emagrecimento",
+          "start": 1037.5
+        },
+        {
+          "title": "9. O que a anestesia precisa saber",
+          "start": 1155.1
+        },
+        {
+          "title": "10. Quando o planejamento muda: fertilidade e proteção",
+          "start": 1271.1
+        },
+        {
+          "title": "11. O barato que pode custar a saúde",
+          "start": 1383.1
+        },
+        {
+          "title": "12. E se a fome voltar?",
+          "start": 1491.1
+        },
+        {
+          "title": "13. Tratamento não é dependência moral",
+          "start": 1618.1
+        },
+        {
+          "title": "14. O que você leva para o resto da vida",
+          "start": 1661.1
+        },
+        {
+          "title": "Caderno de acompanhamento",
+          "start": 1760.1
+        },
+        {
+          "title": "Glossário e referências",
+          "start": 1797.1
+        }
+      ]
     }
   ]
 }

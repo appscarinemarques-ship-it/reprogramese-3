@@ -1,0 +1,1816 @@
+{
+ "track": "integral",
+ "model": "whisper-1",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.84,
+   "text": "O peso foi embora. E agora?"
+  },
+  {
+   "start": 2.84,
+   "end": 9.34,
+   "text": "Como transformar o emagrecimento em saúde, autonomia e uma conquista duradoura?"
+  },
+  {
+   "start": 9.34,
+   "end": 11.34,
+   "text": "De Karine Marques"
+  },
+  {
+   "start": 11.34,
+   "end": 15.94,
+   "text": "Emagrecer é uma fase. Cuidar de você é pra vida."
+  },
+  {
+   "start": 15.94,
+   "end": 22.14,
+   "text": "Antes de começar, este livro foi pensado para a transição entre a busca pelo emagrecimento"
+  },
+  {
+   "start": 22.14,
+   "end": 25.94,
+   "text": "e a construção de uma vida que não gira em torno dele."
+  },
+  {
+   "start": 25.94,
+   "end": 31.64,
+   "text": "Também pode ser lido por quem ainda está em tratamento ou decidiu rever seus objetivos."
+  },
+  {
+   "start": 31.64,
+   "end": 35.14,
+   "text": "As situações apresentadas são exemplos ilustrativos."
+  },
+  {
+   "start": 35.14,
+   "end": 40.04,
+   "text": "O conteúdo é educativo e não substitui acompanhamento individual de saúde."
+  },
+  {
+   "start": 40.04,
+   "end": 41.64,
+   "text": "Sobre a edição."
+  },
+  {
+   "start": 41.64,
+   "end": 46.54,
+   "text": "Karine Marques é fisioterapeuta, especialista em estética avançada e integrativa,"
+  },
+  {
+   "start": 46.54,
+   "end": 50.14,
+   "text": "e empreendedora, com atuação desde 2005."
+  },
+  {
+   "start": 50.14,
+   "end": 55.84,
+   "text": "Esta edição preserva os textos do original e incorpora comentários científicos numerados."
+  },
+  {
+   "start": 55.84,
+   "end": 60.94,
+   "text": "Material educativo, sujeito à revisão clínica e aprovação editorial da autora."
+  },
+  {
+   "start": 60.94,
+   "end": 62.14,
+   "text": "Sumário."
+  },
+  {
+   "start": 62.14,
+   "end": 66.44,
+   "text": "Capítulo 1. Quando a meta deixa de organizar seus dias."
+  },
+  {
+   "start": 66.44,
+   "end": 70.84,
+   "text": "Capítulo 2. O corpo que mudou e a imagem que ficou."
+  },
+  {
+   "start": 70.84,
+   "end": 75.44,
+   "text": "Capítulo 3. A balança não precisa dar notícias todos os dias."
+  },
+  {
+   "start": 75.44,
+   "end": 78.74,
+   "text": "Capítulo 4. O medo de recuperar peso."
+  },
+  {
+   "start": 78.84,
+   "end": 82.34,
+   "text": "Capítulo 5. O que fazer quando a rotina desanda."
+  },
+  {
+   "start": 82.34,
+   "end": 86.64,
+   "text": "Capítulo 6. Quando os outros ainda esperam que você emagreça."
+  },
+  {
+   "start": 86.64,
+   "end": 89.94,
+   "text": "Capítulo 7. A vida que estava esperando."
+  },
+  {
+   "start": 89.94,
+   "end": 94.04,
+   "text": "Capítulo 8. O próximo ano, não a próxima dieta."
+  },
+  {
+   "start": 94.04,
+   "end": 97.54,
+   "text": "Capítulo 9. Meu plano de continuidade."
+  },
+  {
+   "start": 97.54,
+   "end": 101.94,
+   "text": "Capítulo 1. Quando a meta deixa de organizar seus dias."
+  },
+  {
+   "start": 101.94,
+   "end": 107.14,
+   "text": "Imagine uma mulher que perdeu peso e continua se pesando todas as manhãs."
+  },
+  {
+   "start": 107.14,
+   "end": 111.14,
+   "text": "Antes, a redução de alguns gramas era motivo de satisfação."
+  },
+  {
+   "start": 111.14,
+   "end": 115.14,
+   "text": "Agora, a estabilidade parece ausência de resultado."
+  },
+  {
+   "start": 115.14,
+   "end": 119.84,
+   "text": "Ela pode interpretar como fracasso justamente aquilo que desejava alcançar."
+  },
+  {
+   "start": 119.84,
+   "end": 123.24,
+   "text": "Essa mudança exige uma nova definição de sucesso."
+  },
+  {
+   "start": 123.24,
+   "end": 129.74,
+   "text": "Manter uma condição de saúde, recuperar energia e participar de atividades que antes eram difíceis"
+  },
+  {
+   "start": 129.74,
+   "end": 134.74,
+   "text": "são resultados, mesmo quando não produzem uma fotografia de antes e depois."
+  },
+  {
+   "start": 134.74,
+   "end": 139.14,
+   "text": "Não é necessário atingir um número específico para iniciar essa transição."
+  },
+  {
+   "start": 139.14,
+   "end": 144.74,
+   "text": "Uma pessoa pode decidir interromper a busca por mais perda de peso em conjunto com sua equipe de saúde,"
+  },
+  {
+   "start": 144.74,
+   "end": 149.24,
+   "text": "considerando bem-estar, riscos e possibilidades reais."
+  },
+  {
+   "start": 149.24,
+   "end": 155.04,
+   "text": "Experimente escolher três acontecimentos recentes que teriam valor mesmo se ninguém soubesse quanto você pesa."
+  },
+  {
+   "start": 155.04,
+   "end": 159.94,
+   "text": "Eles podem ajudar a identificar o que merece ocupar o espaço antes reservado à meta."
+  },
+  {
+   "start": 159.94,
+   "end": 161.94,
+   "text": "Aprofundamento científico."
+  },
+  {
+   "start": 161.94,
+   "end": 164.74,
+   "text": "A recompensa muda de endereço."
+  },
+  {
+   "start": 164.74,
+   "end": 168.94,
+   "text": "Durante a fase de perda de peso, o retorno é relativamente visível."
+  },
+  {
+   "start": 168.94,
+   "end": 174.14,
+   "text": "Na manutenção, a ausência de mudança pode ser justamente o resultado desejado."
+  },
+  {
+   "start": 174.14,
+   "end": 177.74,
+   "text": "O cérebro aprende associações entre ações e consequências."
+  },
+  {
+   "start": 177.74,
+   "end": 183.44,
+   "text": "Quando o indicador que antes reforçava uma ação deixa de variar, é possível que a motivação diminua."
+  },
+  {
+   "start": 183.44,
+   "end": 186.14,
+   "text": "Isso não significa que a dopamina tenha acabado."
+  },
+  {
+   "start": 186.14,
+   "end": 190.34,
+   "text": "Significa que a organização das recompensas precisa mudar."
+  },
+  {
+   "start": 190.34,
+   "end": 196.64,
+   "text": "A teoria da autodeterminação distingue motivação controlada, sustentada por pressão ou aprovação,"
+  },
+  {
+   "start": 196.64,
+   "end": 200.44,
+   "text": "de motivação mais autônoma, ligada a valores pessoais."
+  },
+  {
+   "start": 200.44,
+   "end": 203.24,
+   "text": "Um estudo de intervenção de Silva e colaboradores"
+  },
+  {
+   "start": 203.24,
+   "end": 208.84,
+   "text": "examinou a relação entre motivação autônoma para atividade física e manutenção de peso em mulheres."
+  },
+  {
+   "start": 208.84,
+   "end": 210.74,
+   "text": "Referência número 6."
+  },
+  {
+   "start": 210.74,
+   "end": 213.94,
+   "text": "O resultado apoia a importância de escolhas significativas,"
+  },
+  {
+   "start": 213.94,
+   "end": 218.94,
+   "text": "mas não prova que motivação sozinha seja suficiente para impedir recuperação de peso."
+  },
+  {
+   "start": 218.94,
+   "end": 221.44,
+   "text": "Troque a pergunta, quanto perdi?"
+  },
+  {
+   "start": 221.44,
+   "end": 226.24,
+   "text": "Por, o que consigo fazer, preservar ou experimentar?"
+  },
+  {
+   "start": 226.24,
+   "end": 230.94,
+   "text": "O indicador de processo pode ser a possibilidade de preparar refeições satisfatórias."
+  },
+  {
+   "start": 230.94,
+   "end": 234.74,
+   "text": "O indicador funcional pode ser carregar compras com conforto."
+  },
+  {
+   "start": 234.74,
+   "end": 237.44,
+   "text": "Nenhum deles exige desempenho perfeito."
+  },
+  {
+   "start": 237.44,
+   "end": 243.74,
+   "text": "Se uma meta de peso continua clinicamente pertinente, ela pode coexistir com essas outras dimensões."
+  },
+  {
+   "start": 243.74,
+   "end": 247.74,
+   "text": "Para levar a vida, escolha uma conquista funcional,"
+  },
+  {
+   "start": 247.74,
+   "end": 253.74,
+   "text": "uma relação que deseja cultivar e uma atividade que faria mesmo sem alteração de peso."
+  },
+  {
+   "start": 253.74,
+   "end": 255.24,
+   "text": "Capítulo 2."
+  },
+  {
+   "start": 255.24,
+   "end": 258.54,
+   "text": "O corpo que mudou e a imagem que ficou."
+  },
+  {
+   "start": 258.54,
+   "end": 260.54,
+   "text": "Também pode haver decepção."
+  },
+  {
+   "start": 260.54,
+   "end": 264.54,
+   "text": "A pessoa esperava gostar de todas as partes do corpo após emagrecer"
+  },
+  {
+   "start": 264.54,
+   "end": 269.94,
+   "text": "e encontra flacidez, cicatrizes ou proporções diferentes das imaginadas."
+  },
+  {
+   "start": 269.94,
+   "end": 272.74,
+   "text": "Isso não invalida as conquistas anteriores."
+  },
+  {
+   "start": 272.74,
+   "end": 276.54,
+   "text": "O espelho é apenas uma das fontes de informação sobre o corpo."
+  },
+  {
+   "start": 276.54,
+   "end": 282.54,
+   "text": "O movimento, o conforto e a maneira como ocupamos os espaços oferecem outras."
+  },
+  {
+   "start": 282.54,
+   "end": 286.54,
+   "text": "Escolher roupas adequadas ao corpo atual pode ser uma experiência útil,"
+  },
+  {
+   "start": 286.54,
+   "end": 290.54,
+   "text": "sem exigir que você goste de cada detalhe da aparência."
+  },
+  {
+   "start": 290.54,
+   "end": 294.54,
+   "text": "Evite transformar a adaptação em uma nova obrigação estética."
+  },
+  {
+   "start": 294.54,
+   "end": 297.54,
+   "text": "Se a preocupação com defeitos percebidos consome horas,"
+  },
+  {
+   "start": 297.54,
+   "end": 302.54,
+   "text": "provoca isolamento ou leva a procedimentos repetidos sem satisfação,"
+  },
+  {
+   "start": 302.54,
+   "end": 305.34,
+   "text": "vale procurar avaliação psicológica."
+  },
+  {
+   "start": 305.34,
+   "end": 306.34,
+   "text": "Uma experiência simples."
+  },
+  {
+   "start": 306.34,
+   "end": 310.34,
+   "text": "Escolha uma atividade confortável que antes evitava."
+  },
+  {
+   "start": 310.34,
+   "end": 315.34,
+   "text": "Observe como se sente durante a atividade sem fotografar ou avaliar a aparência."
+  },
+  {
+   "start": 315.34,
+   "end": 317.34,
+   "text": "Aprofundamento científico."
+  },
+  {
+   "start": 317.34,
+   "end": 320.34,
+   "text": "O mapa corporal não é uma fotografia."
+  },
+  {
+   "start": 320.34,
+   "end": 325.34,
+   "text": "O esquema corporal é uma representação dinâmica utilizada para orientar movimentos."
+  },
+  {
+   "start": 325.34,
+   "end": 331.34,
+   "text": "A imagem corporal inclui percepções, crenças e sentimentos sobre o próprio corpo."
+  },
+  {
+   "start": 332.14,
+   "end": 335.14,
+   "text": "São conceitos relacionados, mas não idênticos."
+  },
+  {
+   "start": 335.14,
+   "end": 339.14,
+   "text": "Informações visuais, proprioceptivas e táteis"
+  },
+  {
+   "start": 339.14,
+   "end": 342.14,
+   "text": "são integradas pelo sistema nervoso para ajustar movimentos."
+  },
+  {
+   "start": 342.14,
+   "end": 346.14,
+   "text": "A experiência de ocupar um espaço pode mudar com a prática,"
+  },
+  {
+   "start": 346.14,
+   "end": 350.14,
+   "text": "sem que a pessoa precise se convencer de que ama cada detalhe da aparência."
+  },
+  {
+   "start": 350.14,
+   "end": 352.14,
+   "text": "Referência número 5."
+  },
+  {
+   "start": 352.14,
+   "end": 357.14,
+   "text": "A neuroplasticidade oferece uma explicação geral para a atualização de representações."
+  },
+  {
+   "start": 357.14,
+   "end": 362.14,
+   "text": "Não uma garantia de que o cérebro se adaptará em determinado número de dias."
+  },
+  {
+   "start": 362.14,
+   "end": 366.14,
+   "text": "Após mudanças corporais importantes, expectativas sociais,"
+  },
+  {
+   "start": 366.14,
+   "end": 371.14,
+   "text": "história de estigma e desconfortos físicos podem interferir nessa adaptação."
+  },
+  {
+   "start": 371.14,
+   "end": 377.14,
+   "text": "Excesso de pele pode causar irritação, dificuldade de higiene ou limitação funcional."
+  },
+  {
+   "start": 377.14,
+   "end": 381.14,
+   "text": "Nesses casos, uma avaliação clínica é legítima."
+  },
+  {
+   "start": 381.14,
+   "end": 385.14,
+   "text": "Procedimentos estéticos ou cirúrgicos exigem decisão individual."
+  },
+  {
+   "start": 385.14,
+   "end": 389.14,
+   "text": "Riscos discutidos e expectativas realistas."
+  },
+  {
+   "start": 389.14,
+   "end": 395.14,
+   "text": "A neutralidade corporal é uma alternativa prática à obrigação de sentir admiração pelo espelho."
+  },
+  {
+   "start": 395.14,
+   "end": 401.14,
+   "text": "Ela permite reconhecer necessidades e capacidades, mesmo em dias de insatisfação."
+  },
+  {
+   "start": 401.14,
+   "end": 404.14,
+   "text": "Se a preocupação com a aparência domina o cotidiano,"
+  },
+  {
+   "start": 404.14,
+   "end": 410.14,
+   "text": "a avaliação psicológica pode ajudar a distinguir sofrimento com imagem corporal de outras condições."
+  },
+  {
+   "start": 410.14,
+   "end": 412.14,
+   "text": "Para levar à vida."
+  },
+  {
+   "start": 412.14,
+   "end": 419.14,
+   "text": "Experimente uma roupa confortável e uma atividade significativa sem registrar fotografias comparativas."
+  },
+  {
+   "start": 421.14,
+   "end": 424.14,
+   "text": "A balança não precisa dar notícias todos os dias."
+  },
+  {
+   "start": 424.14,
+   "end": 428.14,
+   "text": "A pesagem pode ser útil para algumas pessoas na manutenção."
+  },
+  {
+   "start": 428.14,
+   "end": 431.14,
+   "text": "Para outras, torna-se fonte de ansiedade."
+  },
+  {
+   "start": 431.14,
+   "end": 435.14,
+   "text": "A frequência deve fazer sentido para o acompanhamento clínico"
+  },
+  {
+   "start": 435.14,
+   "end": 438.14,
+   "text": "e para a relação de cada pessoa com o próprio corpo."
+  },
+  {
+   "start": 438.14,
+   "end": 444.14,
+   "text": "Se decidir acompanhar o peso, observe tendências em condições semelhantes ao longo do tempo."
+  },
+  {
+   "start": 444.14,
+   "end": 451.14,
+   "text": "Evite reagir a uma medida isolada com jejum, exercício compensatório ou alteração de medicamentos."
+  },
+  {
+   "start": 451.14,
+   "end": 456.14,
+   "text": "Combine com a equipe uma faixa ou um critério individual para buscar orientação."
+  },
+  {
+   "start": 456.14,
+   "end": 459.14,
+   "text": "Existem indicadores que não cabem na balança."
+  },
+  {
+   "start": 459.14,
+   "end": 467.14,
+   "text": "Capacidade de subir escadas, pressão arterial, exames pertinentes, qualidade de vida e disposição."
+  },
+  {
+   "start": 467.14,
+   "end": 471.14,
+   "text": "Nenhum deles precisa virar uma nova lista de cobranças diárias."
+  },
+  {
+   "start": 471.14,
+   "end": 473.14,
+   "text": "Uma pergunta útil para a consulta."
+  },
+  {
+   "start": 473.14,
+   "end": 477.14,
+   "text": "Quais mudanças realmente justificam rever meu plano?"
+  },
+  {
+   "start": 477.14,
+   "end": 483.14,
+   "text": "A resposta permite distinguir uma oscilação comum de uma situação que merece atenção."
+  },
+  {
+   "start": 483.14,
+   "end": 485.14,
+   "text": "Aprofundamento científico."
+  },
+  {
+   "start": 485.14,
+   "end": 487.14,
+   "text": "O que a balança realmente mede?"
+  },
+  {
+   "start": 487.14,
+   "end": 496.14,
+   "text": "O peso total reúne água, gordura, proteínas, minerais, glicogênio e conteúdo gastrointestinal."
+  },
+  {
+   "start": 496.14,
+   "end": 502.14,
+   "text": "O glicogênio é uma reserva de carboidrato armazenada sobretudo no músculo e no fígado."
+  },
+  {
+   "start": 502.14,
+   "end": 505.14,
+   "text": "Sua reposição acompanha mudanças na água corporal."
+  },
+  {
+   "start": 505.14,
+   "end": 512.14,
+   "text": "Sódio, ciclo menstrual, trânsito intestinal e exercício também podem alterar medidas de curto prazo."
+  },
+  {
+   "start": 512.14,
+   "end": 516.14,
+   "text": "Uma oscilação não identifica qual compartimento mudou."
+  },
+  {
+   "start": 516.14,
+   "end": 522.14,
+   "text": "A bioimpedância estima a composição corporal a partir de propriedades elétricas e equações."
+  },
+  {
+   "start": 522.14,
+   "end": 526.14,
+   "text": "Hidratação e condições de medição influenciam o resultado."
+  },
+  {
+   "start": 526.14,
+   "end": 532.14,
+   "text": "DXA também produz estimativas, não uma contagem direta de fibras musculares."
+  },
+  {
+   "start": 532.14,
+   "end": 538.14,
+   "text": "Por isso, uma mudança pequena entre duas avaliações não deve ser interpretada isoladamente."
+  },
+  {
+   "start": 538.14,
+   "end": 543.14,
+   "text": "A força e a capacidade funcional complementam as medidas de composição."
+  },
+  {
+   "start": 543.14,
+   "end": 548.14,
+   "text": "A tendência ilustrada na figura não representa uma meta nem um paciente real."
+  },
+  {
+   "start": 548.14,
+   "end": 554.14,
+   "text": "Para quem se beneficia de monitoramento, o profissional pode combinar frequência e critérios de revisão."
+  },
+  {
+   "start": 554.14,
+   "end": 561.14,
+   "text": "Para quem tem histórico de transtorno alimentar ou ansiedade intensa, pesar-se pode não ser apropriado."
+  },
+  {
+   "start": 561.14,
+   "end": 566.14,
+   "text": "Ganho rápido acompanhado de edema ou falta de ar merece avaliação médica."
+  },
+  {
+   "start": 566.14,
+   "end": 569.14,
+   "text": "E falta de ar intensa requer atendimento urgente."
+  },
+  {
+   "start": 569.14,
+   "end": 575.14,
+   "text": "Para levar a vida, combine com a equipe quais indicadores são úteis e quais podem ser abandonados."
+  },
+  {
+   "start": 575.14,
+   "end": 581.14,
+   "text": "A figura mostra uma série fictícia com pequenas oscilações de peso ao longo de duas semanas."
+  },
+  {
+   "start": 581.14,
+   "end": 587.14,
+   "text": "Ela ilustra que variações de curto prazo não identificam por si só uma tendência de gordura corporal."
+  },
+  {
+   "start": 587.14,
+   "end": 590.14,
+   "text": "Não representam uma pessoa real nem uma meta clínica."
+  },
+  {
+   "start": 590.14,
+   "end": 594.14,
+   "text": "Capítulo 4 – O medo de recuperar peso"
+  },
+  {
+   "start": 594.14,
+   "end": 600.14,
+   "text": "A recuperação de peso é possível e tem componentes biológicos, sociais e ambientais."
+  },
+  {
+   "start": 600.14,
+   "end": 606.14,
+   "text": "O organismo pode responder à perda de peso com mudanças no apetite e no gasto energético."
+  },
+  {
+   "start": 606.14,
+   "end": 613.14,
+   "text": "Isso ajuda a explicar porque a manutenção exige acompanhamento individualizado e não simplesmente mais disciplina."
+  },
+  {
+   "start": 613.14,
+   "end": 623.14,
+   "text": "Um plano de continuidade pode incluir consultas, apoio nutricional, atividade física possível e tratamento medicamentoso, quando indicado."
+  },
+  {
+   "start": 623.14,
+   "end": 629.14,
+   "text": "Quem utiliza canetas emagrecedoras deve discutir a continuidade com o prescritor."
+  },
+  {
+   "start": 629.14,
+   "end": 634.14,
+   "text": "Não existe obrigação de suspender o tratamento ao alcançar determinada meta."
+  },
+  {
+   "start": 634.14,
+   "end": 637.14,
+   "text": "Diferencie prevenção de vigilância."
+  },
+  {
+   "start": 637.14,
+   "end": 641.14,
+   "text": "Prevenção é saber a quem recorrer quando surgem dificuldades."
+  },
+  {
+   "start": 641.14,
+   "end": 646.14,
+   "text": "Vigilância é passar o dia procurando sinais de que algo deu errado."
+  },
+  {
+   "start": 646.14,
+   "end": 652.14,
+   "text": "Se o medo estiver impedindo refeições sociais ou causando restrições intensas, procure ajuda."
+  },
+  {
+   "start": 652.14,
+   "end": 657.14,
+   "text": "A saúde mental também faz parte do resultado que merece ser preservado."
+  },
+  {
+   "start": 657.14,
+   "end": 659.14,
+   "text": "Aprofundamento científico."
+  },
+  {
+   "start": 659.14,
+   "end": 662.14,
+   "text": "O organismo também responde à perda de peso."
+  },
+  {
+   "start": 662.14,
+   "end": 667.14,
+   "text": "Quando a massa corporal diminui, mover e manter o corpo costuma exigir menos energia."
+  },
+  {
+   "start": 667.14,
+   "end": 672.14,
+   "text": "Além dessa redução esperada, pode existir adaptação metabólica."
+  },
+  {
+   "start": 672.14,
+   "end": 676.14,
+   "text": "Gasto energético menor que o previsto para a composição corporal."
+  },
+  {
+   "start": 676.14,
+   "end": 681.14,
+   "text": "A magnitude varia e depende da fase do tratamento e do método de avaliação."
+  },
+  {
+   "start": 681.14,
+   "end": 683.14,
+   "text": "Referência número dois."
+  },
+  {
+   "start": 683.14,
+   "end": 687.14,
+   "text": "Não significa que o metabolismo esteja permanentemente danificado."
+  },
+  {
+   "start": 687.14,
+   "end": 692.14,
+   "text": "Sumitran e colaboradores acompanharam pessoas após uma intervenção de baixa energia."
+  },
+  {
+   "start": 692.14,
+   "end": 698.14,
+   "text": "Entre os participantes avaliados no segmento, alterações em sinais relacionados ao apetite,"
+  },
+  {
+   "start": 698.14,
+   "end": 703.14,
+   "text": "incluindo leptina e grelina, e aumento da fome persistiram após um ano."
+  },
+  {
+   "start": 703.14,
+   "end": 705.14,
+   "text": "Referência número um."
+  },
+  {
+   "start": 705.14,
+   "end": 708.14,
+   "text": "O estudo não demonstra que todas as pessoas recuperarão peso."
+  },
+  {
+   "start": 708.14,
+   "end": 712.14,
+   "text": "Leptina informa o sistema nervoso sobre reservas energéticas."
+  },
+  {
+   "start": 712.14,
+   "end": 715.14,
+   "text": "Grelina participa da sinalização de fome."
+  },
+  {
+   "start": 715.14,
+   "end": 719.14,
+   "text": "Nenhum desses hormônios funciona como um interruptor isolado."
+  },
+  {
+   "start": 719.14,
+   "end": 725.14,
+   "text": "No estudo de Fothergill, 14 participantes de uma competição televisiva foram avaliados seis anos depois."
+  },
+  {
+   "start": 725.14,
+   "end": 729.14,
+   "text": "A adaptação metabólica média permaneceu detectável."
+  },
+  {
+   "start": 729.14,
+   "end": 731.14,
+   "text": "Referência número sete."
+  },
+  {
+   "start": 731.14,
+   "end": 735.14,
+   "text": "O contexto extremo e a pequena mostra limitam a generalização."
+  },
+  {
+   "start": 735.14,
+   "end": 738.14,
+   "text": "Não se deve usar esses números para calcular o metabolismo individual."
+  },
+  {
+   "start": 738.14,
+   "end": 742.14,
+   "text": "Aprofundamento científico. O que os ensaios clínicos mostram?"
+  },
+  {
+   "start": 742.14,
+   "end": 749.14,
+   "text": "Na extensão Step 1, após 68 semanas de semaglutida e intervenção de estilo de vida,"
+  },
+  {
+   "start": 749.14,
+   "end": 756.14,
+   "text": "os participantes do subgrupo que receberam semaglutida haviam perdido, em média, 17,3% do peso inicial."
+  },
+  {
+   "start": 756.14,
+   "end": 762.14,
+   "text": "Um ano após interromper o tratamento e o suporte estruturado, recuperaram 11,6 pontos percentuais,"
+  },
+  {
+   "start": 762.14,
+   "end": 765.14,
+   "text": "mantendo perda líquida de 5,6%."
+  },
+  {
+   "start": 765.14,
+   "end": 767.14,
+   "text": "Referência número três."
+  },
+  {
+   "start": 767.14,
+   "end": 772.14,
+   "text": "A extensão foi exploratória e não isolou a retirada do medicamento da retirada do suporte."
+  },
+  {
+   "start": 772.14,
+   "end": 780.14,
+   "text": "Em resumo, na extensão do estudo Step 1, a perda média passou de 17,3% do peso inicial na semana 68"
+  },
+  {
+   "start": 780.14,
+   "end": 786.14,
+   "text": "para 5,6% na semana 120. São médias de grupo, não previsões individuais."
+  },
+  {
+   "start": 786.14,
+   "end": 790.14,
+   "text": "Aprofundamento científico. Continuar ou interromper?"
+  },
+  {
+   "start": 790.14,
+   "end": 794.14,
+   "text": "No Surmount 4, após 36 semanas iniciais de tirosiepatia,"
+  },
+  {
+   "start": 794.14,
+   "end": 801.14,
+   "text": "participantes randomizados para continuar perderam mais 5,5% entre as semanas 36 e 88."
+  },
+  {
+   "start": 801.14,
+   "end": 806.14,
+   "text": "Os que passaram a placebo ganharam 14% nesse intervalo. Referência número oito."
+  },
+  {
+   "start": 806.14,
+   "end": 812.14,
+   "text": "Esses percentuais usam o peso da semana 36 como referência, diferente do gráfico Step."
+  },
+  {
+   "start": 812.14,
+   "end": 816.14,
+   "text": "A seleção de participantes que toleraram o tratamento inicial limita a extrapolação."
+  },
+  {
+   "start": 816.14,
+   "end": 821.14,
+   "text": "Nenhum estudo autoriza interromper, reiniciar ou ajustar doses sem o prescritor."
+  },
+  {
+   "start": 821.14,
+   "end": 827.14,
+   "text": "Para levar à vida, converse sobre a continuidade do tratamento antes de qualquer mudança de medicamento."
+  },
+  {
+   "start": 827.14,
+   "end": 831.14,
+   "text": "Capítulo cinco. O que fazer quando a rotina desanda?"
+  },
+  {
+   "start": 831.14,
+   "end": 836.14,
+   "text": "Em vez de tentar reproduzir a semana ideal, identifique o mínimo que é viável."
+  },
+  {
+   "start": 836.14,
+   "end": 843.14,
+   "text": "Talvez seja organizar uma refeição simples, manter os medicamentos prescritos e reservar tempo para dormir."
+  },
+  {
+   "start": 843.14,
+   "end": 848.14,
+   "text": "A prioridade pode mudar de acordo com a situação. Pense em duas versões da sua rotina."
+  },
+  {
+   "start": 848.14,
+   "end": 854.14,
+   "text": "A primeira é a que funciona quando há tempo e recursos. A segunda é a que cabe em dias difíceis."
+  },
+  {
+   "start": 854.14,
+   "end": 859.14,
+   "text": "Ambas precisam oferecer alimentação suficiente e cuidado, sem punições."
+  },
+  {
+   "start": 859.14,
+   "end": 864.14,
+   "text": "Quando a situação melhorar, retome gradualmente as atividades que faziam sentido."
+  },
+  {
+   "start": 864.14,
+   "end": 867.14,
+   "text": "Não há necessidade de compensar o período anterior."
+  },
+  {
+   "start": 868.14,
+   "end": 874.14,
+   "text": "Se uma dificuldade se prolongar, pode ser hora de ajustar o plano, em vez de insistir na versão antiga."
+  },
+  {
+   "start": 874.14,
+   "end": 878.14,
+   "text": "O melhor momento para preparar essa segunda versão é antes de precisar dela."
+  },
+  {
+   "start": 878.14,
+   "end": 883.14,
+   "text": "Aprofundamento científico. Flexibilidade é uma habilidade de manutenção."
+  },
+  {
+   "start": 883.14,
+   "end": 889.14,
+   "text": "Um comportamento depende de oportunidade, recursos e contexto, não apenas de intenção."
+  },
+  {
+   "start": 889.14,
+   "end": 893.14,
+   "text": "Planos do tipo, se acontecer X, farei Y."
+  },
+  {
+   "start": 893.14,
+   "end": 897.14,
+   "text": "Ajudam a traduzir intenções em ações concretas. Referência número 9."
+  },
+  {
+   "start": 897.14,
+   "end": 903.14,
+   "text": "Seu efeito varia. Não substituem acesso a alimentos, tempo, tratamento ou apoio social."
+  },
+  {
+   "start": 903.14,
+   "end": 909.14,
+   "text": "Uma rotina de contingência precisa ser suficiente, e não uma versão punitiva da rotina habitual."
+  },
+  {
+   "start": 909.14,
+   "end": 915.14,
+   "text": "Se o trabalho se prolongar, uma refeição pronta ou simples pode ser mais útil do que adiar alimentação."
+  },
+  {
+   "start": 915.14,
+   "end": 920.14,
+   "text": "Se houver doença ou dor, descanso e orientação clínica podem substituir o treino."
+  },
+  {
+   "start": 920.14,
+   "end": 926.14,
+   "text": "Se faltar dinheiro, opções acessíveis e apoio social importam mais do que insistir em um cardápio idealizado."
+  },
+  {
+   "start": 926.14,
+   "end": 932.14,
+   "text": "Uma interrupção não exige compensação. O retorno gradual reduz o pensamento de tudo ou nada."
+  },
+  {
+   "start": 932.14,
+   "end": 935.14,
+   "text": "Quando a dificuldade persiste, investigue o obstáculo."
+  },
+  {
+   "start": 935.14,
+   "end": 940.14,
+   "text": "Uma agenda impossível exige reorganização, não necessariamente mais esforço."
+  },
+  {
+   "start": 941.14,
+   "end": 946.14,
+   "text": "A manutenção é uma capacidade de ajuste, não uma sequência de dias impecáveis."
+  },
+  {
+   "start": 946.14,
+   "end": 950.14,
+   "text": "Para levar a vida, escreva dois planos de contingência."
+  },
+  {
+   "start": 950.14,
+   "end": 956.14,
+   "text": "Um para a falta de tempo e outro para uma semana de baixa energia."
+  },
+  {
+   "start": 956.14,
+   "end": 960.14,
+   "text": "Capítulo 6. Quando os outros ainda esperam que você emagreça."
+  },
+  {
+   "start": 960.14,
+   "end": 965.14,
+   "text": "Você não precisa transformar cada encontro em uma prestação de contas."
+  },
+  {
+   "start": 965.14,
+   "end": 968.14,
+   "text": "Uma resposta breve pode proteger sua privacidade."
+  },
+  {
+   "start": 968.14,
+   "end": 973.14,
+   "text": "Estou cuidando da minha saúde com acompanhamento e prefiro conversar sobre outras coisas."
+  },
+  {
+   "start": 973.14,
+   "end": 976.14,
+   "text": "Também vale observar como você comenta o corpo alheio."
+  },
+  {
+   "start": 976.14,
+   "end": 983.14,
+   "text": "Elogiar alguém exclusivamente pela perda de peso pode reforçar a ideia de que seu valor depende da aparência."
+  },
+  {
+   "start": 983.14,
+   "end": 990.14,
+   "text": "Há perdas de peso relacionadas a doenças, sofrimento ou dificuldades financeiras que não são visíveis para quem observa."
+  },
+  {
+   "start": 990.14,
+   "end": 995.14,
+   "text": "Nas relações próximas, explique o tipo de apoio que realmente ajuda."
+  },
+  {
+   "start": 995.14,
+   "end": 1002.14,
+   "text": "Talvez seja a companhia para caminhar, respeito às suas escolhas ou simplesmente a possibilidade de fazer uma refeição sem comentários."
+  },
+  {
+   "start": 1002.14,
+   "end": 1009.14,
+   "text": "A mudança mais importante em algumas relações pode ser deixar de negociar o direito de ocupar espaço."
+  },
+  {
+   "start": 1009.14,
+   "end": 1013.14,
+   "text": "Aprofundamento científico. O custo invisível do estigma."
+  },
+  {
+   "start": 1013.14,
+   "end": 1018.14,
+   "text": "Estigma de peso é a desvalorização de pessoas com base no tamanho corporal."
+  },
+  {
+   "start": 1018.14,
+   "end": 1022.14,
+   "text": "Pode ocorrer em famílias, ambientes de trabalho e serviços de saúde."
+  },
+  {
+   "start": 1023.14,
+   "end": 1028.14,
+   "text": "A Declaração Internacional de Consenso de Rubino e colaboradores descreve consequências do estigma"
+  },
+  {
+   "start": 1028.14,
+   "end": 1035.14,
+   "text": "e recomenda combater narrativas que reduzem a obesidade à responsabilidade individual. Referência número 10."
+  },
+  {
+   "start": 1035.14,
+   "end": 1041.14,
+   "text": "Associação com sofrimento e barreiras ao cuidado não significa que toda pessoa vivenciará os mesmos efeitos."
+  },
+  {
+   "start": 1041.14,
+   "end": 1046.14,
+   "text": "Elogios aparentemente positivos podem produzir pressão para continuar emagrecendo."
+  },
+  {
+   "start": 1046.14,
+   "end": 1048.14,
+   "text": "O limite pode ser simples."
+  },
+  {
+   "start": 1048.58,
+   "end": 1051.58,
+   "text": "Prefiro que nossa conversa não seja sobre meu peso."
+  },
+  {
+   "start": 1051.58,
+   "end": 1056.58,
+   "text": "Em consultas, é possível pedir que o profissional explique a relevância de uma pesagem"
+  },
+  {
+   "start": 1056.58,
+   "end": 1058.58,
+   "text": "e discuta alternativas quando apropriado."
+  },
+  {
+   "start": 1058.58,
+   "end": 1062.58,
+   "text": "Isso não significa ignorar informações clinicamente necessárias."
+  },
+  {
+   "start": 1062.58,
+   "end": 1067.58,
+   "text": "Apoio à autonomia oferece escolhas, escuta e ajuda concreta."
+  },
+  {
+   "start": 1067.58,
+   "end": 1072.58,
+   "text": "Fiscalização impõe metas ou transforma refeições em provas de comportamento."
+  },
+  {
+   "start": 1072.58,
+   "end": 1075.58,
+   "text": "Se houver humilhação ou controle persistente,"
+  },
+  {
+   "start": 1075.58,
+   "end": 1080.58,
+   "text": "buscar apoio psicológico e uma rede de confiança pode ser importante."
+  },
+  {
+   "start": 1080.58,
+   "end": 1082.58,
+   "text": "Para levar à vida"
+  },
+  {
+   "start": 1082.58,
+   "end": 1087.58,
+   "text": "Identifique uma pessoa com quem pode conversar sem precisar justificar o que come."
+  },
+  {
+   "start": 1087.58,
+   "end": 1091.58,
+   "text": "Capítulo 7 – A vida que estava esperando"
+  },
+  {
+   "start": 1091.58,
+   "end": 1097.58,
+   "text": "O tempo dedicado ao emagrecimento também pode ter reduzido oportunidades de experimentar coisas novas."
+  },
+  {
+   "start": 1097.58,
+   "end": 1100.58,
+   "text": "Recuperar esse espaço exige curiosidade."
+  },
+  {
+   "start": 1100.58,
+   "end": 1104.58,
+   "text": "Não precisa envolver grandes decisões nem gastos elevados."
+  },
+  {
+   "start": 1104.58,
+   "end": 1109.58,
+   "text": "Uma aula experimental, uma visita a uma exposição, uma conversa com uma amiga"
+  },
+  {
+   "start": 1109.58,
+   "end": 1112.58,
+   "text": "ou aprender a cultivar uma planta são possibilidades."
+  },
+  {
+   "start": 1112.58,
+   "end": 1117.58,
+   "text": "O interesse pode surgir depois do contato com a atividade, e não antes."
+  },
+  {
+   "start": 1117.58,
+   "end": 1120.58,
+   "text": "O prazer de viver também alimenta,"
+  },
+  {
+   "start": 1120.58,
+   "end": 1125.58,
+   "text": "no sentido de oferecer experiências de satisfação, pertencimento e descoberta."
+  },
+  {
+   "start": 1125.58,
+   "end": 1129.58,
+   "text": "Ele não substitui a comida nem deve ser usado para evitar refeições."
+  },
+  {
+   "start": 1129.58,
+   "end": 1132.58,
+   "text": "A alimentação continua tendo seu lugar legítimo."
+  },
+  {
+   "start": 1132.58,
+   "end": 1135.58,
+   "text": "Escolha algo que você faria mesmo que não ajudasse a emagrecer."
+  },
+  {
+   "start": 1135.58,
+   "end": 1140.58,
+   "text": "Essa é uma boa maneira de começar a construir um projeto que não dependa do peso."
+  },
+  {
+   "start": 1140.58,
+   "end": 1142.58,
+   "text": "Aprofundamento científico"
+  },
+  {
+   "start": 1142.58,
+   "end": 1144.58,
+   "text": "Repertório de prazer e participação"
+  },
+  {
+   "start": 1144.58,
+   "end": 1148.58,
+   "text": "A qualidade de vida não é um efeito automático da redução de peso."
+  },
+  {
+   "start": 1148.58,
+   "end": 1154.58,
+   "text": "Ela envolve mobilidade, relações, descanso, trabalho, segurança"
+  },
+  {
+   "start": 1154.58,
+   "end": 1158.58,
+   "text": "e possibilidade de participar de atividades significativas."
+  },
+  {
+   "start": 1158.58,
+   "end": 1162.58,
+   "text": "Uma melhora clínica pode coexistir com dificuldades emocionais ou sociais."
+  },
+  {
+   "start": 1162.58,
+   "end": 1166.58,
+   "text": "A avaliação desses domínios amplia o significado do tratamento."
+  },
+  {
+   "start": 1166.58,
+   "end": 1170.58,
+   "text": "A ativação comportamental, utilizada em intervenções psicológicas,"
+  },
+  {
+   "start": 1170.58,
+   "end": 1174.58,
+   "text": "trabalha com a retomada gradual de atividades significativas."
+  },
+  {
+   "start": 1174.58,
+   "end": 1177.58,
+   "text": "O princípio de experimentar antes de esperar motivação"
+  },
+  {
+   "start": 1177.58,
+   "end": 1181.58,
+   "text": "pode ser útil no cotidiano, mas não substitui tratamento para a depressão."
+  },
+  {
+   "start": 1181.58,
+   "end": 1186.58,
+   "text": "Uma atividade pequena, acessível e escolhida por interesse próprio"
+  },
+  {
+   "start": 1186.58,
+   "end": 1189.58,
+   "text": "pode abrir espaço para novas fontes de satisfação."
+  },
+  {
+   "start": 1189.58,
+   "end": 1192.58,
+   "text": "Não transforme lazer em ferramenta para gastar calorias."
+  },
+  {
+   "start": 1192.58,
+   "end": 1195.58,
+   "text": "Dançar pode ser uma experiência artística."
+  },
+  {
+   "start": 1195.58,
+   "end": 1197.58,
+   "text": "Cozinhar pode ser convivência."
+  },
+  {
+   "start": 1197.58,
+   "end": 1200.58,
+   "text": "Descansar pode ser cuidado."
+  },
+  {
+   "start": 1200.58,
+   "end": 1204.58,
+   "text": "A comida também é uma fonte legítima de prazer e cultura."
+  },
+  {
+   "start": 1204.58,
+   "end": 1209.58,
+   "text": "A diversidade de experiências não precisa competir com a alimentação."
+  },
+  {
+   "start": 1209.58,
+   "end": 1213.58,
+   "text": "Para levar a vida, escolha uma experiência de curiosidade,"
+  },
+  {
+   "start": 1213.58,
+   "end": 1217.58,
+   "text": "uma de conexão e uma de descanso para o próximo mês."
+  },
+  {
+   "start": 1222.58,
+   "end": 1227.58,
+   "text": "Considere organizar uma revisão periódica com os profissionais que acompanham você."
+  },
+  {
+   "start": 1227.58,
+   "end": 1232.58,
+   "text": "Discuta os objetivos atuais, os medicamentos, os exames indicados"
+  },
+  {
+   "start": 1232.58,
+   "end": 1235.58,
+   "text": "e a possibilidade de adaptar o tratamento."
+  },
+  {
+   "start": 1235.58,
+   "end": 1239.58,
+   "text": "Não é necessário solicitar exames indiscriminadamente."
+  },
+  {
+   "start": 1239.58,
+   "end": 1242.58,
+   "text": "Reserve também espaço para avaliar o que ficou mais fácil"
+  },
+  {
+   "start": 1242.58,
+   "end": 1244.58,
+   "text": "e o que continua difícil."
+  },
+  {
+   "start": 1244.58,
+   "end": 1248.58,
+   "text": "Uma rotina que exige esforço excessivo pode precisar de mudanças."
+  },
+  {
+   "start": 1248.58,
+   "end": 1253.58,
+   "text": "Uma atividade que deixou de ser prazerosa pode ser substituída por outra."
+  },
+  {
+   "start": 1253.58,
+   "end": 1256.58,
+   "text": "Ao longo do ano, o corpo pode mudar novamente."
+  },
+  {
+   "start": 1256.58,
+   "end": 1263.58,
+   "text": "Envelhecimento, doenças, menopausa e circunstâncias pessoais fazem parte da vida."
+  },
+  {
+   "start": 1263.58,
+   "end": 1268.58,
+   "text": "Um plano útil admite essas mudanças sem interpretar todas elas como falhas."
+  },
+  {
+   "start": 1268.58,
+   "end": 1272.58,
+   "text": "A continuidade começa quando você consegue imaginar o próximo ano"
+  },
+  {
+   "start": 1272.58,
+   "end": 1276.58,
+   "text": "sem precisar colocar uma nova dieta no centro dele."
+  },
+  {
+   "start": 1276.58,
+   "end": 1278.58,
+   "text": "Aprofundamento científico."
+  },
+  {
+   "start": 1278.58,
+   "end": 1281.58,
+   "text": "O horizonte clínico é maior que a próxima dieta."
+  },
+  {
+   "start": 1281.58,
+   "end": 1285.58,
+   "text": "O National Weight Control Registry reúne pessoas que perderam peso"
+  },
+  {
+   "start": 1285.58,
+   "end": 1288.58,
+   "text": "e mantiveram parte importante dessa perda."
+  },
+  {
+   "start": 1288.58,
+   "end": 1292.58,
+   "text": "Seus estudos descrevem estratégias relatadas por participantes,"
+  },
+  {
+   "start": 1292.58,
+   "end": 1296.58,
+   "text": "incluindo atividade física e monitoramento, referência número 11."
+  },
+  {
+   "start": 1296.58,
+   "end": 1299.58,
+   "text": "Trata-se de uma amostra selecionada e observacional."
+  },
+  {
+   "start": 1299.58,
+   "end": 1305.58,
+   "text": "Não prova que uma prática específica cause sucesso, nem estabelece uma receita universal."
+  },
+  {
+   "start": 1305.58,
+   "end": 1309.58,
+   "text": "A manutenção pode incluir tratamento farmacológico continuado,"
+  },
+  {
+   "start": 1309.58,
+   "end": 1314.58,
+   "text": "acompanhamento nutricional, atividade física adaptada e apoio psicológico."
+  },
+  {
+   "start": 1314.58,
+   "end": 1322.58,
+   "text": "A diretriz NICE, NG 246, enfatiza cuidado individualizado, referência número 4."
+  },
+  {
+   "start": 1323.58,
+   "end": 1330.58,
+   "text": "A escolha depende de benefícios, efeitos adversos, condições clínicas, acesso e preferências."
+  },
+  {
+   "start": 1330.58,
+   "end": 1334.58,
+   "text": "Quem realizou cirurgia bariátrica pode precisar de segmento nutricional"
+  },
+  {
+   "start": 1334.58,
+   "end": 1337.58,
+   "text": "e suplementação específicos ao longo da vida."
+  },
+  {
+   "start": 1337.58,
+   "end": 1343.58,
+   "text": "A força muscular, a alimentação suficiente e o sono merecem atenção especial."
+  },
+  {
+   "start": 1343.58,
+   "end": 1350.58,
+   "text": "Emagrecimento acompanhado de fraqueza, ingestão insuficiente ou perda involuntária de peso"
+  },
+  {
+   "start": 1350.58,
+   "end": 1356.58,
+   "text": "requer avaliação. Exames e metas devem responder a perguntas clínicas concretas."
+  },
+  {
+   "start": 1356.58,
+   "end": 1360.58,
+   "text": "Não há necessidade de controlar cada variação."
+  },
+  {
+   "start": 1360.58,
+   "end": 1364.58,
+   "text": "Planeje revisões com a equipe em intervalos acordados."
+  },
+  {
+   "start": 1364.58,
+   "end": 1369.58,
+   "text": "Em cada revisão, pergunte o que melhorou? O que ficou difícil?"
+  },
+  {
+   "start": 1369.58,
+   "end": 1375.58,
+   "text": "Quais tratamentos ainda fazem sentido? E quais recursos precisam ser acrescentados?"
+  },
+  {
+   "start": 1376.58,
+   "end": 1383.58,
+   "text": "A continuidade é uma parceria clínica, não uma alta automática ao atingir determinado número."
+  },
+  {
+   "start": 1383.58,
+   "end": 1390.58,
+   "text": "Para levar à vida, defina com a equipe a próxima revisão e os sinais que justificam antecipá-la."
+  },
+  {
+   "start": 1390.58,
+   "end": 1393.58,
+   "text": "CAPÍTULO 9 – MEU PLANO DE CONTINUIDADE"
+  },
+  {
+   "start": 1393.58,
+   "end": 1398.58,
+   "text": "Preencha apenas o que for útil. Revise quando suas circunstâncias mudarem."
+  },
+  {
+   "start": 1398.58,
+   "end": 1402.58,
+   "text": "Este registro não é um teste nem uma avaliação clínica."
+  },
+  {
+   "start": 1402.58,
+   "end": 1404.58,
+   "text": "APROFUNDAMENTO CIENTÍFICO"
+  },
+  {
+   "start": 1404.58,
+   "end": 1406.58,
+   "text": "Um plano que cabe na vida real."
+  },
+  {
+   "start": 1406.58,
+   "end": 1412.58,
+   "text": "Um plano de continuidade reúne prioridades, recursos e critérios de revisão."
+  },
+  {
+   "start": 1412.58,
+   "end": 1415.58,
+   "text": "Ele não deve funcionar como um contrato de perfeição."
+  },
+  {
+   "start": 1415.58,
+   "end": 1423.58,
+   "text": "Comece com aquilo que deseja preservar – disposição, força, conforto, saúde metabólica"
+  },
+  {
+   "start": 1423.58,
+   "end": 1426.58,
+   "text": "ou liberdade para participar de refeições sociais."
+  },
+  {
+   "start": 1426.58,
+   "end": 1431.58,
+   "text": "Depois, identifique os recursos que tornam essas prioridades possíveis."
+  },
+  {
+   "start": 1431.58,
+   "end": 1435.58,
+   "text": "Separe sinais de atenção clínica de oscilações comuns."
+  },
+  {
+   "start": 1435.58,
+   "end": 1441.58,
+   "text": "Sintomas persistentes, dificuldade de se alimentar, efeitos adversos de medicamentos"
+  },
+  {
+   "start": 1441.58,
+   "end": 1446.58,
+   "text": "ou sofrimento psicológico justificam conversar com profissionais."
+  },
+  {
+   "start": 1446.58,
+   "end": 1451.58,
+   "text": "Não use o caderno para diagnosticar doenças nem para decidir alterações de tratamento."
+  },
+  {
+   "start": 1451.58,
+   "end": 1454.58,
+   "text": "Revise o plano quando a vida mudar."
+  },
+  {
+   "start": 1454.58,
+   "end": 1458.58,
+   "text": "Uma meta que deixou de fazer sentido pode ser substituída."
+  },
+  {
+   "start": 1458.58,
+   "end": 1463.58,
+   "text": "A autonomia inclui pedir ajuda, escolher não monitorar certos indicadores"
+  },
+  {
+   "start": 1463.58,
+   "end": 1465.58,
+   "text": "e preservar a privacidade."
+  },
+  {
+   "start": 1465.58,
+   "end": 1470.58,
+   "text": "O objetivo é ter uma estrutura de apoio que possa ser retomada,"
+  },
+  {
+   "start": 1470.58,
+   "end": 1473.58,
+   "text": "não uma obrigação de preencher campos todos os dias."
+  },
+  {
+   "start": 1473.58,
+   "end": 1478.58,
+   "text": "Para levar à vida, preencha somente as perguntas que forem úteis."
+  },
+  {
+   "start": 1478.58,
+   "end": 1481.58,
+   "text": "Na versão digital, os registros ficam no navegador."
+  },
+  {
+   "start": 1481.58,
+   "end": 1485.58,
+   "text": "Evite informações sensíveis em dispositivos compartilhados."
+  },
+  {
+   "start": 1486.58,
+   "end": 1488.58,
+   "text": "Meu caderno de continuidade."
+  },
+  {
+   "start": 1488.58,
+   "end": 1490.58,
+   "text": "O que quero preservar na minha saúde?"
+  },
+  {
+   "start": 1490.58,
+   "end": 1494.58,
+   "text": "Quais sinais indicam que preciso procurar minha equipe?"
+  },
+  {
+   "start": 1494.58,
+   "end": 1497.58,
+   "text": "Quem pode me apoiar sem fiscalizar meu corpo?"
+  },
+  {
+   "start": 1497.58,
+   "end": 1500.58,
+   "text": "Qual rotina é possível em uma semana difícil?"
+  },
+  {
+   "start": 1500.58,
+   "end": 1504.58,
+   "text": "O que desejo experimentar nos próximos três meses?"
+  },
+  {
+   "start": 1504.58,
+   "end": 1506.58,
+   "text": "Referências e leituras."
+  },
+  {
+   "start": 1506.58,
+   "end": 1510.58,
+   "text": "Referência número 1. Sumitran P e colaboradores."
+  },
+  {
+   "start": 1510.58,
+   "end": 1514.58,
+   "text": "Referência número 2. Hall KD e Kahan S."
+  },
+  {
+   "start": 1529.58,
+   "end": 1533.58,
+   "text": "Referência número 3. Wilding JPH e colaboradores."
+  },
+  {
+   "start": 1540.58,
+   "end": 1544.58,
+   "text": "Diabetes, Obesity and Metabolism. 2022."
+  },
+  {
+   "start": 1544.58,
+   "end": 1547.58,
+   "text": "Referência número 4. NICE."
+  },
+  {
+   "start": 1547.58,
+   "end": 1552.58,
+   "text": "Overweight and Obesity Management. Diretriz NG246."
+  },
+  {
+   "start": 1552.58,
+   "end": 1557.58,
+   "text": "Referência número 5. Cash TF e Smolak L. Editores."
+  },
+  {
+   "start": 1557.58,
+   "end": 1562.58,
+   "text": "Body Image. A Handbook of Science, Practice and Prevention. 2ª edição."
+  },
+  {
+   "start": 1562.58,
+   "end": 1564.58,
+   "text": "Guilford Press. 2011."
+  },
+  {
+   "start": 1564.58,
+   "end": 1568.58,
+   "text": "Referência número 6. Silva MN e colaboradores."
+  },
+  {
+   "start": 1568.58,
+   "end": 1572.58,
+   "text": "Exercise Autonomous Motivation. Predicts 3-Year Weight Loss in Women."
+  },
+  {
+   "start": 1572.58,
+   "end": 1577.58,
+   "text": "Medicine and Science in Sports and Exercise. 2011."
+  },
+  {
+   "start": 1577.58,
+   "end": 1581.58,
+   "text": "Referência número 7. Fothergill E e colaboradores."
+  },
+  {
+   "start": 1581.58,
+   "end": 1589.58,
+   "text": "Persistent Metabolic Adaptation 6 Years After the Biggest Loser Competition. Obesity. 2016."
+  },
+  {
+   "start": 1589.58,
+   "end": 1593.58,
+   "text": "Referência número 8. Aroni LJ e colaboradores."
+  },
+  {
+   "start": 1593.58,
+   "end": 1601.58,
+   "text": "Continued Treatment with Terzapatide from Maintenance of Weight Reduction. Surmount IV. JAMA. 2024."
+  },
+  {
+   "start": 1601.58,
+   "end": 1605.58,
+   "text": "Referência número 9. Golwitzer P e Sheeran P."
+  },
+  {
+   "start": 1605.58,
+   "end": 1614.58,
+   "text": "Implementation Intentions and Goal Achievement. A Meta-Analysis. Advances in Experimental Social Psychology. 2006."
+  },
+  {
+   "start": 1614.58,
+   "end": 1618.58,
+   "text": "Referência número 10. Rubino F e colaboradores."
+  },
+  {
+   "start": 1618.58,
+   "end": 1625.58,
+   "text": "Joint International Consensus Statement for Ending Stigma of Obesity. Nature Medicine. 2020."
+  },
+  {
+   "start": 1625.58,
+   "end": 1635.58,
+   "text": "Referência número 11. Wing RR e Phelan S. Long-Term Weight Loss Maintenance. American Journal of Clinical Nutrition. 2005."
+  },
+  {
+   "start": 1635.58,
+   "end": 1644.58,
+   "text": "Uma última pergunta. Se emagrecer já não precisasse ser o seu principal projeto, o que você gostaria de fazer com o tempo que ganhou?"
+  },
+  {
+   "start": 1644.58,
+   "end": 1651.58,
+   "text": "Talvez a maior conquista do emagrecimento seja descobrir que você não precisa passar o restante da vida tentando emagrecer."
+  }
+ ]
+}
