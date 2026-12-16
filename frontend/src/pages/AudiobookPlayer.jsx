@@ -4,7 +4,7 @@ import {getValidToken} from '../utils/sanitize';
 import {pullAccountState} from '../utils/accountSync';
 const api = process.env.REACT_APP_BACKEND_URL || '';
 const OFFLINE_CACHE = 'rp-audio-offline';
-export const audioDuration = seconds => `${Math.floor(seconds/3600) ? `${Math.floor(seconds/3600)} h ` : ''}${Math.ceil((seconds%3600)/60)} min`;
+export const audioDuration = seconds => `${Math.floor(seconds/3600) ? `${Math.floor(seconds/3600)} h ` : ''}${Math.max(1, Math.round((seconds%3600)/60))} min`;
 export const clearOfflineAudio = () => { try { window.caches?.delete(OFFLINE_CACHE); } catch {} };
 function loadProgress(key) {try {return JSON.parse(localStorage.getItem(key) || '{}');} catch {return {};}}
 // Chave local do download: separada por conta (scope) e por faixa; nunca exposta publicamente.

@@ -55,7 +55,7 @@ export default function Biblioteca() {
     return <div className="rp-book-actions"><button type="button" className="rp-book-action" disabled={!token || !access?.enabled || locked || !!loading} onClick={()=>read(book)}>
       {locked?<Lock size={15} aria-hidden="true"/>:<BookOpen size={15} aria-hidden="true"/>}
       {locked?'Ao concluir a jornada':loading===book.id?'Abrindo…':'Ler livro'}
-    </button>{audio && !locked && access?.enabled && <button type="button" className="rp-book-action rp-audio-action" disabled={!!loading} onClick={()=>{closeReader();setListening(book);}}><Headphones size={16} aria-hidden="true"/> Ouvir livro · {audioDuration(audio.duration)}</button>}</div>;
+    </button>{audio && !locked && access?.enabled && <button type="button" className="rp-book-action rp-audio-action" disabled={!!loading} onClick={()=>{closeReader();setListening(book);}}><Headphones size={15} aria-hidden="true"/> Ouvir livro</button>}</div>;
   }
   return (
     <main className="rp-page rp-library-page" aria-label="Biblioteca">
@@ -68,7 +68,7 @@ export default function Biblioteca() {
       </section>
       <section className="rp-page-card" aria-labelledby="colecao-title"><div className="rp-section-heading"><div><h2 id="colecao-title">Coleção Além do Óbvio</h2><p>Explore os assuntos que complementam sua jornada.</p></div></div>
       <label className="rp-book-search"><Search size={19} aria-hidden="true"/><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar por título ou assunto" aria-label="Buscar livros"/></label>
-      <div className="rp-books-grid">{visible.map(book=><article key={book.id} className="rp-book-card"><img src={book.cover} alt={`Capa de ${book.title}`} loading="lazy" decoding="async"/><div className="rp-book-copy"><p className="rp-book-category">{book.category}</p><h3>{book.title}</h3><p>{book.description}</p><p className="rp-book-meta">Carine Marques · {book.pages} páginas</p></div>{action(book)}</article>)}</div>
+      <div className="rp-books-grid">{visible.map(book=><article key={book.id} className="rp-book-card"><img src={book.cover} alt={`Capa de ${book.title}`} loading="lazy" decoding="async"/><div className="rp-book-copy"><p className="rp-book-category">{book.category}</p><h3>{book.title}</h3><p>{book.description}</p><p className="rp-book-meta">Carine Marques · {book.pages} páginas{access?.audiobooks?.[book.id] ? ` · Áudio ${audioDuration(access.audiobooks[book.id].duration)}` : ''}</p></div>{action(book)}</article>)}</div>
       {visible.length===0 && <p role="status">Nenhum livro encontrado. Experimente outro assunto.</p>}</section>
       {listening && access?.audiobooks?.[listening.id] && <AudiobookPlayer key={listening.id} book={listening} audio={access.audiobooks[listening.id]} scope={access.progress_scope} offline={!!access.offline} onClose={()=>setListening(null)}/> }
       {reader && <section className="rp-page-card rp-book-reader" aria-label={`Leitura de ${reader.title}`}><h2 id="rp-reader-heading" tabIndex={-1}>{reader.title}</h2><div className="rp-reader-actions"><button className="rp-book-action" onClick={closeReader}>Fechar leitura</button><a href={reader.url} target="_blank" rel="noopener noreferrer">Abrir PDF em outra aba</a></div><iframe src={reader.url} title={`PDF de ${reader.title}`} /></section>}
