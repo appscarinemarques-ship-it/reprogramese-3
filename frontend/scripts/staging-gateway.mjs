@@ -89,3 +89,11 @@ http.createServer((req, res) => {
 
 // Nunca derrubar o staging por um erro isolado de requisição.
 process.on('uncaughtException', err => console.error('gateway error:', err?.message || err));
+
+// Após reinício do ambiente a pasta build/ pode não existir (não é versionada): gera automaticamente; até lá responde 503.
+import { spawn as spawnBuild } from 'node:child_process';
+if (!fs.existsSync(new URL('../build/index.html', import.meta.url))) {
+  console.log('build/ ausente: executando npm run build');
+  const child = spawnBuild('npm', ['run', 'build'], { cwd: new URL('..', import.meta.url).pathname, stdio: 'inherit' });
+  child.on('exit', code => console.log('build automático terminou com código', code));
+}

@@ -11,9 +11,9 @@
 .rp-book-action{min-height:46px;white-space:nowrap}
 .rp-audio-action{background:var(--rp-plum)}
 
-/* Prateleiras */
-.rp-shelf{display:flex;flex-direction:column;gap:12px}
-.rp-shelf+.rp-shelf{margin-top:28px;padding-top:24px;border-top:1px solid var(--rp-line)}
-.rp-shelf-title{margin:0;font-family:var(--rp-font-heading);font-size:1.3rem;color:var(--rp-plum)}
-.rp-shelf-text{margin:0;color:var(--rp-muted)}
-.rp-founder-inshelf{margin-bottom:8px;padding:20px;border-radius:16px}
+/* Continuar ouvindo */
+.rp-library-page .rp-continue{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center}
+.rp-continue img{width:100%;height:auto;border-radius:5px;box-shadow:0 6px 16px #2b1d2e20}
+.rp-continue h2{margin:2px 0 4px}
+.rp-continue-bar{height:6px;border-radius:999px;background:var(--rp-line);margin:6px 0 12px;overflow:hidden}
+.rp-continue-bar span{display:block;height:100%;background:var(--rp-plum)}

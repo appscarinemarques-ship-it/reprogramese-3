@@ -85,8 +85,13 @@ def audio_tracks(book_id):
 
 def public_audio(book_id):
     tracks = audio_tracks(book_id)
+    def chapters(t):
+        items = t.get('chapters') if isinstance(t.get('chapters'), list) else []
+        ok = [{'title': str(c['title'])[:120], 'start': float(c['start'])} for c in items
+              if isinstance(c, dict) and isinstance(c.get('title'), str) and isinstance(c.get('start'), (int, float)) and 0 <= c['start'] < t['duration']]
+        return sorted(ok, key=lambda c: c['start'])
     return {'duration': sum(t['duration'] for t in tracks), 'tracks': [
-        {k:t[k] for k in ('id','title','duration')} for t in tracks]}
+        {**{k:t[k] for k in ('id','title','duration')}, **({'chapters': chapters(t)} if chapters(t) else {})} for t in tracks]}
 
 async def require_audio_access(request, user_id, book_id):
     enabled, complete = await access_for_user(request, user_id)

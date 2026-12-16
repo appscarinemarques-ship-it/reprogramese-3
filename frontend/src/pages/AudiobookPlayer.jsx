@@ -34,6 +34,10 @@ export default function AudiobookPlayer({book, audio, scope, offline=false, onCl
   const objectUrl = useRef('');
   const resume = useRef(saved.current.track===trackId ? Number(saved.current.seconds)||0 : 0);
   const track = audio.tracks.find(t=>t.id===trackId);
+  const chapters = track.chapters || [];
+  const [chapterIdx, setChapterIdx] = useState(-1);
+  const syncChapter = () => { const a=player.current; if(!a||!chapters.length) return; let i=-1; chapters.forEach((c,n)=>{ if(c.start<=a.currentTime+0.5) i=n; }); if(i!==chapterIdx) setChapterIdx(i); };
+  function goChapter(i){ const a=player.current; const c=chapters[i]; if(!a||!c) return; a.currentTime=c.start; setChapterIdx(i); persist(true); }
   useEffect(()=>{heading.current?.focus();},[]);
   // Retomar de onde parou, inclusive em outro aparelho: busca a posição salva na conta antes de abrir o áudio.
   useEffect(()=>{
@@ -73,7 +77,7 @@ export default function AudiobookPlayer({book, audio, scope, offline=false, onCl
     return ()=>ctrl.abort();
   },[book.id,trackId,retry,synced,scope,offline]);
   useEffect(()=>()=>{ if (objectUrl.current) URL.revokeObjectURL(objectUrl.current); },[]);
-  function persist(force=false){const a=player.current;if(!a||!Number.isFinite(a.currentTime)||(!force&&Date.now()-lastSaved.current<3000))return;lastSaved.current=Date.now();try{localStorage.setItem(key,JSON.stringify({track:trackId,seconds:a.currentTime}));}catch{}}
+  function persist(force=false){const a=player.current;if(!a||!Number.isFinite(a.currentTime)||(!force&&Date.now()-lastSaved.current<3000))return;lastSaved.current=Date.now();try{localStorage.setItem(key,JSON.stringify({track:trackId,seconds:a.currentTime,at:Date.now()}));}catch{}}
   function changeTrack(id){if(id===trackId)return;persist(true);resume.current=0;setSource('');setTrackId(id);}
   function seek(delta){const a=player.current;if(a&&Number.isFinite(a.duration))a.currentTime=Math.min(a.duration,Math.max(0,a.currentTime+delta));}
   function retryAudio(){resume.current=player.current?.currentTime||Number(loadProgress(key).seconds)||0;setRetry(n=>n+1);}
@@ -98,9 +102,10 @@ export default function AudiobookPlayer({book, audio, scope, offline=false, onCl
   useEffect(()=>{if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:track.title==='Audiobook integral'?book.title:track.title,artist:book.author||'Carine Marques',album:book.title,artwork:[{src:new URL(book.cover,window.location.origin).href}]});}catch{}return()=>{try{navigator.mediaSession.metadata=null;}catch{}};},[book,track]);
   return <section className="rp-page-card rp-audiobook-player" aria-label={`Audiobook de ${book.title}`}>
     <div className="rp-audio-heading"><Headphones aria-hidden="true"/><div><p className="rp-eyebrow">Audiobook · {audioDuration(audio.duration)}</p><h2 tabIndex={-1} ref={heading}>{book.title}</h2></div><button type="button" className="rp-book-action" onClick={()=>{persist(true);onClose();}}>Fechar áudio</button></div>
-    {audio.tracks.length>1&&<label className="rp-audio-select">Capítulo<select value={trackId} onChange={e=>changeTrack(e.target.value)}>{audio.tracks.map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</select></label>}
-    <p>{track.title}</p>
-    {source&&<audio key={source} ref={player} src={source} controls preload="metadata" controlsList="nodownload" data-testid="audiobook-audio" onLoadedMetadata={()=>{const a=player.current;a.playbackRate=speed;if(resume.current>0&&resume.current<a.duration-1)a.currentTime=resume.current;resume.current=0;}} onTimeUpdate={()=>persist()} onPause={()=>persist(true)} onSeeked={()=>persist(true)} onEnded={next} onError={()=>setError('Não foi possível continuar. Tente renovar o acesso ao áudio.')} />}
+    {audio.tracks.length>1&&<label className="rp-audio-select">{chapters.length?'Parte':'Capítulo'}<select value={trackId} onChange={e=>changeTrack(e.target.value)}>{audio.tracks.map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</select></label>}
+    {chapters.length>0&&<label className="rp-audio-select">Capítulo<select data-testid="audiobook-chapter-select" value={chapterIdx<0?'':String(chapterIdx)} disabled={!source} onChange={e=>goChapter(Number(e.target.value))}>{chapterIdx<0&&<option value="">Início</option>}{chapters.map((c,i)=><option key={i} value={i}>{c.title}</option>)}</select></label>}
+    <p data-testid="audiobook-current">{chapterIdx>=0?chapters[chapterIdx].title:track.title}</p>
+    {source&&<audio key={source} ref={player} src={source} controls preload="metadata" controlsList="nodownload" data-testid="audiobook-audio" onLoadedMetadata={()=>{const a=player.current;a.playbackRate=speed;if(resume.current>0&&resume.current<a.duration-1)a.currentTime=resume.current;resume.current=0;syncChapter();}} onTimeUpdate={()=>{persist();syncChapter();}} onPause={()=>persist(true)} onSeeked={()=>persist(true)} onEnded={next} onError={()=>setError('Não foi possível continuar. Tente renovar o acesso ao áudio.')} />}
     {!source&&!error&&<p role="status">Preparando áudio…</p>}
     {error&&<div role="alert"><p>{error}</p><button className="rp-book-action" type="button" onClick={retryAudio}>Tentar novamente</button></div>}
     <div className="rp-audio-controls"><button type="button" disabled={!source} onClick={()=>seek(-15)}>−15 s</button><button type="button" disabled={!source} onClick={()=>seek(15)}>+15 s</button><label>Velocidade <select value={speed} onChange={e=>{const v=Number(e.target.value);setSpeed(v);if(player.current)player.current.playbackRate=v;}}>{[.75,1,1.25,1.5,1.75,2].map(v=><option key={v} value={v}>{v}×</option>)}</select></label></div>

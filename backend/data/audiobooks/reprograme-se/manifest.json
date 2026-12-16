@@ -5,7 +5,101 @@
       "id": "integral",
       "title": "ReprogrAme-se · Obra Fundadora",
       "file": "integral-f34f633d375404e3.mp3",
-      "duration": 7326.504
+      "duration": 7326.504,
+      "chapters": [
+        {
+          "title": "Abertura e sumário",
+          "start": 0
+        },
+        {
+          "title": "Antes de começar",
+          "start": 99.5
+        },
+        {
+          "title": "Prefácio",
+          "start": 227.3
+        },
+        {
+          "title": "Um livro. Um método. Uma jornada.",
+          "start": 401.3
+        },
+        {
+          "title": "Seu mapa de 84 dias",
+          "start": 468.7
+        },
+        {
+          "title": "1. O que a sua história com a comida revela sobre seus hábitos?",
+          "start": 554.3
+        },
+        {
+          "title": "2. Fome, vontade e emoção à mesa",
+          "start": 785.1
+        },
+        {
+          "title": "3. A mente também precisa mudar",
+          "start": 1657.4
+        },
+        {
+          "title": "4. Caderno de Jornada",
+          "start": 2885.2
+        },
+        {
+          "title": "5. O que o intestino tem a ver com o meu emagrecimento?",
+          "start": 3141.4
+        },
+        {
+          "title": "6. Sono e estresse nos dias em que tudo pesa",
+          "start": 3703.5
+        },
+        {
+          "title": "7. O que a musculação tem a ver com o meu emagrecimento?",
+          "start": 4047.9
+        },
+        {
+          "title": "8. Onde a água entra no seu dia?",
+          "start": 4338.8
+        },
+        {
+          "title": "9. O espelho, as redes sociais e o olhar sobre si",
+          "start": 4566.7
+        },
+        {
+          "title": "10. Como pedir apoio e colocar limites à mesa",
+          "start": 4790.9
+        },
+        {
+          "title": "11. O que você deixou para depois de emagrecer?",
+          "start": 5122.6
+        },
+        {
+          "title": "12. Como tornar um hábito mais fácil de repetir",
+          "start": 5411.6
+        },
+        {
+          "title": "13. Plano de ação de 30 dias",
+          "start": 5669.9
+        },
+        {
+          "title": "14. Como continuar quando a rotina muda",
+          "start": 6057.2
+        },
+        {
+          "title": "Conclusão — A jornada continua",
+          "start": 6424.1
+        },
+        {
+          "title": "Para quem usa medicamentos à base de GLP-1",
+          "start": 6626.1
+        },
+        {
+          "title": "Alimentação no dia a dia",
+          "start": 6729.0
+        },
+        {
+          "title": "O conhecimento continua",
+          "start": 7011.9
+        }
+      ]
     }
   ]
 }
