@@ -1,0 +1,73 @@
+{
+  "enabled": true,
+  "tracks": [
+    {
+      "id": "integral",
+      "title": "Seu Cérebro Também Envelhece?",
+      "file": "integral-77ce9d3e9dea59a9.m4b",
+      "duration": 1025.563,
+      "chapters": [
+        {
+          "title": "Introdução",
+          "start": 0
+        },
+        {
+          "title": "1. O nome que estava na ponta da língua",
+          "start": 92
+        },
+        {
+          "title": "2. O cérebro não guarda tudo o que você vive",
+          "start": 159
+        },
+        {
+          "title": "3. Ainda é possível construir novos caminhos",
+          "start": 218
+        },
+        {
+          "title": "4. A névoa mental tem explicações",
+          "start": 287
+        },
+        {
+          "title": "5. Dormir é parte do aprendizado",
+          "start": 356
+        },
+        {
+          "title": "6. O movimento chega ao cérebro",
+          "start": 414
+        },
+        {
+          "title": "7. O ouvido também participa da memória",
+          "start": 477
+        },
+        {
+          "title": "8. O que significa ter reserva cognitiva?",
+          "start": 535
+        },
+        {
+          "title": "9. O cérebro também precisa de circulação",
+          "start": 597
+        },
+        {
+          "title": "10. Conversar é uma atividade complexa",
+          "start": 671
+        },
+        {
+          "title": "11. Quando o esquecimento merece investigação",
+          "start": 730
+        },
+        {
+          "title": "12. Uma semana de descobertas",
+          "start": 793
+        },
+        {
+          "title": "Caderno de acompanhamento",
+          "start": 837
+        },
+        {
+          "title": "Referências para aprofundamento",
+          "start": 843
+        }
+      ]
+    }
+  ]
+}

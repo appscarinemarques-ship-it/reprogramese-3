@@ -90,7 +90,7 @@ export default function AudiobookPlayer({book, audio, scope, offline=false, onCl
       const r = await fetch(`${api}/api/biblioteca/audio-stream/${book.id}/${trackId}?ticket=${encodeURIComponent(ticket)}`, {cache:'no-store'});
       if (!r.ok || r.status !== 200) throw Error('download');
       const blob = await r.blob();
-      await (await caches.open(OFFLINE_CACHE)).put(offlineKey(scope, book.id, trackId), new Response(blob, {headers:{'Content-Type':'audio/mpeg'}}));
+      await (await caches.open(OFFLINE_CACHE)).put(offlineKey(scope, book.id, trackId), new Response(blob, {headers:{'Content-Type':r.headers.get('Content-Type')||'audio/mpeg'}}));
       setDownloaded(true);
     } catch { setError('Não foi possível baixar o áudio. Verifique a conexão e o espaço do aparelho.'); }
     finally { setDownloading(false); }

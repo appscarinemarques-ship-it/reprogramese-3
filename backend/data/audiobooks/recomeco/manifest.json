@@ -1,0 +1,109 @@
+{
+  "enabled": true,
+  "tracks": [
+    {
+      "id": "integral",
+      "title": "Biologia de um Recomeço",
+      "file": "integral-0c6a502bc0b3dacf.m4b",
+      "duration": 1865.403,
+      "chapters": [
+        {
+          "title": "Introdução e carta à leitora",
+          "start": 0
+        },
+        {
+          "title": "1. O relógio invisível dos ovários",
+          "start": 183
+        },
+        {
+          "title": "2. A menopausa não começa no último ciclo",
+          "start": 256
+        },
+        {
+          "title": "3. Quando o exame não explica o que você sente",
+          "start": 340
+        },
+        {
+          "title": "4. Hormônios além da reprodução",
+          "start": 403
+        },
+        {
+          "title": "5. A barriga mudou, a balança não",
+          "start": 476
+        },
+        {
+          "title": "6. O termostato que mudou de regra",
+          "start": 548
+        },
+        {
+          "title": "7. A noite que já não descansa",
+          "start": 613
+        },
+        {
+          "title": "8. Onde foi parar a minha memória?",
+          "start": 677
+        },
+        {
+          "title": "9. Emoções não cabem em um exame",
+          "start": 744
+        },
+        {
+          "title": "10. Músculos são patrimônio",
+          "start": 814
+        },
+        {
+          "title": "11. O silêncio dos ossos",
+          "start": 878
+        },
+        {
+          "title": "12. O coração também entra nessa conversa",
+          "start": 941
+        },
+        {
+          "title": "13. O que o espelho não consegue explicar",
+          "start": 1010
+        },
+        {
+          "title": "14. Intimidade não tem prazo de validade",
+          "start": 1085
+        },
+        {
+          "title": "15. Terapia hormonal sem mitos",
+          "start": 1171
+        },
+        {
+          "title": "16. Quando os hormônios não são a escolha",
+          "start": 1260
+        },
+        {
+          "title": "17. Suplementação: ciência ou marketing?",
+          "start": 1336
+        },
+        {
+          "title": "18. Comer e mover-se para viver melhor",
+          "start": 1411
+        },
+        {
+          "title": "19. O que não deve esperar",
+          "start": 1491
+        },
+        {
+          "title": "20. Meu projeto de longevidade",
+          "start": 1578
+        },
+        {
+          "title": "Caderno de acompanhamento",
+          "start": 1698
+        },
+        {
+          "title": "Glossário",
+          "start": 1710
+        },
+        {
+          "title": "Referências e leituras",
+          "start": 1744
+        }
+      ]
+    }
+  ]
+}

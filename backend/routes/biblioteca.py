@@ -72,7 +72,7 @@ def audio_tracks(book_id):
             if not re.fullmatch(r'[a-z0-9_-]{1,64}', t['id']) or t['id'] in ids:
                 return []
             ids.add(t['id'])
-            if not re.fullmatch(r'[A-Za-z0-9_-]+\.mp3', t['file']) or not isinstance(t['title'], str):
+            if not re.fullmatch(r'[A-Za-z0-9_-]+\.(?:mp3|m4b|m4a)', t['file']) or not isinstance(t['title'], str):
                 return []
             if not isinstance(t['duration'], (float, int)) or not 0 < t['duration'] < 86400:
                 return []
@@ -158,4 +158,4 @@ async def audio_stream(book_id: str, track_id: str, request: Request, ticket: st
     headers = {**MEDIA_HEADERS, 'Content-Length': str(end-start+1)}
     if status == 206:
         headers['Content-Range'] = f'bytes {start}-{end}/{size}'
-    return StreamingResponse(chunks(), status_code=status, media_type='audio/mpeg', headers=headers)
+    return StreamingResponse(chunks(), status_code=status, media_type='audio/mpeg' if path.suffix == '.mp3' else 'audio/mp4', headers=headers)
