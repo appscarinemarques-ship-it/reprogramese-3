@@ -17,7 +17,7 @@ export default function LandingPage({ onGetStarted, onLogin }) {
     const menu = root.querySelector('#menu');
     const toggle = root.querySelector('.menu-toggle');
     const closeMenu = () => { menu?.classList.remove('open'); toggle?.setAttribute('aria-expanded', 'false'); };
-    const start = plan => (onGetStarted ? onGetStarted(plan) : window.location.assign(`/pagamento?plan=${plan || 'annual'}`));
+    const start = plan => (onGetStarted ? onGetStarted(plan) : window.location.assign('/registo'));
     const login = () => (onLogin ? onLogin() : window.location.assign('/login'));
     const onClick = event => {
       if (event.target.closest('.menu-toggle')) {
