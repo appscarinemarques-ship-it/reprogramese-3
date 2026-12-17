@@ -60,7 +60,8 @@ export function AuthProvider({ children }) {
     if (!me.user_id || !me.success) throw new Error('Sessão não confirmada.');
     const config = await request('/api/configuracao/status/' + encodeURIComponent(me.user_id), null, token);
     if (typeof config.config_complete !== 'boolean') throw new Error('Cadastro indisponível.');
-    await pullAccountState(me.user_id, token);
+    const blocked = me.subscription?.required && !me.subscription?.active; // sem acesso ativo: sincronização é recusada pelo servidor
+    if (!blocked) await pullAccountState(me.user_id, token);
     if (epoch !== generation.current) return null;
     const next = {...createCleanUserObject({...me, token}), config, subscription: me.subscription};
     const id = next.user_id;
@@ -77,7 +78,7 @@ export function AuthProvider({ children }) {
       throw new Error('Libere espaço e permita o armazenamento neste navegador.');
     }
     setUser(next);
-    startAccountSync(id, token);
+    if (blocked) stopAccountSync(); else startAccountSync(id, token);
     return next;
   }, [forget]);
 

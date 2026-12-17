@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import './AccessScreens.css';
 import { afterAuth, checkoutQuery } from '@/utils/checkoutNavigation';
+import { commercial } from '@/utils/commercial';
 
 const CONFIG = {
   nova: {eyebrow:'Recuperar acesso', title:'Crie sua nova senha.', text:'Use pelo menos oito caracteres.', submit:'Salvar nova senha', footerText:'Já tem acesso?', footerLink:'Entrar', footerHref:'/login'},
@@ -39,11 +40,11 @@ const CONFIG = {
 export default function AuthScreens({ mode = 'login' }) {
   const config = CONFIG[mode] || CONFIG.login;
   const navigate = useNavigate();
-  const { login, register, requestPasswordReset, isSubmitting, error, resetEnabled } = useAuth();
+  const { login, register, requestPasswordReset, isSubmitting, error, resetEnabled, refreshSession } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
-  const [form, setForm] = useState({ name: '', email: '', password: '' });
+  const [form, setForm] = useState({ name: '', email: '', password: '', code: '' });
 
   const updateField = (event) => {
     const { name, value } = event.target;
@@ -64,7 +65,14 @@ export default function AuthScreens({ mode = 'login' }) {
         if (result?.user) navigate(afterAuth(window.location.search), { replace: true });
       } else if (mode === 'registo') {
         const result = await register({ name: form.name, email: form.email, password: form.password });
-        if (result?.user) navigate(afterAuth(window.location.search), { replace: true });
+        if (result?.user) {
+          // Código de acesso opcional: validado só no servidor; se falhar, a conta continua criada e o código pode ser usado depois.
+          if (form.code.trim()) {
+            try { await commercial('redeem', result.user.token, { code: form.code }); await refreshSession(); }
+            catch { sessionStorage.setItem('rp-access-code-error', '1'); window.dispatchEvent(new Event('rp-access-code-error')); }
+          }
+          navigate('/', { replace: true });
+        }
       } else {
         await requestPasswordReset(form.email);
       }
@@ -100,6 +108,12 @@ export default function AuthScreens({ mode = 'login' }) {
               <label>
                 Nome
                 <input name="name" value={form.name} onChange={updateField} type="text" autoComplete="name" placeholder="Como prefere ser chamada?" required />
+              </label>
+            )}
+            {mode === 'registo' && (
+              <label>
+                Código de acesso
+                <input name="code" value={form.code} onChange={updateField} type="text" autoComplete="off" autoCapitalize="characters" spellCheck="false" placeholder="Se você recebeu um código, digite aqui" data-testid="register-access-code" />
               </label>
             )}
             {mode !== 'nova' && <label>

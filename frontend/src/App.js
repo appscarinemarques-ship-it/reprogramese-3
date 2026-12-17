@@ -12,7 +12,7 @@ import Fluxo4DHome from '@/pages/Home';
 import AuthCallback from '@/pages/AuthCallback';
 import NotFound from '@/pages/NotFound';
 import LandingPage from '@/pages/LandingPage';
-import PagamentoPage from '@/pages/PagamentoPage';
+import AccessCodeScreen from '@/pages/AccessCodeScreen';
 import PagamentoStatusPage from '@/pages/PagamentoStatusPage';
 import AuthScreens from '@/pages/AuthScreens';
 import GLP1ScanSeguro from '@/pages/GLP1ScanSeguro';
@@ -43,8 +43,9 @@ function AppContent() {
     return <LandingPage />;
   }
 
-  if (location.pathname === '/pagamento') {
-    return <PagamentoPage />;
+  if (location.pathname === '/pagamento' || location.pathname.startsWith('/pagamento/')) {
+    // Página de pagamento retirada: acesso por código de acesso.
+    return <Navigate to={user ? '/' : '/registo'} replace />;
   }
 
   const paymentStatusRoutes = {
@@ -72,7 +73,7 @@ function AppContent() {
   if (!user && error) return <main className="rp-page"><p role="alert">{error}</p>
     <button onClick={refreshSession}>Tentar novamente</button> <button onClick={logout}>Voltar ao login</button></main>;
   if (!user) return location.pathname === '/' ? <LandingPage /> : <Navigate to="/login" replace />;
-  if (user.subscription?.required && !user.subscription.active) return <main className="rp-page"><h1>Escolha seu plano para continuar</h1><a href="/pagamento">Consultar planos</a><button onClick={refreshSession}>Verificar pagamento</button><button onClick={logout}>Sair</button></main>;
+  if (user.subscription?.required && !user.subscription.active) return <AccessCodeScreen />;
   const configStatus = user.config;
   return (
     <React.Fragment key={user.user_id}>
