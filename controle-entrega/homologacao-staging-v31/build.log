@@ -1,0 +1,62 @@
+
+> frontend@0.1.0 prebuild
+> npm run check:daily-preview
+
+
+> frontend@0.1.0 check:daily-preview
+> node scripts/generate-daily-preview.mjs --check
+
+PASS: 84 previews extracted from original weekly declarations; no independent editorial copy.
+
+> frontend@0.1.0 build
+> craco build
+
+(node:2586) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Creating an optimized production build...
+Compiled with warnings.
+
+[eslint] 
+src/components/CoraChat.jsx
+  Line 47:63:   The ref value 'requestGeneration.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'requestGeneration.current' to a variable inside the effect, and use that variable in the cleanup function  react-hooks/exhaustive-deps
+  Line 47:100:  The ref value 'messageTimer.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'messageTimer.current' to a variable inside the effect, and use that variable in the cleanup function            react-hooks/exhaustive-deps
+  Line 89:104:  The ref value 'fabRef.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'fabRef.current' to a variable inside the effect, and use that variable in the cleanup function                        react-hooks/exhaustive-deps
+
+src/components/MeuMovimento.jsx
+  Line 14:258:  React Hook useEffect has a missing dependency: 'load'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src/pages/PagamentoPage.jsx
+  Line 27:24:  React Hook useEffect has a missing dependency: 'selected'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+File sizes after gzip:
+
+  568.51 kB (+7 B)  build/static/js/main.ec227854.js
+  36.69 kB          build/static/css/main.aa324a6c.css
+  3.75 kB           build/static/js/786.e69d1b6e.chunk.js
+
+The bundle size is significantly larger than recommended.
+Consider reducing it with code splitting: https://goo.gl/9VhYWB
+You can also analyze the project dependencies: https://goo.gl/LeUzfb
+
+The project was built assuming it is hosted at /.
+You can control this with the homepage field in your package.json.
+
+The build folder is ready to be deployed.
+You may serve it with a static server:
+
+  npm install -g serve
+  serve -s build
+
+Find out more about deployment here:
+
+  https://cra.link/deployment
+
+
+> frontend@0.1.0 postbuild
+> node scripts/prepare-private-weekly.mjs
+
+PASS: 37 arquivos exclusivos transferidos para backend/data/private_weekly
+BUILD_EXIT 0
