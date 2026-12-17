@@ -123,7 +123,7 @@ async def _notify_anvisa_403(url: str, attempts: int) -> None:
     if now - _last_403_alert_monotonic < EMAIL_COOLDOWN_SECONDS:
         return
     _last_403_alert_monotonic = now
-    subject = "Alerta GLP-1 Scan Seguro: Anvisa devolveu HTTP 403"
+    subject = "Alerta do Scan Seguro das canetas emagrecedoras (GLP-1): Anvisa devolveu HTTP 403"
     body = (
         "A consulta à fonte oficial de alertas da Anvisa foi bloqueada com HTTP 403.\n\n"
         f"URL: {url}\nTentativas concluídas: {attempts}\n"

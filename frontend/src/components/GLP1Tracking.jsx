@@ -56,11 +56,11 @@ export function GLP1SummaryCard({ onOpen }) {
   useEffect(() => { load(); }, [load]);
 
   return (
-    <section className="glp-summary" aria-label="Resumo do tratamento GLP-1">
+    <section className="glp-summary" aria-label="Resumo do uso das canetas emagrecedoras (GLP-1)">
       <div className="glp-summary-head">
         <div className="glp-icon"><Syringe size={22} /></div>
         <div className="glp-summary-title">
-          <h2>{summary?.enabled ? 'Resumo do tratamento' : 'Acompanhamento GLP-1'}</h2>
+          <h2>{summary?.enabled ? 'Resumo do tratamento' : 'Acompanhamento das canetas emagrecedoras (GLP-1)'}</h2>
           <p>{summary?.enabled ? 'Sua evolução e suas aplicações em um só lugar.' : 'Área opcional para registros pessoais do tratamento prescrito.'}</p>
         </div>
         <button className="glp-open-button" type="button" onClick={onOpen}>
@@ -185,9 +185,9 @@ export default function GLP1TrackingPage({ onBack, onOpenScan }) {
     catch (err) { setError(err.message); }
   };
   const eraseAll = async () => {
-    if (!window.confirm('Apagar permanentemente todos os registros GLP-1 desta conta? Esta ação não pode ser desfeita.')) return;
+    if (!window.confirm('Apagar permanentemente todos os registros das canetas emagrecedoras (GLP-1) desta conta? Esta ação não pode ser desfeita.')) return;
     setBusy(true);
-    try { await glpRequest('/records/me', { method: 'DELETE' }); setNotice('Registros GLP-1 apagados.'); await refresh(); }
+    try { await glpRequest('/records/me', { method: 'DELETE' }); setNotice('Registros das canetas emagrecedoras (GLP-1) apagados.'); await refresh(); }
     catch (err) { setError(err.message); }
     finally { setBusy(false); }
   };
@@ -198,7 +198,7 @@ export default function GLP1TrackingPage({ onBack, onOpenScan }) {
       <header className="glp-page-head">
         {onBack && <button type="button" className="glp-back-button" onClick={onBack}><ChevronLeft size={17} /> Voltar ao Início</button>}
         <p className="glp-eyebrow">Área opcional</p>
-        <h1>Acompanhamento GLP-1</h1>
+        <h1>Acompanhamento das canetas emagrecedoras (GLP-1)</h1>
         <p>Registre informações que já fazem parte do seu acompanhamento profissional.</p>
       </header>
       {onOpenScan && <button type="button" className="glp-panel glp-scan-entry" onClick={onOpenScan} data-testid="glp1-jornada-abrir-scan" style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '0.85rem', textAlign: 'left', cursor: 'pointer' }}><ShieldCheck size={26} aria-hidden="true" /><span><strong style={{ display: 'block' }}>Scan Seguro</strong><small>Conferir o lote da embalagem por câmera, foto ou preenchimento manual.</small></span><ChevronRight size={20} aria-hidden="true" style={{ marginLeft: 'auto' }} /></button>}
@@ -207,12 +207,12 @@ export default function GLP1TrackingPage({ onBack, onOpenScan }) {
       {loading ? <div className="glp-panel">Carregando…</div> : !active ? (
         <section className="glp-panel glp-consent-panel">
           <div className="glp-panel-title"><ShieldCheck size={22} /><h2>Privacidade e consentimento</h2></div>
-          <p>O acompanhamento GLP-1 é opcional. Se você ativar, a aplicação salvará na sua conta os registros de aplicações e sintomas que inserir. Estes dados são privados e não serão usados para recomendar, iniciar, alterar ou suspender medicação.</p>
+          <p>O acompanhamento do uso das canetas emagrecedoras (GLP-1) é opcional. Se você ativar, a aplicação salvará na sua conta os registros de aplicações e sintomas que inserir. Estes dados são privados e não serão usados para recomendar, iniciar, alterar ou suspender medicação.</p>
           <p>Você pode revogar o consentimento a qualquer momento. Revogar oculta os registros; a eliminação definitiva também está disponível nesta página.</p>
           <label className="glp-consent-check"><input type="checkbox" checked={consentChecked} onChange={(event) => setConsentChecked(event.target.checked)} /> Li e autorizo o armazenamento destes registros de saúde para o meu acompanhamento pessoal.</label>
           <button className="glp-primary" type="button" disabled={!consentChecked || busy} onClick={() => updateConsent(true)}>{busy ? 'Salvando…' : 'Aceitar e ativar acompanhamento'}</button>
           {preferences?.health_consent?.accepted && <button className="glp-secondary" type="button" disabled={busy} onClick={() => glpRequest('/preferences/me/tracking', { method: 'PUT', body: JSON.stringify({ enabled: true }) }).then(refresh).catch((err) => setError(err.message))}>Reativar acompanhamento</button>}
-          {preferences?.health_consent?.recorded_at && <button className="glp-danger" type="button" disabled={busy} onClick={eraseAll}>Apagar meus registros GLP-1</button>}
+          {preferences?.health_consent?.recorded_at && <button className="glp-danger" type="button" disabled={busy} onClick={eraseAll}>Apagar meus registros das canetas emagrecedoras (GLP-1)</button>}
         </section>
       ) : (
         <>
@@ -244,7 +244,7 @@ export default function GLP1TrackingPage({ onBack, onOpenScan }) {
             </form>
             <div className="glp-record-list">{symptomHistory.map((item) => <div className="glp-record" key={item.date}><div><strong>{dateLabel(item.date)}</strong><span>{Object.entries(item.symptoms || {}).map(([name, value]) => `${symptomLabel(name)}: ${value}/5`).join(' · ')}</span></div><button type="button" aria-label="Apagar registro de sintomas" onClick={() => deleteSymptoms(item.date)}><Trash2 size={17} /></button></div>)}</div>
           </section>
-          <section className="glp-data-controls"><div><ClipboardList size={19} /><span>O acompanhamento é privado e pode ser interrompido quando quiser.</span></div><button type="button" className="glp-secondary" disabled={busy} onClick={() => updateConsent(false)}>Revogar consentimento</button><button type="button" className="glp-danger" disabled={busy} onClick={eraseAll}>Apagar meus registros GLP-1</button></section>
+          <section className="glp-data-controls"><div><ClipboardList size={19} /><span>O acompanhamento é privado e pode ser interrompido quando quiser.</span></div><button type="button" className="glp-secondary" disabled={busy} onClick={() => updateConsent(false)}>Revogar consentimento</button><button type="button" className="glp-danger" disabled={busy} onClick={eraseAll}>Apagar meus registros das canetas emagrecedoras (GLP-1)</button></section>
         </>
       )}
     </main>

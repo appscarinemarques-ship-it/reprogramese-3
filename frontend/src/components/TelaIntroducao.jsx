@@ -44,7 +44,7 @@ export default function TelaIntroducao({ userId, nomePreferido, onComplete }) {
         <p className="rp-intro-lead">Emagrecer é o começo. Sustentar é o que transforma.</p>
         <p>
           Nas próximas 12 semanas, você vai construir, passo a passo, uma nova relação com a comida,
-          o corpo e você — com ou sem uso de GLP-1 — e preservar o que mais importa: saúde, força e autonomia.
+          o corpo e você — com ou sem uso das canetas emagrecedoras (GLP-1) — e preservar o que mais importa: saúde, força e autonomia.
         </p>
         <ol className="rp-intro-phases" aria-label="Fases do Método 4R">
           {FASES.map(({ nome, semanas, Icon }) => (

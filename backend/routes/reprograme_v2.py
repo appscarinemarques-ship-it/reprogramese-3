@@ -159,7 +159,7 @@ async def put_application_reminder(data: ApplicationReminder, user_id: str = Dep
     prefs = await db.reprograme_preferences.find_one({"user_id": user_id}) or {}
     if data.enabled:
         if not (prefs.get("glp1_tracking_enabled") and prefs.get("health_consent", {}).get("accepted")):
-            raise HTTPException(status_code=403, detail="Ative o acompanhamento GLP-1 e o consentimento")
+            raise HTTPException(status_code=403, detail="Ative o acompanhamento das canetas emagrecedoras (GLP-1) e o consentimento")
         if prefs.get("application_weekday") is None:
             raise HTTPException(status_code=422, detail="Informe primeiro o dia habitual da aplicação")
     await db.reprograme_preferences.update_one(
@@ -187,7 +187,7 @@ async def save_push_subscription(data: PushSubscriptionV2, user_id: str = Depend
     prefs = await db.reprograme_preferences.find_one({"user_id": user_id}) or {}
     reminder = prefs.get("application_reminder") or {}
     if not (prefs.get("glp1_tracking_enabled") and prefs.get("health_consent", {}).get("accepted") and reminder.get("enabled")):
-        raise HTTPException(status_code=403, detail="Lembrete GLP-1 e consentimento necessários")
+        raise HTTPException(status_code=403, detail="Lembrete das canetas emagrecedoras (GLP-1) e consentimento necessários")
     await db.reprograme_push_subscriptions.update_one(
         {"user_id": user_id, "endpoint": data.endpoint},
         {"$set": {"keys": data.keys, "updated_at": datetime.now(timezone.utc).isoformat()}}, upsert=True)
@@ -231,7 +231,7 @@ async def put_daily_checkin(data: DailyCheckin, user_id: str = Depends(authentic
 async def put_application_day(data: ApplicationWeekday, user_id: str = Depends(authenticated_user)):
     prefs = await db.reprograme_preferences.find_one({"user_id": user_id}) or {}
     if not (prefs.get("glp1_tracking_enabled") and prefs.get("health_consent", {}).get("accepted")):
-        raise HTTPException(status_code=403, detail="Acompanhamento GLP-1 não está ativado")
+        raise HTTPException(status_code=403, detail="Acompanhamento das canetas emagrecedoras (GLP-1) não está ativado")
     await db.reprograme_preferences.update_one({"user_id": user_id}, {"$set": {"application_weekday": data.weekday, **({"application_reminder.enabled": False} if data.weekday is None else {})}}, upsert=True)
     return {"ok": True}
 
@@ -245,7 +245,7 @@ class GlpApplication(BaseModel):
 async def require_glp_consent(user_id: str):
     prefs = await db.reprograme_preferences.find_one({"user_id": user_id}) or {}
     if not (prefs.get("glp1_tracking_enabled") and prefs.get("health_consent", {}).get("accepted")):
-        raise HTTPException(status_code=403, detail="Ative o acompanhamento GLP-1 e aceite o consentimento específico")
+        raise HTTPException(status_code=403, detail="Ative o acompanhamento das canetas emagrecedoras (GLP-1) e aceite o consentimento específico")
     return prefs
 
 def validate_application_date(value: str):

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Check, RotateCcw } from 'lucide-react';
 
 const fields = [
-  ['productName', 'Nome do medicamento', 'Ex.: GLP-1 Demo Conferência'],
+  ['productName', 'Nome do medicamento', 'Ex.: nome impresso na embalagem da caneta'],
   ['manufacturer', 'Fabricante', 'Como aparece na embalagem'],
   ['lot', 'Lote *', 'Ex.: DEMOLIMPO001'],
   ['expiration', 'Validade', 'MM/AAAA'],

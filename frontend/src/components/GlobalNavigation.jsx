@@ -53,7 +53,7 @@ export default function GlobalNavigation({ children, onLogout }) {
     ['Meu Progresso', '/progresso', BarChart3, pathname === '/progresso'],
     ['Biblioteca', '/biblioteca', BookOpen, pathname === '/biblioteca'],
     ['Jejum Inteligente', '/jejum-inteligente', Clock, pathname === '/jejum-inteligente'],
-    ['Acompanhamento GLP-1', '/fluxo-4d?section=glp1', Pill, section === 'glp1' || pathname === '/glp1-seguranca'],
+    ['Acompanhamento das canetas emagrecedoras (GLP-1)', '/fluxo-4d?section=glp1', Pill, section === 'glp1' || pathname === '/glp1-seguranca'],
   ];
   const link = ([label, to, Icon, active]) => <NavLink key={label} to={to} className={'rp-nav-link' + (active ? ' rp-nav-active' : '')} aria-current={active ? 'page' : false} onClick={() => setMore(false)}><Icon size={21} aria-hidden="true"/><span>{label}</span></NavLink>;
   const toggleTheme = () => setTheme(current => current === 'dark' ? 'light' : current === 'light' ? 'system' : 'dark');

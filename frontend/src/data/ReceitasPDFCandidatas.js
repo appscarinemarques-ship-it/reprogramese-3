@@ -91,7 +91,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "Combinam proteína do peixe com pão integral e ervas. Na semana 4, associe-os a vegetais e observe a fome e a energia após a refeição; na semana 7, podem compor uma refeição voltada à manutenção de massa muscular."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com 1 ou 2 bolinhos, coma devagar e pare ao perceber saciedade. Se houver náusea, refluxo ou desconforto persistente, reduza a quantidade e converse com o profissional que acompanha seu tratamento."
       }
     ]
@@ -188,7 +188,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "Use a preparação como prato principal e complete com salada ou legumes sem excesso de óleo. A combinação de carne, tubérculo e vegetais favorece uma refeição mais completa para as semanas 4 e 5."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Sirva uma porção pequena, priorize a carne e os vegetais e coma lentamente. Não force o restante se a saciedade chegar antes; ajuste a frequência e a quantidade com orientação profissional."
       }
     ]
@@ -286,7 +286,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "Acompanhe com legumes e uma salada, evitando somar outro empanado ou grande quantidade de farinha na mesma refeição. A aveia contribui com fibras, especialmente na semana 4."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com 1 filé, mastigue bem e observe a tolerância. Prefira assar, evite deitar logo após comer e procure orientação clínica se houver vômitos, dor ou refluxo persistente."
       }
     ]
@@ -391,7 +391,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "Ela já combina vegetal, proteína e gordura do molho. Sirva com folhas ou outros vegetais para ampliar o volume da refeição sem acrescentar muita farinha, uma estratégia útil nas semanas 4 e 5."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com metade da receita individual, coma devagar e pare ao sentir saciedade. Se castanhas ou laticínios causarem desconforto, use as substituições da ficha e confirme a melhor opção com seu profissional."
       }
     ]
@@ -484,7 +484,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "Ele é predominantemente fonte de carboidrato e fibra. Combine com uma fonte de proteína, como frango, peixe ou leguminosa, e use o molho em quantidade moderada para melhorar a saciedade."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com meia porção e acrescente proteína conforme a tolerância. Evite comer rapidamente; interrompa a refeição quando estiver confortavelmente satisfeito."
       }
     ]
@@ -582,7 +582,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "A carne fornece proteína, mas a farinha, a aveia, o queijo e o molho concentram energia. Sirva com salada e legumes e deixe arroz, massa ou batata para outra ocasião ou em pequena quantidade."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com um bife pequeno, priorize a proteína e os vegetais e observe a digestão. Alimentos mais gordurosos podem ser menos tolerados por algumas pessoas; ajuste com seu profissional de saúde."
       }
     ]
@@ -683,7 +683,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "Patinho e frango oferecem opções proteicas equivalentes. Escolha de acordo com preferência, disponibilidade e tolerância, mantendo vegetais no recheio para aumentar variedade e fibras."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com uma panqueca, coma devagar e avalie a saciedade. Se houver desconforto com uma opção, teste a outra em menor quantidade e converse com o profissional responsável pelo tratamento."
       }
     ]
@@ -780,7 +780,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "A receita reúne carboidrato, proteína e gordura. Para a semana 5, mantenha a porção indicada, inclua folhas ou legumes e evite repetir nozes, queijo e azeite em excesso na mesma refeição."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com meia porção, especialmente porque a receita é mais concentrada em energia. Coma devagar e guarde o restante refrigerado; suspenda e procure orientação se houver náusea ou refluxo importante."
       }
     ]
@@ -879,7 +879,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "O alho-poró e os vegetais ampliam a variedade, enquanto ovos e ricota fornecem proteína. Sirva com salada ou legumes para uma refeição leve e mais saciante."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com uma porção pequena e observe a tolerância aos laticínios. Coma lentamente e não force a porção completa se a saciedade aparecer antes."
       }
     ]
@@ -970,7 +970,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "Pode compor uma refeição, mas a porção tem pouca proteína. Combine com grão-de-bico, peixe, frango ou outra fonte proteica para apoiar saciedade e a semana 7 do Método 4R."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com algumas colheradas e combine com uma proteína leve. Se fibras ou acidez provocarem desconforto, reduza a quantidade e ajuste com orientação profissional."
       }
     ]
@@ -1067,7 +1067,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "Use-o como base e combine com feijão, ovos, frango ou peixe. Assim, a refeição ganha proteína e fibras, apoiando as semanas 4, 5 e 7 do Método 4R."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com meia porção e acrescente proteína e legumes conforme a fome e a tolerância. Coma devagar e pare ao sentir saciedade confortável."
       }
     ]
@@ -1168,7 +1168,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "Sim. Ele fornece estrutura e carboidrato; o espinafre e o queijo completam a preparação. Combine com salada ou uma proteína adicional se a panqueca for a parte principal da refeição."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com uma panqueca e observe a digestão. Se a fibra ou o queijo causarem desconforto, reduza a porção e escolha a substituição indicada na ficha com orientação profissional."
       }
     ]
@@ -1262,7 +1262,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "A receita é rica em carboidrato e fibras e já contém queijo. Sirva com uma porção de folhas ou legumes e evite somar outro tubérculo na mesma refeição."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com meia batata recheada, coma lentamente e avalie a saciedade. Se a refeição parecer pesada, reduza a quantidade de queijo e confirme ajustes com o profissional de saúde."
       }
     ]
@@ -1360,7 +1360,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "A preparação já fornece proteína e um molho cremoso. Combine com salada e escolha apenas uma pequena porção de arroz integral ou batata-doce para equilibrar a refeição."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com uma porção menor, priorizando o frango, e observe a tolerância ao molho. Coma devagar e não force a quantidade planejada se a saciedade surgir antes."
       }
     ]
@@ -1460,7 +1460,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "A torta é mais concentrada em farinha e gordura. Sirva uma fatia com salada ou legumes e evite combiná-la com outros salgados, apoiando consciência de porção na semana 5."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com meia fatia, especialmente se houver sensibilidade a preparações gordurosas. Coma devagar e ajuste a porção com seu profissional caso surjam náusea, refluxo ou desconforto."
       }
     ]
@@ -1555,7 +1555,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "Use os croquetes como fonte de proteína e acompanhe com salada, legumes ou sopa. Evite tratá-los como único componente da refeição, especialmente na semana 4."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com 1 ou 2 unidades, coma devagar e avalie a saciedade. Se o empanamento ou o queijo pesarem, reduza a porção e use a opção de forno da ficha."
       }
     ]
@@ -1662,7 +1662,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "Frango acrescenta mais proteína; palmito acrescenta volume e fibras. Escolha o recheio de acordo com o restante do prato e acompanhe com salada ou legumes."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com 1 pastel e observe a tolerância. Prefira assado, coma lentamente e evite adicionar outros alimentos muito gordurosos na mesma refeição."
       }
     ]
@@ -1754,7 +1754,7 @@ export const RECEITAS_PDF_CANDIDATAS = [
         "answer": "A empada pode ser um lanche ou parte de uma refeição. Para maior saciedade, combine uma unidade com vegetais ou uma fonte proteica leve, conforme sua fome."
       },
       {
-        "question": "Como adaptar a porção se uso GLP-1?",
+        "question": "Como adaptar a porção se faço uso das canetas emagrecedoras (GLP-1)?",
         "answer": "Comece com 1 unidade pequena e pare ao sentir saciedade. Se o recheio de frango ou a massa causarem desconforto, reduza a quantidade e procure orientação profissional."
       }
     ]

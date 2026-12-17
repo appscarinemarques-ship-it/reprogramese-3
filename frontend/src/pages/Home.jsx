@@ -431,7 +431,7 @@ const ReprogrameSeApp = ({ user, onLogout }) => {
   // Navegação lateral: jornada ReprogrAme-se e página única de Nutrição Estratégica.
   const sections = [
     { id: 'alimentacao-funcional', title: "Escolher e registrar", subtitle: "Nutrição Guiada e Livre", icon: Utensils, gradient: "var(--rp-t1)", textColor: "var(--rp-plum)" },
-    { id: 'glp1-seguranca', title: 'GLP-1 Scan Seguro', subtitle: 'Conferência demonstrativa de lotes', icon: ShieldCheck, gradient: 'linear-gradient(135deg, #5A9E8C 0%, #2F7D68 100%)', textColor: '#FFFFFF' },
+    { id: 'glp1-seguranca', title: 'Scan Seguro das canetas emagrecedoras (GLP-1)', subtitle: 'Conferência demonstrativa de lotes', icon: ShieldCheck, gradient: 'linear-gradient(135deg, #5A9E8C 0%, #2F7D68 100%)', textColor: '#FFFFFF' },
   ];
 
   const toggleDailyProgress = (activity) => {
