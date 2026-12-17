@@ -70,6 +70,15 @@ http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname;
   if (p === '/health' || p === '/ready' || p.startsWith('/api/')) return proxy(req, res, req.url);
+  // Download temporário dos pacotes de exportação (somente staging; token em .env.staging-gateway).
+  const exportToken = cfg.EXPORT_DOWNLOAD_TOKEN || '';
+  const ex = p.match(/^\/__export\/([A-Za-z0-9_-]+)\/(ReprogrAme-se_(?:DEV|ACERVO)\.zip)$/);
+  if (ex && exportToken.length >= 24 && ex[1] === exportToken) {
+    const file = '/root/exports/' + ex[2];
+    if (!fs.existsSync(file)) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'Content-Type': 'application/zip', 'Content-Length': fs.statSync(file).size, 'Content-Disposition': `attachment; filename="${ex[2]}"`, 'Cache-Control': 'no-store' });
+    return fs.createReadStream(file).pipe(res);
+  }
   if (p === '/__staging/login' && req.method === 'POST') {
     let body = '';
     req.on('data', c => { body += c; if (body.length > 4096) req.destroy(); });
