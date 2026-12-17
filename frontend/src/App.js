@@ -71,7 +71,7 @@ function AppContent() {
   }
   if (!user && error) return <main className="rp-page"><p role="alert">{error}</p>
     <button onClick={refreshSession}>Tentar novamente</button> <button onClick={logout}>Voltar ao login</button></main>;
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return location.pathname === '/' ? <LandingPage /> : <Navigate to="/login" replace />;
   if (user.subscription?.required && !user.subscription.active) return <main className="rp-page"><h1>Escolha seu plano para continuar</h1><a href="/pagamento">Consultar planos</a><button onClick={refreshSession}>Verificar pagamento</button><button onClick={logout}>Sair</button></main>;
   const configStatus = user.config;
   return (

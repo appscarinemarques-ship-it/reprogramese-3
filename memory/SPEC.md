@@ -22,3 +22,8 @@ Código oficial: pacote ReprogrameSe_Atualizado_31.zip importado sem mudanças e
 - Sync: /api/sync/state (GET/PUT); chaves permitidas: nutriscan_history/today, receitas_favoritas, reprograme:planejamento-*, shopping_list_v7 da própria conta; por chave, a mais recente vence. utils/accountSync.js baixa no login e envia a cada 4s.
 - Dia 1: data-first-step na página inicial até a 1ª microação.
 - Peso: o registro mais recente do Meu Progresso atualiza perfil_saude.peso/imc (o do cadastro fica em peso_inicial); o resumo GLP-1 usa progresso/diário/perfil.
+
+## Landing e Comunidade (dez/2026)
+- Landing aprovada (ReprogrAme-se_Landing_PrePublicacao.html) em `/` para visitantes e em `/vendas`; Shadow DOM em pages/LandingPage.jsx + LandingMarkup.generated.js; imagens em public/branding/landing. Botão do plano habilita só se /api/commercial/plans.checkout_enabled.
+- Comunidade WhatsApp: backend/routes/community.py (GET /api/community/status, POST /community/invite {accept_rules,accept_privacy} → url só p/ assinante ativa, POST /community/dismiss, GET/PUT /api/admin/community p/ e-mails em ADMIN_EMAILS). Coleções app_settings (_id community), community_members (aceite, convite aberto ≠ ingresso). Link: painel admin (DB) ou COMMUNITY_WHATSAPP_URL.
+- Frontend components/Comunidade.jsx: boas-vindas (uma vez), link discreto na home, seção em Minha Conta (+admin), sugestão estática na Cora (sem IA).

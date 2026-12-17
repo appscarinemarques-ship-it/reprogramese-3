@@ -5,6 +5,7 @@ import { ChevronLeft, Shield, Lock, CreditCard, Trash2, Key, Smartphone, Calenda
 
 import { commercial } from '@/utils/commercial';
 import { useAuth } from '@/context/AuthContext';
+import { CommunityAccountSection } from './Comunidade';
 
 const API_URL = process.env.REACT_APP_BACKEND_URL || '';
 
@@ -938,6 +939,8 @@ const MinhaContaPage = ({ onBack, userId }) => {
               </button>
             </div>
           </div>
+
+          <CommunityAccountSection />
 
           {/* Excluir Conta */}
           <div style={{

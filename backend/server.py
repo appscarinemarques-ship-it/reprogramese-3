@@ -760,6 +760,8 @@ from routes.commercial import router as commercial_router
 api_router.include_router(commercial_router)
 from routes.private_content import router as private_content_router
 api_router.include_router(private_content_router)
+from routes.community import router as community_router
+api_router.include_router(community_router)
 app.include_router(api_router)
 
 # Middleware para no-cache em endpoints de auth

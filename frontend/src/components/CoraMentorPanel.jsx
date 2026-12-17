@@ -6,9 +6,12 @@ import {chooseMentor,mentorReply,mentorPreference,setMentorPreference,mealMentor
 import {useNavigate} from 'react-router-dom';
 import {activeOwner,mentorAuthorized,localMentorSnapshot} from '@/utils/coraLocalSnapshot';
 import {homeMentorEnabled,setHomeMentorEnabled,mentorPaused,pauseMentor,clearMentorPause,MENTOR_CHANGED} from '@/utils/coraPresentation';
+import {useCommunity,CommunityJoinDialog} from './Comunidade';
 import './CoraMentorPanel.css';
 export default function CoraMentorPanel({owner,onNavigate}) {
   const navigate=useNavigate();
+  const [community]=useCommunity();
+  const [communityOpen,setCommunityOpen]=useState(false);
   const {pending,acknowledge}=useReturnVisit();
   const [enabled,setEnabled]=useState(()=>mentorPreference(owner,accountStorage,activeOwner));
   const [prefsOpen,setPrefsOpen]=useState(()=>!mentorPreference(owner,accountStorage,activeOwner));
@@ -65,6 +68,8 @@ export default function CoraMentorPanel({owner,onNavigate}) {
       {messages.map((m,i)=><p className={'cora-mentor-'+m.role} key={i} ref={i===messages.length-1?latestReply:null} tabIndex={i===messages.length-1?-1:undefined}>{m.text}</p>)}
       <div className="cora-mentor-actions">{current.actions?.map(a=><button type="button" key={a.id} onClick={()=>respond(a)} data-testid={'cora-mentor-'+a.id}>{a.label}</button>)}</div>
       {turns.length>0&&<button type="button" className="cora-mentor-restart" onClick={()=>setTurns([])}>Voltar ao início da mentoria</button>}
+      {turns.length>0&&community?.available&&!community.invite_opened&&<p className="cora-mentor-community" data-testid="cora-community-suggestion">Se fizer sentido para você, a comunidade também pode ser um apoio nos dias difíceis. <button type="button" className="cora-mentor-restart" onClick={()=>setCommunityOpen(true)}>Conhecer a comunidade</button></p>}
+      {communityOpen&&<CommunityJoinDialog onClose={()=>setCommunityOpen(false)}/>}
     </div>
     <p className="cora-mentor-note">Mentoria guiada por regras · Sem IA generativa. Não substitui acompanhamento profissional. Se ativadas, as sugestões da página inicial podem ser pausadas por 7 dias com “Agora não” ou “Por agora, está bom”. Lembretes têm preferências próprias.</p>
   </section>;
