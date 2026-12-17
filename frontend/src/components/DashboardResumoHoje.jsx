@@ -2,7 +2,6 @@ import CelebracaoDaFase from './CelebracaoDaFase';
 import { focos, readPontoDePartida } from './PontoDePartida';
 import {MOVEMENT_ENABLED} from '@/utils/movement';
 import CoraHomeCard from './CoraHomeCard';
-import { CommunityHomeLink, CommunityWelcome } from './Comunidade';
 import SistemaNotificacoes from './SistemaNotificacoes';
 import { accountStorage } from '@/utils/accountStorage';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -170,8 +169,6 @@ export default function DashboardResumoHoje({ currentWeek = 1, userScope = 'gues
           {showSymptoms && <div className="j12-symptoms" aria-label="Registro de sintomas">{SYMPTOM_OPTIONS.map(option => <button type="button" key={option} className={symptomToday === option ? 'selected' : ''} onClick={() => saveSymptom(option)}>{option}</button>)}</div>}
         </article>
       </div>
-      <CommunityHomeLink />
-      <CommunityWelcome />
     </section>
   );
 }
