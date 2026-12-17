@@ -17,5 +17,7 @@ export function homeJourney(week, completedWeeks = [], read = readEditorialProgr
   const day = current.nextDay === undefined || done.has(active) ? 7 : current.waiting ? current.nextDay-1 : current.nextDay;
   const complete = done.size===12;
   const preview = !complete && !done.has(active) && !current.waiting && current.nextDay ? catalog[active-1][current.taskIndex ?? current.nextDay-1] : null;
-  return {week:active,total,completedWeeks:done.size,completedWeekNumbers:[...done].sort((a,b)=>a-b),day,globalDay:complete?84:(active-1)*7+day,complete,waiting:current.waiting,dayAvailable:Boolean(preview),preview};
+  const tomorrowTitle = !complete && current.waiting && Number.isInteger(current.nextTaskIndex)
+    ? catalog[active-1][current.nextTaskIndex]?.title : null;
+  return {week:active,total,tomorrowTitle,completedWeeks:done.size,completedWeekNumbers:[...done].sort((a,b)=>a-b),day,globalDay:complete?84:(active-1)*7+day,complete,waiting:current.waiting,dayAvailable:Boolean(preview),preview};
 }

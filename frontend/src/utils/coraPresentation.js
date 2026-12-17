@@ -4,6 +4,7 @@ export const MENTOR_PAUSE='cora_mentor_pause_v1';
 export const MENTOR_CHANGED='reprograme:cora-preferences';
 const DAY=86400000;
 const copy={
+  focus:['Podemos adaptar um pequeno cuidado ao que você quer priorizar.','Que tal escolher um passo que faça sentido para sua rotina?'], 
   movement_consistency:['Vale reconhecer o movimento que coube na sua rotina.','Que tal observar o que tornou seu movimento possível?'],
   meal_observation:['Quer explorar combinações que caibam na sua rotina?','Há ideias no catálogo para variar suas refeições, sem cobrança.'],
   stress:['Que tal reservar um momento de pausa?','Um pequeno intervalo de cuidado também faz parte da jornada.'],

@@ -1,3 +1,4 @@
+import PontoDePartida from './PontoDePartida';
 import { accountStorage } from '@/utils/accountStorage';
 import React, { useState } from 'react';
 import { toast } from 'sonner';
@@ -169,6 +170,7 @@ const FluxoConfiguracaoObrigatorio = ({ userId, etapasCompletas, onComplete }) =
           <input type="tel" value={dados.whatsapp} onChange={e => set('whatsapp')(e.target.value)} placeholder="(00) 00000-0000" data-testid="input-whatsapp" />
         </Campo>
 
+        <PontoDePartida />
         <InstalarAppOpcional />
         {erro && <p className="rp-perfil-erro" role="alert" data-testid="perfil-erro">{erro}</p>}
         <button type="submit" className="rp-intro-cta" disabled={loading} data-testid="btn-salvar-perfil">

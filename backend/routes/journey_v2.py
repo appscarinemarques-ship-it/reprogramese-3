@@ -108,3 +108,19 @@ async def save_journey_state(week_id: int, payload: JourneyStatePayload, request
         upsert=True,
     )
     return {"saved": True, "week_id": week_id, "state": state, "updated_at": now}
+
+
+@router.put("/completed/{week_id}")
+async def mark_completed_week(week_id: int, request: Request):
+    """Merge only the completion flag. A concurrent edit to the notes survives."""
+    if not 1 <= week_id <= 12:
+        raise HTTPException(status_code=400, detail="Semana inválida")
+    user_id = authenticated_user_id(request)
+    now = datetime.now(timezone.utc).isoformat()
+    await request.app.state.db.journey_v2_states.update_one(
+        {"user_id": user_id, "journey_id": "reprograme-se-v2", "week_id": week_id},
+        {"$set": {"state.legacyCompleted": True, "updated_at": now},
+         "$setOnInsert": {"created_at": now}},
+        upsert=True,
+    )
+    return {"saved": True, "week_id": week_id}

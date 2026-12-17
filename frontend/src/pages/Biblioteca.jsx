@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, ArrowLeft, Search, Lock, Headphones } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { getValidToken } from '../utils/sanitize';
 import { pullAccountState } from '../utils/accountSync';
+import {resolveChapter} from '../utils/coraLibrary';
 import books from './bibliotecaCatalog.json';
 import './Biblioteca.css';
 import AudiobookPlayer, { audioDuration, clearOfflineAudio } from './AudiobookPlayer';
@@ -40,6 +41,8 @@ function useResume(access, books, listening) {
 
 export default function Biblioteca() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [chapterRequest,setChapterRequest]=useState(null);
   const [query, setQuery] = useState('');
   const [access, setAccess] = useState(null);
   const [message, setMessage] = useState('');
@@ -76,6 +79,7 @@ export default function Biblioteca() {
     } catch {setMessage('Não foi possível abrir o livro. Verifique sua conexão e tente novamente.');}
     finally {setLoading(null);}
   }
+  const recommendation=resolveChapter(location.search,books,access);
   const featured=books.find(b=>b.featured);
   const resumeItem=useResume(access, books, listening);
   const visible=books.filter(b=>!b.featured && normalize(`${b.title} ${b.description} ${b.category}`).includes(normalize(query.trim())));
@@ -86,19 +90,21 @@ export default function Biblioteca() {
     return <div className="rp-book-actions"><button type="button" className="rp-book-action" disabled={!token || !access?.enabled || locked || !!loading} onClick={()=>read(book)}>
       {locked?<Lock size={15} aria-hidden="true"/>:<BookOpen size={15} aria-hidden="true"/>}
       {locked?'Ao concluir a jornada':loading===book.id?'Abrindo…':'Ler livro'}
-    </button>{audio && !locked && access?.enabled && <button type="button" className="rp-book-action rp-audio-action" disabled={!!loading} onClick={()=>{closeReader();setListening(book);}}><Headphones size={15} aria-hidden="true"/> Ouvir livro</button>}</div>;
+    </button>{audio && !locked && access?.enabled && <button type="button" className="rp-book-action rp-audio-action" disabled={!!loading} onClick={()=>{closeReader();setChapterRequest(null);setListening(book);}}><Headphones size={15} aria-hidden="true"/> Ouvir livro</button>}</div>;
   }
   return (
     <main className="rp-page rp-library-page" aria-label="Biblioteca">
       <button className="rp-page-back" type="button" onClick={() => navigate('/fluxo-4d?section=home')}><ArrowLeft size={18} aria-hidden="true" /> Voltar ao Método 4R</button>
       {(!token || !access?.enabled) && <p className="rp-library-notice" role="status">{!token?'Entre na sua conta para acessar os livros.':!access?'Verificando acesso ao acervo…':access.unavailable?'Não foi possível verificar o acesso ao acervo.':'Acervo ainda não liberado para sua conta.'}</p>}
+      {recommendation && token && <section className="rp-page-card"><p className="rp-eyebrow">Sugestão da Cora</p><h2>{recommendation.title}</h2><button type="button" className="rp-book-action" onClick={()=>{closeReader();setChapterRequest(recommendation);setListening(recommendation.book);}}>Abrir capítulo</button></section>}
+      {location.search.includes('livro=') && access && !recommendation && <p role="status">Este capítulo não está disponível para sua conta agora. Você pode explorar o acervo liberado.</p>}
       {message && <p role="alert" className="rp-library-notice">{message}</p>}
       {resumeItem && <section className="rp-page-card rp-continue" aria-labelledby="continue-title" data-testid="continue-listening">
         <img src={resumeItem.book.cover} alt="" />
         <div><p className="rp-eyebrow">Continuar ouvindo</p><h2 id="continue-title">{resumeItem.book.title}</h2>
         <p className="rp-book-meta" data-testid="continue-listening-position">{resumeItem.chapter ? `${resumeItem.chapter} · ` : ''}parou em {clock(resumeItem.seconds)} de {clock(resumeItem.total)}</p>
         <div className="rp-continue-bar" aria-hidden="true"><span style={{width:`${Math.min(100,Math.round(resumeItem.seconds/resumeItem.total*100))}%`}}/></div>
-        <button type="button" className="rp-book-action rp-audio-action" data-testid="continue-listening-button" onClick={()=>setListening(resumeItem.book)}><Headphones size={15} aria-hidden="true"/> Continuar de onde parei</button></div>
+        <button type="button" className="rp-book-action rp-audio-action" data-testid="continue-listening-button" onClick={()=>{setChapterRequest(null);setListening(resumeItem.book);}}><Headphones size={15} aria-hidden="true"/> Continuar de onde parei</button></div>
       </section>}
       <section className="rp-page-card rp-founder" aria-labelledby="founder-title">
         <img src={featured.cover} alt="Capa de ReprogrAme-se" />
@@ -108,7 +114,7 @@ export default function Biblioteca() {
       <label className="rp-book-search"><Search size={19} aria-hidden="true"/><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar por título ou assunto" aria-label="Buscar livros"/></label>
       <div className="rp-books-grid">{visible.map(card)}</div>
       {visible.length===0 && <p role="status">Nenhum livro encontrado. Experimente outro assunto.</p>}</section>
-      {listening && access?.audiobooks?.[listening.id] && <AudiobookPlayer key={listening.id} book={listening} audio={access.audiobooks[listening.id]} scope={access.progress_scope} offline={!!access.offline} onClose={()=>setListening(null)}/> }
+      {listening && access?.audiobooks?.[listening.id] && <AudiobookPlayer key={listening.id+":"+(chapterRequest?.track||"")+":"+(chapterRequest?.start??"")} initialChapter={chapterRequest} book={listening} audio={access.audiobooks[listening.id]} scope={access.progress_scope} offline={!!access.offline} onClose={()=>{setListening(null);setChapterRequest(null);}}/> }
       {reader && <section className="rp-page-card rp-book-reader" aria-label={`Leitura de ${reader.title}`}><h2 id="rp-reader-heading" tabIndex={-1}>{reader.title}</h2><div className="rp-reader-actions"><button className="rp-book-action" onClick={closeReader}>Fechar leitura</button><a href={reader.url} target="_blank" rel="noopener noreferrer">Abrir PDF em outra aba</a></div><iframe src={reader.url} title={`PDF de ${reader.title}`} /></section>}
     </main>
   );

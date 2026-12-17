@@ -3,6 +3,14 @@ export const MENTOR_CONSENT = 'cora_mentor_local_v1';
 export const MEAL_CONSENT = 'cora_meals_local_v1';
 export function mealMentorEnabled(owner,storage,active){try{return mentorPreference(owner,storage,active)&&storage.getItem(MEAL_CONSENT)==='yes';}catch{return false;}}
 export function setMealMentorEnabled(owner,enabled,storage,active){try{if(!owner||owner==='guest'||owner!==active()||(enabled&&!mentorPreference(owner,storage,active)))return false;if(enabled)storage.setItem(MEAL_CONSENT,'yes');else storage.removeItem(MEAL_CONSENT);return true;}catch{return false;}}
+// Explicit starting-point preferences, used only after mentor authorization.
+const focusCopy = {
+  sono: 'Que tal reservar um momento para desacelerar antes de dormir?',
+  refeicoes: 'Que tal planejar só a próxima refeição, com o que você já tem?',
+  fome: 'Se quiser, faça uma pausa e observe como está sua fome, sem julgamento.',
+  movimento: 'Que movimento caberia na sua rotina hoje, no seu ritmo?',
+  constancia: 'Escolha um hábito que já funcionou e veja como repeti-lo hoje.',
+};
 const DAY = 86400000;
 const validStamp = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d+'T00:00:00Z')) && new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
 const dayNumber = d => validStamp(d) ? Date.parse(d+'T00:00:00Z')/DAY : NaN;
@@ -14,7 +22,7 @@ const library = action('library','Explorar a biblioteca','/biblioteca');
 const help = action('help','Quero adaptar minha rotina');
 const later = action('later','Por agora, está bom');
 const generic = () => ({kind:'generic',text:'Estou aqui para ajudar você a escolher um próximo passo. Podemos conversar sobre sua rotina, sem pressa.',actions:[help,library,later]});
-export function chooseMentor({enabled=false,model=null,returning=false,dates=[],checkins={},continuity=null,mealDays=[],movementDays=[],now=new Date()}={}) {
+export function chooseMentor({enabled=false,model=null,returning=false,dates=[],checkins={},continuity=null,mealDays=[],movementDays=[],startingPoint=null,now=new Date()}={}) {
   if(!enabled || !model || !Number.isInteger(model.week) || model.week<1 || model.week>12) return generic();
   const today=dayNumber(stamp(now));
   const recent=d=>Number.isFinite(dayNumber(d)) && today-dayNumber(d)>=0 && today-dayNumber(d)<=6;
@@ -49,7 +57,11 @@ export function chooseMentor({enabled=false,model=null,returning=false,dates=[],
   const observedMovement=[...new Set(movementDays.filter(recent))];
   if(observedMovement.length>=3) return {kind:'movement_consistency',text:`Você registrou movimento em ${observedMovement.length} dias dos últimos sete. Vale reconhecer o cuidado que coube na sua rotina, sem aumentar o esforço por obrigação.`,actions:[action('movement','Ver Meu Movimento','/progresso?movimento=1'),help,later]};
   if(validDates.length>=3) return {kind:'consistency',text:`Há registros de conclusão em ${validDates.length} dias dos últimos sete. Que bom reconhecer esse cuidado com você! O que ajudou a tornar essas ações possíveis?`,actions:[progress,help,later]};
-  if(model.waiting) return {kind:'waiting',text:'O próximo aprendizado ainda não está disponível. Se quiser, reveja o que aprendeu ou simplesmente respeite seu tempo.',actions:[action('reflect','Rever a semana',route(model.week,'semana')),progress,later]};
+  if(model.waiting) return {kind:'waiting',text:model.tomorrowTitle ? `A próxima atividade será “${model.tomorrowTitle}”. Por enquanto, você pode rever o que aprendeu, sem pressa.` : 'O próximo aprendizado ainda não está disponível. Se quiser, reveja o que aprendeu ou simplesmente respeite seu tempo.',actions:[action('reflect','Rever a semana',route(model.week,'semana')),progress,later]};
+  const focus=startingPoint?.prioridade || startingPoint?.dificuldade;
+  if(model.dayAvailable && Object.prototype.hasOwnProperty.call(focusCopy,focus)) {
+    return {kind:'focus',text:(startingPoint.momento==='manutencao'?'Vamos cuidar do que você já conquistou. ':'')+focusCopy[focus],actions:[continueAction,help,later]};
+  }
   if(model.dayAvailable) return {kind:'task',text:`Sua atividade do dia ${model.day} da semana ${model.week} está disponível. Que tal reservar alguns minutos, se for possível hoje?`,actions:[continueAction,help,later]};
   return generic();
 }

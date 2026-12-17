@@ -116,6 +116,14 @@ function ProgressDashboard({user}){
     window.addEventListener('storage',refresh);
     return ()=>{cancel();document.removeEventListener('visibilitychange',refresh);window.removeEventListener('storage',refresh);};
   },[load,editing,busy]);
+  // Local nutrition and account-sync updates need a render, not another API request.
+  const [,refreshLocal]=useState(0);
+  useEffect(()=>{
+    const update=()=>refreshLocal(n=>n+1);
+    const events=['nutriscan:meal-registered','rp:account-sync-pulled'];
+    events.forEach(event=>window.addEventListener(event,update));
+    return ()=>events.forEach(event=>window.removeEventListener(event,update));
+  },[]);
   const today=remote?.today||day(new Date());
   const local=localSources(user.user_id,remote?.byWeek);
   const rows=combine(remote||{today,entries:[]},local).filter(r=>r.date>=shift(today,1-period));

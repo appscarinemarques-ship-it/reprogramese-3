@@ -2,7 +2,7 @@ import pytest
 from routes.deployment import validate_deployment, checkout_enabled, valid_origin
 
 BASE = {'ENVIRONMENT':'production','JWT_SECRET':'a'*48,'REQUIRE_PAID_ACCESS':'true','CORS_ORIGINS':'https://app.example.com'}
-PAY = {'ENABLE_CHECKOUT':'true','PUBLIC_APP_URL':'https://app.example.com','MP_ACCESS_TOKEN':'test-placeholder','MP_COLLECTOR_ID':'123'}
+PAY = {'ENABLE_CHECKOUT':'true','PUBLIC_APP_URL':'https://app.example.com','MP_ACCESS_TOKEN':'test-placeholder','MP_COLLECTOR_ID':'123','MP_WEBHOOK_SECRET':'test-placeholder'}
 
 def test_default_closed():
     assert not checkout_enabled({})
@@ -16,7 +16,7 @@ def test_checkout_requires_homologation():
     with pytest.raises(RuntimeError): validate_deployment(BASE | PAY)
     validate_deployment(BASE | PAY | {'COMMERCIAL_HOMOLOGATED':'true'})
 
-@pytest.mark.parametrize('override',[{'MP_ACCESS_TOKEN':''},{'MP_COLLECTOR_ID':'abc'},{'PUBLIC_APP_URL':'http://example.com'},{'PUBLIC_APP_URL':'https://example.com/path'}])
+@pytest.mark.parametrize('override',[{'MP_WEBHOOK_SECRET':''},{'MP_ACCESS_TOKEN':''},{'MP_COLLECTOR_ID':'abc'},{'PUBLIC_APP_URL':'http://example.com'},{'PUBLIC_APP_URL':'https://example.com/path'}])
 def test_checkout_configuration(override):
     with pytest.raises(RuntimeError): validate_deployment(PAY | override)
 

@@ -22,6 +22,8 @@ def validate_deployment(env):
             raise RuntimeError('PUBLIC_APP_URL deve ser uma origem HTTPS válida.')
         if not env.get('MP_ACCESS_TOKEN') or not env.get('MP_COLLECTOR_ID', '').isdigit():
             raise RuntimeError('Credenciais Mercado Pago ausentes ou inválidas.')
+        if not env.get('MP_WEBHOOK_SECRET', '').strip():
+            raise RuntimeError('MP_WEBHOOK_SECRET obrigatório para cobrança.')
         if production and env.get('COMMERCIAL_HOMOLOGATED', '').lower() != 'true':
             raise RuntimeError('Homologação comercial obrigatória antes de ativar cobrança em produção.')
 

@@ -1,3 +1,4 @@
+import PontoDePartida from './PontoDePartida';
 import React, { useState, useEffect, useCallback } from 'react';
 import { toast } from '@/components/ui/sonner';
 import { ChevronLeft, Shield, Lock, CreditCard, Trash2, Key, Smartphone, Calendar, DollarSign, AlertTriangle, Edit2, Save, X, Check, Eye, EyeOff } from 'lucide-react';
@@ -265,6 +266,7 @@ const MinhaContaPage = ({ onBack, userId }) => {
           👤 Meu Perfil
         </h2>
 
+        <PontoDePartida />
         {/* Card Perfil Pessoal */}
         <div style={{
           background: 'var(--rp-surface)',

@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const store=new Map(); globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)};
+Object.defineProperty(globalThis,'navigator',{value:{onLine:true},configurable:true});globalThis.window={dispatchEvent(){}};
+const {syncable,pullAccountState}=await import('data:text/javascript;base64,'+Buffer.from(readFileSync(new URL('../src/utils/accountSync.js',import.meta.url))).toString('base64'));
+const p='rp:v2:a:ponto_de_partida_v1', c='rp:v2:a:ultima_fase_celebrada_v1';
+assert(syncable(p,'a'));assert(syncable(c,'a'));assert(!syncable(p,'b'));assert(!syncable('rp:v2:a:cora_mentor_local_v1','a'));
+let items=[{key:p,value:'{"prioridade":"sono"}',t:100},{key:c,value:'6',t:100},{key:'rp:v2:b:ponto_de_partida_v1',value:'{}',t:100}];
+globalThis.fetch=async()=>({ok:true,json:async()=>({items})});
+assert(await pullAccountState('a','test'));assert.equal(store.get(p),items[0].value);assert.equal(store.get(c),'6');assert(!store.has(items[2].key));
+store.set(c,'9');items=[{key:c,value:'3',t:200}];await pullAccountState('a','test');assert.equal(store.get(c),'9');
+store.delete(p);items=[{key:p,value:'{"prioridade":"fome"}',t:300}];await pullAccountState('a','test');assert(!store.has(p));
+console.log('PASS: account scope, local consent, remote preferences, monotonic celebration, pending deletion');

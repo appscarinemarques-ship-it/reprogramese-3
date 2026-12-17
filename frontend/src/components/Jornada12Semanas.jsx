@@ -28,6 +28,7 @@ const WEEKS = [
   { title: 'Autonomia e identidade', subtitle: 'Caber em mim mesma', description: 'Como montar o seu próprio sistema, com escolhas que façam sentido na vida real.' },
 ];
 export default function Jornada12Semanas({ onOpenWeek, onOpenToday, onOpenMoment, onReviewMoment, onOpenJourney, onOpenContinuity, onBrowseRecipes, onOpenFreePlan, onOpenNutriScan, onOpenStrategy, onOpenCora, onOpenProgress, onOpenLibrary, onOpenMovement, userScope = 'guest', view = 'jornada' }) {
+  const [syncWarning, setSyncWarning] = useState(false);
   const storageKey = journeyProgressKey(userScope);
   const [progress, setProgress] = useState(() => readJourneyProgress(userScope));
   const [, refreshProgress] = useState(0);
@@ -58,30 +59,20 @@ export default function Jornada12Semanas({ onOpenWeek, onOpenToday, onOpenMoment
     (async () => {
       try {
         const summary = await fetchJourneySummary(token);
-        const weekRequests = Array.from({ length: 12 }, (_, i) => i + 1);
-        const remoteStates = await Promise.all(weekRequests.map(async (week) => {
-          const response = await fetch(`${api}/api/journey-v2/state/${week}`, { headers });
-          if (!response.ok) throw new Error('state');
-          return response.json();
-        }));
         if (cancelled) return;
         const merged = includeEditorialProgress(mergeJourneyProgress(readJourneyProgress(userScope), summary));
         setProgress(current => mergeJourneyProgress(current, {
           current_week: merged.currentWeek,
           completed_weeks: merged.completedWeeks,
         }));
-        // Idempotent bridge: preserve all V2 fields and mark only data already present locally.
-        await Promise.all(remoteStates.map(async (remote, index) => {
-          const week = index + 1;
-          const localDone = merged.completedWeeks.includes(week);
-          const prior = remote.state && typeof remote.state === 'object' ? remote.state : {};
-          const state = { ...prior, legacyCompleted: Boolean(prior.legacyCompleted || localDone), legacyCurrentWeek: merged.currentWeek };
-          if (JSON.stringify(state) !== JSON.stringify(prior)) {
-            await fetch(`${api}/api/journey-v2/state/${week}`, { method: 'PUT', headers, body: JSON.stringify({ state }) });
-          }
+        const known = new Set((summary.completed_weeks || []).map(Number));
+        const pending = merged.completedWeeks.filter(week => !known.has(week));
+        await Promise.all(pending.map(async week => {
+          const response = await fetch(`${api}/api/journey-v2/completed/${week}`, {method: 'PUT', headers});
+          if (!response.ok) throw new Error('completion');
         }));
       } catch (error) {
-        // Falhas remotas não impedem o uso nem alteram os dados locais.
+        if (!cancelled && includeEditorialProgress(readJourneyProgress(userScope)).completedWeeks.length) setSyncWarning(true);
       }
     })();
     return () => { cancelled = true; };
@@ -97,6 +88,7 @@ export default function Jornada12Semanas({ onOpenWeek, onOpenToday, onOpenMoment
 
   return (
     <main className={`j12 j12-${view}`} aria-label="Jornada ReprogrAme-se de 12 semanas">
+      {syncWarning && <p role="status">Não foi possível confirmar suas semanas no servidor. Verifique a conexão e recarregue a página antes de trocar de aparelho.</p>}
       <style>{`
         .j12{--j-ink:#2b1d2e;--j-muted:#75667a;--j-line:#e3d9dd;--j-plum:#5b2a4f;--j-sage:#5f8450;color:var(--j-ink);max-width:1040px;margin:0 auto;padding:20px 20px 72px;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
         .j12 *{box-sizing:border-box}.j12 button{font:inherit;color:inherit;cursor:pointer}.j12-head{padding:30px 0 24px}.j12-kicker{margin:0;color:var(--j-muted);font-size:.95rem}.j12 h1,.j12 h2,.j12 h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.02em}.j12 h1{font-size:clamp(2.8rem,9vw,4.5rem);line-height:.98;color:var(--j-plum);max-width:9em;margin:4px 0 12px}.j12-lead{color:var(--j-muted);max-width:34em;margin:0}.j12-meter{height:5px;background:var(--j-line);border-radius:9px;margin-top:22px;overflow:hidden}.j12-meter span{display:block;height:100%;background:var(--j-plum);transition:width .2s}.j12-meter-label{font-size:.82rem;color:var(--j-muted);margin-top:6px}

@@ -17,10 +17,11 @@ async function issueTicket(bookId, trackId, signal) {
   if (!r.ok) throw Error('ticket');
   return (await r.json()).ticket;
 }
-export default function AudiobookPlayer({book, audio, scope, offline=false, onClose}) {
+export default function AudiobookPlayer({book, audio, scope, offline=false, initialChapter=null, onClose}) {
   const key = `rp-audio-v1:${scope}:${book.id}`;
   const saved = useRef(loadProgress(key));
-  const [trackId, setTrackId] = useState(audio.tracks.some(t=>t.id===saved.current.track) ? saved.current.track : audio.tracks[0].id);
+  const requested = audio.tracks.find(t=>t.id===initialChapter?.track && t.chapters?.some(c=>c.start===initialChapter.start));
+  const [trackId, setTrackId] = useState(requested ? requested.id : audio.tracks.some(t=>t.id===saved.current.track) ? saved.current.track : audio.tracks[0].id);
   const [source, setSource] = useState('');
   const [error, setError] = useState('');
   const [retry,setRetry] = useState(0);
@@ -32,7 +33,7 @@ export default function AudiobookPlayer({book, audio, scope, offline=false, onCl
   const heading = useRef(null);
   const lastSaved = useRef(0);
   const objectUrl = useRef('');
-  const resume = useRef(saved.current.track===trackId ? Number(saved.current.seconds)||0 : 0);
+  const resume = useRef(requested ? initialChapter.start : saved.current.track===trackId ? Number(saved.current.seconds)||0 : 0);
   const track = audio.tracks.find(t=>t.id===trackId);
   const chapters = track.chapters || [];
   const [chapterIdx, setChapterIdx] = useState(-1);
@@ -48,7 +49,7 @@ export default function AudiobookPlayer({book, audio, scope, offline=false, onCl
       if (!alive) return;
       const latest = loadProgress(key);
       saved.current = latest;
-      if (audio.tracks.some(t=>t.id===latest.track)) { setTrackId(latest.track); resume.current = Number(latest.seconds)||0; }
+      if (!requested && audio.tracks.some(t=>t.id===latest.track)) { setTrackId(latest.track); resume.current = Number(latest.seconds)||0; }
       setSynced(true);
     });
     return ()=>{alive=false;};

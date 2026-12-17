@@ -1,3 +1,5 @@
+import CelebracaoDaFase from '@/components/CelebracaoDaFase';
+import { accountStorage } from '@/utils/accountStorage';
 import {MOVEMENT_ENABLED,MOVEMENT_ROUTE} from '@/utils/movement';
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
@@ -115,10 +117,12 @@ export default function SemanaConteudo({ week, file }) {
     const updateFrameProgress = () => {
       setProgressRevision(revision => revision + 1);
     };
+    window.addEventListener('reprograme:summary', updateFrameProgress);
     window.addEventListener('storage', updateFrameProgress);
     window.addEventListener('focus', updateFrameProgress);
     window.addEventListener('message', navigateFromContent);
     return () => {
+      window.removeEventListener('reprograme:summary', updateFrameProgress);
       window.removeEventListener('storage', updateFrameProgress);
       window.removeEventListener('focus', updateFrameProgress);
       window.removeEventListener('message', navigateFromContent);
@@ -141,6 +145,12 @@ export default function SemanaConteudo({ week, file }) {
     <>
       <div hidden={Boolean(mode || closing)}>
         <div className="rp-week-frame flex h-[100dvh] flex-col">
+          {!closing && !mode && !readOnly && [3, 6, 9, 12].includes(week) && weekComplete &&
+            <CelebracaoDaFase key={userScope} completedWeeks={completedWeeks}
+              nome={accountStorage.getItem('nome_preferido')}
+              onContinue={() => navigate('/fluxo-4d?section=inicio')}
+              onContinuity={week === 12 && !openContinuity ? () => navigate(contentUrl + '&plano=1') : undefined} />}
+
           {readOnly && (
             <aside aria-label="Consulta de outra semana" className="shrink-0 border-b border-[#e9e1ef] bg-card px-4 py-2 text-sm text-card-foreground">
               {access === 'history' ? 'Esta semana já consta como concluída. Os registros detalhados ainda não estão disponíveis neste aparelho.' : `Você está consultando a Semana ${week}. Os registros e microtarefas serão liberados quando esta for sua semana atual.`}{' '}

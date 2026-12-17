@@ -20,11 +20,13 @@ def audio_scope(uid: str) -> str:
 
 
 def allowed_key(key: str, uid: str) -> bool:
+    from urllib.parse import quote
     u = re.escape(uid)
+    encoded = re.escape(quote(uid, safe="-_.!~*'()"))
     if key.startswith('rp-audio-v1:'):
         return re.fullmatch(rf"rp-audio-v1:{audio_scope(uid)}:[a-z0-9-]{{1,40}}", key) is not None
     patterns = (
-        rf"rp:v2:{u}:(?:nutriscan_history|nutriscan_today|receitas_favoritas)",
+        rf"rp:v2:{encoded}:(?:nutriscan_history|nutriscan_today|receitas_favoritas|ponto_de_partida_v1|ultima_fase_celebrada_v1)",
         rf"reprograme:planejamento-[a-z-]{{1,30}}:\d{{1,2}}:profile:{u}",
         rf"receitas_favoritas:profile:{u}",
         rf"reprograme:nutricao-guiada:v1:{u}:semana-\d{{1,2}}",
@@ -78,6 +80,18 @@ async def push(data: SyncPush, request: Request):
     for item in data.items:
         if not allowed_key(item.key, uid):
             raise HTTPException(400, "Chave não sincronizável.")
+        if item.key.endswith(":ultima_fase_celebrada_v1") and item.value not in ("3", "6", "9", "12"):
+            raise HTTPException(400, "Fase inválida.")
+    for item in data.items:
+        if item.key.endswith(":ultima_fase_celebrada_v1"):
+            # Atomic monotonic milestone; stale devices cannot replay an earlier phase.
+            await db.account_sync.update_one({"_id": f"{uid}|{item.key}"}, [
+                {"$set": {"user_id": uid, "key": item.key,
+                          "value": {"$toString": {"$max": [{"$convert": {"input": "$value", "to": "int", "onError": 0, "onNull": 0}}, int(item.value)]}},
+                          "t": {"$max": [{"$ifNull": ["$t", 0]}, now_ms]}}}
+            ], upsert=True)
+            accepted += 1
+            continue
         t = min(item.t, now_ms + 60_000)  # relógio adiantado não "vence" para sempre
         if item.key.endswith((":nutriscan_history", ":nutriscan_today")):
             # Diário só recebe novas refeições: junta os aparelhos por id em vez de sobrescrever.

@@ -1,3 +1,5 @@
+import CelebracaoDaFase from './CelebracaoDaFase';
+import { focos, readPontoDePartida } from './PontoDePartida';
 import {MOVEMENT_ENABLED} from '@/utils/movement';
 import CoraHomeCard from './CoraHomeCard';
 import SistemaNotificacoes from './SistemaNotificacoes';
@@ -28,8 +30,8 @@ export default function DashboardResumoHoje({ currentWeek = 1, userScope = 'gues
     const update = () => refresh(n => n + 1);
     const timer = window.setInterval(update, 60000);
     window.addEventListener('focus', update);
-    window.addEventListener('storage', update);
-    return () => { window.clearInterval(timer); window.removeEventListener('focus', update); window.removeEventListener('storage', update); };
+    window.addEventListener('storage', update);window.addEventListener('rp:account-sync-pulled', update);
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', update); window.removeEventListener('storage', update);window.removeEventListener('rp:account-sync-pulled', update); };
   }, []);
   const model = homeJourney(Math.min(12, Math.max(1, Math.trunc(Number(currentWeek)) || 1)), completedWeeks);
   const { week, dayAvailable, waiting, day, globalDay, total, preview } = model;
@@ -61,6 +63,15 @@ export default function DashboardResumoHoje({ currentWeek = 1, userScope = 'gues
   const previousChoice = readWeeklyReflection(week - 1, userScope);
   const symptomToday = symptoms[new Date().toLocaleDateString('sv-SE', {timeZone:'America/Sao_Paulo'})] || '';
   const nome = formatarNome(accountStorage.getItem('nome_preferido') || '');
+  const start = readPontoDePartida();
+  const focus = start.prioridade || start.dificuldade;
+  const openFocus = {
+    sono: onOpenWeek && (() => onOpenWeek(1)),
+    refeicoes: onOpenFreePlan && (() => onOpenFreePlan(week)),
+    fome: onOpenWeek && (() => onOpenWeek(5)),
+    movimento: onOpenWeek && (() => onOpenWeek(7)),
+    constancia: onOpenProgress,
+  }[focus];
   const title = complete ? 'Jornada concluída · Minha continuidade' : dayAvailable ? `Sua atividade de hoje · Dia ${day} de 7` : waiting ? 'Por hoje, está feito' : 'Reveja sua jornada';
   // Dia 1: até a primeira microação ser concluída, a atividade de hoje é o único passo em destaque.
   const firstStep = !complete && total === 0 && dayAvailable && !returning;
@@ -82,6 +93,15 @@ export default function DashboardResumoHoje({ currentWeek = 1, userScope = 'gues
         <progress max={84} value={total} aria-label="Microações concluídas na jornada" />
         <p className="j12-home-count">{total} de 84 microações concluídas</p>
       </header>
+      <CelebracaoDaFase completedWeeks={model.completedWeekNumbers} nome={nome}
+        onContinuity={complete && continuity.planAvailable ? onOpenContinuity : undefined} />
+      {!firstStep && openFocus && focos[focus] && <aside className="rp-week-focus">
+        <strong>Seu foco nesta semana</strong>
+        <p>{focos[focus]}</p>
+        <button className="j12-outline-action" type="button" onClick={openFocus}>
+          {focus === 'refeicoes' ? 'Abrir planejamento' : focus === 'constancia' ? 'Ver meu progresso' : 'Consultar atividade'}
+        </button>
+      </aside>}
       <p className="j12-home-week" data-testid="inicio-semana">{complete ? 'MANUTENÇÃO · AUTONOMIA E CONTINUIDADE' : `Semana ${week} · ${week === currentWeek ? weekTitle || PHASE_LABELS[phase] : PHASE_LABELS[phase]}`}</p>
       <SistemaNotificacoes userId={userScope} model={{...model,complete}} recognition={recognition} returning={returning} onContinue={continueToday} onProgress={onOpenProgress} onContinuity={onOpenContinuity}/>
       <div className="j12-today-grid">
@@ -100,7 +120,8 @@ export default function DashboardResumoHoje({ currentWeek = 1, userScope = 'gues
             {continuity.planAvailable && onOpenContinuity && <button type="button" onClick={onOpenContinuity} className="j12-primary-action">{continuity.stage === 'review' ? 'Rever meu plano de continuidade' : 'Meu plano de continuidade'} <ChevronRight size={17}/></button>}
             {!continuity.planAvailable && onOpenWeek && <button type="button" onClick={() => onOpenWeek(12)} className="j12-outline-action">Consultar Semana 12 <ChevronRight size={17}/></button>}
           </div> : <>
-            <h3 data-testid="inicio-atividade">{preview ? preview.title : waiting ? 'Por hoje, você pode descansar ou rever o que aprendeu.' : 'Reveja suas escolhas e o que quer levar adiante.'}</h3>
+            <h3 data-testid="inicio-atividade">{preview ? preview.title : waiting ? `Volte amanhã para a atividade do dia ${day + 1}.` : 'Reveja suas escolhas e o que quer levar adiante.'}</h3>
+            {waiting && model.tomorrowTitle && <p className="j12-home-action-preview" data-testid="inicio-amanha">{model.tomorrowTitle}</p>}
             {preview && <p className="j12-home-action-preview">{preview.action}</p>}
             {previousChoice && <div className="j12-home-reflection"><p>O que você leva da Semana {week-1}</p><p className="whitespace-pre-wrap break-words">{previousChoice.action}</p></div>}
             <button type="button" className="j12-primary-action" data-testid="inicio-abrir-atividade" onClick={continueToday}>{dayAvailable ? (returning ? 'Continuar de onde parei' : 'Continuar minha jornada') : 'Rever meu dia'} <ChevronRight size={17}/></button>

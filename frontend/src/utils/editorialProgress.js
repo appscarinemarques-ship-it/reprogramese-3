@@ -45,7 +45,8 @@ export function readEditorialProgress(week) {
       const taskIndex = validOrder ? order[slot] : slot;
       const stamps = week === 6 ? days : saved.completedOn;
       const dates = completedDays.map(i => stamps?.[i-1]).filter(d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d));
-      return { completedDays, nextDay, waiting, dates, taskIndex };
+      const nextTaskIndex = waiting && nextDay ? (validOrder ? order[nextDay - 1] : nextDay - 1) : null;
+      return { completedDays, nextDay, waiting, dates, taskIndex, nextTaskIndex };
     } catch {
       // Try older records if the current entry cannot be read.
     }

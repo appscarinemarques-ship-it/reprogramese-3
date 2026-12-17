@@ -1,3 +1,4 @@
+import {withLibrarySuggestion} from '@/utils/coraLibrary';
 import {movementMentorEnabled,readMovement,movementSummary} from '@/utils/movement';
 import {accountStorage} from '@/utils/accountStorage';
 import {getValidToken} from '@/utils/sanitize';
@@ -22,6 +23,8 @@ export function localMentorSnapshot(owner,returning=false,modelOverride=null){
     if(mealMentorEnabled(owner,accountStorage,activeOwner)){try{mealDays=confirmedMealDays(JSON.parse(accountStorage.getItem('nutriscan_history')||'[]'));}catch{}}
     let movementDays=[];
     if(movementMentorEnabled(owner,accountStorage,activeOwner)){try{movementDays=movementSummary(readMovement(owner,accountStorage,activeOwner)).dates;}catch{}}
-    return chooseMentor({enabled:true,model,dates,returning,continuity,checkins:readWeeklyCheckins(),mealDays,movementDays});
+    let startingPoint=null;
+    try{startingPoint=JSON.parse(accountStorage.getItem('ponto_de_partida_v1')||'null');}catch{}
+    return withLibrarySuggestion(chooseMentor({startingPoint,enabled:true,model,dates,returning,continuity,checkins:readWeeklyCheckins(),mealDays,movementDays}),{model,startingPoint});
   }catch{return chooseMentor();}
 }

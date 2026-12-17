@@ -8,7 +8,7 @@ import {homeMentorEnabled,mentorPaused,pauseMentor,homeMentorCard,MENTOR_CHANGED
 import './CoraMentorPanel.css';
 export default function CoraHomeCard({owner,model,onOpenCora,onOpenWeek,onOpenProgress}){
   const [,refresh]=useState(0);const [error,setError]=useState(false);
-  useEffect(()=>{const update=()=>{refresh(n=>n+1);setError(false);};window.addEventListener(MENTOR_CHANGED,update);window.addEventListener(MOVEMENT_CHANGED,update);window.addEventListener('nutriscan:meal-registered',update);window.addEventListener('storage',update);return()=>{window.removeEventListener(MENTOR_CHANGED,update);window.removeEventListener(MOVEMENT_CHANGED,update);window.removeEventListener('nutriscan:meal-registered',update);window.removeEventListener('storage',update);};},[]);
+  useEffect(()=>{const update=()=>{refresh(n=>n+1);setError(false);};window.addEventListener(MENTOR_CHANGED,update);window.addEventListener(MOVEMENT_CHANGED,update);window.addEventListener('nutriscan:meal-registered',update);window.addEventListener('storage', update);window.addEventListener('rp:account-sync-pulled', update);return()=>{window.removeEventListener(MENTOR_CHANGED,update);window.removeEventListener(MOVEMENT_CHANGED,update);window.removeEventListener('nutriscan:meal-registered',update);window.removeEventListener('storage', update);window.removeEventListener('rp:account-sync-pulled', update);};},[]);
   const enabled=mentorAuthorized(owner)&&mentorPreference(owner,accountStorage,activeOwner)&&homeMentorEnabled(owner,accountStorage,activeOwner);
   const paused=enabled&&mentorPaused(owner,accountStorage,activeOwner);
   const mentor=enabled&&!paused?localMentorSnapshot(owner,false,model):null;

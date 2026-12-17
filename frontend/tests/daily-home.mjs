@@ -35,6 +35,7 @@ for(const w of [1,3]){
  assert.deepEqual(homeJourney(w,Array.from({length:w-1},(_,i)=>i+1)).preview,catalog[w-1][w===1?4:1]);
  state.dn[0]=true;state.completedOn[0]=stamp;put(keys[w-1],state);
  assert.equal(homeJourney(w,Array.from({length:w-1},(_,i)=>i+1)).waiting,true);assert.equal(homeJourney(w,Array.from({length:w-1},(_,i)=>i+1)).preview,null);
+ assert.equal(homeJourney(w,Array.from({length:w-1},(_,i)=>i+1)).tomorrowTitle,catalog[w-1][state.dailyOrder[1]].title);
  state.start='2020-01-01';state.completedOn[0]='2020-01-02';put(keys[w-1],state);
  assert.deepEqual(homeJourney(w,Array.from({length:w-1},(_,i)=>i+1)).preview,catalog[w-1][state.dailyOrder[1]]);
  state.dailyOrder=[0,0,2,3,4,5,6];put(keys[w-1],state);

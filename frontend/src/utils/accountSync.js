@@ -5,9 +5,10 @@ const POLL_MS = 4000;
 let timer = null;
 let session = null;
 
-const syncable = (key, uid) => {
+export const syncable = (key, uid) => {
   const u = encodeURIComponent(uid);
   return key === `rp:v2:${u}:nutriscan_history` || key === `rp:v2:${u}:nutriscan_today` || key === `rp:v2:${u}:receitas_favoritas`
+    || key === `rp:v2:${u}:ponto_de_partida_v1` || key === `rp:v2:${u}:ultima_fase_celebrada_v1`
     || key === `receitas_favoritas:profile:${u}`
     || (key.startsWith(`reprograme:nutricao-guiada:v1:${uid}:semana-`) && /:semana-\d{1,2}$/.test(key))
     || /^reprograme:planejamento-[a-z-]{1,30}:\d{1,2}:profile:/.test(key) && key.endsWith(`:profile:${u}`)
@@ -52,9 +53,17 @@ export async function pullAccountState(uid, token) {
       if (!syncable(item.key, uid)) continue;
       const local = meta[item.key];
       const localValue = localStorage.getItem(item.key);
+      if (item.key.endsWith(":ultima_fase_celebrada_v1")) {
+        const highest = Math.max(Number(localValue)||0, Number(item.value)||0);
+        if (![3,6,9,12].includes(highest)) continue;
+        const value = String(highest);
+        if (localValue !== value) { localStorage.setItem(item.key,value); changed = true; }
+        meta[item.key] = {h:hash(value),t:item.t,sent:value===item.value};
+        continue;
+      }
       if (local && local.t >= item.t && local.sent) continue;
       if (localValue === item.value) { meta[item.key] = { h: hash(item.value), t: item.t, sent: true }; continue; }
-      const dirty = localValue != null && (!local || local.h !== hash(localValue) || !local.sent);
+      const dirty = local ? local.h !== hash(localValue) || !local.sent : localValue != null;
       if (dirty) {
         // Diário: junta as refeições dos dois aparelhos (por id) em vez de descartar um lado.
         if (item.key.endsWith(':nutriscan_history')) {
@@ -80,7 +89,9 @@ async function pushChanges() {
   const keys = new Set([...localKeys(uid), ...Object.keys(meta)]);
   const items = [];
   for (const key of keys) {
+    if (!syncable(key, uid)) continue;
     const value = localStorage.getItem(key);
+    if (key.endsWith(":ultima_fase_celebrada_v1") && !["3","6","9","12"].includes(value)) continue;
     const h = hash(value);
     if (meta[key]?.h === h && meta[key]?.sent) continue;
     if (value != null && value.length > 2_000_000) continue;
