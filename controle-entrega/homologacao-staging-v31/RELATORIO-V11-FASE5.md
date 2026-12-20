@@ -1,0 +1,12 @@
+# V11 Fase 5 — homologação em preview privado (staging, contas fictícias)
+- Checkpoint: tag `checkpoint-pre-v11` (6cee426). Backup do instalador: /rp-backup-wp9mgf0c. Commit V11 pura: 64a12c9.
+- Pacote SHA-256 bee0b0ea…6101 (confere). Dry-run inicial: 237 / 0 / 4 conflitos / 0 áudios ausentes.
+- Conflitos: 3 arquivos voltaram à base da exportação (hash aceito pelo manifesto) e o .env.example foi movido para backup. Instalador --apply: 241 aplicados, 0 exclusões. Reconferência: 0 / 241 / 0 / 0.
+- Reintegração pós-V11 (diferenças necessárias em relação à V11):
+  - private_content.py 194f6e28…: X-Frame-Options SAMEORIGIN → CSP frame-ancestors 'self' + domínios Emergent (autorização do servidor inalterada).
+  - accountSync.js b1734b06…: pull a cada ~30 s, somente com sessão válida, página visível, online e mesmo usuário; reaproveita a deduplicação de pull da V11.
+  - community.py a8893e53…: = V11 (sem diferença; a regra Premium ativo e o admin por RP_ADMIN_USER_IDS já estavam na V11).
+  - backend/.env.example f4bd07e4…: V11 + VOUCHER_CODES, COMMUNITY_WHATSAPP_URL, ADMIN_EMAILS (legado), RP_ADMIN_USER_IDS (vazios).
+- Áudios: 9/9 preservados (presentes, sem diff).
+- Build OK. preflight_web: 9/10 OK (admin_allowlist_configured exigia RP_ADMIN_USER_IDS; configurado com admin fictício). audit_freemium_build: 6/6 OK.
+- Scripts unitários V11 (5) e freemium-phase2/3/4.mjs: PASS. Smoke: backend/tests/smoke_v11_staging.py (todos APROVADOS).

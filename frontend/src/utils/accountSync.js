@@ -141,7 +141,13 @@ export function startAccountSync(uid, token) {
   stopAccountSync();
   if (!uid || !token) return;
   session = { uid, token };
-  timer = window.setInterval(() => { void pushChanges(); }, POLL_MS);
+  let ticks = 0;
+  timer = window.setInterval(() => {
+    void pushChanges();
+    // ~30 s: traz o que foi feito em outro aparelho aberto ao mesmo tempo (só com sessão válida, página visível e online)
+    if (++ticks % 8 === 0 && session && document.visibilityState === 'visible' && navigator.onLine
+        && localStorage.getItem('menopausa_user_id') === session.uid) void pullAccountState(session.uid, session.token);
+  }, POLL_MS);
   window.addEventListener('online', pushChanges);
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('pagehide', pushChanges);

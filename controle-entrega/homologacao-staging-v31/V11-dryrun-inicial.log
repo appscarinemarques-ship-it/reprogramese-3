@@ -1,0 +1,5 @@
+Alterar/criar: 237 | Já atualizados: 0 | Conflitos: 4 | Áudios ausentes: 0
+CONFLITO: backend/.env.example (alteração remota desconhecida)
+CONFLITO: backend/routes/community.py (alteração remota desconhecida)
+CONFLITO: backend/routes/private_content.py (alteração remota desconhecida)
+CONFLITO: frontend/src/utils/accountSync.js (alteração remota desconhecida)
