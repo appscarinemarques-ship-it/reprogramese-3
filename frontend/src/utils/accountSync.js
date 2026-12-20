@@ -118,7 +118,12 @@ export function startAccountSync(uid, token) {
   stopAccountSync();
   if (!uid || !token) return;
   session = { uid, token };
-  timer = window.setInterval(() => { void pushChanges(); }, POLL_MS);
+  let ticks = 0;
+  timer = window.setInterval(() => {
+    void pushChanges();
+    // a cada ~30 s traz também o que foi feito em outro aparelho aberto ao mesmo tempo
+    if (++ticks % 8 === 0 && document.visibilityState === 'visible' && navigator.onLine && session) void pullAccountState(session.uid, session.token);
+  }, POLL_MS);
   window.addEventListener('online', pushChanges);
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('pagehide', pushChanges);

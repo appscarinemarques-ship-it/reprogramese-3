@@ -17,7 +17,7 @@ def validate_private_inventory():
     if {ext:sum(p.suffix == ext for p in files) for ext in ('.html','.js','.css')} != {'.html':12,'.js':13,'.css':12}:
         raise RuntimeError('Conteúdo exclusivo não preparado: execute npm run build antes de iniciar o backend em produção.')
 
-HEADERS = {'Cache-Control':'private, no-store, max-age=0', 'X-Content-Type-Options':'nosniff', 'X-Frame-Options':'SAMEORIGIN', 'Referrer-Policy':'no-referrer'}
+HEADERS = {'Cache-Control':'private, no-store, max-age=0', 'X-Content-Type-Options':'nosniff', 'Content-Security-Policy':"frame-ancestors 'self' https://*.emergentagent.com https://*.emergent.sh https://*.emergent.host", 'Referrer-Policy':'no-referrer'}
 
 async def require_paid(db, uid):
     if access_required() and not (await status(db, uid))['active']:

@@ -12,7 +12,7 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
 from routes.authz import authenticated_user_id
-from routes.commercial import access_required, status as subscription_status
+from routes.commercial import status as subscription_status
 
 router = APIRouter()
 RULES_VERSION = "2026-12-v1"
@@ -41,13 +41,14 @@ async def _settings(db):
 
 
 async def _active(db, uid):
-    return (not access_required()) or (await subscription_status(db, uid))["active"]
+    return (await subscription_status(db, uid))["active"]
 
 
 async def _is_admin(db, uid):
     admins = {e.strip().lower() for e in os.getenv("ADMIN_EMAILS", "").split(",") if e.strip()}
     user = await db.users.find_one({"user_id": uid}, {"email": 1})
-    return bool(user and (user.get("email") or "").lower() in admins)
+    email = (user or {}).get("email") or ""
+    return bool(email and email == email.lower() and email in admins)
 
 
 @router.get("/community/status")
