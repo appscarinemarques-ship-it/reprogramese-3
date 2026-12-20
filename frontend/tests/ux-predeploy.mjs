@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read=p=>fs.readFileSync(p,'utf8');
+const app=read('src/App.js');
+assert(app.indexOf('if (paymentStatusRoutes[location.pathname])')<app.indexOf("if (location.pathname === '/pagamento') return <PagamentoPage />"));
+assert(app.indexOf("if (location.pathname === '/pagamento') return <PagamentoPage />")<app.indexOf('if (user.subscription?.required && !user.subscription.active)'));
+assert(!app.includes("location.pathname.startsWith('/pagamento/')"));
+const landing=read('src/pages/LandingPage.jsx');assert(landing.includes("checkoutEnabled ? '/pagamento?plan=annual' : '/registo'"));assert(landing.includes('data?.plans?.annual?.cents !== 14700'));
+const payment=read('src/pages/PagamentoPage.jsx');assert(payment.includes("const selected = 'annual'"));assert(payment.includes('!validOffer || !catalog?.checkout_enabled'));assert(!payment.includes('Object.entries(catalog.plans)'));assert(payment.includes("setDiscount(0);setCodeMsg('')"));
+const auth=read('src/pages/AuthScreens.jsx');assert(auth.includes('navigate(afterAuth(window.location.search)'));assert(auth.includes("redeemed.kind === 'free'"));
+const access=read('src/pages/AccessCodeScreen.jsx');assert(access.includes("result.kind === 'free'"));assert(access.includes("result.kind === 'half'"));
+const account=read('src/components/MinhaContaPage.jsx');assert(account.includes("'/api/configuracao/perfil/'+encodeURIComponent(owner),'PUT'"));assert(account.includes("'/api/configuracao/saude/'+encodeURIComponent(owner),'PUT'"));assert(!account.includes('configuracao/etapa1/'));assert(account.includes('password.next.length<8'));assert(account.includes('await logout()'));assert(account.includes('Solicitar exclusão da conta'));assert(account.includes('solicitação autenticada com protocolo'));assert(account.includes('to="/excluir-conta"'));assert(account.includes('role="alert"'));assert(account.includes('!r.ok||localStorage'));
+const dashboard=read('src/components/DashboardResumoHoje.jsx');assert(dashboard.includes("[Heart,'Meu Momento',onOpenMoment]"));assert(dashboard.includes("[Footprints,'Meu Ritmo',MOVEMENT_ENABLED?onOpenMovement:null]"));
+const home=read('src/pages/Home.jsx');assert(home.includes('onOpenMoment={momentAccess.enabled ?'));assert(home.includes('onOpenMovement={MOVEMENT_ENABLED ?'));
+console.log('PASS: static navigation contracts, annual-only price gate, code mode, profile edit routes, access request transparency, gated dashboard shortcuts. Not browser tests.');

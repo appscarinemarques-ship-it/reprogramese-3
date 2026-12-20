@@ -24,4 +24,4 @@ export function mergeSourceRecipes(items,recipes,source,portions=null){
 export const mergePlanningRecipes=(items,recipes,portions=1)=>mergeSourceRecipes(items,recipes,'planejamento',portions);
 export const formatQty = qty => Number(qty.toFixed(3)).toLocaleString('pt-BR');
 export const itemText = x => `${x.qty===null?'':`${formatQty(x.qty)} ${x.unit==='unidade'?'':x.unit+' '}`}${x.name}`;
-export const shareText = items => ['Lista de compras',...Array.from(new Set(items.map(x=>x.category))).sort().flatMap(c=>['',c,...items.filter(x=>x.category===c).map(x=>`${x.checked?'✓':'☐'} ${itemText(x)}`)])].join('\n');
+export const shareText = (items, week = null) => [week ? `Lista de compras - Semana ${week}` : 'Lista de compras',...Array.from(new Set(items.map(x=>x.category))).sort().flatMap(c=>['',c,...items.filter(x=>x.category===c).map(x=>`${x.checked?'✓':'☐'} ${itemText(x)}`)])].join('\n');

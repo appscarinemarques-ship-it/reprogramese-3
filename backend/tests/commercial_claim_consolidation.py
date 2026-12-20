@@ -24,7 +24,11 @@ class Tests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(sum(r is None for r in results),1)
         self.assertEqual(sum(isinstance(r,HTTPException) and r.status_code==409 for r in results),19)
     async def test_regular(self):
-        db=DB(); await claim(db,'u','annual',None,'1'); self.assertFalse(db.commercial_checkout_claims.rows)
+        db=DB(); await claim(db,'u','annual',None,'1'); self.assertEqual(len(db.commercial_checkout_claims.rows),1)
+    async def test_regular_concurrent(self):
+        db=DB(); results=await asyncio.gather(*(claim(db,'u','annual',None,str(i)) for i in range(20)),return_exceptions=True)
+        self.assertEqual(sum(r is None for r in results),1)
+        self.assertEqual(sum(isinstance(r,HTTPException) and r.status_code==409 for r in results),19)
     async def test_cross_offer(self):
         db=DB(); await claim(db,'u','founder',None,'1')
         with self.assertRaises(HTTPException): await claim(db,'u','annual','half','2')

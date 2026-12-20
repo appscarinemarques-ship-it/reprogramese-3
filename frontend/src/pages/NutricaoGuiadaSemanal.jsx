@@ -1,25 +1,21 @@
-import { CATALOGO_RECEITAS } from '@/data/CatalogoReceitas';
+import freeIds from '@/data/FreemiumReceitas.json';
+import {recipeAllowed} from '@/utils/freemium.mjs';
+import {useEssential,PremiumNotice} from '@/components/FreemiumOffer';
+import {useIntegratedProfile} from '@/utils/integratedProfile';
+import {hasRestrictions,suggestible,restrictionMessage} from '@/utils/foodRestrictions.mjs';
+import {usePrivateCatalog,CatalogStatus} from '@/utils/privateCatalog';
 import { resolveRecipeId } from '@/data/RecipeAliases';
-import { readShoppingList, saveShoppingList } from '@/components/ShoppingList';
+import { readShoppingList, saveShoppingList, ShoppingExportActions, AddToShoppingList } from '@/components/ShoppingList';
 import { mergeSourceRecipes } from '@/utils/shoppingList';
 import recipeImages from '@/data/RecipeImages.json';
 import RecipeImage from '@/components/RecipeImage';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Calendar, Check, ChevronLeft, Lightbulb, ShoppingCart, X } from 'lucide-react';
-import { RECEITAS_FUNCIONAIS } from '@/data/ReceitasData';
-import { RECEITAS_WHEY } from '@/data/ReceitasWheyData';
-import { RECEITAS_PACOTE_NUTRIENTES } from '@/data/ReceitasPacoteNutrientes';
 import { getRecipeWeeks, SEMANA_FILTROS } from '@/data/ReceitaSemanas';
 import MealCard from '@/components/MealCard';
 import { buildShoppingList, getDefaultSelections, mergeCheckedShoppingItems, migrateGuidedWeekState } from '@/utils/guidedRecipeSelection';
-import { COMPRAS_SEMANA_1, PLANO_SEMANA_1 } from '@/data/NutricaoGuiadaPlanos';
-import { COMPRAS_SEMANA_2, PLANO_SEMANA_2 } from '@/data/NutricaoGuiadaSemana2';
-import { COMPRAS_SEMANA_3, PLANO_SEMANA_3 } from '@/data/NutricaoGuiadaSemana3';
-import { COMPRAS_SEMANA_4, COMPRAS_SEMANA_5, COMPRAS_SEMANA_6, PLANO_SEMANA_4, PLANO_SEMANA_5, PLANO_SEMANA_6 } from '@/data/NutricaoGuiadaFase2';
-import { COMPRAS_SEMANA_7, COMPRAS_SEMANA_8, COMPRAS_SEMANA_9, PLANO_SEMANA_7, PLANO_SEMANA_8, PLANO_SEMANA_9 } from '@/data/NutricaoGuiadaFase3';
 
-const ALL_RECIPES = CATALOGO_RECEITAS.map(recipe => Object.prototype.hasOwnProperty.call(recipeImages, String(recipe.id)) ? { ...recipe, image: recipeImages[String(recipe.id)] } : recipe);
 const DAYS = Array.from({ length: 7 }, (_, index) => index + 1);
 const PHASE_COLORS = ['#6F3AA0', '#5A9E8C', '#5C3B87', '#8D6BB5'];
 const MEAL_KEYS = ['manha', 'cafe', 'almoco', 'lanche', 'jantar'];
@@ -31,47 +27,47 @@ const PHASE_INFO = {
 };
 const GUIDED_WEEK_CONTENT = {
   1: {
-    title: 'Sono e ritmo', pillar: 'Sono', plan: PLANO_SEMANA_1, shopping: COMPRAS_SEMANA_1,
+    title: 'Sono e ritmo', pillar: 'Sono',
     question: 'Como o sono e o ritmo podem apoiar o emagrecimento?',
     rationale: 'Cuidar do sono e criar um ritmo possível pode ajudar a organizar energia, fome e escolhas ao longo do dia. Isso apoia a consistência do processo, mas não garante emagrecimento por si só.',
   },
   2: {
-    title: 'Intestino e variedade', pillar: 'Intestino e variedade alimentar', plan: PLANO_SEMANA_2, shopping: COMPRAS_SEMANA_2,
+    title: 'Intestino e variedade', pillar: 'Intestino e variedade alimentar',
     question: 'Por que este método pode apoiar o emagrecimento?',
     rationale: 'O intestino participa na digestão e na fermentação de fibras. Uma alimentação variada, com fontes de fibras ajustadas à tolerância individual, pode apoiar o funcionamento intestinal. A microbiota não determina o peso e estas escolhas não garantem emagrecimento.',
   },
   3: {
-    title: 'Estresse e regulação', pillar: 'Estresse e regulação da rotina', plan: PLANO_SEMANA_3, shopping: COMPRAS_SEMANA_3,
+    title: 'Estresse e regulação', pillar: 'Estresse e regulação da rotina',
     question: 'Por que este método pode apoiar o emagrecimento?',
     rationale: 'O estresse, o sono, a rotina e o contexto emocional podem influenciar a forma como comemos e cuidamos de nós. Refeições previsíveis, pausas e flexibilidade podem apoiar a consistência, mas não controlam o metabolismo nem garantem emagrecimento.',
   },
   4: {
-    title: 'Glicemia e energia', pillar: 'Energia e combinações que sustentam', plan: PLANO_SEMANA_4, shopping: COMPRAS_SEMANA_4,
+    title: 'Glicemia e energia', pillar: 'Energia e combinações que sustentam',
     question: 'Como observar energia sem transformar a alimentação numa regra?',
     rationale: 'Combinar alimentos e observar a resposta individual pode ajudar a reconhecer refeições que fazem sentido na sua rotina. As sugestões não prometem controlar a glicemia nem garantem emagrecimento.',
   },
   5: {
-    title: 'Saciedade e fome emocional', pillar: 'Fome, prazer e saciedade', plan: PLANO_SEMANA_5, shopping: COMPRAS_SEMANA_5,
+    title: 'Saciedade e fome emocional', pillar: 'Fome, prazer e saciedade',
     question: 'Como cuidar da fome sem separar corpo e emoções?',
     rationale: 'Fome, saciedade, hábito, prazer e emoções podem aparecer juntos. O objetivo é observar esses sinais com curiosidade e sem culpa, respeitando necessidades e acompanhamento profissional quando necessário.',
   },
   6: {
-    title: 'Água, bebidas e doces', pillar: 'Hidratação, escolhas e flexibilidade', plan: PLANO_SEMANA_6, shopping: COMPRAS_SEMANA_6,
+    title: 'Água, bebidas e doces', pillar: 'Hidratação, escolhas e flexibilidade',
     question: 'Como fazer escolhas para bebidas e doces sem proibição?',
     rationale: 'Bebidas e doces fazem parte de contextos diferentes. A proposta é ampliar consciência e alternativas possíveis, sem demonizar alimentos nem transformar uma escolha numa medida de valor pessoal.',
   },
   7: {
-    title: 'Músculo e movimento', pillar: 'Proteína, força e movimento', plan: PLANO_SEMANA_7, shopping: COMPRAS_SEMANA_7,
+    title: 'Músculo e movimento', pillar: 'Proteína, força e movimento',
     question: 'Como fortalecer o corpo respeitando seu ritmo?',
     rationale: 'Movimento, alimentação, descanso e força se relacionam de formas individuais. O plano convida a organizar apoio para a rotina, sem prescrever exercício ou prometer mudanças corporais.',
   },
   8: {
-    title: 'Gatilhos, hábitos e autoperdão', pillar: 'Hábitos, gatilhos e flexibilidade', plan: PLANO_SEMANA_8, shopping: COMPRAS_SEMANA_8,
+    title: 'Gatilhos, hábitos e autoperdão', pillar: 'Hábitos, gatilhos e flexibilidade',
     question: 'Como retomar o cuidado depois de um dia difícil?',
     rationale: 'Hábitos são influenciados por contexto, tempo, emoções e ambiente. Observar gatilhos e experimentar alternativas pode ampliar autonomia, sem transformar deslizes em fracasso.',
   },
   9: {
-    title: 'Imagem corporal, redes e apoio', pillar: 'Autoimagem, apoio e escolhas possíveis', plan: PLANO_SEMANA_9, shopping: COMPRAS_SEMANA_9,
+    title: 'Imagem corporal, redes e apoio', pillar: 'Autoimagem, apoio e escolhas possíveis',
     question: 'Como cuidar da alimentação sem colocar o corpo em julgamento?',
     rationale: 'A relação com o corpo é atravessada por cultura, redes, história e apoio. As refeições desta semana valorizam prazer, presença e respeito, sem metas estéticas ou promessas de mudança corporal.',
   },
@@ -92,20 +88,28 @@ function readSaved(key, weekPlan = {}) {
 export default function NutricaoGuiadaSemanal({ weekNumberOverride, onBack, backLabel } = {}) {
   const { week: weekParam } = useParams();
   const weekNumber = Number(weekNumberOverride ?? weekParam);
+  const catalog=usePrivateCatalog(weekNumber>=1&&weekNumber<=9);
   if (weekNumber >= 10 && weekNumber <= 12) {
     return <Navigate to={`/nutricao-livre/${weekNumber}?view=planning`} replace />;
   }
-  return <GuidedWeek key={weekNumber} weekNumber={weekNumber} onBack={onBack} backLabel={backLabel} />;
+  if(catalog.loading||catalog.error)return <CatalogStatus catalog={catalog}/>;
+  return <GuidedWeek catalog={catalog.data} key={weekNumber} weekNumber={weekNumber} onBack={onBack} backLabel={backLabel} />;
 }
 
-function GuidedWeek({ weekNumber, onBack, backLabel }) {
+function GuidedWeek({ weekNumber, onBack, backLabel, catalog }) {
+  const ALL_RECIPES=catalog.recipes;
+  const essential=useEssential();
   const navigate = useNavigate();
+  const {profile:foodProfile,error:foodError,loading:foodLoading}=useIntegratedProfile();
+  const restricted=hasRestrictions(foodProfile);
+  const foodUnavailable=foodError||foodLoading;
   const weekInfo = SEMANA_FILTROS.find(item => item.week === weekNumber);
-  const guidedWeek = GUIDED_WEEK_CONTENT[weekNumber];
+  const guidedWeek = useMemo(()=>catalog.plans[weekNumber]?{...GUIDED_WEEK_CONTENT[weekNumber],...catalog.plans[weekNumber]}:null,[catalog,weekNumber]);
   const userId = localStorage.getItem('menopausa_user_id') || 'guest';
   const storageKey = `reprograme:nutricao-guiada:v1:${userId}:semana-${weekNumber}`;
   const [activeTab, setActiveTab] = useState('plano');
   const [activeDay, setActiveDay] = useState(1);
+  useEffect(()=>{if(essential){setActiveDay(1);setExpandedMeal(null);setRecipeModal(null);}},[essential]);
   const [saved, setSaved] = useState(() => readSaved(storageKey, guidedWeek?.plan));
   const [expandedMeal, setExpandedMeal] = useState(null);
   const [recipeModal, setRecipeModal] = useState(null);
@@ -115,11 +119,11 @@ function GuidedWeek({ weekNumber, onBack, backLabel }) {
     try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (error) { console.warn('Não foi possível guardar o progresso nutricional.', error); }
   }, [saved, storageKey]);
 
-  const weekRecipes = useMemo(() => ALL_RECIPES.filter(recipe => getRecipeWeeks(recipe).includes(weekInfo?.id)), [weekInfo]);
+  const weekRecipes = useMemo(() => ALL_RECIPES.filter(recipe => getRecipeWeeks(recipe).includes(weekInfo?.id)), [weekInfo,ALL_RECIPES]);
   const isGeneralPlan = weekRecipes.length === 0;
-  const planRecipes = isGeneralPlan ? ALL_RECIPES.filter(r => RECEITAS_FUNCIONAIS.some(x => x.id === r.id)) : weekRecipes;
+  const planRecipes = isGeneralPlan ? ALL_RECIPES.filter(r => catalog.basic_ids.includes(String(r.id))) : weekRecipes;
   const dailyRecipes = DAYS.map((_, index) => planRecipes[index % planRecipes.length]);
-  const shoppingGroups = guidedWeek?.shopping || null;
+  const shoppingGroups = essential ? [] : guidedWeek?.shopping || null;
   const shoppingItems = useMemo(() => {
     if (shoppingGroups) return shoppingGroups.flatMap(group => group.itens.map(label => ({ key: `${group.id}:${label}`, label, category: group.titulo })));
     const unique = new Map();
@@ -131,28 +135,37 @@ function GuidedWeek({ weekNumber, onBack, backLabel }) {
     return [...unique.entries()].map(([key, label]) => ({ key, label }));
   }, [dailyRecipes, shoppingGroups]);
   const color = PHASE_COLORS[Math.floor((weekNumber - 1) / 3)] || PHASE_COLORS[0];
-  const completeCount = saved.completedDays.length;
+  const completeCount = essential?Number(saved.completedDays.includes(1)):saved.completedDays.length;
   const currentPlanDay = guidedWeek?.plan?.[activeDay];
-  const recipesById = useMemo(() => new Map(ALL_RECIPES.map(recipe => [String(recipe.id), {
+  const recipesById = useMemo(() => new Map(ALL_RECIPES.filter(recipe=>recipeAllowed(essential,recipe.id,freeIds)).map(recipe => [String(recipe.id), {
     ...recipe,
     nome: recipe.nome || recipe.name || 'Receita',
     imagem: recipe.imagem || recipe.image || '',
     tempo: recipe.tempo || (recipe.prepTime ? `${recipe.prepTime} min` : 'Tempo variável'),
     porcoes: recipe.porcoes || recipe.servings || recipe.portions || '1–2',
-  }])), []);
+  }])), [essential,ALL_RECIPES]);
   const calculatedShopping = useMemo(() => buildShoppingList({
-    weekPlan: guidedWeek?.plan || {},
+    weekPlan: essential ? {1:guidedWeek?.plan?.[1]} : guidedWeek?.plan || {},
     selections: saved.selections,
     recipesById,
     baseItems: [],
-  }), [guidedWeek, saved.selections, recipesById]);
+  }), [guidedWeek, saved.selections, recipesById,essential]);
+  const exportShoppingItems = [
+    ...(guidedWeek ? calculatedShopping.escolhidos.map(item => ({
+      name: `${item.nome}${item.quantidade ? ` · ${item.quantidade}` : ''}`,
+      qty: null, unit: '', category: 'Ingredientes das receitas escolhidas', checked: !!saved.checkedItems[item.key]
+    })) : []),
+    ...shoppingItems.map(item => ({
+      name: item.label, qty: null, unit: '', category: item.category || 'Ingredientes', checked: !!saved.checkedItems[item.key]
+    }))
+  ];
   const guidedIngredients = guidedWeek ? calculatedShopping.escolhidos.map(item => item.nome) : shoppingItems.map(item => item.label);
   const guidedSignature = JSON.stringify(guidedIngredients);
   React.useEffect(() => {
-    if (!Number.isInteger(weekNumber) || weekNumber < 1 || weekNumber > 12) return;
-    try { saveShoppingList(mergeSourceRecipes(readShoppingList(weekNumber), [{ ingredients: guidedIngredients }], 'guiada'), weekNumber); } catch { /* armazenamento indisponível */ }
+    if (essential || !Number.isInteger(weekNumber) || weekNumber < 1 || weekNumber > 12 || foodUnavailable) return;
+    try { saveShoppingList(mergeSourceRecipes(readShoppingList(weekNumber), restricted?[]:[{ ingredients: guidedIngredients }], 'guiada'), weekNumber); } catch { /* armazenamento indisponível */ }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [guidedSignature, weekNumber]);
+  }, [guidedSignature, weekNumber, foodUnavailable, restricted,essential]);
   const selectedMealRecipe = (mealKey, refeicao) => {
     const selectedId = saved.selections[`${activeDay}:${mealKey}`] || refeicao?.receitaId;
     return String(selectedId || '');
@@ -167,13 +180,14 @@ function GuidedWeek({ weekNumber, onBack, backLabel }) {
     navigate(`/nutricao-livre/${weekNumber}?view=strategy`);
   };
   const selectDay = day => {
+    if(essential&&day!==1)return;
     setActiveDay(day);
     setExpandedMeal(null);
     setRecipeModal(null);
   };
   const getMealRecipe = id => {
     const recipe = ALL_RECIPES.find(item => String(item.id) === resolveRecipeId(id));
-    if (!recipe) return null;
+    if (!recipe || !recipeAllowed(essential,recipe.id,freeIds)) return null;
     return {
       ...recipe,
       nome: recipe.nome || recipe.name || 'Receita',
@@ -197,6 +211,9 @@ function GuidedWeek({ weekNumber, onBack, backLabel }) {
 
   return (
     <main style={{ ...styles.shell, '--week-color': color }}>
+      {essential&&<PremiumNotice title="Experimente um dia completo">Explore as refeições e a lista de ingredientes deste dia. O planejamento semanal completo está no Premium.</PremiumNotice>}
+      {restricted&&<aside style={styles.notice}><strong>Seu perfil alimentar está ativo.</strong><p>O plano original não é uma prescrição adaptada a alergias. Receitas e opções recebem alertas de revisão; a lista guiada não é acrescentada automaticamente ao seu planejamento.</p><button type="button" style={styles.secondary} onClick={()=>navigate(`/nutricao-livre/${weekNumber}?view=planning`)}>Abrir planejamento personalizado</button></aside>}
+      {foodUnavailable&&<p style={styles.notice}>Não foi possível confirmar ainda seu perfil alimentar. Confira os ingredientes antes de usar as sugestões.</p>}
       <button type="button" style={styles.back} onClick={returnTo4D}><ChevronLeft size={18} /> {backLabel || 'Voltar à escolha da alimentação'}</button>
       <header style={styles.header}>
         <p style={{ ...styles.kicker, color }}>Fase {Math.floor((weekNumber - 1) / 3) + 1} · {PHASE_INFO[Math.floor((weekNumber - 1) / 3) + 1]?.name || weekInfo.phase}</p>
@@ -207,13 +224,13 @@ function GuidedWeek({ weekNumber, onBack, backLabel }) {
           <p style={styles.whyTitle}><Lightbulb size={17} /> {guidedWeek.question}</p>
           <p style={styles.body}>{guidedWeek.rationale}</p>
           <p style={styles.pillar}><strong>Pilar desta semana: {guidedWeek.pillar}.</strong> {PHASE_INFO[Math.floor((weekNumber - 1) / 3) + 1]?.pillar}</p>
-          <p style={styles.progressIntro}>{completeCount}/7 dias · {completeCount === 7 ? 1 : 0} ciclo(s) completado(s)</p>
+          <p style={styles.progressIntro}>{essential?`${completeCount}/1 dia de experiência`:`${completeCount}/7 dias · ${completeCount === 7 ? 1 : 0} ciclo(s) completado(s)`}</p>
         </div> : <div style={styles.summary}>Um plano semanal de receitas para explorar ao seu ritmo. As sugestões não substituem orientação individual nem definem porções.</div>}
       </header>
 
       <nav style={styles.tabs} aria-label="Secções do plano nutricional">
         {[
-          { id: 'plano', label: 'Plano Semanal', icon: Calendar },
+          { id: 'plano', label: essential?'Plano de 1 dia':'Plano Semanal', icon: Calendar },
           { id: 'compras', label: 'Lista de Compras', icon: ShoppingCart },
         ].map(tab => {
           const Icon = tab.icon;
@@ -225,7 +242,7 @@ function GuidedWeek({ weekNumber, onBack, backLabel }) {
         <h2 style={styles.sectionTitle}>Plano Semanal</h2>
         <p style={styles.body}>Escolha um dia. As sugestões podem ser adaptadas à sua rotina, preferências e tolerância.</p>
         <div style={styles.days} aria-label="Dias do plano semanal">
-          {DAYS.map(day => <button key={day} type="button" aria-pressed={activeDay === day} style={{ ...styles.day, ...(activeDay === day ? styles.dayActive : {}), ...(saved.completedDays.includes(day) ? styles.dayDone : {}) }} onClick={() => selectDay(day)}>
+          {DAYS.filter(day=>!essential||day===1).map(day => <button key={day} type="button" aria-pressed={activeDay === day} style={{ ...styles.day, ...(activeDay === day ? styles.dayActive : {}), ...(saved.completedDays.includes(day) ? styles.dayDone : {}) }} onClick={() => selectDay(day)}>
             {saved.completedDays.includes(day) && <Check size={12} />}<span>DIA</span><strong>{day}</strong>
           </button>)}
         </div>
@@ -246,6 +263,7 @@ function GuidedWeek({ weekNumber, onBack, backLabel }) {
             getReceita={getMealRecipe}
             selectedOptionId={selectedMealRecipe(mealKey, refeicao)}
             onSelectOption={optionId => selectRecipe(mealKey, optionId)}
+            foodProfile={foodProfile} foodUnavailable={foodUnavailable}
           /> : null;
         })}
         <button type="button" style={{ ...styles.primary, background: color }} onClick={() => toggleDay(activeDay)}>
@@ -256,7 +274,7 @@ function GuidedWeek({ weekNumber, onBack, backLabel }) {
       {activeTab === 'plano' && !guidedWeek && <section style={styles.panel}>
         <h2 style={styles.sectionTitle}>Escolha o dia</h2>
         <div style={styles.days} aria-label="Dias do plano semanal">
-          {DAYS.map(day => <button key={day} type="button" aria-pressed={activeDay === day} style={{ ...styles.day, ...(activeDay === day ? styles.dayActive : {}), ...(saved.completedDays.includes(day) ? styles.dayDone : {}) }} onClick={() => setActiveDay(day)}>
+          {DAYS.filter(day=>!essential||day===1).map(day => <button key={day} type="button" aria-pressed={activeDay === day} style={{ ...styles.day, ...(activeDay === day ? styles.dayActive : {}), ...(saved.completedDays.includes(day) ? styles.dayDone : {}) }} onClick={() => setActiveDay(day)}>
             {saved.completedDays.includes(day) && <Check size={12} />}<span>DIA</span><strong>{day}</strong>
           </button>)}
         </div>
@@ -266,7 +284,7 @@ function GuidedWeek({ weekNumber, onBack, backLabel }) {
           <h3 style={styles.recipeTitle}>{selectedRecipe?.name || 'Escolha uma receita que se adeque à sua rotina'}</h3>
           {isGeneralPlan && <p style={styles.notice}>Esta semana não tem receitas associadas a um tema alimentar específico. Apresentamos sugestões funcionais gerais para apoiar a sua escolha.</p>}
           {selectedRecipe?.description && <p style={styles.body}>{selectedRecipe.description}</p>}
-          {selectedRecipe && <AddToShoppingList weekNumber={weekNumber} recipe={selectedRecipe} />}
+          {restricted&&<p style={styles.notice}>{restrictionMessage(selectedRecipe,foodProfile)}</p>}{selectedRecipe&&!foodUnavailable&&suggestible(selectedRecipe,foodProfile)&&<AddToShoppingList weekNumber={weekNumber} recipe={selectedRecipe} />}
           {!!selectedRecipe?.ingredients?.length && <details style={styles.details}><summary>Ingredientes</summary><ul>{selectedRecipe.ingredients.map((ingredient, index) => <li key={`${index}-${ingredient}`}>{ingredient}</li>)}</ul></details>}
           {!!selectedRecipe?.instructions?.length && <details style={styles.details}><summary>Modo de preparação</summary><ol>{selectedRecipe.instructions.map((step, index) => <li key={`${index}-${step}`}>{step}</li>)}</ol></details>}
         </article>
@@ -277,7 +295,8 @@ function GuidedWeek({ weekNumber, onBack, backLabel }) {
 
       {activeTab === 'compras' && <section style={styles.panel}>
         <h2 style={styles.sectionTitle}>Lista de Compras</h2>
-        <p style={styles.body}>{guidedWeek ? `Lista calculada a partir das receitas escolhidas na Semana ${weekNumber}. Assinale o que já tem e adapte as quantidades à sua rotina.` : `Lista reunida a partir das receitas sugeridas para os sete dias da Semana ${weekNumber}. Assinale os ingredientes que já tem.`}</p>
+        <p style={styles.body}>{guidedWeek ? essential?'Lista dos ingredientes cadastrados das receitas escolhidas no primeiro dia. Confira as alternativas sem ingredientes cadastrados.':`Lista calculada a partir das receitas escolhidas na Semana ${weekNumber}. Assinale o que já tem e adapte as quantidades à sua rotina.` : `Lista reunida a partir das receitas sugeridas para os sete dias da Semana ${weekNumber}. Assinale os ingredientes que já tem.`}</p>
+        {restricted||foodUnavailable?<p style={styles.notice}>A lista original é apenas para consulta e precisa de revisão. Use o planejamento livre para montar sua lista considerando o perfil alimentar.</p>:<ShoppingExportActions items={exportShoppingItems} weekNumber={weekNumber} />}
         {guidedWeek && calculatedShopping.escolhidos.length > 0 && <section style={styles.shoppingGroup}>
           <h3 style={styles.shoppingHeading}>Ingredientes das receitas escolhidas</h3>
           <ul style={styles.shoppingList}>{calculatedShopping.escolhidos.map(item => <li key={item.key} style={styles.shoppingItem}>
@@ -286,7 +305,7 @@ function GuidedWeek({ weekNumber, onBack, backLabel }) {
         </section>}
         {guidedWeek && calculatedShopping.pendentes.length > 0 && <p style={styles.notice}>Algumas opções escolhidas ainda não têm ingredientes cadastrados: {calculatedShopping.pendentes.map(item => item.nome).join(', ')}.</p>}
         {isGeneralPlan && !guidedWeek && <p style={styles.notice}>Esta semana usa sugestões funcionais gerais, porque não há receitas ligadas directamente ao tema da semana.</p>}
-        {guidedWeek ? <div style={styles.shoppingGroups}><p style={styles.body}>Itens de apoio da semana</p>{shoppingGroups.map(group => <section key={group.id} style={styles.shoppingGroup}>
+        {guidedWeek ? <div style={styles.shoppingGroups}><p style={styles.body}>{essential?'Ingredientes do dia selecionado':'Itens de apoio da semana'}</p>{shoppingGroups.map(group => <section key={group.id} style={styles.shoppingGroup}>
           <h3 style={styles.shoppingHeading}><span aria-hidden="true">{group.emoji}</span> {group.titulo}</h3>
           <ul style={styles.shoppingList}>{group.itens.map(label => {
             const key = `${group.id}:${label}`;
@@ -308,7 +327,8 @@ function GuidedWeek({ weekNumber, onBack, backLabel }) {
           {<RecipeImage src={recipeModal.image} alt="" style={styles.image} />}
             {(recipeModal.additionalImages || []).map(src => <RecipeImage key={src} src={src} alt={recipeModal.name} style={{width: "100%", maxHeight: "240px", objectFit: "contain"}} />)}
           {recipeModal.description && <p style={styles.body}>{recipeModal.description}</p>}
-          <AddToShoppingList weekNumber={weekNumber} recipe={recipeModal} />
+          {restricted&&<p style={styles.notice}>{restrictionMessage(recipeModal,foodProfile)}</p>}
+          {!foodUnavailable&&suggestible(recipeModal,foodProfile)&&<AddToShoppingList weekNumber={weekNumber} recipe={recipeModal} />}
           {!!recipeModal.ingredients?.length && <div><h3 style={styles.shoppingHeading}>Ingredientes</h3><ul>{recipeModal.ingredients.map((ingredient, index) => <li key={`${index}-${ingredient}`}>{ingredient}</li>)}</ul></div>}
           {!!recipeModal.instructions?.length && <div><h3 style={styles.shoppingHeading}>Modo de preparação</h3><ol>{recipeModal.instructions.map((step, index) => <li key={`${index}-${step}`}>{step}</li>)}</ol></div>}
           {!recipeModal.ingredients?.length && !recipeModal.instructions?.length && <p style={styles.notice}>A receita completa não está disponível no catálogo actual; a sugestão e as alternativas continuam visíveis no plano.</p>}

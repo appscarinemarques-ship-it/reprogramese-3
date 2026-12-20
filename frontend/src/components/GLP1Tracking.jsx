@@ -71,12 +71,12 @@ export function GLP1SummaryCard({ onOpen }) {
         <div className="glp-muted"><Info size={16} /> {error}</div>
       ) : summary?.enabled ? (
         <>
-          <div className="glp-stats-grid">
+          {!summary.hide_weight&&<div className="glp-stats-grid">
             <div className="glp-stat"><Scale size={17} /><span>Peso inicial</span><strong>{display(summary.initial_weight, ' kg')}</strong></div>
             <div className="glp-stat"><Scale size={17} /><span>Peso atual</span><strong>{display(summary.current_weight, ' kg')}</strong></div>
             <div className="glp-stat"><Activity size={17} /><span>IMC inicial</span><strong>{display(summary.initial_bmi)}</strong></div>
             <div className="glp-stat"><TrendingDown size={17} /><span>Total perdido</span><strong>{display(summary.total_lost, ' kg')}</strong></div>
-          </div>
+          </div>}
           <div className="glp-dates-grid">
             <div className="glp-date-card"><CalendarDays size={19} /><div><span>Última aplicação</span><strong>{dateLabel(summary.last_application?.date)}</strong></div></div>
             <div className="glp-date-card glp-next-date"><CalendarDays size={19} /><div><span>Próxima aplicação estimada</span><strong>{dateLabel(summary.next_application)}</strong></div><ChevronRight size={18} /></div>

@@ -36,5 +36,5 @@ assert.deepEqual(coraContext(args,()=>({currentWeek:1,completedWeeks:[]}),read).
 assert.deepEqual(coraContext(args,()=>({currentWeek:12,completedWeeks:Array.from({length:12},(_,i)=>i+1)}),read).journey,{week:12,day:7,state:'complete'});
 assert.deepEqual(coraContext({...args,consent:false}),basic);
 const chat=readFileSync(new URL('../src/components/CoraChat.jsx',import.meta.url),'utf8');
-assert(chat.includes('Authorization: `Bearer ${token}`'));assert(chat.includes('useState(false)'));assert(chat.includes('requestController.current?.abort()'));assert(!chat.includes('/api/cora/user-context/'));assert(!chat.includes('recent_symptom:'));
+assert(chat.includes('Authorization:`Bearer ${token}`'));assert(chat.includes('useState(false)'));assert(chat.includes('active.current?.abort()'));assert(chat.includes('if(!allowAI)'));assert(chat.includes('if(!e.target.checked){resetConversation();setShareJourney(false);setShareMemory(false);}'));assert(!chat.includes('/api/cora/user-context/'));assert(!chat.includes('recent_symptom:'));
 console.log('PASS: 84 day contexts, canonical matching, personalization 1/3, waiting, complete, denied consent, owner isolation, minimized payload and authenticated request wiring (static).');

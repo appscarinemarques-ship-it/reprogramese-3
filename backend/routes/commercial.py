@@ -14,6 +14,9 @@ from routes.deployment import checkout_enabled
 router = APIRouter(prefix='/commercial')
 PLANS = {'founder': {'name':'Fundadora', 'cents':9700,'months':12}, 'annual': {'name':'Anual','cents':14700,'months':12}, 'monthly': {'name':'Mensal','cents':2700,'months':1}}
 
+# Preserve PLANS for historical order verification and expiry. New public sales are annual only.
+PUBLIC_PLANS = {'annual': PLANS['annual']}
+
 def access_required():
     return os.getenv('REQUIRE_PAID_ACCESS', 'true').lower() != 'false'
 
@@ -89,7 +92,8 @@ async def redeem(data: Redeem, request: Request):
 
 @router.get('/plans')
 async def plans(request: Request):
-    return {'plans':PLANS,'checkout_enabled':checkout_enabled(os.environ),'founder_available':await request.app.state.db.founder_slots.count_documents({}) < 200}
+    from routes.freemium import enabled
+    return {'plans':PUBLIC_PLANS,'checkout_enabled':checkout_enabled(os.environ),'founder_available':False,'freemium_staging':enabled()}
 
 @router.get('/status')
 async def get_status(request: Request):
@@ -110,23 +114,20 @@ def checkout_url(result):
 
 
 async def claim_offer_checkout(db, uid, plan, promo, oid):
-    # One durable claim per account for restricted offers. Never recycle an
-    # ambiguous provider request automatically: a payment may still arrive.
-    if plan != 'founder' and promo != 'half':
-        return
+    # One durable claim per account, including ordinary annual checkout.
+    # A provider request with uncertain outcome must never be retried blindly.
     try:
         await db.commercial_checkout_claims.insert_one({'_id': uid, 'order_id': oid, 'plan': plan, 'promo': promo, 'created_at': now()})
     except DuplicateKeyError:
-        raise HTTPException(409, 'Existe uma tentativa de oferta nesta conta. Consulte o suporte antes de tentar novamente.')
+        raise HTTPException(409, 'Existe uma tentativa de pagamento nesta conta. Consulte o suporte se não conseguir retomá-la.')
     if promo == 'half' and await db.commercial_orders.find_one({'user_id': uid, 'promo': 'half', 'state': 'approved'}):
         await db.commercial_checkout_claims.delete_one({'_id': uid, 'order_id': oid})
         raise HTTPException(409, 'Este código já foi utilizado nesta conta.')
-    # Legacy pending orders must also be respected. Keep the claim for review.
-    clauses = []
-    if plan == 'founder': clauses.append({'plan': 'founder'})
-    if promo == 'half': clauses.append({'promo': 'half'})
-    if await db.commercial_orders.find_one({'user_id': uid, 'state': {'$in': ['pending', 'creating']}, '$or': clauses}):
-        raise HTTPException(409, 'Existe um pagamento de oferta pendente nesta conta.')
+    # Respect ANY previous pending checkout, including legacy plans and different
+    # promotions. This claim has not contacted the provider; only it can be released.
+    if await db.commercial_orders.find_one({'user_id': uid, 'state': {'$in': ['pending', 'creating']}}):
+        await db.commercial_checkout_claims.delete_one({'_id': uid, 'order_id': oid})
+        raise HTTPException(409, 'Existe um pagamento pendente nesta conta. Retome o link anterior ou consulte o suporte.')
 
 
 def offer_link_expired(order, at):
@@ -136,14 +137,15 @@ def offer_link_expired(order, at):
 
 
 async def recover_offer_checkout(db, uid, plan, promo):
-    # Reuse only a single matching pending order owned by this account.
-    if plan != 'founder' and promo != 'half':
-        return None
-    rows = await db.commercial_orders.find({'user_id': uid, 'plan': plan,
-        'promo': promo, 'state': 'pending'}).to_list(2)
+    # Inspect all pending purchases before recovering a link: never offer another
+    # checkout when a legacy order or conflicting promotion remains unresolved.
+    rows = await db.commercial_orders.find({'user_id': uid,
+        'state': {'$in': ['pending', 'creating']}}).to_list(2)
     if len(rows) != 1:
         return None
     order = rows[0]
+    if order.get('state') != 'pending' or order.get('plan') != plan or order.get('promo') != promo:
+        return None
     if order.get('review_required') or not order.get('checkout_url') or offer_link_expired(order, now()):
         return None
     claim = await db.commercial_checkout_claims.find_one({'_id': uid})
@@ -159,7 +161,7 @@ async def recover_offer_checkout(db, uid, plan, promo):
 async def checkout(data: Checkout, request: Request):
     db=request.app.state.db; uid=authenticated_user_id(request)
     if not checkout_enabled(os.environ): raise HTTPException(503,'As inscrições ainda não estão abertas.')
-    if data.plan not in PLANS: raise HTTPException(400,'Plano inválido.')
+    if data.plan not in PUBLIC_PLANS: raise HTTPException(400,'Somente o plano anual está disponível para novas compras.')
     promo = None
     if data.code:
         if await check_promo(db, uid, data.code) != 'half': raise HTTPException(400,'Código inválido para pagamento.')
@@ -239,7 +241,17 @@ async def reconcile(db,pid,uid=None):
             if not paid.tzinfo: raise ValueError
         except (KeyError, ValueError, AttributeError):
             raise HTTPException(502, 'Data de aprovação indisponível.')
-        await db.commercial_orders.update_one({'_id':order['_id'],'state':'pending'},{'$set':{'state':'approved','paid_at':paid,'payment_id':str(pid)}})
+        try:
+            await db.commercial_orders.update_one({'_id':order['_id'],'state':'pending',
+                '$or':[{'payment_id':{'$exists':False}},{'payment_id':None},{'payment_id':str(pid)}]},
+                {'$set':{'state':'approved','paid_at':paid,'payment_id':str(pid)}})
+        except DuplicateKeyError:
+            raise HTTPException(409, 'Pagamento adicional exige revisão.')
+        # A competing approval may have won after our initial read. Never
+        # acknowledge the second payment as approved for this order.
+        current = await db.commercial_orders.find_one({'_id':order['_id']})
+        if not current or current.get('state') != 'approved' or current.get('payment_id') != str(pid):
+            raise HTTPException(409, 'Pagamento exige revisão.')
     elif state in {'refunded','charged_back','cancelled'}:
         await db.commercial_orders.update_one({'_id':order['_id'],'payment_id':str(pid)},{'$set':{'state':'revoked'}})
     elif state == 'partial_refund':

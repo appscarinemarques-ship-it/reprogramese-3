@@ -1,3 +1,4 @@
+import {BehaviorLinks} from '@/components/BehaviorTools';
 import CelebracaoDaFase from '@/components/CelebracaoDaFase';
 import { accountStorage } from '@/utils/accountStorage';
 import {MOVEMENT_ENABLED,MOVEMENT_ROUTE} from '@/utils/movement';
@@ -167,7 +168,8 @@ export default function SemanaConteudo({ week, file }) {
           )}
           {momentAccess.enabled && !openContinuity && <button type="button" className="mm-week-shortcut shrink-0" onClick={()=>navigate(`/meu-momento?semana=${week}&ferramenta=${WEEK_TOOLS[week]}${focusAnchor ? "&foco="+encodeURIComponent(params.get("foco")) : ""}&visao=${returnView}`)}>Apoio opcional · {WEEK_LABELS[week]} →</button>}
           {momentAccess.enabled && week === 12 && weekComplete && <button type="button" className="mm-week-shortcut shrink-0" onClick={()=>navigate("/meu-momento?semana=12&ferramenta=quiz")}>Rever meu Mapa de Cuidados (opcional) →</button>}
-          {MOVEMENT_ENABLED && week===7 && !readOnly && frameAllowed && <button type="button" className="mm-week-shortcut shrink-0" onClick={()=>navigate(MOVEMENT_ROUTE+"&origem=semana7")}>Meu Movimento · Registrar atividade (opcional) →</button>}
+          {MOVEMENT_ENABLED && week===7 && !readOnly && frameAllowed && <button type="button" className="mm-week-shortcut shrink-0" onClick={()=>navigate(MOVEMENT_ROUTE+"&origem=semana7")}>Meu Ritmo · Movimento e descanso →</button>}
+          {momentAccess.enabled && <BehaviorLinks place="week" week={week}/>}
           {frameAllowed ? <iframe
             ref={frame}
             title={`Semana ${week} — ${weekName}`}

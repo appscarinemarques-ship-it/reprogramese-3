@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=n=>readFileSync(new URL('../src/'+n,import.meta.url),'utf8');
+const load=s=>import('data:text/javascript;base64,'+Buffer.from(s).toString('base64'));
+const {writingDuration,writingFrame,presentCoraReply,motionState,MAX_WRITING_MS}=await load(read('utils/coraMotion.js'));
+const {coraInvitation,safeCoraDestination}=await load(read('utils/coraExperience.js'));
+let calls=0;globalThis.fetch=()=>{calls++;throw Error('no network allowed');};
+assert.equal(motionState('waiting','celebra'),'reflete');assert.equal(motionState('writing','cuida'),'digita');assert.equal(motionState('','cuida'),'cuida');
+assert.equal(writingDuration('x'.repeat(3000)),MAX_WRITING_MS);assert.equal(writingFrame('A🙂B',100,300),'A');assert.equal(writingFrame('A🙂B',200,300),'A🙂');assert.equal(writingFrame('A🙂B',500,300),'A🙂B');
+let time=0;let sequence=0;const queue=new Map();const fake={now:()=>time,schedule:cb=>{queue.set(++sequence,cb);return sequence},unschedule:id=>queue.delete(id)};
+const step=n=>{time+=n;const items=[...queue.values()];queue.clear();items.forEach(cb=>cb());};
+let frames=[];let pending=presentCoraReply('Resposta real 🙂',{...fake,onFrame:t=>frames.push(t)});assert.equal(frames[0],'');step(200);assert(frames.at(-1).length<15);step(2000);assert(await pending);assert.equal(frames.at(-1),'Resposta real 🙂');assert.equal(queue.size,0);
+frames=[];assert(await presentCoraReply('texto imediato',{...fake,reduce:true,onFrame:t=>frames.push(t)}));assert.deepEqual(frames,['texto imediato']);assert.equal(queue.size,0);
+const c=new AbortController();frames=[];pending=presentCoraReply('interromper',{...fake,signal:c.signal,onFrame:t=>frames.push(t)});step(100);c.abort();assert.equal(await pending,false);const length=frames.length;step(10000);assert.equal(frames.length,length);assert.equal(queue.size,0);
+const visibility=new EventTarget();visibility.hidden=false;frames=[];pending=presentCoraReply('retornar da aba',{...fake,visibility,onFrame:t=>frames.push(t)});visibility.hidden=true;visibility.dispatchEvent(new Event('visibilitychange'));assert(await pending);assert.equal(frames.at(-1),'retornar da aba');assert.equal(queue.size,0);
+for(const page of ['biblioteca','progresso','meu-momento','jornada','receitas','jejum','glp1'])assert(coraInvitation({introduced:true,page}).text.length>0);
+assert.equal(coraInvitation({introduced:true,paused:true,page:'progresso'}).expression,'calma');
+assert.equal(coraInvitation({introduced:true,enabled:true,mentor:{kind:'consistency',text:'secret'}}).expression,'celebra');
+assert(!JSON.stringify(coraInvitation({introduced:true,enabled:true,mentor:{kind:'stress',text:'private 5/5'}})).includes('private'));
+const chat=read('components/CoraChat.jsx'),character=read('components/CoraCharacter.jsx'),panel=read('components/CoraMentorPanel.jsx');
+assert(chat.includes('preferencesOnly'));assert(panel.includes('!preferencesOnly&&'));assert(!chat.includes('Quero entender meu comportamento'));assert(chat.includes("setStage('waiting')"));assert(chat.includes("setStage('writing')"));assert(chat.includes("nextExpression!=='cuida'"));assert(chat.includes('data.response'));assert(chat.includes('presentCoraReply(response'));assert(chat.includes('resetConversation()'));assert(chat.includes('Encerrar e limpar esta conversa'));assert(character.includes('mao-esquerda.webp'));assert(character.includes('mao-direita.webp'));assert(character.includes('cora-keyboard'));assert.equal(calls,0);
+console.log('PASS: waiting/writing/response state, duration bounded, Unicode, real response reveal, reduced motion, abort, hidden tab, route invitations, sensitive context excluded from floating copy, no quiz in primary encounter, no network in motion utility.');
+
+assert(safeCoraDestination("/meu-ritmo"));assert(safeCoraDestination("/meu-ritmo?movimento=1"));assert(!safeCoraDestination("/meu-ritmo-outra-rota"));assert(!safeCoraDestination("https://example.com/meu-ritmo"));assert.equal(coraInvitation({introduced:true,page:"meu-ritmo"}).expression,"acolhe");

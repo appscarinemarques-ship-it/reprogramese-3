@@ -480,7 +480,11 @@ async def delete_reprograme_data(user_id: str = Depends(authenticated_user)):
 async def update_allergens(data: AllergenPreference, user_id: str = Depends(authenticated_user)):
     if len(set(data.allergens)) != len(data.allergens) or any(a not in ALLOWED_ALLERGENS for a in data.allergens):
         raise HTTPException(status_code=422, detail="Lista de alergênicos inválida")
-    await db.reprograme_preferences.update_one({"user_id": user_id}, {"$set": {"allergens": data.allergens, "updated_at": datetime.now(timezone.utc).isoformat()}}, upsert=True)
+    # Legacy clients cannot silently replace the new explicitly consented preferences.
+    prefs = await db.reprograme_preferences.find_one({"user_id":user_id}, {"food_profile":1}) or {}
+    if prefs.get("food_profile") is not None:
+        raise HTTPException(409, detail="Atualize suas restrições em Configurações > Meu perfil de saúde.")
+    await db.reprograme_preferences.update_one({"user_id": user_id, "food_profile":{"$exists":False}}, {"$set": {"allergens": data.allergens, "updated_at": datetime.now(timezone.utc).isoformat()}}, upsert=True)
     return {"ok": True, "allergens": data.allergens}
 
 @router.put("/preferences/me/health-consent")

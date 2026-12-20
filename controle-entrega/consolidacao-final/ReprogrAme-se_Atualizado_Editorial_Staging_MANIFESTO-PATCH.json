@@ -1,0 +1,222 @@
+[
+  {
+    "path": "backend/.env.example",
+    "before": "00e24c159ad03d7aea26c1d897b4f90a740cba8ebed961575df9a5024a9379e1",
+    "after": "1d3f8b3c2c6b785a356ab97f82e2c71cd3b8a2d6e3ef1875f763e63abd3d176c"
+  },
+  {
+    "path": "backend/data/ebooks/catalog.json",
+    "before": "0c68eb6ca12d375bdcf4371151b909f7369491d5267b7a3a98bc5041905f71f6",
+    "after": "e8f793d6818e645319716c96bfd9d5ecae976a299002b42155722c312090cc43"
+  },
+  {
+    "path": "backend/routes/account_sync.py",
+    "before": "d61ae6fdca1f43aa60cf4bc0be04bead04543458e1b893f22087e9f59b52126d",
+    "after": "1fa13d9b2e220e7c5bcef31375b33d354875cafabce8ec6e6ce7fa852491efb8"
+  },
+  {
+    "path": "backend/routes/commercial.py",
+    "before": "0d279ce7a694acb4059ed5982c1973ea2ad79e597e238267dbeba6819a0f404f",
+    "after": "a0a0a1e7c4afa85cb3b465c54638821ad1e1f5edcaa27b7b0b1b7ffef02f9233"
+  },
+  {
+    "path": "backend/routes/deployment.py",
+    "before": "00b1bec76671e66fdd48d221854a799fa9b28072d27dcdb1f8ac3c6ce5b3d7ef",
+    "after": "8d22228e676d3c039ac0ddcec13dd554718182b7239e6f2f56562f3bf21ab858"
+  },
+  {
+    "path": "backend/routes/journey_v2.py",
+    "before": "1dcb0475e31d17aa66572f13052acc0697a9d67569799c248250e24cfc91d160",
+    "after": "f4bc6f4c19a83cea40c08729d13e3161ea14459a06e860529aeb5c58487e3912"
+  },
+  {
+    "path": "backend/tests/commercial_claim_consolidation.py",
+    "before": null,
+    "after": "6c811c786d885d2a8fac889a219fd359861592c397f06309f3af40fae28cfec8"
+  },
+  {
+    "path": "backend/tests/commercial_expiry_consolidation.py",
+    "before": null,
+    "after": "7d0bf56e4482030efa41a974f87ed53e0e42c90aa4b56a08fa5bdb8cd1ae17df"
+  },
+  {
+    "path": "backend/tests/commercial_provider_search_test.py",
+    "before": null,
+    "after": "51739258254f5ef52cf4fef852f33b9dfae4b7b13469dd79ca10f1e62fb97dab"
+  },
+  {
+    "path": "backend/tests/commercial_reconciliation_plan_test.py",
+    "before": null,
+    "after": "a5e5d919d4b0384d1e7f8162c4f95ae66b845fdf546d29d45b911f8a93e81ce1"
+  },
+  {
+    "path": "backend/tests/commercial_recovery_consolidation.py",
+    "before": null,
+    "after": "d112939553f1ac792e54ae396749b8b42a6cee9f9744836537e8e33c6744b339"
+  },
+  {
+    "path": "backend/tests/commercial_validation_consolidation.py",
+    "before": null,
+    "after": "2a9f1e5f65fc4feb0e268b28c4355d88f082b44b8e48ee81012340d9f5b95203"
+  },
+  {
+    "path": "backend/tests/commercial_webhook_consolidation.py",
+    "before": null,
+    "after": "b22c6d15d153d3dbe963dc3b92b3ec84597beda5e11ef2f395d7180884968926"
+  },
+  {
+    "path": "backend/tests/test_deployment.py",
+    "before": "67df9ddbd459af738e603b1b1504170dfe1c07622e1a101189f3b1995ff97436",
+    "after": "03787ce10e18e8aa8c05ef5c5db361f897a3b20ca84863d2fc1bde3a7df7b0dc"
+  },
+  {
+    "path": "backend/tools/audit_commercial_reservations.py",
+    "before": null,
+    "after": "e3d6f0bd1ba9ac5dbd0ee716fcc94a0c55e201764babd105b306444692519545"
+  },
+  {
+    "path": "backend/tools/commercial_reconciliation_plan.py",
+    "before": null,
+    "after": "29257dcc5430d410cac29286201e014655b478ca0ed5360ea9968f4d412cb33e"
+  },
+  {
+    "path": "frontend/src/components/CelebracaoDaFase.jsx",
+    "before": null,
+    "after": "cf4de9d5934e16cfdabcd33344436a8ff0876b38bc4ab2f8a4e71fddee89d892"
+  },
+  {
+    "path": "frontend/src/components/CelebracaoDaFase.test.jsx",
+    "before": null,
+    "after": "7572a3cc37afd2131096645de4d830894fa9d5323b4bc00c7d34a470e23bae6e"
+  },
+  {
+    "path": "frontend/src/components/CoraHomeCard.jsx",
+    "before": "00a5eb6fd51a70d444d64f2eb608e6640c98d2459ef3373c43b12e4bfe3be2a1",
+    "after": "5028ebff0fba2fff66c5939e6a10411b3ca3dc7b69f9279132a36457a904b463"
+  },
+  {
+    "path": "frontend/src/components/CoraMentorPanel.jsx",
+    "before": "b71b94447f49f2f32f7a260593611a88c8e2247e318765943f777cf2d2ae911d",
+    "after": "41a3c33794cabc70489b50d826fd8d709d2c86a54a35d7790e5677a07812c69a"
+  },
+  {
+    "path": "frontend/src/components/DashboardResumoHoje.jsx",
+    "before": "669602d830b92629e7b06159aa45dddf737ffe9ef9e2654d7aad2810cda32330",
+    "after": "8083180ca41a23a95c868adea85f21bbc5eaccbda9f9fdcd86b6ff9fe230a0ce"
+  },
+  {
+    "path": "frontend/src/components/FluxoConfiguracaoObrigatorio.jsx",
+    "before": "a08985492e92d797ec451d126b0d1d6ae3376921ace240f3c46449b1caa889e2",
+    "after": "de5b328928b11bb640b8363a7f22235aefefd26ea1274bd60c5a88b36b9e3326"
+  },
+  {
+    "path": "frontend/src/components/Jornada12Semanas.jsx",
+    "before": "1eefe37179c609ede877464dd0d4a084842dbabcaeb153fe64daeddcca650b3a",
+    "after": "011cf8b7b110f1b65a1c8e7fed01cfc019dbd2b46c1cc3829a1b1033975ecb8a"
+  },
+  {
+    "path": "frontend/src/components/MinhaContaPage.jsx",
+    "before": "ce98c06a057aa9008a05f3267fa822da0b03691dff108dc3295ea8479cd8d982",
+    "after": "44c68a28d5d67068bd0d22e201f5149eb2ff9ee3b6dbde56a6be2156bf97b81a"
+  },
+  {
+    "path": "frontend/src/components/PersonalizacaoJornada.css",
+    "before": null,
+    "after": "5fb9eb9b0f525b48bf07eb9ee30f67d4194f12132a2356de9ddc50c9d6958bcc"
+  },
+  {
+    "path": "frontend/src/components/PontoDePartida.jsx",
+    "before": null,
+    "after": "0b76297d7c85def3960ab123cf3fcfef8ff8e52c3bb38e0125463d6564df5224"
+  },
+  {
+    "path": "frontend/src/pages/AudiobookPlayer.jsx",
+    "before": "26aa0b37794b258669796172bf51768131cc3edb23e2a6caf2dee42c15fd39c4",
+    "after": "1a7c31544f36f3c9beb4452c4fc6794604f67a64d3ed2cf7c660bb8c16e6a4eb"
+  },
+  {
+    "path": "frontend/src/pages/Biblioteca.jsx",
+    "before": "1d92fb108764f84b1d7c9d440192a7443bbb60a83b030d8a85624dbd67e61aca",
+    "after": "022ae1dfb02830e87036a3eab13ba40e94ed303fceebcc5e83208759fa280473"
+  },
+  {
+    "path": "frontend/src/pages/LandingPage.jsx",
+    "before": "9e8626a4a1ca818374b5b5734e507662163860c82d76f3705865d169904be7d3",
+    "after": "62f7579ce490764f93bb43612243d4cd2e21d522183733f5c9d800253b8fa7d8"
+  },
+  {
+    "path": "frontend/src/pages/LandingPageReprograme.css",
+    "before": "6daa43eedde832b1ce0b3ae846c99eebbe6721acccbb8f47fdab0f660625c0e7",
+    "after": "e866317462d7337e9dbce9e752cc50f32454ece2153aa7f7b82406cf8fe7d8ed"
+  },
+  {
+    "path": "frontend/src/pages/MeuProgresso.jsx",
+    "before": "e8fc547e06eaacf55489f67d8f1231da7e6b81ea8d4503a87cf51e034e98c488",
+    "after": "74ae4ba3fd1ea234395799d87bd107702ce012e51cfb691bf9b0126f4a493b13"
+  },
+  {
+    "path": "frontend/src/pages/SemanaConteudo.jsx",
+    "before": "6f4a627e68571668982c4211aec04e4466b7ee457794cbfde4d10ae7b35dc571",
+    "after": "28bcd71aefb4499b20cf5c1ba68562b1e0cfd80ecddaa6c0681ba69681c5b8cd"
+  },
+  {
+    "path": "frontend/src/pages/bibliotecaCatalog.json",
+    "before": "79976d22bd2637ac1b181e4c36b3fa7962565c47572910e3aa3a60d1fe6d525d",
+    "after": "1cfec17c72d0f452f2cea3c01e05b9c146fc9275e316f9ceeaf41e4bca59c24c"
+  },
+  {
+    "path": "frontend/src/utils/accountSync.js",
+    "before": "b7b59f9360f5d9f84b3b819b01eb9a105c3251f1a5e95eba33ac9d166cd12038",
+    "after": "641ecc888cd170df0e06ac50ff9114bf00a38c0cfd89ff76acbb9c4e0463fed1"
+  },
+  {
+    "path": "frontend/src/utils/coraLibrary.js",
+    "before": null,
+    "after": "0da64ce0cecd52ca984f852474a1c0becd6a387110618227072785e382dfad63"
+  },
+  {
+    "path": "frontend/src/utils/coraLocalSnapshot.js",
+    "before": "ef494a9436170d1084ac1854bf3671d0e8daf504df34b7050f49523b380b6e67",
+    "after": "f2764f26860ea67a93036aa059b1938174aa5460f40525a04be385a32842c2df"
+  },
+  {
+    "path": "frontend/src/utils/coraMentor.js",
+    "before": "bc5c1ffa64f51141468590ece356a269a49d881c58d41365aca4affb7f7efab8",
+    "after": "28db30338879c4af7de49c1304dfd4efb5a53436717393a9d7d1963d6cada5d3"
+  },
+  {
+    "path": "frontend/src/utils/coraPresentation.js",
+    "before": "2bc3686fbc8435daf496f5ab04e9787d2beb889f9d3c7d6809b97bb8c1cbd563",
+    "after": "bab7ef8f9d81e4c8e218005cff30a51a2f1a51751f91f43b0ff42a49bc5383ca"
+  },
+  {
+    "path": "frontend/src/utils/dailyHome.js",
+    "before": "00ba0a85d23e07e2285a8e7aa013a07ac797d73693bff17e8b8e41c501e765f3",
+    "after": "9b184951a7e6190e034c1a17d57a0995786fca0c2e8af395be2227de9aefe850"
+  },
+  {
+    "path": "frontend/src/utils/editorialProgress.js",
+    "before": "9d1490c5b5ed5bb5e75b9cf50047a6e5290ff558954450761555d71bfd3ba899",
+    "after": "dec59a4a777a4e247e1a614e6e4573d25b7dc7c3a9e80a9b51d8876ffe3286ce"
+  },
+  {
+    "path": "frontend/tests/account-sync-consolidation.mjs",
+    "before": null,
+    "after": "aa50b8f32ac42d9ddae4a063564cc570a33c816d5d6a31c107a4e38fa7fd9911"
+  },
+  {
+    "path": "frontend/tests/cora-consolidation.mjs",
+    "before": null,
+    "after": "59bd231477aec23e3ef44bbd07487a52f4f31dc485c0038d86960c4d556079db"
+  },
+  {
+    "path": "frontend/tests/cora-library.mjs",
+    "before": null,
+    "after": "da9322c8577b8ab84958a0c4f2199c2b67a16a7360e94db8cbbba7c3020977a5"
+  },
+  {
+    "path": "frontend/tests/daily-home.mjs",
+    "before": "a8ee9bec8556e8cc491978437c535769af279e6da42a77f1e6864b7b381a2457",
+    "after": "32be306c5f40def374d53f5d42d2d93bb891c3e50ed0c65bb14940ff296f17d6"
+  }
+]

@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {afterAuth,checkoutQuery} from '../src/utils/checkoutNavigation.js';
+const read=p=>fs.readFileSync(p,'utf8');
+const app=read('src/App.js');assert(app.indexOf("if (location.pathname === '/excluir-conta')")<app.indexOf('if (user.subscription?.required && !user.subscription.active)'));
+assert.equal(afterAuth('?next=excluir-conta'),'/excluir-conta');assert.equal(checkoutQuery('?next=excluir-conta'),'?next=excluir-conta');
+assert.equal(afterAuth('?next=//evil.test'),'/');
+const page=read('src/pages/PrivacyDeletionPage.jsx');assert(page.includes('body:JSON.stringify({password})'));assert(page.includes('Authorization'));assert(page.includes('Sua conta ainda não foi excluída.'));assert(page.includes('d.request?.request_id'));assert(!page.includes('localStorage'));
+const admin=read('src/pages/AdminPage.jsx');assert(admin.includes("['privacy','Privacidade']"));assert(admin.includes('Esta fila não executa exclusões'));
+console.log('PASS: rota pública, retorno seguro, confirmação autenticada, protocolo e fila administrativa (contratos estáticos, não navegador).');

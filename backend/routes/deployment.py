@@ -7,6 +7,8 @@ def checkout_enabled(env):
 
 
 def validate_deployment(env):
+    from routes.freemium import validate_mode
+    validate_mode(env)
     production = env.get('ENVIRONMENT', '').strip().lower() == 'production'
     if production:
         secret = env.get('JWT_SECRET', '')
@@ -24,8 +26,17 @@ def validate_deployment(env):
             raise RuntimeError('Credenciais Mercado Pago ausentes ou inválidas.')
         if not env.get('MP_WEBHOOK_SECRET', '').strip():
             raise RuntimeError('MP_WEBHOOK_SECRET obrigatório para cobrança.')
-        if production and env.get('COMMERCIAL_HOMOLOGATED', '').lower() != 'true':
-            raise RuntimeError('Homologação comercial obrigatória antes de ativar cobrança em produção.')
+        if production:
+            if env.get('COMMERCIAL_HOMOLOGATED', '').lower() != 'true':
+                raise RuntimeError('Homologação comercial obrigatória antes de ativar cobrança em produção.')
+            from routes.legal_documents import configuration
+            from fastapi import HTTPException
+            try:
+                docs = configuration(env)
+            except HTTPException:
+                docs = None
+            if not docs or env.get('RP_LEGAL_APPROVED', '').lower() != 'true':
+                raise RuntimeError('Documentos legais aprovados e publicados são obrigatórios antes de ativar cobrança em produção.')
 
 
 def valid_origin(value):

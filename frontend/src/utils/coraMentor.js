@@ -21,7 +21,7 @@ const progress = action('progress','Ver meu progresso','/progresso');
 const library = action('library','Explorar a biblioteca','/biblioteca');
 const help = action('help','Quero adaptar minha rotina');
 const later = action('later','Por agora, está bom');
-const generic = () => ({kind:'generic',text:'Estou aqui para ajudar você a escolher um próximo passo. Podemos conversar sobre sua rotina, sem pressa.',actions:[help,library,later]});
+const generic = () => ({kind:'generic',text:'O que está ocupando mais espaço na sua rotina hoje? Podemos escolher um caminho que caiba no seu dia.',actions:[help,library,later]});
 export function chooseMentor({enabled=false,model=null,returning=false,dates=[],checkins={},continuity=null,mealDays=[],movementDays=[],startingPoint=null,now=new Date()}={}) {
   if(!enabled || !model || !Number.isInteger(model.week) || model.week<1 || model.week>12) return generic();
   const today=dayNumber(stamp(now));
@@ -55,21 +55,20 @@ export function chooseMentor({enabled=false,model=null,returning=false,dates=[],
   const observedMeals=[...new Set(mealDays.filter(recent))];
   if(observedMeals.length>=3) return {kind:'meal_observation',text:`Você confirmou refeições por foto em ${observedMeals.length} dias dos últimos sete. Esses registros ajudam a observar sua rotina, sem precisar fotografar tudo. Quer explorar combinações no catálogo da sua fase?`,actions:[action('meal_recipes','Explorar receitas da minha fase','/fluxo-4d?section=alimentacao-funcional'),help,later]};
   const observedMovement=[...new Set(movementDays.filter(recent))];
-  if(observedMovement.length>=3) return {kind:'movement_consistency',text:`Você registrou movimento em ${observedMovement.length} dias dos últimos sete. Vale reconhecer o cuidado que coube na sua rotina, sem aumentar o esforço por obrigação.`,actions:[action('movement','Ver Meu Movimento','/progresso?movimento=1'),help,later]};
+  if(observedMovement.length>=3) return {kind:'movement_consistency',text:`Você registrou movimento em ${observedMovement.length} dias dos últimos sete. Vale reconhecer o cuidado que coube na sua rotina, sem aumentar o esforço por obrigação.`,actions:[action('movement','Ver Meu Ritmo','/meu-ritmo?movimento=1'),help,later]};
   if(validDates.length>=3) return {kind:'consistency',text:`Há registros de conclusão em ${validDates.length} dias dos últimos sete. Que bom reconhecer esse cuidado com você! O que ajudou a tornar essas ações possíveis?`,actions:[progress,help,later]};
   if(model.waiting) return {kind:'waiting',text:model.tomorrowTitle ? `A próxima atividade será “${model.tomorrowTitle}”. Por enquanto, você pode rever o que aprendeu, sem pressa.` : 'O próximo aprendizado ainda não está disponível. Se quiser, reveja o que aprendeu ou simplesmente respeite seu tempo.',actions:[action('reflect','Rever a semana',route(model.week,'semana')),progress,later]};
   const focus=startingPoint?.prioridade || startingPoint?.dificuldade;
   if(model.dayAvailable && Object.prototype.hasOwnProperty.call(focusCopy,focus)) {
     return {kind:'focus',text:(startingPoint.momento==='manutencao'?'Vamos cuidar do que você já conquistou. ':'')+focusCopy[focus],actions:[continueAction,help,later]};
   }
-  if(model.dayAvailable) return {kind:'task',text:`Sua atividade do dia ${model.day} da semana ${model.week} está disponível. Que tal reservar alguns minutos, se for possível hoje?`,actions:[continueAction,help,later]};
+  if(model.dayAvailable) return {kind:'task',text:model.preview?.title?`Hoje, na semana ${model.week}, vamos olhar para isto: ${model.preview.title}. ${model.preview.action || 'Podemos adaptar esse aprendizado à sua rotina.'}`:`Sua atividade da semana ${model.week} está disponível. O que ajudaria você a encaixá-la na rotina?`,actions:[continueAction,help,later]};
   return generic();
 }
-export function mentorReply(id,now=new Date()) {
-  const alternate=now.getDate()%2===0;
-  if(id==='help') return {text:alternate?'O que seria possível fazer hoje, sem cobrança? Você pode ajustar o tempo da atividade ou rever algo que já aprendeu.':'Escolha uma ação pequena que caiba no seu dia. Você não precisa compensar o que ficou para trás. Prefere adaptar o tempo disponível ou rever um aprendizado?',actions:[action('small','Adaptar o tempo'),progress,library,later]};
-  if(id==='small') return {text:alternate?'Escolha um momento que já exista na sua rotina e associe a ele um pequeno cuidado. Se não funcionar, experimente outro horário.':'Experimente reservar alguns minutos e preparar o que for necessário com antecedência. Se não couber hoje, você pode retomar sem culpa.',actions:[progress,later]};
-  if(id==='later') return {text:'Combinado. Você pode voltar quando quiser. Estarei aqui para ajudar com o próximo passo.',actions:[]};
+export function mentorReply(id) {
+  if(id==='help') return {text:'Qual parte da rotina está mais difícil de encaixar? Podemos rever um aprendizado ou escolher uma versão menor da atividade.',actions:[action('small','Adaptar o tempo'),progress,library,later]};
+  if(id==='small') return {text:'Experimente associar um cuidado a algo que já acontece no seu dia. Escolha uma hora possível e deixe preparado o que precisar.',actions:[progress,later]};
+  if(id==='later') return {text:'Tudo bem. Retome quando for oportuno para você.',actions:[]};
   return null;
 }
 export function mentorPreference(owner,storage,activeOwner) {

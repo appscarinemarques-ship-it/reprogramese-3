@@ -1,0 +1,16 @@
+CORA 2.0 — validações locais, sem chamadas pagas
+PASS backend/tests/test_cora_v2_unit.py — catálogo 9 obras, 149 capítulos, 593 receitas, 13 módulos; recuperação determinística; política de liberação; receitas com restrições; destinos; atalhos sem IA; titularidade (simulada).
+PASS backend/tests/test_cora_context_unit.py — 84 contextos, personalização semanas 1/3, estados de espera/revisão/conclusão, validação de entrada, opt-out, proteção de campos antigos, isolamento de sessão no provedor, negação de contas alheias, ação rápida, ausência de chave (provedor/autenticação simulados).
+PASS backend/tests/test_ai_usage_unit.py — reserva atômica, concorrência, quotas, mudança de mês, isolamento, configurações inválidas e falha fechada (coleção simulada).
+PASS integração cirúrgica em fixtures com arquivos reais da base e do pacote Admin anterior, repetição idempotente, um único componente global Cora, Admin preservado.
+PASS análise sintática de 9 arquivos JS/JSX com parser TypeScript. Não equivale a build React.
+PASS banco de cenários: 100 entradas únicas, pendentes de execução no modelo real.
+PENDENTE: build completo, navegador, produção, segurança clínica, avaliação do modelo real, teste Mongo multiaparelho/admin.
+
+CORA 2.1 — testes executados nesta etapa:
+PASS helpers: sete ferramentas, doze associações semanais, escala, limite de texto, resumo e rejeição de tipo inválido.
+PASS rotas Meu Momento e allowlist frontend das sete ferramentas; rejeição de destino inválido.
+PASS sete comandos explícitos de navegação backend sem IA e preservação dos catálogos.
+PASS test_cora_v2_unit.py, test_cora_context_unit.py e test_ai_usage_unit.py com dependências do repositório base (provedor e Mongo simulados conforme os testes).
+PASS análise sintática JS/JSX dos arquivos modificados e compilação sintática Python.
+PENDENTE: build e testes de interface e persistência em navegador, acessibilidade, integração real e validação clínica, cenários com modelo real.

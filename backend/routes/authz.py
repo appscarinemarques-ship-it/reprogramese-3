@@ -8,6 +8,7 @@ from routes.auth import verify_jwt_token
 
 _PUBLIC_ROUTES = {
     ("GET", "/api/health"),
+    ("GET", "/api/auth/legal-documents"),
     ("GET", "/api/commercial/plans"),
     ("POST", "/api/commercial/webhook"),
     ("GET", "/api/"),
@@ -74,7 +75,8 @@ async def authorize_request_user(request: Request) -> Optional[str]:
         return None
     if request.method.upper() == "GET" and getattr(request.scope.get("route"), "path", None) == "/api/content/weekly/{filename}":
         return None  # Handler validates a purpose-bound cookie and subscription.
-    if _is_public_route(request):
+    from routes.freemium import enabled as freemium_enabled
+    if _is_public_route(request) and not (freemium_enabled() and request.url.path.startswith("/api/receitas/")):
         return None
 
     uid = authenticated_user_id(request)
@@ -108,6 +110,14 @@ async def authorize_request_user(request: Request) -> Optional[str]:
                 pending.extend(value)
     from routes.commercial import status, access_required
     path = request.url.path
+    if path.startswith('/api/admin/'):
+        from routes.admin_access import require_admin
+        await require_admin(request)
+        return uid
+    if freemium_enabled():
+        from routes.freemium import authorize_free_route
+        await authorize_free_route(auth.db, uid, path, request.method.upper())
+        return uid
     if access_required() and not path.startswith(('/api/auth/', '/api/commercial/', '/api/configuracao/status/', '/api/subscription/status/')):
         if not (await status(auth.db, uid))['active']:
             raise HTTPException(403, detail="Assinatura ativa necessária")

@@ -95,7 +95,7 @@ const FluxoConfiguracaoObrigatorio = ({ userId, etapasCompletas, onComplete }) =
       return;
     }
     if (!dados.objetivo) { setErro('Escolha o seu objetivo principal.'); return; }
-    if (!dados.uso_glp1) { setErro('Informe se faz uso das canetas emagrecedoras (GLP-1).'); return; }
+    if (!dados.uso_glp1) { setErro('Informe se usa medicação GLP-1.'); return; }
 
     setLoading(true);
     setErro('');
@@ -165,7 +165,7 @@ const FluxoConfiguracaoObrigatorio = ({ userId, etapasCompletas, onComplete }) =
             : <small>Informe peso e altura para ver o seu IMC.</small>}
         </div>
         <Escolha legend="Objetivo principal" options={OBJETIVOS} value={dados.objetivo} onChange={set('objetivo')} testid="objetivo" />
-        <Escolha legend="Faz uso das canetas emagrecedoras (GLP-1)?" options={USO_GLP1} value={dados.uso_glp1} onChange={set('uso_glp1')} testid="glp1" />
+        <Escolha legend="Usa medicação GLP-1?" options={USO_GLP1} value={dados.uso_glp1} onChange={set('uso_glp1')} testid="glp1" />
         <Campo label="WhatsApp" opcional>
           <input type="tel" value={dados.whatsapp} onChange={e => set('whatsapp')(e.target.value)} placeholder="(00) 00000-0000" data-testid="input-whatsapp" />
         </Campo>

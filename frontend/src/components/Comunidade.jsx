@@ -1,3 +1,4 @@
+import {useEssential,PremiumNotice} from '@/components/FreemiumOffer';
 import React, { useEffect, useState } from 'react';
 import { Users, ChevronRight } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
@@ -25,16 +26,17 @@ export function useCommunity() {
     listeners.add(setState);
     if (!token) { setState(null); return () => listeners.delete(setState); }
     if (cache?.token === token) setState(cache.state);
-    else call('community/status', token).then(s => { cache = { token, state: s }; listeners.forEach(f => f(s)); }).catch(() => {});
-    return () => listeners.delete(setState);
+    let active=true;
+    if(cache?.token !== token)call('community/status', token).then(s => {if(!active)return; cache = { token, state: s }; setState(s); }).catch(() => {});
+    return () => {active=false;listeners.delete(setState);};
   }, [token]);
   const update = patch => { if (!cache || cache.token !== token) return; cache = { token, state: { ...cache.state, ...patch } }; listeners.forEach(f => f(cache.state)); };
-  return [state, update, token];
+  return [token&&cache?.token===token?state:null, update, token];
 }
 
 export const COMMUNITY_RULES = [
   'A participação é voluntária e você pode sair do grupo quando quiser.',
-  'É um espaço de troca de experiências e incentivo entre participantes, não de atendimento individual, diagnóstico ou orientação médica.',
+  'É um espaço de troca de experiências, educação nutricional e incentivo entre participantes, não de atendimento individual, diagnóstico ou orientação médica.',
   'Respeito, acolhimento e sigilo sobre o que outras participantes compartilham.',
   'Não são permitidos vendas, propagandas, correntes ou indicação de medicamentos e doses.',
   'Mensagens que desrespeitem estas regras podem ser removidas pela moderação.',
@@ -103,13 +105,14 @@ export function CommunityWelcome() {
 
 /** Acesso discreto na página inicial, abaixo das atividades do dia. */
 export function CommunityHomeLink() {
+  const essential=useEssential();
   const [state] = useCommunity();
   const [open, setOpen] = useState(false);
-  if (!state?.available) return null;
+  if (!state?.available) return essential?<PremiumNotice title="Nossa comunidade">O Premium inclui uma comunidade de apoio com participação de nutricionista e dicas educativas. Não é atendimento nutricional individual.</PremiumNotice>:null;
   return <>
     <button type="button" className="rp-community-home" data-testid="community-home-link" onClick={() => setOpen(true)}>
       <Users size={18} aria-hidden="true" />
-      <span><strong>Nossa comunidade</strong><small>Compartilhe. Inspire-se. Evolua.</small></span>
+      <span><strong>Nossa comunidade</strong><small>Troca de experiências e dicas educativas com nutricionista.</small></span>
       <ChevronRight size={16} aria-hidden="true" />
     </button>
     {open && <CommunityJoinDialog onClose={() => setOpen(false)} />}
@@ -147,7 +150,8 @@ export function CommunityAccountSection() {
   if (!state) return null;
   return <section className="rp-community-account" data-testid="community-account-section">
     <div className="rp-community-account-title"><Users size={24} color="var(--rp-soft)" aria-hidden="true" /><h2>Comunidade ReprogrAme-se</h2></div>
-    <p>Um espaço no WhatsApp para compartilhar experiências, celebrar conquistas e encontrar incentivo. Participação opcional.</p>
+    <p>Um espaço no WhatsApp com participação de nutricionista, dicas educativas, troca de experiências e incentivo. Participação opcional; não substitui consulta individual.</p>
+    <h3>Programação da comunidade</h3><p style={{whiteSpace:"pre-wrap"}}>{state.nutritionist_schedule||"Os dias e horários serão divulgados após confirmação da profissional."}</p>
     {state.available
       ? <button type="button" className="rp-community-primary" data-testid="community-account-join" onClick={() => setOpen(true)}>{state.invite_opened ? 'Abrir convite novamente' : 'Conhecer a comunidade'}</button>
       : <p className="rp-community-note">Disponível para assinantes ativas quando o convite estiver liberado.</p>}

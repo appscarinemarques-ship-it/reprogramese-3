@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {labelReview} from '../src/utils/packageLabel.mjs';
+const base={name:'Iogurte',ingredients:'leite integral',serving:'150',protein:'15',sugar:'8',fiber:'',sodium:'120'};
+const profile={food_consent:true,restrictions:['milk'],objective:'Emagrecer com saúde'};
+let result=labelReview(base,profile);assert(result.valid);assert.equal(result.per100.protein,10);assert.equal(result.per100.fiber,null);assert.equal(result.warnings.level,'conflict');assert.match(result.context,/porção/);
+result=labelReview({...base,ingredients:'leite sem lactose'},profile);assert.equal(result.warnings.level,'conflict');
+result=labelReview({...base,ingredients:'leite sem lactose'},{...profile,restrictions:['lactose']});assert.equal(result.warnings.level,'review');
+result=labelReview(base,{...profile,food_consent:false});assert.equal(result.warnings.level,'none');
+for(const serving of ['','0','-2','abc','Infinity'])assert(!labelReview({...base,serving},profile).valid);
+assert(!labelReview({...base,protein:'151'},profile).valid);assert(!labelReview({...base,sodium:'-1'},profile).valid);
+assert.equal(labelReview({...base,ingredients:''},profile).warnings.level,'review');
+assert.equal(labelReview({...base,protein:'1,5'},profile).per100.protein,1);
+console.log('PASS: label arithmetic, missing values, malformed portions, lactose vs milk, consent and incomplete ingredients.');

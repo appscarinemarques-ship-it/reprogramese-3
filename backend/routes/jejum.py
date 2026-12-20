@@ -17,3 +17,22 @@ async def access(request: Request):
     except Exception:
         pass
     return JSONResponse({'enabled': True, 'current_week': week, 'user_id': uid}, headers={'Cache-Control': 'private, no-store'})
+
+@router.get('/perfil-seguranca')
+async def profile_safety(request: Request):
+    """Return minimal known safety signals; missing data is never clearance."""
+    from datetime import date
+    from routes.freemium import enabled, tier
+    uid=authenticated_user_id(request)
+    db=request.app.state.db
+    row=await db.users.find_one({'user_id':uid},{'_id':0,'data_nascimento':1,'perfil_saude.uso_glp1':1}) or {}
+    reasons=[]
+    try:
+        born=date.fromisoformat(row.get('data_nascimento') or '')
+        today=date.today()
+        age=today.year-born.year-((today.month,today.day)<(born.month,born.day))
+        if age<18: reasons.append('idade')
+    except (TypeError,ValueError): pass
+    if (row.get('perfil_saude') or {}).get('uso_glp1')=='uso_atual': reasons.append('glp1')
+    essential=enabled() and await tier(db,uid)=='essencial'
+    return JSONResponse({'known_risk':bool(reasons),'recording_available':not essential,'reasons':reasons},headers={'Cache-Control':'private, no-store'})

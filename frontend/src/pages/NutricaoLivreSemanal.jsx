@@ -1,3 +1,9 @@
+import {useEssential} from '@/components/FreemiumOffer';
+import freeIds from '@/data/FreemiumReceitas.json';
+import {recipeAllowed,dayAllowed} from '@/utils/freemium.mjs';
+import {useIntegratedProfile} from '@/utils/integratedProfile';
+import {suggestible,hasRestrictions} from '@/utils/foodRestrictions.mjs';
+import {BehaviorLinks} from '@/components/BehaviorTools';
 import React, { useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
@@ -14,19 +20,19 @@ import {
 } from 'lucide-react';
 import CatalogoAlimentacaoFuncional from '@/pages/CatalogoAlimentacaoFuncional';
 import NutriScan from '@/pages/NutriScan';
-import { readShoppingList, saveShoppingList, WeekShoppingList } from '@/components/ShoppingList';
+import { readShoppingList, saveShoppingList } from '@/components/ShoppingList';
 import MeuPlanejamento, { readPlanningPortions, resetPlanningPortions, todayIndex } from '@/components/MeuPlanejamento';
-import { CATALOGO_RECEITAS } from '@/data/CatalogoReceitas';
+import {usePrivateCatalog,CatalogStatus} from '@/utils/privateCatalog';
 import { migrateFavorites } from '@/data/RecipeAliases';
 import { SEMANA_FILTROS } from '@/data/ReceitaSemanas';
 import { getRecipeWeeks } from '@/data/ReceitaSemanas';
 import { getNutritionUserScope, isAutonomyWeek } from '@/utils/nutricaoMode';
 import { registerRecipeMeal } from '@/utils/nutriscanStorage';
 import { nutritionValue } from '@/utils/recipeCatalog';
-import { mergePlanningRecipes } from '@/utils/shoppingList';
+import { mergePlanningRecipes, mergeSourceRecipes } from '@/utils/shoppingList';
 import { readNutritionScopedJson, writeNutritionScopedJson } from '@/utils/nutritionScopedStorage';
 
-const recipeById = new Map(CATALOGO_RECEITAS.map(recipe => [String(recipe.id), recipe]));
+
 
 const CATEGORY_CARDS = [
   { id: 'café-da-manhã', label: 'Café da manhã', emoji: '☕' },
@@ -78,8 +84,15 @@ const responsiveCss = `
   }
 `;
 
-export default function NutricaoLivreSemanal({ weekNumberOverride, onBack, backLabel, initialView = 'home' } = {}) {
+export default function NutricaoLivreSemanal(props={}) {
+  const catalog=usePrivateCatalog();
+  if(catalog.loading||catalog.error)return <CatalogStatus catalog={catalog}/>;
+  return <NutricaoLivreContent {...props} CATALOGO_RECEITAS={catalog.data.recipes}/>;
+}
+function NutricaoLivreContent({ weekNumberOverride, onBack, backLabel, initialView = 'home', CATALOGO_RECEITAS }) {
+  const recipeById=useMemo(()=>new Map(CATALOGO_RECEITAS.map(recipe=>[String(recipe.id),recipe])),[CATALOGO_RECEITAS]);
   const { week } = useParams();
+  const essential=useEssential();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const weekNumber = Number(weekNumberOverride ?? week);
@@ -100,7 +113,7 @@ export default function NutricaoLivreSemanal({ weekNumberOverride, onBack, backL
   }, [routeView, weekNumberOverride]);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [replacementSlot, setReplacementSlot] = useState(null);
-  const [planningDay, setPlanningDay] = useState(() => todayIndex());
+  const [planningDay, setPlanningDay] = useState(() => essential ? 0 : todayIndex());
   const [pendingFavorite, setPendingFavorite] = useState(null);
   const slotKey = slot => planningDay === 0 ? slot : `${planningDay}:${slot}`;
   const userScope = getNutritionUserScope();
@@ -112,13 +125,15 @@ export default function NutricaoLivreSemanal({ weekNumberOverride, onBack, backL
     ? plannedByWeek[weekNumber]
     : readNutritionScopedJson(`reprograme:planejamento-livre:${weekNumber}`, {}, userScope);
 
+  const {profile:foodProfile,error:foodError,loading:foodLoading}=useIntegratedProfile();
+  const canPlan=recipe=>!foodLoading&&!foodError&&recipeAllowed(essential,recipe.id,freeIds)&&suggestible(recipe,foodProfile);
   const weekInfo = SEMANA_FILTROS.find(item => item.week === weekNumber);
   const phaseName = weekInfo?.phase || (isAutonomyWeek(weekNumber) ? 'Sustentar' : 'Desinflamar');
-  const favoriteRecipes = useMemo(() => CATALOGO_RECEITAS.filter(recipe => favoriteIds.includes(recipe.id)), [favoriteIds]);
+  const favoriteRecipes = useMemo(() => CATALOGO_RECEITAS.filter(recipe => favoriteIds.includes(recipe.id)), [favoriteIds,CATALOGO_RECEITAS]);
   const weekRecipes = useMemo(() => {
     const weekId = weekInfo?.id;
-    return weekId ? CATALOGO_RECEITAS.filter(recipe => getRecipeWeeks(recipe).includes(weekId)) : [];
-  }, [weekInfo]);
+    return weekId ? CATALOGO_RECEITAS.filter(recipe => (essential?recipeAllowed(true,recipe.id,freeIds):getRecipeWeeks(recipe).includes(weekId))&&suggestible(recipe,foodProfile)) : [];
+  }, [weekInfo,foodProfile,essential,CATALOGO_RECEITAS]);
 
   React.useEffect(() => {
     const refreshFavorites = () => setFavoriteIds(readFavoriteIds());
@@ -127,13 +142,16 @@ export default function NutricaoLivreSemanal({ weekNumberOverride, onBack, backL
   }, []);
 
   const setPlanning = (slot, value) => {
+    if(!dayAllowed(essential,planningDay)) return;
+    const recipe=recipeById.get(String(value));
+    if(recipe&&!canPlan(recipe))return;
     const next = { ...plannedMeals, [slotKey(slot)]: value };
     setPlannedByWeek(current => ({ ...current, [weekNumber]: next }));
     writeNutritionScopedJson(`reprograme:planejamento-livre:${weekNumber}`, next, userScope);
   };
 
   const fillWeekOne = () => {
-    if (weekNumber !== 1 || weekRecipes.length === 0) return;
+    if (!dayAllowed(essential,planningDay) || weekNumber !== 1 || weekRecipes.length === 0 || foodLoading || foodError || hasRestrictions(foodProfile)) return;
     const slots = ['breakfast', 'lunch', 'snack', 'dinner'];
     const next = slots.reduce((result, slot, index) => ({ ...result, [slotKey(slot)]: weekRecipes[index % weekRecipes.length].id }), { ...plannedMeals });
     setPlannedByWeek(current => ({ ...current, [weekNumber]: next }));
@@ -146,9 +164,10 @@ export default function NutricaoLivreSemanal({ weekNumberOverride, onBack, backL
     const plannedRecipes = Object.entries(plannedMeals).flatMap(([key, value]) => {
       const recipe = recipeById.get(String(value));
       const qty = Math.max(1, Math.min(6, Number(portionsBySlot[key]) || 1));
-      return recipe ? Array.from({ length: qty }, () => recipe) : [];
+      return recipe && suggestible(recipe,foodProfile) ? Array.from({ length: qty }, () => recipe) : [];
     });
-    const next = mergePlanningRecipes(readShoppingList(weekNumber), plannedRecipes, 1);
+    const existing = readShoppingList(weekNumber);
+    const next = mergePlanningRecipes(hasRestrictions(foodProfile)?mergeSourceRecipes(existing,[],'guiada'):existing, plannedRecipes, 1);
     saveShoppingList(next, weekNumber);
     return plannedRecipes.length;
   };
@@ -156,10 +175,10 @@ export default function NutricaoLivreSemanal({ weekNumberOverride, onBack, backL
   const [portionsVersion, setPortionsVersion] = useState(0);
   const plannedSignature = JSON.stringify(plannedMeals);
   React.useEffect(() => {
-    if (!Number.isInteger(weekNumber) || weekNumber < 1 || weekNumber > 12) return;
+    if (!Number.isInteger(weekNumber) || weekNumber < 1 || weekNumber > 12 || foodLoading || foodError) return;
     try { addPlanningToShoppingList(); } catch { /* armazenamento indisponível */ }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plannedSignature, portionsVersion, weekNumber]);
+  }, [plannedSignature, portionsVersion, weekNumber, foodProfile, foodLoading, foodError]);
 
   const returnTo4D = () => {
     if (onBack) { onBack(); return; }
@@ -177,12 +196,13 @@ export default function NutricaoLivreSemanal({ weekNumberOverride, onBack, backL
   }
 
   if (view === 'favorites') {
-    return <PageShell weekInfo={weekInfo} phaseName={phaseName} onBack={() => setView('strategy')} title="Minhas receitas favoritas"><CatalogoAlimentacaoFuncional key="favorites" weekNumber={weekNumber} weekPhase={phaseName} weekTitle={weekInfo?.name} initialFavoritesOnly onSelectRecipe={recipe => { setPendingFavorite(recipe); setView('planning'); }} /></PageShell>;
+    return <PageShell weekInfo={weekInfo} phaseName={phaseName} onBack={() => setView('strategy')} title="Minhas receitas favoritas"><CatalogoAlimentacaoFuncional key="favorites" weekNumber={weekNumber} weekPhase={phaseName} weekTitle={weekInfo?.name} initialFavoritesOnly onSelectRecipe={recipe => { if(canPlan(recipe)){setPendingFavorite(recipe); setView('planning');} }} /></PageShell>;
   }
 
   if (view === 'alimentacao' || view === 'planning-catalog') {
     const fromPlanning = view === 'planning-catalog';
     const chooseReplacement = replacementSlot ? recipe => {
+      if(!canPlan(recipe))return;
       setPlanning(replacementSlot, String(recipe.id));
       resetPlanningPortions(weekNumber, [slotKey(replacementSlot)]);
       setReplacementSlot(null);
@@ -218,29 +238,32 @@ export default function NutricaoLivreSemanal({ weekNumberOverride, onBack, backL
       <section className="nf-strategy-options" style={styles.strategyOptions} aria-label="Opções de alimentação">
         {!isAutonomyWeek(weekNumber) && <StrategyOption
           title="Alimentação Guiada"
-          subtitle="Sua alimentação acompanha sua jornada semanal no Método 4R."
-          description="Acesse sugestões de refeições e receitas selecionadas de acordo com o tema e os objetivos de cada semana."
+          badge={`Sugestões da Semana ${weekNumber}`}
+          description="Sua alimentação acompanha sua jornada semanal no Método 4R. Acesse sugestões de refeições e receitas selecionadas de acordo com o tema e os objetivos de cada semana."
+          cta="Explorar sugestões"
           onClick={() => navigate(`/nutricao-guiada/${weekNumber}`)}
+          icon={<Calendar size={28} strokeWidth={1.7} />}
         />}
         <StrategyOption
           title="Alimentação Livre"
-          subtitle="Meu planejamento"
+          badge="Meu Planejamento"
           description="Suas escolhas, sua semana. Combine suas receitas favoritas e monte um planejamento alimentar do seu jeito."
+          cta="Montar meu planejamento"
           onClick={() => setView('planning')}
+          icon={<UtensilsCrossed size={28} strokeWidth={1.7} />}
         />
       </section>
-      <div className="rp-strategy-links"><button type="button" className="rp-week-plan-btn" data-testid="strategy-favoritos" onClick={() => setView('favorites')}>Minhas receitas favoritas</button></div>
-      <WeekSummary plannedCount={Object.values(plannedMeals).filter(Boolean).length} weekNumber={weekNumber} onOpenPlanning={() => setView('planning')} />
-      <WeekShoppingList weekNumber={weekNumber} description="Reúne automaticamente as receitas escolhidas na Nutrição Guiada e no seu planejamento." />
+      <FavoriteCurationCard onClick={() => setView('favorites')} />
+      <BehaviorLinks place="nutrition"/>
     </PageShell>;
   }
 
   if (view === 'planning') {
-    return <MeuPlanejamento weekNumber={weekNumber} plannedMeals={plannedMeals} planningDay={planningDay} onDayChange={setPlanningDay} onChange={setPlanning} recipeById={recipeById} favoriteIds={favoriteIds} weekRecipes={weekRecipes}
+    return <MeuPlanejamento essential={essential} freeRecipeIds={freeIds} weekNumber={weekNumber} plannedMeals={plannedMeals} planningDay={planningDay} onDayChange={setPlanningDay} onChange={setPlanning} recipeById={recipeById} favoriteIds={favoriteIds} weekRecipes={weekRecipes} foodProfile={foodProfile} foodUnavailable={foodLoading||foodError}
       onWeekChange={nextWeek => navigate(`/nutricao-livre/${nextWeek}?view=planning${fromMethod ? '&origem=metodo' : ''}`)}
       onBack={backLabel ? onBack : fromMethod ? returnTo4D : () => setView('strategy')} backLabel={backLabel || (fromMethod ? 'Voltar ao Método 4R' : undefined)}
       onRegisterMeal={(recipe, mealSlot) => registerRecipeMeal({ recipe, mealSlot, weekNumber, weekId: weekInfo?.id })} onOpenHistory={() => setView('planning-scan')}
-      onFillWeek={weekNumber === 1 ? fillWeekOne : null} onPortionsChanged={() => setPortionsVersion(v => v + 1)} pendingRecipe={pendingFavorite} onClearPending={() => setPendingFavorite(null)} />;
+      onFillWeek={dayAllowed(essential,planningDay) && weekNumber === 1 && !hasRestrictions(foodProfile) && !foodLoading && !foodError ? fillWeekOne : null} onPortionsChanged={() => setPortionsVersion(v => v + 1)} pendingRecipe={pendingFavorite} onClearPending={() => setPendingFavorite(null)} />;
   }
 
   return (
@@ -281,24 +304,8 @@ export default function NutricaoLivreSemanal({ weekNumberOverride, onBack, backL
   );
 }
 
-function WeekSummary({ plannedCount, weekNumber, onOpenPlanning }) {
-  const [items, setItems] = useState(() => readShoppingList(weekNumber));
-  React.useEffect(() => {
-    const refresh = () => setItems(readShoppingList(weekNumber));
-    refresh();
-    window.addEventListener('shopping-list-v7', refresh);
-    return () => window.removeEventListener('shopping-list-v7', refresh);
-  }, [weekNumber]);
-  const pending = items.filter(item => !item.checked).length;
-  return <section className="rp-week-summary" data-testid="semana-pronta" aria-label={`Resumo da Semana ${weekNumber}`}>
-    <div><strong data-testid="semana-pronta-refeicoes">{plannedCount}</strong><span>{plannedCount === 1 ? 'refeição escolhida' : 'refeições escolhidas'}</span></div>
-    <div><strong data-testid="semana-pronta-faltam">{pending}</strong><span>{pending === 1 ? 'item falta comprar' : 'itens faltam comprar'}</span></div>
-    <button type="button" onClick={onOpenPlanning}>{plannedCount ? 'Ver meu planejamento' : 'Escolher minha primeira receita'}</button>
-  </section>;
-}
-
 function PageShell({ weekInfo, phaseName, onBack, title, children, onWeekChange, hideWeekSwitcher, backLabel = 'Voltar à Nutrição Estratégica' }) {
-  return <main className="rp-food" style={styles.innerPage}><button type="button" onClick={onBack} style={styles.innerBack}><ChevronLeft size={18} /> {backLabel}</button>{!hideWeekSwitcher && <WeekSwitcher currentWeek={weekInfo?.week} onChange={onWeekChange || (nextWeek => window.location.assign(`/nutricao-livre/${nextWeek}`))} />}{title && <h1 style={styles.innerTitle}>{title}</h1>}{children}</main>;
+  return <main className="rp-food nf-inner-page" style={styles.innerPage}><style>{`@media(max-width:700px){.nf-inner-page .nf-strategy-options,.nf-inner-page .nf-favorite-card{grid-template-columns:1fr!important}.nf-inner-page .nf-favorite-card button{justify-self:stretch!important;white-space:normal!important}}`}</style><button type="button" onClick={onBack} style={styles.innerBack}><ChevronLeft size={18} /> {backLabel}</button>{!hideWeekSwitcher && <WeekSwitcher currentWeek={weekInfo?.week} onChange={onWeekChange || (nextWeek => window.location.assign(`/nutricao-livre/${nextWeek}`))} />}{title && <h1 style={styles.innerTitle}>{title}</h1>}{children}</main>;
 }
 
 function WeekSwitcher({ currentWeek, onChange }) {
@@ -323,16 +330,27 @@ function RecipeFilters({ selectedCategory, onSelect }) {
   );
 }
 
-function StrategyOption({ title, subtitle, description, onClick }) {
-  return <button type="button" onClick={onClick} style={styles.strategyOption}>
-    <span style={styles.strategyOptionIcon}><UtensilsCrossed size={26} strokeWidth={1.6} /></span>
-    <span style={styles.strategyOptionCopy}>
-      <strong style={styles.strategyOptionTitle}>{title}</strong>
-      <span style={styles.strategyOptionSubtitle}>{subtitle}</span>
-      <span style={styles.strategyOptionDescription}>{description}</span>
-    </span>
-    <span style={styles.strategyOptionArrow}><ChevronRight size={21} /></span>
-  </button>;
+function StrategyOption({ title, badge, description, cta, onClick, icon }) {
+  return <article style={styles.strategyCard}>
+    <div style={styles.strategyCardIcon}>{icon || <UtensilsCrossed size={26} strokeWidth={1.6} />}</div>
+    <div style={styles.strategyCardCopy}>
+      <h2 style={styles.strategyCardTitle}>{title}</h2>
+      {badge && <span style={styles.strategyCardBadge}>{badge}</span>}
+      <p style={styles.strategyCardDescription}>{description}</p>
+    </div>
+    <button type="button" onClick={onClick} style={styles.strategyCardButton}>{cta || 'Continuar'} <ChevronRight size={18} /></button>
+  </article>;
+}
+
+function FavoriteCurationCard({ onClick }) {
+  return <section className="nf-favorite-card" style={styles.favoriteCard} aria-labelledby="favorite-strategy-title">
+    <div>
+      <p style={styles.favoriteEyebrow}>Curadoria pessoal</p>
+      <h2 id="favorite-strategy-title" style={styles.favoriteTitle}>Receitas estratégicas</h2>
+      <p style={styles.favoriteText}>Salve suas escolhas favoritas e facilite o planejamento das próximas refeições, sem precisar começar do zero.</p>
+    </div>
+    <button type="button" className="rp-week-plan-btn" data-testid="strategy-favoritos" onClick={onClick} style={styles.favoriteButton}>Ver e escolher favoritas <ChevronRight size={18} /></button>
+  </section>;
 }
 
 function ActionCard({ icon, title, text, tone, onClick }) {
@@ -374,15 +392,20 @@ const styles = {
   actionIcon: { color: 'var(--rp-plum)', height: 47 },
   actionCardStrong: { fontFamily: 'var(--rp-font-heading)' },
   actionText: { maxWidth: 190, fontSize: 16, lineHeight: 1.35, color: '#403752' },
-  strategyIntro: { maxWidth: 760, margin: '0 auto 22px', color: 'var(--rp-muted)', lineHeight: 1.6, fontSize: 17 },
-  strategyOptions: { maxWidth: 980, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 16 },
-  strategyOption: { minHeight: 245, position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 12, padding: 24, border: '1px solid #DDD2EA', borderRadius: 24, background: 'linear-gradient(145deg, #FBFAFD, #F0E9F8)', color: 'var(--rp-ink)', boxShadow: 'none', textAlign: 'left', cursor: 'pointer' },
-  strategyOptionIcon: { width: 48, height: 48, display: 'grid', placeItems: 'center', borderRadius: 16, background: '#E8DDF3', color: 'var(--rp-plum)' },
-  strategyOptionCopy: { display: 'flex', flexDirection: 'column', gap: 7, paddingRight: 28 },
-  strategyOptionTitle: { fontFamily: 'var(--rp-font-heading)', fontSize: 25, fontWeight: 500, color: 'var(--rp-ink)' },
-  strategyOptionSubtitle: { fontSize: 16, fontWeight: 800, color: 'var(--rp-plum)' },
-  strategyOptionDescription: { color: 'var(--rp-muted)', lineHeight: 1.5 },
-  strategyOptionArrow: { position: 'absolute', right: 18, bottom: 17, width: 38, height: 38, display: 'grid', placeItems: 'center', borderRadius: '50%', background: '#FBFAFD', color: 'var(--rp-plum)' },
+  strategyIntro: { maxWidth: 980, margin: '0 auto 26px', color: 'var(--rp-muted)', lineHeight: 1.5, fontSize: 17 },
+  strategyOptions: { maxWidth: 980, margin: '0 auto 22px', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 18 },
+  strategyCard: { minHeight: 270, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 14, padding: 20, border: '1px solid #E6DDEB', borderRadius: 22, background: '#FCFBFD', color: 'var(--rp-ink)' },
+  strategyCardIcon: { width: 52, height: 52, display: 'grid', placeItems: 'center', borderRadius: 16, color: 'var(--rp-plum)' },
+  strategyCardCopy: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 10 },
+  strategyCardTitle: { margin: 0, fontFamily: 'var(--rp-font-heading)', fontSize: 25, fontWeight: 500, color: 'var(--rp-ink)' },
+  strategyCardBadge: { display: 'inline-flex', alignItems: 'center', padding: '5px 10px', borderRadius: 10, background: '#F1EBF4', color: '#6D5A67', fontSize: 14, fontWeight: 700 },
+  strategyCardDescription: { margin: 0, color: '#4A3F56', lineHeight: 1.55, fontSize: 16 },
+  strategyCardButton: { marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 16px', border: '1px solid #D9CEDF', borderRadius: 12, background: '#FFFFFF', color: 'var(--rp-ink)', fontWeight: 700, cursor: 'pointer' },
+  favoriteCard: { maxWidth: 980, margin: '0 auto', padding: '22px 24px', borderRadius: 22, background: '#FCFBFD', border: '1px solid #E6DDEB', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: 18, alignItems: 'center' },
+  favoriteEyebrow: { margin: 0, textTransform: 'uppercase', letterSpacing: '.08em', fontSize: 13, fontWeight: 800, color: '#6D5A67' },
+  favoriteTitle: { margin: '8px 0 6px', fontFamily: 'var(--rp-font-heading)', fontSize: 24, fontWeight: 500, color: 'var(--rp-ink)' },
+  favoriteText: { margin: 0, maxWidth: 560, color: '#4A3F56', lineHeight: 1.55, fontSize: 16 },
+  favoriteButton: { justifySelf: 'end', display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 18px', border: 0, borderRadius: 12, background: 'var(--rp-plum)', color: 'var(--rp-on)', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap' },
   actionArrow: { position: 'absolute', right: 18, bottom: 17, width: 38, height: 38, display: 'grid', placeItems: 'center', borderRadius: '50%', background: '#FBFAFD', color: 'var(--rp-plum)' },
   quickNav: { maxWidth: 1180, margin: '0 auto 28px', display: 'grid', gridTemplateColumns: '1.1fr 1fr 1fr', overflow: 'hidden', borderRadius: 999, background: 'rgba(251,250,253,.9)', border: '1px solid #DED4ED', boxShadow: 'none' },
   quickButton: { minHeight: 57, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 9, border: 0, borderLeft: '1px solid #DED4ED', background: 'transparent', color: '#4B356D', fontSize: 16, cursor: 'pointer' },

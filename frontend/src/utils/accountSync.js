@@ -4,11 +4,13 @@ const API_URL = process.env.REACT_APP_BACKEND_URL || '';
 const POLL_MS = 4000;
 let timer = null;
 let session = null;
+const pulls = new Map();
+const pushes = new Set();
 
 export const syncable = (key, uid) => {
   const u = encodeURIComponent(uid);
   return key === `rp:v2:${u}:nutriscan_history` || key === `rp:v2:${u}:nutriscan_today` || key === `rp:v2:${u}:receitas_favoritas`
-    || key === `rp:v2:${u}:ponto_de_partida_v1` || key === `rp:v2:${u}:ultima_fase_celebrada_v1`
+    || key === `rp:v2:${u}:ponto_de_partida_v1` || key === `rp:v2:${u}:ultima_fase_celebrada_v1` || key === `rp:v2:${u}:cora_intro_v2`
     || key === `receitas_favoritas:profile:${u}`
     || (key.startsWith(`reprograme:nutricao-guiada:v1:${uid}:semana-`) && /:semana-\d{1,2}$/.test(key))
     || /^reprograme:planejamento-[a-z-]{1,30}:\d{1,2}:profile:/.test(key) && key.endsWith(`:profile:${u}`)
@@ -45,6 +47,14 @@ const mergeById = (a, b) => {
 // Baixa a versão do servidor e aplica no aparelho o que for mais recente. Chamado no login, antes do painel abrir.
 export async function pullAccountState(uid, token) {
   if (!uid || !token || !navigator.onLine) return false;
+  const key = JSON.stringify([uid, token]);
+  if (pulls.has(key)) return pulls.get(key);
+  const task = pullAccountStateOnce(uid, token);
+  pulls.set(key, task);
+  try { return await task; } finally { if (pulls.get(key) === task) pulls.delete(key); }
+}
+
+async function pullAccountStateOnce(uid, token) {
   try {
     const { items = [] } = await call('GET', token, null, 4000);
     const meta = readMeta(uid);
@@ -84,7 +94,16 @@ export async function pullAccountState(uid, token) {
 
 async function pushChanges() {
   if (!session || !navigator.onLine || localStorage.getItem('menopausa_user_id') !== session.uid) return;
-  const { uid, token } = session;
+  const current = session;
+  const { uid, token } = current;
+  const key = JSON.stringify([uid, token]);
+  if (pushes.has(key)) return;
+  pushes.add(key);
+  try { await pushChangesOnce(current); } finally { pushes.delete(key); }
+}
+
+async function pushChangesOnce(current) {
+  const { uid, token } = current;
   const meta = readMeta(uid);
   const keys = new Set([...localKeys(uid), ...Object.keys(meta)]);
   const items = [];
@@ -102,7 +121,11 @@ async function pushChanges() {
   if (!items.length) return;
   writeMeta(uid, meta);
   try {
-    for (let i = 0; i < items.length; i += 50) await call('PUT', token, { items: items.slice(i, i + 50) });
+    for (let i = 0; i < items.length; i += 50) {
+      if (session !== current || localStorage.getItem('menopausa_user_id') !== uid) return;
+      await call('PUT', token, { items: items.slice(i, i + 50) });
+    }
+    if (session !== current || localStorage.getItem('menopausa_user_id') !== uid) return;
     const after = readMeta(uid);
     for (const it of items) if (after[it.key]?.t === it.t) after[it.key].sent = true;
     writeMeta(uid, after);
@@ -118,12 +141,7 @@ export function startAccountSync(uid, token) {
   stopAccountSync();
   if (!uid || !token) return;
   session = { uid, token };
-  let ticks = 0;
-  timer = window.setInterval(() => {
-    void pushChanges();
-    // a cada ~30 s traz também o que foi feito em outro aparelho aberto ao mesmo tempo
-    if (++ticks % 8 === 0 && document.visibilityState === 'visible' && navigator.onLine && session) void pullAccountState(session.uid, session.token);
-  }, POLL_MS);
+  timer = window.setInterval(() => { void pushChanges(); }, POLL_MS);
   window.addEventListener('online', pushChanges);
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('pagehide', pushChanges);

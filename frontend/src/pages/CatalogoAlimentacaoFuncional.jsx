@@ -1,5 +1,10 @@
+import {useIntegratedProfile} from '@/utils/integratedProfile';
+import {hasRestrictions,suggestible,restrictionMessage} from '@/utils/foodRestrictions.mjs';
 import '@/styles/alimentacao.css';
-import { CATALOGO_RECEITAS } from '@/data/CatalogoReceitas';
+import {useEssential,PremiumNotice} from '@/components/FreemiumOffer';
+import freeIds from '@/data/FreemiumReceitas.json';
+import {recipeAllowed} from '@/utils/freemium.mjs';
+import {usePrivateCatalog,CatalogStatus} from '@/utils/privateCatalog';
 import { migrateFavorites } from '@/data/RecipeAliases';
 import { AddToShoppingList } from '@/components/ShoppingList';
 import recipeImages from '@/data/RecipeImages.json';
@@ -8,23 +13,31 @@ import { filterRecipes, nutritionLabel } from '@/utils/recipeCatalog';
 import React, { useRef, useState, useEffect } from 'react';
 import { UtensilsCrossed, Heart, ChevronLeft, Moon, Search, Star, Clock, Flame, Zap, ChevronRight, Target, Leaf } from 'lucide-react';
 import { toast } from '@/components/ui/sonner';
+import { useLocation } from 'react-router-dom';
 import ReceitaMetodo4R from '@/components/ReceitaMetodo4R';
 import { getRecipeWeeks, SEMANA_FILTROS } from '@/data/ReceitaSemanas';
 import { registerRecipeMeal } from '@/utils/nutriscanStorage';
 import { getNutritionUserScope } from '@/utils/nutricaoMode';
 import { readNutritionScopedJson, writeNutritionScopedJson } from '@/utils/nutritionScopedStorage';
 
-const TODAS_RECEITAS = CATALOGO_RECEITAS.map(recipe => Object.prototype.hasOwnProperty.call(recipeImages, String(recipe.id)) ? { ...recipe, image: recipeImages[String(recipe.id)] } : recipe);
+
 
 export default function CatalogoAlimentacaoFuncional({ weekNumber = null, onBack, onSelectRecipe, weekPhase, weekTitle, initialFavoritesOnly = false, initialCategory = 'all' } = {}) {
+  const catalog=usePrivateCatalog();
+  if(catalog.loading||catalog.error)return <CatalogStatus catalog={catalog}/>;
   return (
     <div className="rp-food" style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 1rem' }}>
-      <ReceitasTab weekNumber={weekNumber} onBack={onBack} onSelectRecipe={onSelectRecipe} weekPhase={weekPhase} weekTitle={weekTitle} initialFavoritesOnly={initialFavoritesOnly} initialCategory={initialCategory} />
+      <ReceitasTab TODAS_RECEITAS={catalog.data.recipes} weekNumber={weekNumber} onBack={onBack} onSelectRecipe={onSelectRecipe} weekPhase={weekPhase} weekTitle={weekTitle} initialFavoritesOnly={initialFavoritesOnly} initialCategory={initialCategory} />
     </div>
   );
 }
 
-function ReceitasTab({ weekNumber, onBack, onSelectRecipe, weekPhase, weekTitle, initialFavoritesOnly, initialCategory }) {
+function ReceitasTab({ TODAS_RECEITAS, weekNumber, onBack, onSelectRecipe, weekPhase, weekTitle, initialFavoritesOnly, initialCategory }) {
+  const {profile:foodProfile,error:foodError,loading:foodLoading}=useIntegratedProfile();
+  const essential=useEssential();
+  const accessible=recipe=>recipeAllowed(essential,recipe.id,freeIds);
+  const [reviewExcluded,setReviewExcluded]=useState(false);
+  const allowed=recipe=>suggestible(recipe,foodProfile);
   const userScope = getNutritionUserScope();
   const registeredRecipeIds = useRef(new Set());
   const [busca, setBusca] = useState('');
@@ -32,7 +45,10 @@ function ReceitasTab({ weekNumber, onBack, onSelectRecipe, weekPhase, weekTitle,
   const [filtroObjetivo, setFiltroObjetivo] = useState('all');
   const [filtroFavoritos, setFiltroFavoritos] = useState(Boolean(initialFavoritesOnly));
   const [mostrarTodasReceitas, setMostrarTodasReceitas] = useState(!weekNumber || (initialCategory && initialCategory !== 'all'));
-  const [receitaSelecionada, setReceitaSelecionada] = useState(null);
+  const location = useLocation();
+  const requestedRecipe = new URLSearchParams(location.search).get('receita');
+  const [receitaSelecionada, setReceitaSelecionada] = useState(() => requestedRecipe ? TODAS_RECEITAS.find(r=>String(r.id)===requestedRecipe)?.id ?? null : null);
+  useEffect(()=>{if(requestedRecipe){const recipe=TODAS_RECEITAS.find(r=>String(r.id)===requestedRecipe);if(recipe)setReceitaSelecionada(recipe.id);}},[requestedRecipe,TODAS_RECEITAS]);
   const [receitaRegistrada, setReceitaRegistrada] = useState(null);
   const [favoritos, setFavoritos] = useState(() => {
     const saved = readNutritionScopedJson('receitas_favoritas', [], userScope);
@@ -52,7 +68,7 @@ function ReceitasTab({ weekNumber, onBack, onSelectRecipe, weekPhase, weekTitle,
   const receitasBase = weekNumber && !mostrarTodasReceitas
     ? TODAS_RECEITAS.filter(recipe => getRecipeWeeks(recipe).includes(semanaInfo?.id))
     : TODAS_RECEITAS;
-  const receitasVisiveis = receitasBase;
+  const receitasVisiveis = essential ? TODAS_RECEITAS.filter(accessible) : receitasBase;
 
   const toggleFavorito = (id) => {
     const newFavoritos = favoritos.includes(id)
@@ -113,11 +129,13 @@ function ReceitasTab({ weekNumber, onBack, onSelectRecipe, weekPhase, weekTitle,
 
   ];
 
-  const receitasFiltradas = filterRecipes(filtroFavoritos && busca.trim() ? TODAS_RECEITAS : receitasVisiveis, {
+  const matchingRecipes = filterRecipes((filtroFavoritos && busca.trim() ? TODAS_RECEITAS : receitasVisiveis).filter(accessible), {
     query: busca, category: filtroFavoritos && busca.trim() ? "all" : filtroCategoria, goal: filtroFavoritos && busca.trim() ? "all" : filtroObjetivo,
     favorites: favoritos, onlyFavorites: filtroFavoritos
   });
-  const currentCard = receitasFiltradas.find(r => !skipped.includes(r.id) && !favoritos.includes(r.id));
+  const receitasFiltradas=matchingRecipes.filter(r=>allowed(r)||reviewExcluded||filtroFavoritos);
+  const excludedCount=matchingRecipes.filter(r=>!allowed(r)).length;
+  const currentCard = receitasFiltradas.filter(allowed).find(r => !skipped.includes(r.id) && !favoritos.includes(r.id));
   const decide = (recipe, save) => { if (save && !favoritos.includes(recipe.id)) toggleFavorito(recipe.id); setSkipped(old => [...old, recipe.id]); };
   const clearFilters = () => { setBusca(''); setFiltroCategoria('all'); setFiltroObjetivo('all'); setFiltroFavoritos(false); };
   const contextWeek = recipe => {
@@ -127,6 +145,7 @@ function ReceitasTab({ weekNumber, onBack, onSelectRecipe, weekPhase, weekTitle,
   if (receitaSelecionada) {
     const receita = TODAS_RECEITAS.find(r => r.id === receitaSelecionada);
     if (!receita) return null;
+    if (!accessible(receita)) return <><button type="button" onClick={()=>setReceitaSelecionada(null)}>Voltar às receitas</button><PremiumNotice title="Receita do acervo completo">Seus favoritos anteriores permanecem guardados. Explore as receitas gratuitas ou conheça o acervo Premium.</PremiumNotice></>;
 
     return (
       <div style={{ animation: 'fadeIn 0.3s ease' }}>
@@ -158,7 +177,9 @@ function ReceitasTab({ weekNumber, onBack, onSelectRecipe, weekPhase, weekTitle,
               </p>
             )}
 
-            <AddToShoppingList recipe={receita} weekNumber={weekNumber} />
+            {hasRestrictions(foodProfile)&&<p className="rp-food-note" role="status">{restrictionMessage(receita,foodProfile)}</p>}
+            {(foodError||foodLoading)&&<p className="rp-food-note">{foodError?"Não foi possível conferir suas restrições. Confira todos os ingredientes antes de usar.":"Consultando preferências alimentares…"}</p>}
+            {allowed(receita)&&!foodLoading&&!foodError&&<AddToShoppingList recipe={receita} weekNumber={weekNumber} />}
             <ReceitaMetodo4R receita={receita} semanaId={contextWeek(receita)?.id} showTips={false} />
             {!receita.ingredients?.length && <p>Ingredientes e preparo aguardando conteúdo da fonte.</p>}
             {receita.ingredients && (
@@ -183,7 +204,7 @@ function ReceitasTab({ weekNumber, onBack, onSelectRecipe, weekPhase, weekTitle,
             <ReceitaMetodo4R receita={receita} semanaId={contextWeek(receita)?.id} onlyTips />
             {receita.storage && <section><h4>Conservação</h4><p>{receita.storage}</p>{receita.reheating && <p>{receita.reheating}</p>}</section>}
             {onSelectRecipe ? (
-              <button type="button" className="min-h-11 w-full rounded-lg bg-[#5C3B87] px-4 font-semibold text-white" onClick={() => onSelectRecipe(receita)}>
+              <button type="button" className="min-h-11 w-full rounded-lg bg-[#5C3B87] px-4 font-semibold text-white" disabled={!allowed(receita)||foodLoading||foodError} onClick={() => {if(allowed(receita)&&!foodLoading&&!foodError)onSelectRecipe(receita);}}>
                 Usar esta receita
               </button>
             ) : (
@@ -226,11 +247,15 @@ function ReceitasTab({ weekNumber, onBack, onSelectRecipe, weekPhase, weekTitle,
         <p style={{ fontSize: '0.9rem', color: 'var(--rp-muted)', lineHeight: 1.5, margin: 0 }}>
           Alimentação que apoia escolhas possíveis e equilibradas no dia a dia.
         </p>
-        {weekNumber && <button type="button" onClick={() => setMostrarTodasReceitas(value => !value)} style={{ marginTop: '0.8rem', border: '1px solid #D9CDEA', borderRadius: 999, padding: '0.45rem 0.85rem', color: 'var(--rp-plum)', background: 'var(--rp-surface)', cursor: 'pointer', fontWeight: 600, fontSize: '0.8rem' }}>
+        {essential&&<p style={{marginTop:12,color:"var(--rp-muted)"}}>50 receitas selecionadas no Essencial. Os filtros e suas restrições continuam disponíveis.</p>}
+        {weekNumber && !essential && <button type="button" onClick={() => setMostrarTodasReceitas(value => !value)} style={{ marginTop: '0.8rem', border: '1px solid #D9CDEA', borderRadius: 999, padding: '0.45rem 0.85rem', color: 'var(--rp-plum)', background: 'var(--rp-surface)', cursor: 'pointer', fontWeight: 600, fontSize: '0.8rem' }}>
           {mostrarTodasReceitas ? `Ver apenas receitas da Semana ${semana}` : `Ver catálogo completo (${TODAS_RECEITAS.length})`}
         </button>}
       </div>
 
+      {essential&&filtroFavoritos&&favoritos.some(id=>!recipeAllowed(true,id,freeIds))&&<p className="rp-food-note">Algumas favoritas fazem parte do acervo Premium. Continuam salvas na sua conta.</p>}
+      {hasRestrictions(foodProfile)&&<aside className="rp-food-note"><strong>Seu perfil alimentar está ativo.</strong><p>As sugestões omitem possíveis conflitos e ingredientes que precisam de revisão. Isto não certifica ausência de alérgenos. Confira rótulos e contaminação cruzada.</p>{excludedCount>0&&<button type="button" onClick={()=>setReviewExcluded(v=>!v)}>{reviewExcluded?"Ocultar receitas em revisão":`Revisar ${excludedCount} receitas omitidas`}</button>}</aside>}
+      {(foodError||foodLoading)&&<p className="rp-food-note" role="status">{foodError?"Não foi possível consultar suas restrições. Receitas são apenas para consulta até a confirmação do perfil.":"Consultando suas preferências alimentares…"}</p>}
       {/* Busca */}
       <div style={{ position: 'relative', marginBottom: '1.25rem' }}>
         <Search size={18} color="#5D5870" style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)' }} />
@@ -508,7 +533,8 @@ function ReceitasTab({ weekNumber, onBack, onSelectRecipe, weekPhase, weekTitle,
               />
 
               {deck && !filtroFavoritos && <div className="rp-food-actions"><button type="button" onClick={() => decide(receita, false)}>Descartar</button><button type="button" onClick={() => decide(receita, true)}>Favoritar</button></div>}
-              {filtroFavoritos && <><AddToShoppingList recipe={receita} weekNumber={weekNumber}/>{onSelectRecipe && <button type="button" onClick={()=>onSelectRecipe(receita)}>Planejar</button>}</>}
+              {hasRestrictions(foodProfile)&&<p className="rp-food-note">{restrictionMessage(receita,foodProfile)}</p>}
+              {filtroFavoritos && allowed(receita)&&!foodLoading&&!foodError&&<><AddToShoppingList recipe={receita} weekNumber={weekNumber}/>{onSelectRecipe && <button type="button" onClick={()=>onSelectRecipe(receita)}>Planejar</button>}</>}
               {/* Botão Ver Receita Completa */}
               <button
                 onClick={() => setReceitaSelecionada(receita.id)}

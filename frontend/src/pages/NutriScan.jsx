@@ -1,3 +1,7 @@
+import PackageScanner from '@/components/PackageScanner';
+import {useEssential} from '@/components/FreemiumOffer';
+import {getValidToken} from '@/utils/sanitize';
+import {BehaviorLinks} from '@/components/BehaviorTools';
 import { photoDraft, confirmedPhoto, PHOTO_FIELDS } from '@/utils/photoMealDraft';
 import { mealThumbnail } from '@/utils/mealThumbnail';
 import { accountStorage } from '@/utils/accountStorage';
@@ -45,7 +49,8 @@ const CircularProgress = ({ value, max, color, size = 80, strokeWidth = 8 }) => 
 };
 
 export default function NutriScan({ afterScanner = null }) {
-  const [scanMode, setScanMode] = useState('photo'); // 'photo' ou 'search'
+  const essential=useEssential();
+  const [scanMode, setScanMode] = useState(essential?'search':'photo'); // 'photo' ou 'search'
   const [selectedImage, setSelectedImage] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
   const [analyzing, setAnalyzing] = useState(false);
@@ -147,7 +152,7 @@ export default function NutriScan({ afterScanner = null }) {
     try {
       const formData=new FormData();formData.append('image',selectedImage);
       const response=await fetch(`${API_URL}/api/nutriscan/analyze`,{method:'POST',body:formData,signal:controller.signal});
-      if(!response.ok){if(response.status===429)toast.error('Limite mensal de análise atingido. Use a busca manual.');else toast.error('Análise indisponível. Tente outra foto ou use a busca manual.');return;}
+      if(!response.ok){if(response.status===429)toast.error(essential?'Limite de análise fotográfica gratuita atingido. A busca manual continua disponível.':'Limite mensal de análise atingido. Use a busca manual.');else toast.error('Análise indisponível. Tente outra foto ou use a busca manual.');return;}
       const data=photoDraft(await response.json());
       if(!photoMounted.current||controller.signal.aborted||owner!==localStorage.getItem('menopausa_user_id'))return;
       photoOwner.current=owner;photoId.current=globalThis.crypto?.randomUUID?.()||`photo-${Date.now()}-${Math.random()}`;
@@ -303,6 +308,7 @@ export default function NutriScan({ afterScanner = null }) {
         margin: '0 auto',
         padding: '1.5rem'
       }}>
+        {essential&&<p role="status" className="rp-freemium">Busca manual gratuita. O Essencial inclui até uma tentativa de análise por foto por conta, sem renovação mensal, quando o serviço estiver disponível. Revise sempre as estimativas.</p>}
         {/* Header */}
         <div style={{
           display: 'flex',
@@ -370,6 +376,7 @@ export default function NutriScan({ afterScanner = null }) {
         </div>
 
         <div style={{ marginBottom: '1.5rem' }} data-testid="nutriscan-scanner-first">
+            <PackageScanner/>
             {/* Botões de Alternância entre Scanner e Busca */}
             <div style={{
               display: 'flex',
@@ -781,6 +788,7 @@ export default function NutriScan({ afterScanner = null }) {
             </div>
           {afterScanner}
         </div>
+        <BehaviorLinks place="nutrition"/>
         <NutritionHistory history={scanHistory} goals={goals} />
         {/* Cards de Resumo */}
         <div style={{
@@ -1090,7 +1098,14 @@ export default function NutriScan({ afterScanner = null }) {
             <NutritionProfile
               onSave={handleProfileSave}
               onClose={() => setShowProfileModal(false)}
-              initialData={nutritionProfile}
+              profile={nutritionProfile}
+              onImportMeasurements={async()=>{
+                const owner=localStorage.getItem('menopausa_user_id'),token=getValidToken();
+                if(!owner||!token)throw Error('Sessão indisponível.');
+                const res=await fetch(API_URL+'/api/configuracao/referencia-medidas/'+encodeURIComponent(owner),{cache:'no-store',headers:{Authorization:'Bearer '+token}});
+                if(!res.ok||owner!==localStorage.getItem('menopausa_user_id')||token!==getValidToken())throw Error('Não foi possível consultar suas medidas.');
+                return res.json();
+              }}
             />
           </div>
         </div>

@@ -1,3 +1,5 @@
+import {useIntegratedProfile} from '@/utils/integratedProfile';
+import {BehaviorLinks} from '@/components/BehaviorTools';
 import React,{useCallback,useEffect,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {ArrowUpRight,Check,ChevronDown,Plus,Sun,X} from 'lucide-react';
@@ -8,8 +10,6 @@ import {requestProgress} from '../utils/progressApi';
 import ProgressChart from '../components/ProgressChart';
 import ProgressPhotos from '../components/ProgressPhotos';
 import './MeuProgresso.css';
-import MeuMovimento from '@/components/MeuMovimento';
-import {MOVEMENT_ENABLED} from '@/utils/movement';
 
 const fields={weight:[0.1,500],waist:[0.1,400],hips:[0.1,400],water:[0,30000],sleep:[0,24]};
 const moods=['Muito baixo','Baixo','Regular','Bom','Muito bom'];
@@ -40,7 +40,7 @@ function BeyondScale({rows,period,selectMetric,showHistory}) {
   </section>;
 }
 
-function Editor({user,today,entries,date,close,save}) {
+function Editor({user,today,entries,date,close,save,hideWeight=false}) {
   const ref=useRef();
   const [stamp,changeDate]=useState(date);
   const existing=entries.find(e=>e.date===stamp);
@@ -68,7 +68,7 @@ function Editor({user,today,entries,date,close,save}) {
         if(JSON.stringify(draft)!==JSON.stringify(existing||{})&&!window.confirm('Trocar a data e descartar as alterações?'))return;
         set(entries.find(x=>x.date===value)||{});changeDate(value);warn('');
       }}/></label>
-      <div className="pg-fields">{Object.entries(fields).map(([k,[min,max]])=><label key={k}>{metrics[k][0]} ({metrics[k][1]})<input name={k} type="number" min={min} max={max} step={k==='water'?1:0.1} inputMode="decimal" placeholder="—" value={draft[k]??''} onChange={e=>edit(k,e.target.value)}/></label>)}</div>
+      <div className="pg-fields">{Object.entries(fields).filter(([k])=>!hideWeight||k!=="weight").map(([k,[min,max]])=><label key={k}>{metrics[k][0]} ({metrics[k][1]})<input name={k} type="number" min={min} max={max} step={k==='water'?1:0.1} inputMode="decimal" placeholder="—" value={draft[k]??''} onChange={e=>edit(k,e.target.value)}/></label>)}</div>
       <fieldset><legend>Como estava seu humor?</legend><div className="pg-moods">{moods.map((m,i)=><button key={m} type="button" aria-label={m} aria-pressed={draft.mood===i+1} onClick={()=>edit('mood',draft.mood===i+1?null:i+1)}>{i+1}</button>)}</div><small>{moods[draft.mood-1]||'1 · Muito baixo até 5 · Muito bom'}</small></fieldset>
       <label>Uma vitória que a balança não mostra<textarea name="win" rows="2" maxLength={240} placeholder="Ex. Voltei a usar um vestido que adoro." value={draft.win||''} onChange={e=>edit('win',e.target.value)}/></label>
     {error&&<p role="alert">{error}</p>}
@@ -99,6 +99,10 @@ export default function MeuProgresso(){
 function ProgressDashboard({user}){
   const [remote,setRemote]=useState(null),[error,warn]=useState(''),[note,notify]=useState('');
   const [period,filter]=useState(7),[metric,select]=useState('weight'),[editing,edit]=useState(null);
+  const {profile:preferences,loading:profileLoading,error:profileError}=useIntegratedProfile();
+  const hideWeight=profileLoading||profileError||preferences?.hide_weight===true;
+  useEffect(()=>{if(preferences?.hide_weight===true&&metric==='weight')select('sleep');},[preferences?.hide_weight,metric]);
+  const shownMetric=hideWeight&&metric==='weight'?'sleep':metric;
   const [limit,more]=useState(7),[busy,wait]=useState(false);
   const sequence=useRef(0),chart=useRef(),history=useRef();
   const load=useCallback(async()=>{
@@ -128,12 +132,12 @@ function ProgressDashboard({user}){
   const local=localSources(user.user_id,remote?.byWeek);
   const rows=combine(remote||{today,entries:[]},local).filter(r=>r.date>=shift(today,1-period));
   const latestWeight=combine(remote||{today,entries:[]},local).filter(r=>Number(r.weight)>0&&!r.baseline).sort((x,y)=>String(y.date).localeCompare(String(x.date)))[0];
-  const currentWeight=latestWeight?{kg:latestWeight.weight,date:latestWeight.date}:remote?.initial?.weight>0?{kg:remote.initial.weight,date:null}:null;
+  const currentWeight=remote?.current?.weight>0?{kg:remote.current.weight,date:remote.current.date}:latestWeight?{kg:latestWeight.weight,date:latestWeight.date}:remote?.initial?.weight>0?{kg:remote.initial.weight,date:null}:null;
   const current=rows.find(r=>r.date===today);
   const actions=rows.reduce((s,r)=>s+(r.actions||0),0);
   const wins=rows.filter(r=>r.win);
   function save(item){
-    setRemote(old=>({...old,entries:[item,...old.entries.filter(x=>x.date!==item.date)]}));
+    setRemote(old=>({...old,current:null,entries:[item,...old.entries.filter(x=>x.date!==item.date)]}));
     if(item.date<shift(today,1-period)) filter(item.date>=shift(today,-29)?30:90);
     const key=Object.keys(metrics).find(k=>item[k]!=null);
     if(key)select(key);
@@ -144,7 +148,7 @@ function ProgressDashboard({user}){
     wait(true);
     try {
       await requestProgress(user,'/'+row.date+'?revision='+encodeURIComponent(row.entry.revision),'DELETE');
-      setRemote(old=>({...old,entries:old.entries.filter(x=>x.date!==row.date)}));notify('Registro excluído.');
+      setRemote(old=>({...old,current:null,entries:old.entries.filter(x=>x.date!==row.date)}));notify('Registro excluído.');
     } catch(err) {notify(err.message);}
     finally {wait(false);}
   }
@@ -152,18 +156,19 @@ function ProgressDashboard({user}){
     <header><div><span className="pg-overline">Minha jornada · Método 4R</span><h1>Meu Progresso</h1></div>
       <button className="pg-primary" disabled={!remote||busy||!!error} onClick={()=>edit(today)}><Plus size={19}/>{current?.entry?'Atualizar meu dia':'Registrar meu dia'}</button>
     </header>
-      {currentWeight&&<p className="pg-current-weight" data-testid="progresso-peso-atual" style={{margin:'0 0 12px',color:'var(--rp-muted)'}}>Peso atual · <strong style={{color:'var(--rp-plum)'}}>{number(currentWeight.kg)} kg</strong>{currentWeight.date?` · registrado em ${String(currentWeight.date).slice(0,10).split('-').reverse().join('/')}`:' · do cadastro'}</p>}
+      {!hideWeight&&currentWeight&&<p className="pg-current-weight" data-testid="progresso-peso-atual" style={{margin:'0 0 12px',color:'var(--rp-muted)'}}>Peso atual · <strong style={{color:'var(--rp-plum)'}}>{number(currentWeight.kg)} kg</strong>{currentWeight.date?` · registrado em ${String(currentWeight.date).slice(0,10).split('-').reverse().join('/')}`:' · do cadastro'}</p>}
     {error&&<p role="alert">{error} Os registros deste navegador continuam disponíveis; os dados da conta podem estar desatualizados. <button onClick={load}>Tentar novamente</button></p>}
     {!remote&&!error&&<p role="status">Buscando seus registros…</p>}
     {note&&<p role="status">{note}</p>}
     <div className="pg-line pg-range"><h2>Últimos {period} dias</h2><div>{[7,30,90].map(n=><button key={n} aria-pressed={period===n} onClick={()=>{filter(n);more(7);}}>{n} dias</button>)}</div></div>
-    {MOVEMENT_ENABLED&&<MeuMovimento key={user.user_id} owner={user.user_id} period={period}/>}
+    
     <BeyondScale rows={rows} period={period} selectMetric={k=>{select(k);chart.current?.scrollIntoView({block:'start'});}} showHistory={()=>{more(rows.length);history.current?.scrollIntoView({block:'start'});}}/>
+    <BehaviorLinks place="progress"/>
     <div className="pg-grid">
       <section className="pg-card pg-evolution" ref={chart}>
-        <div className="pg-line"><h2>Evolução</h2><select aria-label="Indicador do gráfico" value={metric} onChange={e=>select(e.target.value)}>{Object.entries(metrics).map(([k,[title]])=><option key={k} value={k}>{title}</option>)}</select></div>
-        <ProgressChart key={metric+period} {...{rows,metric,today,period}} goal={local.goals[metric]}/>
-        {metric==='weight'&&remote?.initial?.weight>0&&<small>Peso no cadastro · {number(remote.initial.weight)} kg</small>}
+        <div className="pg-line"><h2>Evolução</h2><select aria-label="Indicador do gráfico" value={shownMetric} onChange={e=>select(e.target.value)}>{Object.entries(metrics).filter(([k])=>!hideWeight||k!=="weight").map(([k,[title]])=><option key={k} value={k}>{title}</option>)}</select></div>
+        <ProgressChart key={shownMetric+period} {...{rows,metric:shownMetric,today,period}} goal={local.goals[shownMetric]}/>
+        {!hideWeight&&metric==='weight'&&remote?.initial?.weight>0&&<small>Peso no cadastro · {number(remote.initial.weight)} kg</small>}
         {metric==='mood'&&<small>1 · Muito baixo até 5 · Muito bom</small>}
         {metric==='energy'&&<small>Semana 1 · 1: baixa · 5: alta</small>}
         {metric==='bloating'&&<small>Semana 1 · 1: nenhum · 5: bastante</small>}
@@ -198,7 +203,7 @@ function ProgressDashboard({user}){
       {!rows.length&&<p>Seus registros vão aparecer aqui. Você pode começar com o sono ou o humor de hoje.</p>}
       {rows.slice().reverse().slice(0,limit).map(r=><article key={r.date}>
         <strong>{r.date===today?'Hoje':label(r.date)}</strong>
-        <div><div className="pg-tags">{Object.keys(metrics).map(k=>r[k]!=null&&<span key={k}>{metrics[k][0]} {number(r[k])} {metrics[k][1]}{k==='weight'&&r.baseline?' (cadastro)':''}</span>)}
+        <div><div className="pg-tags">{Object.keys(metrics).filter(k=>!hideWeight||k!=="weight").map(k=>r[k]!=null&&<span key={k}>{metrics[k][0]} {number(r[k])} {metrics[k][1]}{k==='weight'&&r.baseline?' (cadastro)':''}</span>)}
         {r.meals&&<span>{r.meals} {r.meals===1?'refeição':'refeições'}{r.partial?' · dados parciais':''}</span>}
         {r.drinkChoice&&<span>Bebida: {r.drinkChoice}</span>}{r.sweetContext&&<span>Doce: {r.sweetContext}</span>}{r.movementChoice&&<span>Movimento escolhido: {r.movementChoice}</span>}{r.movementEffort&&<span>Esforço percebido: {r.movementEffort}</span>}{r.symptom&&<span>{r.symptom}</span>}{r.feeling&&<span>{r.feeling}</span>}{r.glasses&&r.entry?.water==null&&<span>{r.glasses} copos</span>}</div>
         {r.win&&<p>{r.win}</p>}</div>
@@ -208,6 +213,6 @@ function ProgressDashboard({user}){
     </section>
     <ProgressPhotos id={user.user_id} today={today}/>
     <small>Os registros manuais são salvos na sua conta. Refeições locais, sintomas, check-ins das semanas e parte das atividades dependem deste navegador. Dias sem informação ficam em branco.</small>
-    {editing&&<Editor user={user} date={editing} entries={remote.entries} today={today} save={save} close={()=>edit(null)}/>}
+    {editing&&<Editor user={user} date={editing} hideWeight={hideWeight} entries={remote.entries} today={today} save={save} close={()=>edit(null)}/>}
   </main>;
 }

@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Eye, EyeOff, LockKeyhole } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import './AccessScreens.css';
 import { afterAuth, checkoutQuery } from '@/utils/checkoutNavigation';
 import { commercial } from '@/utils/commercial';
+import { useLegalDocuments, LegalLinks } from '@/components/LegalDocuments';
 
 const CONFIG = {
   nova: {eyebrow:'Recuperar acesso', title:'Crie sua nova senha.', text:'Use pelo menos oito caracteres.', submit:'Salvar nova senha', footerText:'Já tem acesso?', footerLink:'Entrar', footerHref:'/login'},
@@ -41,6 +42,10 @@ export default function AuthScreens({ mode = 'login' }) {
   const config = CONFIG[mode] || CONFIG.login;
   const navigate = useNavigate();
   const { login, register, requestPasswordReset, isSubmitting, error, resetEnabled, refreshSession } = useAuth();
+  const legal = useLegalDocuments(mode === 'registo');
+  const [freeAvailable,setFreeAvailable]=useState(false);
+  useEffect(()=>{let alive=true;if(mode==='registo')commercial('plans').then(x=>{if(alive)setFreeAvailable(x.freemium_staging===true);}).catch(()=>{});return()=>{alive=false;};},[mode]);
+  const [acceptedId, setAcceptedId] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
@@ -64,14 +69,15 @@ export default function AuthScreens({ mode = 'login' }) {
         const result = await login({ email: form.email, password: form.password });
         if (result?.user) navigate(afterAuth(window.location.search), { replace: true });
       } else if (mode === 'registo') {
-        const result = await register({ name: form.name, email: form.email, password: form.password });
+        if (!legal.ready || (legal.documents && acceptedId !== legal.documents.document_id)) throw new Error('Confira os documentos vigentes antes de criar a conta.');
+        const result = await register({ name: form.name, email: form.email, password: form.password, legalDocumentId: legal.documents?.document_id, legalAccepted: Boolean(legal.documents && acceptedId === legal.documents.document_id) });
         if (result?.user) {
           // Código de acesso opcional: validado só no servidor; se falhar, a conta continua criada e o código pode ser usado depois.
           if (form.code.trim()) {
-            try { await commercial('redeem', result.user.token, { code: form.code }); await refreshSession(); }
+            try { const redeemed = await commercial('redeem', result.user.token, { code: form.code }); if (redeemed.kind === 'free') { await refreshSession(); navigate('/', {replace:true}); return; } if (redeemed.kind === 'half') { try { sessionStorage.setItem('rp-checkout-discount-help','1'); } catch {} navigate('/pagamento?plan=annual', {replace:true}); return; } }
             catch { sessionStorage.setItem('rp-access-code-error', '1'); window.dispatchEvent(new Event('rp-access-code-error')); }
           }
-          navigate('/', { replace: true });
+          navigate(afterAuth(window.location.search), { replace: true });
         }
       } else {
         await requestPasswordReset(form.email);
@@ -92,6 +98,7 @@ export default function AuthScreens({ mode = 'login' }) {
       <section className="auth-panel" aria-labelledby="auth-title">
         <span className="access-eyebrow">{config.eyebrow}</span>
         <h1 id="auth-title">{config.title}</h1>
+        {mode==='registo'&&freeAvailable&&<p className="auth-legal">Essencial gratuito, sem cartão e sem prazo de expiração. Premium opcional: R$ 147 por 12 meses. <a href="/planos">Compare os planos antes de criar sua conta.</a></p>}
         <p className="auth-intro">{mode === 'recuperar' && !resetEnabled ? 'Recuperação temporariamente indisponível.' : config.text}</p>
 
         {mode === 'recuperar' && !resetEnabled ? null : submitted ? (
@@ -133,7 +140,8 @@ export default function AuthScreens({ mode = 'login' }) {
             )}
             {mode === 'login' && resetEnabled && <a className="auth-forgot" href={'/recuperar-senha' + checkoutQuery(window.location.search)}>Esqueci minha senha</a>}
             {(formError || error) && <p className="auth-error" role="alert">{formError || error}</p>}
-            <button className="auth-submit" type="submit" disabled={isSubmitting}>
+            {mode === 'registo' && (!legal.ready ? <p role="status">{legal.error ? <>Documentos indisponíveis. <button type="button" onClick={legal.reload}>Consultar novamente</button></> : 'Consultando documentos…'}</p> : legal.documents ? <div className="auth-legal"><LegalLinks documents={legal.documents}/><label style={{display:'flex',alignItems:'center',gap:8}}><input type="checkbox" required checked={acceptedId === legal.documents.document_id} onChange={e=>setAcceptedId(e.target.checked?legal.documents.document_id:null)}/> Li a política de privacidade e aceito os termos de uso.</label></div> : <p className="auth-legal">Documentos da versão de testes ainda não publicados. Nenhum aceite será registrado.</p>)}
+            <button className="auth-submit" type="submit" disabled={isSubmitting || (mode === 'registo' && (!legal.ready || Boolean(legal.documents && acceptedId !== legal.documents.document_id)))}>
               {isSubmitting ? 'Aguarde…' : config.submit}
               {!isSubmitting && <ArrowRight size={18} aria-hidden="true" />}
             </button>
@@ -141,7 +149,7 @@ export default function AuthScreens({ mode = 'login' }) {
         )}
 
         <div className="auth-footer-link"><span>{config.footerText}</span> <a href={config.footerHref + checkoutQuery(window.location.search)}>{config.footerLink}</a></div>
-        <p className="auth-legal">Ao continuar, concorda com os Termos de Uso e a Política de Privacidade.</p>
+        <p className="auth-legal"><a href="/documentos-legais">Documentos legais e privacidade</a></p>
       </section>
     </main>
   );

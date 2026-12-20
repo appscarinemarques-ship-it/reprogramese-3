@@ -1,0 +1,125 @@
+{
+  "base": "ReprogrAme-se_Consolidado_Atualizado.zip",
+  "base_sha256": "b6c08b79ffba6c39590dca2b278ffc6f1d2ee799023624a0220e28f591367c56",
+  "changed": [
+    {
+      "path": "00-ENTREGA-ATUALIZADA.md",
+      "before": "055280a52dc4971dccee6feebe843a5f2f185b2733b8ccf6bf1fb51876e0ef56",
+      "after": "0e9b1b7ab8e34654e232a8ce2a59d28453ca1969faae98f18da1ae29908f6106"
+    },
+    {
+      "path": "backend/routes/cora_context.py",
+      "before": "2c19e716b29322f7a0651c25fae9fe59896ba1f8dad920f7de8e4dc7e24d4dcc",
+      "after": "14258e9efccbd93c632fbfa176b8b5b952d93cc5c7c02f4e2809631a08f333cb"
+    },
+    {
+      "path": "frontend/public/index.html",
+      "before": "5fcb95f75e2f35fcad27262d6516715f73858bb776e5ba38af4a825388220071",
+      "after": "877613493a2f8ff9861005b80303cdd129a10c6605183490b162250599cefcf1"
+    },
+    {
+      "path": "frontend/public/release.json",
+      "before": "c47513a1659456695a056ea7849eaf38e791bae223738a509ea7c3e386585ab2",
+      "after": "ee57db404eb1ce9e3c6b8e7935da0a25cc585655b72993fe4fed657ebe582474"
+    },
+    {
+      "path": "frontend/public/sw.js",
+      "before": "bdc1b0ca711f9bceee080ac50364968dcf2955ef3c92b38fd518cff7c7be8ee5",
+      "after": "9149236b3e75431fbbc4e6caaeb92412a1ee5a28b86549522e6c69e411fd019e"
+    },
+    {
+      "path": "frontend/src/App.js",
+      "before": "11790b406b96ed26b175f472af8ffd1290dbbc4f8f559391c9dd569c94c389da",
+      "after": "173dfe6d614d6b9281047e7619303db8673eeab868b0e3c6588f6ad694936117"
+    },
+    {
+      "path": "frontend/src/components/CoraChat.jsx",
+      "before": "54473cf169898218de28b7e9a18c1b3115559a7d6f81ccf573850833d8dc5a5a",
+      "after": "bcdda1646ca0af56a8d958a2522782b781d3eb9b368bb4f35d977c09bd3efb54"
+    },
+    {
+      "path": "frontend/src/components/CoraHomeCard.jsx",
+      "before": "3961e8c7ce6f7c7a427e751bd1425844ca2a026030fe1fca40832be39f779a3f",
+      "after": "9760e89258e294c268d059542cc93f41647bf64e77e495a9482f08f02e1aa4a4"
+    },
+    {
+      "path": "frontend/src/components/CoraMentorPanel.css",
+      "before": "aa19fd05ff3db93b8b0df823cb83cc3f75c9d48ac16de6d5940feb0346ce4e1c",
+      "after": "1410876b5ca5727fbd5f7f909405c313b7189231467a852cc9dc0927d1b50384"
+    },
+    {
+      "path": "frontend/src/components/CoraMentorPanel.jsx",
+      "before": "56e3bb6ff716fe4576e6b0181b591c59fc78c6e5f10c0b5eb517df8c04f3b34b",
+      "after": "2504ddee5bc3c9de184fe59d772f5b39d286dd687a693b993a952370a57dd420"
+    },
+    {
+      "path": "frontend/src/utils/coraExperience.js",
+      "before": "b4f48d1961084f0e1d1801600e252871a7f1dbc0dd7be2956ba614cc9a54b9df",
+      "after": "4043226cf37e64193d2739cc7adc98a7cfa147c183d38bb32364fd7463529fc7"
+    }
+  ],
+  "added": [
+    {
+      "path": "controle-entrega/cora-2.2/MATRIZ.md",
+      "sha256": "26dbe6aca79782212c5915024f728265b3b78139993b84d2ed4a6eeb97a8bc5e"
+    },
+    {
+      "path": "controle-entrega/cora-2.2/TESTES-FUNCIONAIS.txt",
+      "sha256": "98fcf8417603fdf948afb734b28474891fe3775d6c7e7467865c794b489f9d2c"
+    },
+    {
+      "path": "controle-entrega/cora-2.2/TESTES-SINTAXE.txt",
+      "sha256": "b3213c8b672836fcf74a0ea940873dbde1d11f11dd2a4cc8da232d5a61b60c1d"
+    },
+    {
+      "path": "controle-entrega/cora-2.2/TESTES-VISUAIS.txt",
+      "sha256": "19f660e6306ba3e3f86811b3edce8eed84a854d07b8583cedcd0ef3802bbe516"
+    },
+    {
+      "path": "frontend/public/branding/cora/motion/acolhe.webp",
+      "sha256": "c1b7c90807293e4656e916b9a8a7d0f471c205429d4975b18dc8db328fd3be18"
+    },
+    {
+      "path": "frontend/public/branding/cora/motion/calma.webp",
+      "sha256": "f81da12e7d179ea0f76a00c3d5e50519ae1bd488e140240289af65e3b6fe9386"
+    },
+    {
+      "path": "frontend/public/branding/cora/motion/celebra.webp",
+      "sha256": "f6e47e60d19f76badf243c3fcfab8c3adbe869e72e5a4cbbe9bd49cab8ec3c94"
+    },
+    {
+      "path": "frontend/public/branding/cora/motion/cuida.webp",
+      "sha256": "858407c00505e0022db698652a1a5af63878ff438fd8dd3f3c5ef9d000a1b495"
+    },
+    {
+      "path": "frontend/public/branding/cora/motion/mao-direita.webp",
+      "sha256": "6d055e4fe16d9889c6e30c6e2ad675874b8f572e213529e7e848ce0a22770906"
+    },
+    {
+      "path": "frontend/public/branding/cora/motion/mao-esquerda.webp",
+      "sha256": "c407ef274ffb478d9a723b5de6db884200149d585c3003b81d2489546b2ac721"
+    },
+    {
+      "path": "frontend/public/branding/cora/motion/reflete.webp",
+      "sha256": "78005236b525f790814045d67e2897f5ac0e81a390206ef35ceec9bcbf22c1e5"
+    },
+    {
+      "path": "frontend/src/components/CoraCharacter.css",
+      "sha256": "822d68cb6e17c47ae3888b3f92e808b678e9d2ef37a5fb8b6402f2bcf6bde6e1"
+    },
+    {
+      "path": "frontend/src/components/CoraCharacter.jsx",
+      "sha256": "15479c94d1299f20c7f54c3e38a36b1506a312bdf09fcb8a7f496f2c040757b3"
+    },
+    {
+      "path": "frontend/src/utils/coraMotion.js",
+      "sha256": "7e0306ab753cf154a170191b31180d6470c48c28b5939d215ad0d105bb1940bf"
+    },
+    {
+      "path": "frontend/tests/cora-motion.mjs",
+      "sha256": "91f2d7bf887049fdebd939917839ec2e153eaaded3402842e23bc788b7fdc3c6"
+    }
+  ],
+  "removed": [],
+  "unchanged": 1483
+}

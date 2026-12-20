@@ -11,7 +11,10 @@ def classify(order, payments, *, search_complete=False):
         return 'unknown'
     if any(p.get('external_reference') != order.get('_id') for p in payments):
         return 'manual_review'
-    if any(p.get('status') == 'approved' for p in payments):
+    approved = sum(p.get('status') == 'approved' for p in payments)
+    if approved > 1:
+        return 'manual_review'
+    if approved == 1:
         return 'reconcile_approved'
     if any(p.get('status') not in {'cancelled', 'rejected', 'refunded', 'charged_back'} for p in payments):
         return 'preserve_pending'
@@ -22,7 +25,7 @@ def classify(order, payments, *, search_complete=False):
 async def plan(db, search_payments, limit=100):
     if not isinstance(limit, int) or not 1 <= limit <= 100:
         raise ValueError('limit must be 1..100')
-    rows = await db.commercial_orders.find({'state':'pending', '$or':[{'plan':'founder'},{'promo':'half'}]}).sort('_id',1).to_list(limit)
+    rows = await db.commercial_orders.find({'state':'pending'}).sort('_id',1).to_list(limit)
     results = []
     for order in rows:
         try:

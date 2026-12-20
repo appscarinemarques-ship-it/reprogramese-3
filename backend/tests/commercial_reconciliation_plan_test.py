@@ -7,6 +7,7 @@ class TestPlan(unittest.TestCase):
         for payments, complete, expected in [
             ([],False,'unknown'), ([],True,'review_preference_before_release'),
             ([{'external_reference':'x','status':'approved'}],True,'reconcile_approved'),
+            ([{'external_reference':'x','status':'approved'},{'external_reference':'x','status':'approved'}],True,'manual_review'),
             ([{'external_reference':'x','status':'pending'}],True,'preserve_pending'),
             ([{'external_reference':'x','status':'rejected'}],True,'review_preference_before_release'),
             ([{'external_reference':'y','status':'approved'}],True,'manual_review')]:

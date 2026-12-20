@@ -1,9 +1,14 @@
+import {PremiumNotice} from '@/components/FreemiumOffer';
+import {dayAllowed,recipeAllowed} from '@/utils/freemium.mjs';
+import {hasRestrictions,suggestible,restrictionMessage} from '@/utils/foodRestrictions.mjs';
+import {BehaviorLinks} from '@/components/BehaviorTools';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, Coffee, Sun, Apple, Moon, Heart, X } from 'lucide-react';
 import RecipeImage from '@/components/RecipeImage';
 import recipeImages from '@/data/RecipeImages.json';
-import { readShoppingList, saveShoppingList } from '@/components/ShoppingList';
-import { shareText } from '@/utils/shoppingList';
+import { readShoppingList, saveShoppingList, ShoppingExportActions } from '@/components/ShoppingList';
+import ReceitaMetodo4R from '@/components/ReceitaMetodo4R';
+import { SEMANA_FILTROS, getRecipeWeeks } from '@/data/ReceitaSemanas';
 import { getNutritionUserScope } from '@/utils/nutricaoMode';
 import { readNutritionScopedJson, writeNutritionScopedJson } from '@/utils/nutritionScopedStorage';
 import { nutritionValue } from '@/utils/recipeCatalog';
@@ -50,23 +55,29 @@ function useShoppingItems(week) {
   return items;
 }
 
-export default function MeuPlanejamento({ weekNumber, plannedMeals, planningDay, onDayChange, onChange, recipeById, favoriteIds, weekRecipes, onWeekChange, onBack, backLabel, onRegisterMeal, onOpenHistory, onFillWeek, onPortionsChanged, pendingRecipe, onClearPending }) {
+export default function MeuPlanejamento({ weekNumber, plannedMeals, planningDay, onDayChange, onChange, recipeById, favoriteIds, weekRecipes, onWeekChange, onBack, backLabel, onRegisterMeal, onOpenHistory, onFillWeek, onPortionsChanged, pendingRecipe, onClearPending, foodProfile, foodUnavailable=false, essential=false, freeRecipeIds=[] }) {
   const [times, setTime] = useWeekMeta('horarios', weekNumber);
   const [portions, setPortion] = useWeekMeta('porcoes', weekNumber);
   const [picker, setPicker] = useState(null);
   const [status, setStatus] = useState('');
   const [logged, setLogged] = useState(false);
   const today = todayIndex();
-  const dayLabel = DAYS[planningDay] + (planningDay < 5 ? '-feira' : '');
+  const readOnly=!dayAllowed(essential,planningDay);
+  const dayLabel = essential&&planningDay===0 ? 'Meu dia' : DAYS[planningDay] + (planningDay < 5 ? '-feira' : '');
   const slotValue = slot => plannedMeals[fullKey(planningDay, slot)] || '';
   const filledCount = MEALS.filter(([, slot]) => String(slotValue(slot)).trim()).length;
 
   const dayRecipes = MEALS.map(([, slot]) => ({ recipe: recipeById.get(String(slotValue(slot))), qty: portions[fullKey(planningDay, slot)] || 1 })).filter(x => x.recipe);
 
   const choose = (slot, value, qty = 1) => {
+    if(readOnly) return false;
+    const recipe=recipeById.get(String(value));
+    if(recipe&&!recipeAllowed(essential,recipe.id,freeRecipeIds)){setStatus("Receita Premium. Escolha uma das receitas gratuitas.");return false;}
+    if(recipe&&(foodUnavailable||!suggestible(recipe,foodProfile))){setStatus("Revise a receita antes de planejar.");return false;}
     onChange(slot, value);
     setPortion(fullKey(planningDay, slot), qty);
     onPortionsChanged?.();
+    return true;
   };
 
   return <main className="mp-page" data-testid="meu-planejamento">
@@ -84,15 +95,19 @@ export default function MeuPlanejamento({ weekNumber, plannedMeals, planningDay,
 
     <nav className="mp-days" aria-label="Dia do planejamento">
       {DAYS.map((day, i) => <button type="button" key={day} aria-label={day} aria-pressed={planningDay === i} className={planningDay === i ? 'is-on' : ''} onClick={() => { onDayChange(i); setStatus(''); }} data-testid={`mp-day-${i}`}>
-        {day.slice(0, 3)}{i === today && <small>Hoje</small>}
+        {essential&&i===0?'Meu dia':day.slice(0, 3)}{!essential&&i === today && <small>Hoje</small>}
       </button>)}
     </nav>
 
-    {pendingRecipe && <div className="mp-card mp-pending" role="region" aria-label="Adicionar favorita" data-testid="mp-pending">
+    {essential&&<p className="mp-side-note">Seu planejamento gratuito inclui um dia reutilizável (Meu dia). Outros dias permanecem disponíveis para consulta de registros anteriores, sem novas edições.</p>}
+    {readOnly&&<PremiumNotice title="Planejamento semanal">Suas escolhas anteriores permanecem guardadas. O plano Premium permite editar todos os dias.</PremiumNotice>}
+    {pendingRecipe && !readOnly && <div className="mp-card mp-pending" role="region" aria-label="Adicionar favorita" data-testid="mp-pending">
       <p><strong>{pendingRecipe.name}</strong> · em qual refeição de {dayLabel.toLowerCase()}?</p>
-      <div className="mp-controls">{MEALS.map(([label, slot]) => <button type="button" key={slot} className="mp-pick" data-testid={`mp-pending-${slot}`} onClick={() => { choose(slot, String(pendingRecipe.id)); onClearPending?.(); setStatus(`${pendingRecipe.name} adicionada ao ${label.toLowerCase()}.`); }}>{label}</button>)}<button type="button" className="mp-mini" onClick={onClearPending}>Cancelar</button></div>
+      <div className="mp-controls">{MEALS.map(([label, slot]) => <button type="button" key={slot} className="mp-pick" data-testid={`mp-pending-${slot}`} onClick={() => { if(choose(slot, String(pendingRecipe.id))){onClearPending?.();setStatus(`${pendingRecipe.name} adicionada ao ${label.toLowerCase()}.`);} }}>{label}</button>)}<button type="button" className="mp-mini" onClick={onClearPending}>Cancelar</button></div>
     </div>}
 
+    {hasRestrictions(foodProfile)&&<p className="mp-side-note">Perfil alimentar ativo. Escolhas anteriores foram preservadas, mas ingredientes sinalizados deixam de entrar automaticamente na lista. Confira também itens manuais e rótulos.</p>}
+    {foodUnavailable&&<p role="status">Perfil alimentar ainda não confirmado. Consulte ingredientes antes de escolher novas receitas.</p>}
     <div className="mp-grid">
       <section className="mp-card">
         <div className="mp-between">
@@ -109,18 +124,21 @@ export default function MeuPlanejamento({ weekNumber, plannedMeals, planningDay,
             <div className="mp-body">
               <h3>{label}</h3>
               {filled && <p>{recipe ? `${recipe.name} · ${qty} ${qty === 1 ? 'porção' : 'porções'}` : value}</p>}
+              {filled&&hasRestrictions(foodProfile)&&<p className="mp-side-note">{recipe?restrictionMessage(recipe,foodProfile):"Escolha escrita: confira os ingredientes e suas restrições manualmente."}</p>}
+              {recipe && recipeAllowed(essential,recipe.id,freeRecipeIds) && <PlannedRecipeDetails key={`${weekNumber}:${planningDay}:${slot}:${recipe.id}`} recipe={recipe} weekNumber={weekNumber} qty={qty} />}
               <div className="mp-controls">
-                <button type="button" className="mp-pick" data-testid={`mp-pick-${slot}`} onClick={() => setPicker({ slot, label, tab: favoriteIds.length ? 0 : 1, qty, note: recipe ? '' : value })}>{filled ? 'Trocar' : '+ Escolher receita'}</button>
-                {filled && <button type="button" className="mp-mini" data-testid={`mp-remove-${slot}`} onClick={() => { choose(slot, ''); setStatus('Refeição removida. Lista atualizada.'); }}>Remover</button>}
+                <button type="button" className="mp-pick" data-testid={`mp-pick-${slot}`} disabled={readOnly} onClick={() => setPicker({ slot, label, tab: favoriteIds.length ? 0 : 1, qty, note: recipe ? '' : value })}>{filled ? 'Trocar' : '+ Escolher receita'}</button>
+                {filled && <button type="button" className="mp-mini" data-testid={`mp-remove-${slot}`} disabled={readOnly} onClick={() => { choose(slot, ''); setStatus('Refeição removida. Lista atualizada.'); }}>Remover</button>}
                 {filled && <button type="button" className="mp-mini" data-testid={`mp-log-${slot}`} onClick={() => { try { onRegisterMeal(recipe || { name: value }, slot); setLogged(true); setStatus(`${label} registrado no NutriScan.`); } catch { setStatus('Não foi possível registrar a refeição. Tente novamente.'); } }}>Registrar como comi</button>}
               </div>
             </div>
-            <label className="mp-time">Horário<input type="time" aria-label={`Horário de ${label}`} value={times[fullKey(planningDay, slot)] || ''} onChange={e => { setTime(fullKey(planningDay, slot), e.target.value); setStatus('Horário salvo.'); }} /></label>
+            <label className="mp-time">Horário<input type="time" aria-label={`Horário de ${label}`} value={times[fullKey(planningDay, slot)] || ''} disabled={readOnly} onChange={e => { setTime(fullKey(planningDay, slot), e.target.value); setStatus('Horário salvo.'); }} /></label>
           </div>;
         })}</div>
       </section>
 
       <aside className="mp-aside">
+        <BehaviorLinks place="nutrition"/>
         <ShoppingCard weekNumber={weekNumber} />
         {dayRecipes.length > 0 && <details className="mp-card" data-testid="mp-nutrition">
           <summary><span><strong>Resumo nutricional do dia</strong><small>Estimativa das receitas planejadas</small></span></summary>
@@ -136,16 +154,35 @@ export default function MeuPlanejamento({ weekNumber, plannedMeals, planningDay,
       </aside>
     </div>
 
-    {picker && <RecipePicker picker={picker} setPicker={setPicker} dayLabel={`${DAYS[planningDay]} · Semana ${weekNumber}`} favoriteIds={favoriteIds} weekRecipes={weekRecipes} recipeById={recipeById}
-      onPick={(recipe, qty) => { choose(picker.slot, String(recipe.id), qty); setPicker(null); setStatus('Receita planejada. Lista de compras atualizada.'); }}
+    {picker && !readOnly && <RecipePicker essential={essential} freeRecipeIds={freeRecipeIds} picker={picker} setPicker={setPicker} dayLabel={`${DAYS[planningDay]} · Semana ${weekNumber}`} favoriteIds={favoriteIds} weekRecipes={weekRecipes} recipeById={recipeById} foodProfile={foodProfile} foodUnavailable={foodUnavailable}
+      onPick={(recipe, qty) => { if(choose(picker.slot, String(recipe.id), qty)){setPicker(null);setStatus('Receita planejada. Lista de compras atualizada.');} }}
       onNote={note => { choose(picker.slot, note); setPicker(null); setStatus('Escolha salva.'); }} />}
   </main>;
+}
+
+function PlannedRecipeDetails({ recipe, weekNumber, qty }) {
+  const week = SEMANA_FILTROS.find(w => w.week === weekNumber);
+  const context = week && getRecipeWeeks(recipe).includes(week.id) ? week.id : undefined;
+  const servings = Number(recipe.servings);
+  return <details className="mp-recipe-details" data-testid="mp-recipe-details">
+    <summary><strong>Ver receita completa</strong></summary>
+    <div className="mp-recipe-detail-content">
+      <RecipeImage src={recipeImages[String(recipe.id)] || recipe.image} alt={recipe.name} style={{ width: '100%', maxHeight: 180, objectFit: 'cover', borderRadius: 10 }} />
+      {recipe.description && <p>{recipe.description}</p>}
+      <p className="mp-recipe-meta">{[recipe.prepTime > 0 ? `${recipe.prepTime} min` : null, recipe.difficulty, servings > 0 ? `Rendimento da ficha: ${servings} ${servings === 1 ? 'porção' : 'porções'}` : null].filter(Boolean).join(' · ')}</p>
+      <p>Semana {weekNumber} · {week?.name}</p>
+      {Array.isArray(recipe.ingredients) && recipe.ingredients.length > 0 && <section><h4>Ingredientes</h4><small>Quantidades da receita original. Planejado: {qty} {qty === 1 ? 'porção' : 'porções'}.</small><ul>{recipe.ingredients.map((ingredient, i) => <li key={i}>{ingredient}</li>)}</ul></section>}
+      {Array.isArray(recipe.instructions) && recipe.instructions.length > 0 && <section><h4>Modo de preparo</h4><ol>{recipe.instructions.map((step, i) => <li key={i}>{step}</li>)}</ol></section>}
+      {!recipe.ingredients?.length && !recipe.instructions?.length && <p>Ingredientes e preparo ainda não disponíveis nesta ficha.</p>}
+      {METRICS.some(([, key]) => nutritionValue(recipe.nutrition?.[key]) !== null) && <section><h4>Informações nutricionais</h4><small>Estimativas da ficha por porção.</small><div className="mp-recipe-nutrients">{METRICS.filter(([,key]) => nutritionValue(recipe.nutrition?.[key]) !== null).map(([name,key,unit]) => <div key={key}><b>{nutritionValue(recipe.nutrition[key])} {unit}</b><small>{name}</small></div>)}</div></section>}
+      <ReceitaMetodo4R receita={recipe} semanaId={context} />
+    </div>
+  </details>;
 }
 
 function ShoppingCard({ weekNumber }) {
   const items = useShoppingItems(weekNumber);
   const [manual, setManual] = useState('');
-  const [copied, setCopied] = useState('');
   const checked = items.filter(i => i.checked).length;
   const toggle = item => saveShoppingList(items.map(c => c.key === item.key && (c.source || 'manual') === (item.source || 'manual') ? { ...c, checked: !c.checked } : c), weekNumber);
   const addManual = e => {
@@ -155,35 +192,28 @@ function ShoppingCard({ weekNumber }) {
     saveShoppingList([...items, { key: `manual-${Date.now()}`, name, qty: null, unit: '', category: 'Outros', source: 'manual', checked: false }], weekNumber);
     setManual('');
   };
-  const copy = async () => {
-    const text = shareText(items);
-    try { await navigator.clipboard.writeText(text); setCopied('Lista copiada.'); } catch { window.prompt('Copie sua lista:', text); }
-  };
   return <details className="mp-card mp-green" data-testid="mp-shopping">
     <summary><span><strong>Lista de compras · Semana {weekNumber}</strong><small data-testid="mp-shopping-count">{items.length ? `${items.length - checked} pendentes · ${checked} de ${items.length} marcados` : 'Nenhum item por enquanto'}</small></span></summary>
     <div className="mp-inner">
-      {items.length ? items.map(item => <label className="mp-item" key={`${item.source || 'manual'}:${item.key}`}>
+      {items.length ? [...items].sort((a,b) => Number(a.checked) - Number(b.checked) || String(a.category).localeCompare(String(b.category), 'pt-BR')).map(item => <label className="mp-item" key={`${item.source || 'manual'}:${item.key}`}>
         <input type="checkbox" checked={item.checked} onChange={() => toggle(item)} />
         <span>{item.name}{item.qty === null ? (item.source === 'manual' ? ' · manual' : '') : ` · ${Number(item.qty.toFixed(3)).toLocaleString('pt-BR')} ${item.unit === 'unidade' ? 'un.' : item.unit}`}</span>
       </label>) : <p className="mp-desc">Escolha uma receita para começar sua lista.</p>}
       <form className="mp-entry" onSubmit={addManual}><input aria-label="Item de compra manual" placeholder="Acrescentar um item" maxLength={80} value={manual} onChange={e => setManual(e.target.value)} required data-testid="mp-manual-input" /><button type="submit" aria-label="Adicionar item" data-testid="mp-manual-add">+</button></form>
-      {items.length > 0 && <div className="mp-share">
-        <button type="button" className="mp-secondary" onClick={copy} data-testid="mp-copy">Copiar lista para compartilhar</button>
-        <a className="mp-link" href={'https://wa.me/?text=' + encodeURIComponent(shareText(items))} target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp</a>
-        {copied && <span className="mp-live">{copied}</span>}
-      </div>}
+      <ShoppingExportActions items={items} weekNumber={weekNumber} />
+      <button type="button" className="mp-mini" onClick={() => window.dispatchEvent(new CustomEvent('reprograme:open-shopping-list', { detail: { weekNumber } }))}>Editar lista completa</button>
     </div>
   </details>;
 }
 
-function RecipePicker({ picker, setPicker, dayLabel, favoriteIds, weekRecipes, recipeById, onPick, onNote }) {
+function RecipePicker({ picker, setPicker, dayLabel, favoriteIds, weekRecipes, recipeById, onPick, onNote, foodProfile, foodUnavailable, essential=false, freeRecipeIds=[] }) {
   const dialogRef = useRef(null);
   const [favs, setFavs] = useState(favoriteIds);
   useEffect(() => { const d = dialogRef.current; if (d && !d.open) d.showModal?.(); }, []);
   const close = () => { dialogRef.current?.close?.(); setPicker(null); };
   const setTab = tab => setPicker(p => ({ ...p, tab }));
   const favRecipes = useMemo(() => favs.map(id => recipeById.get(String(id))).filter(Boolean), [favs, recipeById]);
-  const list = picker.tab === 0 ? favRecipes : weekRecipes;
+  const list = (foodUnavailable?[]:(picker.tab === 0 ? favRecipes : weekRecipes)).filter(recipe=>recipeAllowed(essential,recipe.id,freeRecipeIds)&&suggestible(recipe,foodProfile));
   const toggleFav = id => {
     const next = favs.includes(id) ? favs.filter(f => f !== id) : [...favs, id];
     setFavs(next);
@@ -192,6 +222,8 @@ function RecipePicker({ picker, setPicker, dayLabel, favoriteIds, weekRecipes, r
   };
   return <dialog ref={dialogRef} className="mp-dialog" aria-labelledby="mp-dialog-title" onCancel={e => { e.preventDefault(); close(); }} data-testid="mp-picker">
     <div className="mp-between"><div><p className="mp-k">{dayLabel}</p><h2 id="mp-dialog-title">{picker.label}</h2></div><button type="button" className="mp-close" aria-label="Fechar" onClick={close} data-testid="mp-picker-close"><X size={22} /></button></div>
+    {hasRestrictions(foodProfile)&&<p>Receitas com possíveis conflitos ou revisão necessária foram omitidas. Isso não certifica ausência de alérgenos.</p>}
+    {foodUnavailable&&<p>Perfil alimentar indisponível; tente novamente após confirmar sua conexão.</p>}
     <div className="mp-tabs" role="tablist">{['Meus favoritos', 'Receitas da semana', 'Escrever'].map((name, i) => <button type="button" key={name} role="tab" aria-selected={picker.tab === i} className={picker.tab === i ? 'is-sel' : ''} onClick={() => setTab(i)} data-testid={`mp-tab-${i}`}>{i === 0 && <Heart size={14} aria-hidden="true" />} {name}</button>)}</div>
     {picker.tab === 2 ? <form onSubmit={e => { e.preventDefault(); const note = e.currentTarget.elements.note.value.trim(); if (note) onNote(note); }}>
       <label className="mp-field-label">Minha escolha<input name="note" className="mp-field" maxLength={100} required defaultValue={picker.note} placeholder="Ex.: almoço na casa da minha mãe" data-testid="mp-note-input" /></label>

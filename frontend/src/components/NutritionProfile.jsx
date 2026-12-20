@@ -92,7 +92,7 @@ const NutritionCalculator = {
 /**
  * Componente de Configuração do Perfil Nutricional
  */
-const NutritionProfile = ({ profile, onSave, onClose }) => {
+const NutritionProfile = ({ profile, onSave, onClose, onImportMeasurements }) => {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     weight: profile?.weight || '',
@@ -102,6 +102,11 @@ const NutritionProfile = ({ profile, onSave, onClose }) => {
     goal: profile?.goal || 'maintain'
   });
   const [calculated, setCalculated] = useState(null);
+  const [importing,setImporting]=useState(false),[importStatus,setImportStatus]=useState('');
+  async function importMeasurements(){
+    if(importing)return;setImporting(true);setImportStatus('');
+    try{const data=await onImportMeasurements();setFormData(prev=>({...prev,...Object.fromEntries(['weight','height','age'].filter(k=>Number.isFinite(data[k])).map(k=>[k,data[k]]))}));setImportStatus('Medidas disponíveis preenchidas. Confira os campos antes de continuar. As metas anteriores não foram alteradas.');}catch{setImportStatus('Não foi possível importar. Você pode preencher os dados manualmente.');}finally{setImporting(false);}
+  }
 
   const activityOptions = [
     { value: 'sedentary', label: 'Sedentária', desc: 'Pouco ou nenhum exercício' },
@@ -211,6 +216,7 @@ const NutritionProfile = ({ profile, onSave, onClose }) => {
           {/* Step 1: Medidas */}
           {step === 1 && (
             <div>
+              {onImportMeasurements&&<div style={{marginBottom:16}}><button type="button" disabled={importing} onClick={importMeasurements} style={{padding:12,border:'1px solid var(--rp-line)',borderRadius:12,color:'var(--rp-plum)',width:'100%',fontWeight:700}}>{importing?'Consultando…':'Usar medidas do meu perfil'}</button>{importStatus&&<p role="status" style={{fontSize:14}}>{importStatus}</p>}<small>Importação opcional. Confirme as medidas e as metas com seu profissional.</small></div>}
               <div style={{ marginBottom: '1rem' }}>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', fontSize: '0.85rem', color: '#5C3B87', fontWeight: 600 }}>
                   <Scale size={16} color="#6F3AA0" />

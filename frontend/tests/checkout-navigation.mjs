@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import {selectedPlan, checkoutQuery, afterAuth} from '../src/utils/checkoutNavigation.js';
-for (const plan of ['founder','annual','monthly']) {
- assert.equal(selectedPlan('?plan='+plan),plan);
- assert.equal(checkoutQuery('?next=pagamento&plan='+plan),'?next=pagamento&plan='+plan);
- assert.equal(afterAuth('?next=pagamento&plan='+plan),'/pagamento?plan='+plan);
+for (const plan of ['founder','annual','monthly','invalid']) {
+ assert.equal(selectedPlan('?plan='+plan),'annual');
+ assert.equal(checkoutQuery('?next=pagamento&plan='+plan),'?next=pagamento&plan=annual');
+ assert.equal(afterAuth('?next=pagamento&plan='+plan),'/pagamento?plan=annual');
 }
-assert.equal(selectedPlan('?plan=invalid'),'annual');
 assert.equal(afterAuth('?next=https://example.com'),'/' );
 assert.equal(afterAuth(''),'/' );
-console.log('12 verificações aprovadas');
+assert.equal(afterAuth('?next=excluir-conta'),'/excluir-conta');
+assert.equal(checkoutQuery('?next=excluir-conta'),'?next=excluir-conta');
+console.log('16 verificações: oferta pública anual, links legados normalizados e redirecionamento restrito.');

@@ -3,7 +3,7 @@ export const MOVEMENT_ENABLED=process.env.REACT_APP_MOVEMENT_ENABLED!=='false';
 export const MOVEMENT_KEY='movement_daily_v1';
 export const MOVEMENT_CONSENT='cora_movement_local_v1';
 export const MOVEMENT_CHANGED='reprograme:movement-changed';
-export const MOVEMENT_ROUTE='/progresso?movimento=1';
+export const MOVEMENT_ROUTE='/meu-ritmo?movimento=1';
 export const ACTIVITIES=['Caminhada','Dança','Ciclismo','Natação','Fortalecimento','Mobilidade','Outra atividade'];
 export const EFFORTS=['Leve','Moderado','Intenso'];
 export const movementToday=(now=new Date())=>now.toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});

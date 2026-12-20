@@ -1,0 +1,295 @@
+{
+  "frontend_scripts": [
+    {
+      "path": "tests/account-sync-consolidation.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/checkout-navigation.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/continuity-status.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/cora-consolidation.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/cora-context.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/cora-library.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/cora-mentor.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/cora-motion.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/cora-presentation.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/daily-home.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/health-rhythm.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/jejum-regression.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/journey-reminders.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/journey-transitions.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/legal-predeploy.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/meu-momento-regression.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/movement31.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/nutrition-ai30.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/performance-predeploy.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/phase-recognition.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/privacy-predeploy.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/progress-highlights.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/pwa-shortcuts.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/return-visit.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/semana1-engine.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/semana10-progress.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/semana11-progress.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/semana12-progress.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/semana2-progress.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/semana3-progress.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/semana4-progress.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/semana5-progress.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/semana6-progress.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/semana7-progress.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/semana8-progress.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/semana9-progress.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/shopping-regression.mjs",
+      "exit": 0
+    },
+    {
+      "path": "tests/ux-predeploy.mjs",
+      "exit": 0
+    }
+  ],
+  "daily_previews": 84,
+  "backend_files": [
+    {
+      "path": "backend/tests/test_admin_commercial_v8_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_ai_usage_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_annual_checkout_v8_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_authz_v7_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_commercial_unit.py",
+      "initial_exit": 1,
+      "final_exit": null,
+      "notes": "pytest collection blocked: pymongo absent"
+    },
+    {
+      "path": "backend/tests/test_cora_budget_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_cora_context_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_cora_v2_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_journey_transitions_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_legal_privacy_v7_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_notifications_preferences_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_nutriscan_ai_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_payment_race_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_preflight_web_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_privacy_security_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_private_content_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_security_budget_indexes_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/test_ux_predeploy_unit.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/commercial_claim_consolidation.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/commercial_expiry_consolidation.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/commercial_provider_search_test.py",
+      "initial_exit": 1,
+      "final_exit": 0,
+      "notes": "re-run with PYTHONPATH=backend"
+    },
+    {
+      "path": "backend/tests/commercial_reconciliation_plan_test.py",
+      "initial_exit": 1,
+      "final_exit": 0,
+      "notes": "re-run with PYTHONPATH=backend"
+    },
+    {
+      "path": "backend/tests/commercial_recovery_consolidation.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/commercial_validation_consolidation.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    },
+    {
+      "path": "backend/tests/commercial_webhook_consolidation.py",
+      "initial_exit": 0,
+      "final_exit": 0
+    }
+  ],
+  "deployment_pytest_passed": 16,
+  "js_parser_sources": 299,
+  "python_ast_sources": 92,
+  "private_assets_fixture_verified": 37,
+  "actual_build": "blocked: craco not installed; prebuild passed",
+  "provider_calls": 0,
+  "real_database_tested": false,
+  "production_authorized": false
+}

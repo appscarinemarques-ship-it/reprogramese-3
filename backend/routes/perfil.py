@@ -708,19 +708,8 @@ async def alterar_senha(user_id: str, senha_data: AlterarSenha):
 
 @router.delete("/excluir/{user_id}")
 async def excluir_conta(user_id: str):
-    """Exclui permanentemente a conta do usuário"""
-    try:
-        # Excluir de todas as collections
-        await db.users.delete_one({"user_id": user_id})
-        await db.perfil_nutricional.delete_one({"user_id": user_id})
-        await db.daily_symptoms.delete_many({"user_id": user_id})
-        await db.questionnaire_results.delete_many({"user_id": user_id})
-        await db.notification_preferences.delete_one({"user_id": user_id})
-        await db.push_subscriptions.delete_many({"user_id": user_id})
-        
-        return {"success": True, "message": "Conta excluída permanentemente"}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Erro ao excluir conta: {str(e)}")
+    """Legacy endpoint intentionally disabled: it did not delete the complete account."""
+    raise HTTPException(410, "Use a solicitação autenticada de exclusão em Minha Conta.")
 
 
 @router.get("/plano/{user_id}")

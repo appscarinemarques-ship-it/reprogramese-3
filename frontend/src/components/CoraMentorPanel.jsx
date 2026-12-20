@@ -8,13 +8,13 @@ import {activeOwner,mentorAuthorized,localMentorSnapshot} from '@/utils/coraLoca
 import {homeMentorEnabled,setHomeMentorEnabled,mentorPaused,pauseMentor,clearMentorPause,MENTOR_CHANGED} from '@/utils/coraPresentation';
 import {useCommunity,CommunityJoinDialog} from './Comunidade';
 import './CoraMentorPanel.css';
-export default function CoraMentorPanel({owner,onNavigate}) {
+export default function CoraMentorPanel({owner,onNavigate,onReflect,preferencesOnly=false}) {
   const navigate=useNavigate();
   const [community]=useCommunity();
   const [communityOpen,setCommunityOpen]=useState(false);
   const {pending,acknowledge}=useReturnVisit();
   const [enabled,setEnabled]=useState(()=>mentorPreference(owner,accountStorage,activeOwner));
-  const [prefsOpen,setPrefsOpen]=useState(()=>!mentorPreference(owner,accountStorage,activeOwner));
+  const [prefsOpen,setPrefsOpen]=useState(false);
   const [mealEnabled,setMealEnabled]=useState(()=>mealMentorEnabled(owner,accountStorage,activeOwner));
   const [movementEnabled,setMovementEnabled]=useState(()=>movementMentorEnabled(owner,accountStorage,activeOwner));
   const [homeEnabled,setHomeEnabled]=useState(()=>homeMentorEnabled(owner,accountStorage,activeOwner));
@@ -53,24 +53,25 @@ export default function CoraMentorPanel({owner,onNavigate}) {
     if(enabled&&!mentorPreference(owner,accountStorage,activeOwner)){setEnabled(false);setTurns([]);return;}
     if(choice.destination){if(choice.id==='continue'&&pending)acknowledge();onNavigate?.();navigate(choice.destination);return;}
     if(choice.id==='later'&&enabled&&homeEnabled){if(pauseMentor(owner,accountStorage,activeOwner))window.dispatchEvent(new Event(MENTOR_CHANGED));else setError('Não foi possível pausar as sugestões da página inicial.');}
+    if(choice.id==='help'&&onReflect){onReflect();return;}
     const reply=mentorReply(choice.id);
     if(reply)setTurns([...messages,{role:'user',text:choice.label},{role:'assistant',...reply}].slice(-8));
   };
   return <section className="cora-mentor" data-testid="cora-mentor" data-revision={revision}>
-    <details className="cora-mentor-consent" open={prefsOpen} onToggle={e=>setPrefsOpen(e.currentTarget.open)}><summary>Preferências de personalização</summary>
-      <label><input type="checkbox" checked={enabled} onChange={e=>change(e.target.checked)} data-testid="cora-mentor-consent"/><span><strong>Personalizar com meus registros neste aparelho</strong><small>Usa conclusões, datas e check-ins estruturados. Não envia esses dados a um modelo de IA.</small></span></label>
+    <details className="cora-mentor-consent" open={prefsOpen} onToggle={e=>setPrefsOpen(e.currentTarget.open)}><summary>Personalizar meu acompanhamento</summary>
+      <label><input type="checkbox" checked={enabled} onChange={e=>change(e.target.checked)} data-testid="cora-mentor-consent"/><span><strong>Considerar minha jornada neste aparelho</strong><small>Considera atividades e check-ins neste aparelho, sem enviá-los à IA.</small></span></label>
       {enabled&&<label><input type="checkbox" checked={mealEnabled} onChange={e=>changeMeals(e.target.checked)}/><span><strong>Considerar meus registros de refeições</strong><small>Usa somente as datas de fotos confirmadas neste aparelho para sugerir hábitos e receitas. Não envia dados à IA.</small></span></label>}
       {enabled&&MOVEMENT_ENABLED&&<label><input type="checkbox" checked={movementEnabled} onChange={e=>changeMovement(e.target.checked)}/><span><strong>Considerar meus registros de movimento</strong><small>Usa somente as datas de movimento registradas neste aparelho, sem enviar dados à IA.</small></span></label>}
       {enabled&&<label><input type="checkbox" checked={homeEnabled} onChange={e=>changeHome(e.target.checked)}/><span><strong>Mostrar sugestões na página inicial</strong><small>Mensagens discretas, sem exibir notas ou sintomas.</small></span></label>}
       {enabled&&homeEnabled&&paused&&<button type="button" className="cora-mentor-restart" onClick={resume}>Retomar sugestões na página inicial</button>}
     </details>{error&&<p className="cora-error" role="alert">{error}</p>}
-    <div className="cora-mentor-messages" role="log" aria-label="Mentoria guiada" aria-live="polite">
+    {!preferencesOnly&&<div className="cora-mentor-messages" aria-label="Seu momento com Cora" aria-live="polite">
       {messages.map((m,i)=><p className={'cora-mentor-'+m.role} key={i} ref={i===messages.length-1?latestReply:null} tabIndex={i===messages.length-1?-1:undefined}>{m.text}</p>)}
       <div className="cora-mentor-actions">{current.actions?.map(a=><button type="button" key={a.id} onClick={()=>respond(a)} data-testid={'cora-mentor-'+a.id}>{a.label}</button>)}</div>
       {turns.length>0&&<button type="button" className="cora-mentor-restart" onClick={()=>setTurns([])}>Voltar ao início da mentoria</button>}
       {turns.length>0&&community?.available&&!community.invite_opened&&<p className="cora-mentor-community" data-testid="cora-community-suggestion">Se fizer sentido para você, a comunidade também pode ser um apoio nos dias difíceis. <button type="button" className="cora-mentor-restart" onClick={()=>setCommunityOpen(true)}>Conhecer a comunidade</button></p>}
       {communityOpen&&<CommunityJoinDialog onClose={()=>setCommunityOpen(false)}/>}
-    </div>
-    <p className="cora-mentor-note">Mentoria guiada por regras · Sem IA generativa. Não substitui acompanhamento profissional. Se ativadas, as sugestões da página inicial podem ser pausadas por 7 dias com “Agora não” ou “Por agora, está bom”. Lembretes têm preferências próprias.</p>
+    </div>}
+
   </section>;
 }

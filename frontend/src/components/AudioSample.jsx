@@ -1,0 +1,6 @@
+import React,{useEffect,useState} from 'react';
+export default function AudioSample({bookId,meta,token}){
+ const [url,setUrl]=useState(''),[loading,setLoading]=useState(false),[error,setError]=useState('');const [request,setRequest]=useState(0);
+ useEffect(()=>{if(!request||!token)return;const ctrl=new AbortController();let blobUrl;setUrl('');setLoading(true);setError('');fetch((process.env.REACT_APP_BACKEND_URL||'')+'/api/biblioteca/samples/'+encodeURIComponent(bookId),{headers:{Authorization:`Bearer ${token}`},cache:'no-store',signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error();return r.blob();}).then(b=>{if(!ctrl.signal.aborted){blobUrl=URL.createObjectURL(b);setUrl(blobUrl);}}).catch(e=>{if(!ctrl.signal.aborted)setError('Amostra indisponível. Tente novamente.');}).finally(()=>{if(!ctrl.signal.aborted)setLoading(false);});return()=>{ctrl.abort();if(blobUrl)URL.revokeObjectURL(blobUrl);};},[request,bookId,token]);
+ return <div className="rp-sample"><p>{meta.title} · amostra gratuita</p><button type="button" className="rp-book-action" disabled={loading} onClick={()=>setRequest(n=>n+1)}>{loading?'Carregando…':url?'Recarregar amostra':'Ouvir capítulo gratuito'}</button>{url&&<audio src={url} controls preload="metadata" style={{width:'100%'}}/>}{error&&<p role="alert">{error}</p>}</div>;
+}

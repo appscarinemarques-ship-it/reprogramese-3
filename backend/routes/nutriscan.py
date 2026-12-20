@@ -9,7 +9,9 @@ import uuid
 from dotenv import load_dotenv
 import math
 import asyncio
-from routes.ai_usage import model_config, reserve_ai_call
+import io
+from PIL import Image, ImageOps
+from routes.ai_usage import model_config, reserve_ai_call, log_ai_payload
 
 load_dotenv()
 
@@ -72,6 +74,27 @@ class MealSuggestion(BaseModel):
 
 # ==================== ANÁLISE DE IMAGEM ====================
 
+def prepare_meal_image(data: bytes, mime: str) -> bytes:
+    """Validate decoded image before billing; strip metadata and bound pixel size."""
+    allowed = {'image/jpeg': 'JPEG', 'image/png': 'PNG', 'image/webp': 'WEBP'}
+    try:
+        with Image.open(io.BytesIO(data)) as original:
+            if (original.format != allowed.get(mime) or original.width * original.height > 16000000
+                    or getattr(original, 'n_frames', 1) != 1):
+                raise ValueError('invalid image')
+            original.load()
+            image = ImageOps.exif_transpose(original).convert('RGB')
+            image.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+            # New image from pixels only: no EXIF, GPS, ICC or other source metadata.
+            clean = Image.new('RGB', image.size)
+            clean.paste(image)
+            output = io.BytesIO()
+            clean.save(output, format='JPEG', quality=90)
+            return output.getvalue()
+    except (OSError, ValueError, Image.DecompressionBombError, SyntaxError):
+        raise HTTPException(400, 'Foto inválida ou muito grande. Use uma foto estática da refeição.')
+
+
 @router.post("/analyze")
 async def analyze_meal(request: Request, image: UploadFile = File(...)):
     """Return an estimate; the browser must confirm it before saving."""
@@ -91,6 +114,7 @@ async def analyze_meal(request: Request, image: UploadFile = File(...)):
         image_data = await image.read(5 * 1024 * 1024 + 1)
         if not image_data or len(image_data) > 5 * 1024 * 1024:
             raise HTTPException(413, detail="Use uma foto de até 5 MB ou a busca manual.")
+        image_data = await asyncio.to_thread(prepare_meal_image, image_data, image.content_type)
         provider, model = model_config("nutriscan")
         await reserve_ai_call(request.app.state.db, owner, "nutriscan")
         image_base64 = base64.b64encode(image_data).decode('utf-8')
@@ -121,7 +145,10 @@ Não copie os valores de exemplo. Se a foto não mostrar uma refeição identifi
         )
         
         # Send message and get response
+        log_ai_payload("nutriscan", provider, model, image_bytes=len(image_data))
         response = await asyncio.wait_for(chat.send_message(user_message), timeout=25)
+        if isinstance(response, str):
+            log_ai_payload("nutriscan", provider, model, output_chars=len(response))
         
         # Parse JSON response
         try:
@@ -551,3 +578,22 @@ async def get_nutrition_insights(user_id: str, request: Request):
         "current_time": now.isoformat(),
         "hour": hour
     }
+
+@router.post('/package-reader/access')
+async def package_reader_access(request: Request):
+    """Reserve one lifetime assisted local read for Essential; no provider call."""
+    from routes.authz import authenticated_user_id
+    from routes.freemium import enabled, tier
+    from routes.ai_usage import _reserve
+    uid=authenticated_user_id(request)
+    if enabled() and await tier(request.app.state.db,uid)=='essencial':
+        await _reserve(request.app.state.db,uid,'package_reader__free',1,lifetime=True)
+    return {'authorized':True,'processing':'local','paid_ai':False}
+
+@router.get('/package-reader/product/{code}')
+async def package_product(code: str, request: Request):
+    from routes.authz import authenticated_user_id
+    from routes.package_lookup import lookup
+    from fastapi.responses import JSONResponse
+    authenticated_user_id(request)
+    return JSONResponse(await lookup(code),headers={'Cache-Control':'private, no-store'})

@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, StrictBool, StrictInt, model_validator
 
 CATALOG = json.loads((Path(__file__).resolve().parents[1] / 'data/daily_preview.generated.json').read_text(encoding='utf-8'))
 PHASES = ('Desinflamar', 'Reequilibrar', 'Fortalecer', 'Sustentar')
-PAGES = {'home', 'inicio', 'jornada', 'receitas', 'nutriscan', 'alimentacao-funcional', 'glp1', 'glp1-seguranca'}
+PAGES = {'home', 'inicio', 'jornada', 'receitas', 'nutriscan', 'alimentacao-funcional', 'biblioteca', 'progresso', 'meu-ritmo', 'meu-momento', 'jejum', 'glp1', 'glp1-seguranca'}
 
 class Journey(BaseModel):
     week: StrictInt = Field(ge=1, le=12)
@@ -40,7 +40,7 @@ class Context(BaseModel):
 def model_context(context: Context):
     safe = {'page': context.page_context if context.page_context in PAGES else 'home'}
     # Page names linked to health should not disclose medication usage to the external model.
-    if safe['page'] in {'glp1', 'glp1-seguranca'}:
+    if safe['page'] in {'glp1', 'glp1-seguranca', 'jejum', 'meu-ritmo'}:
         safe['page'] = 'home'
     if not context.share_journey or context.journey is None:
         return safe

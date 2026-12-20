@@ -1,5 +1,7 @@
-import {MOVEMENT_ENABLED,MOVEMENT_ROUTE} from '@/utils/movement';
+import {MOVEMENT_ENABLED} from '@/utils/movement';
 import { accountStorage } from '@/utils/accountStorage';
+import {EssentialDashboardOffer} from '@/components/FreemiumOffer';
+import {isEssential} from '@/utils/freemium.mjs';
 import React, { useState, useEffect } from 'react';
 import { Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { Clock, ChevronRight, ChevronLeft, ChevronDown, Moon, Sun, BookOpen, Target, Heart, Sparkles, CheckCircle2, Check, Star, Calendar, Coffee, Utensils, Droplet, Droplets, Bed, Zap, Menu, X, Home, TrendingUp, Brain, Flame, Leaf, CloudMoon, MessageCircle, RotateCcw, Award, Trophy, Bell, Lock, Stethoscope, Users, Wind, LogOut, Timer, Sunrise, Footprints, Crown, Activity, Scale, RefreshCw, CloudSun, Settings, ChevronUp, Thermometer, Pill, Ruler, HelpCircle, ShieldCheck } from 'lucide-react';
@@ -15,7 +17,6 @@ import Calculadoras from '@/components/Calculadoras';
 import FluxoConfiguracaoObrigatorio from '@/components/FluxoConfiguracaoObrigatorio';
 import MinhaContaPage from '@/components/MinhaContaPage';
 import BastidoresDoCorpo from '@/components/BastidoresDoCorpo';
-import CoraChat from '@/components/CoraChat';
 import GLP1TrackingPage from '@/components/GLP1Tracking';
 import { toast } from '@/components/ui/sonner';
 import { setNutritionMode, isAutonomyWeek, nutritionShortcutRoute } from '@/utils/nutricaoMode';
@@ -109,7 +110,7 @@ const ReprogrameSeApp = ({ user, onLogout }) => {
   const [showConfigSubmenu, setShowConfigSubmenu] = useState(false);
   const [userId] = useState(() => localStorage.getItem('menopausa_user_id') || 'guest');
   const momentAccess = useMeuMomentoAccess(userId);
-  const semanaAtualAlimentacao = includeEditorialProgress(readJourneyProgress(userId)).currentWeek;
+  const semanaAtualAlimentacao = isEssential(user) ? 1 : includeEditorialProgress(readJourneyProgress(userId)).currentWeek;
   const [nomePreferido, setNomePreferido] = useState(() => accountStorage.getItem('nome_preferido') || '');
   const [dadosPerfil, setDadosPerfil] = useState(null);
 
@@ -486,7 +487,7 @@ const ReprogrameSeApp = ({ user, onLogout }) => {
               onOpenToday={(week) => navigate(dailyRoute(week))}
               onOpenCora={() => window.dispatchEvent(new Event("reprograme:open-cora"))}
               onOpenProgress={() => navigate("/progresso")}
-              onOpenMovement={MOVEMENT_ENABLED ? () => navigate(MOVEMENT_ROUTE) : undefined}
+              onOpenMovement={MOVEMENT_ENABLED ? () => navigate("/meu-ritmo") : undefined}
               onOpenLibrary={() => navigate("/biblioteca")}
               onOpenJourney={() => goToSection("home")}
               onOpenMoment={momentAccess.enabled ? () => navigate("/meu-momento") : undefined}
@@ -857,6 +858,7 @@ const ReprogrameSeApp = ({ user, onLogout }) => {
           )}
           <div className="max-w-6xl mx-auto px-4 md:px-8 py-8 md:py-12">
             {renderContent()}
+            {isEssential(user)&&['home','inicio'].includes(activeSection)&&!includeEditorialProgress(readJourneyProgress(userId)).completedWeeks.includes(1)&&<EssentialDashboardOffer/>}
           </div>
         </main>
       </div>
@@ -998,7 +1000,7 @@ const ReprogrameSeApp = ({ user, onLogout }) => {
       `}</style>
 
       {/* Cora - Assistente IA Contextual */}
-      <CoraChat key={user?.user_id || 'no-account'} contextPage={activeSection} userData={{ user_id: user?.user_id }} />
+
     </div>
   );
 };

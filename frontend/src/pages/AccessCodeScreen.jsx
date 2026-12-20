@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, LockKeyhole } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { commercial } from '@/utils/commercial';
 import './AccessScreens.css';
@@ -27,8 +28,10 @@ export default function AccessCodeScreen() {
     if (!code.trim()) return;
     setBusy(true); setMessage('');
     try {
-      await commercial('redeem', user.token, { code });
-      await refreshSession();
+      const result = await commercial('redeem', user.token, { code });
+      if (result.kind === 'free') await refreshSession();
+      else if (result.kind === 'half') setMessage('Este é um código de desconto, não de acesso direto. Use-o na página de pagamento quando a compra online estiver disponível.');
+      else setMessage('Não foi possível confirmar a liberação. Consulte o suporte.');
     } catch {
       setMessage('Código inválido ou já utilizado.');
     } finally {
@@ -56,6 +59,7 @@ export default function AccessCodeScreen() {
             {busy ? 'Validando…' : 'Liberar acesso'} <ArrowRight size={18} aria-hidden="true" />
           </button>
         </form>
+        <p><Link to="/pagamento?plan=annual">Consultar acesso anual</Link> · <a href="mailto:apps.carinemarques@gmail.com">Preciso de ajuda</a></p>
         <div className="auth-footer-link">
           <span>Entrou com outra conta?</span> <button type="button" className="rp-link-button" onClick={() => logout()} data-testid="access-code-logout" style={{ background: 'none', border: 0, color: 'inherit', textDecoration: 'underline', cursor: 'pointer', padding: 0, font: 'inherit' }}>Sair</button>
         </div>

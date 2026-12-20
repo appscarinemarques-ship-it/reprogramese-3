@@ -72,3 +72,18 @@
 .mp-field-label{display:grid;gap:6px;font-weight:600}
 @media(max-width:720px){.mp-page{padding:15px 14px 30px}.mp-grid{grid-template-columns:1fr;gap:10px;margin-top:10px}.mp-card{padding:16px}.mp-heading{margin-bottom:12px}.mp-days{gap:1px}.mp-slot{gap:8px}.mp-time{flex-direction:column;align-items:flex-end}.mp-days button{font-size:.85rem}.mp-week{font-size:.8rem;max-width:110px}.mp-k{font-size:.64rem}.mp-glyph{width:27px;height:30px}.mp-desc{font-size:.8rem}}
 .mp-pending{margin-top:14px;padding:16px 18px}
+
+/* Recipe consultation stays inside the existing meal card. */
+.mp-recipe-details{margin-top:10px;border:1px solid var(--rp-line);border-radius:10px;padding:9px 11px;min-width:0;background:var(--rp-bg)}
+.mp-recipe-details summary{color:var(--rp-plum)}
+.mp-recipe-details summary strong{font-size:.85rem}
+.mp-recipe-detail-content{display:grid;gap:12px;padding-top:10px;overflow-wrap:anywhere;font-size:.88rem}
+.mp-recipe-photo{width:100%;max-height:180px;object-fit:cover;border-radius:10px}
+.mp-recipe-detail-content h4{margin:0 0 5px;color:var(--rp-plum);font-size:.92rem}
+.mp-recipe-detail-content ul,.mp-recipe-detail-content ol{margin:7px 0 0;padding-left:1.25rem;list-style-position:outside}
+.mp-recipe-detail-content ul{list-style-type:disc}.mp-recipe-detail-content ol{list-style-type:decimal}
+.mp-recipe-detail-content li{margin-bottom:5px}
+.mp-recipe-nutrients{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.mp-recipe-nutrients div{padding:7px;border:1px solid var(--rp-line);border-radius:8px}
+.mp-recipe-nutrients small{display:block}
+@media(max-width:480px){.mp-slot{flex-wrap:wrap}.mp-body{flex:1 1 calc(100% - 42px)}.mp-time{margin-left:35px;flex-direction:row;align-items:center}}

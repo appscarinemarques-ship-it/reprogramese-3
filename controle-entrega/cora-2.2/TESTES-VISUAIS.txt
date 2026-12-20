@@ -1,0 +1,6 @@
+PASS visual fixture 320x568: dialog bounds, no horizontal overflow, thinking → typing (two moving hands) → response, no browser JS errors
+PASS visual fixture 390x844: same checks
+PASS visual fixture 1280x800: same checks
+PASS visual fixture 844x390: same checks
+PASS reduced motion: all character animations disabled; full response shown directly.
+Scope: Chromium/Playwright using isolated HTML rendered from CoraCharacter.jsx and the actual CSS and coraMotion.js. Example response simulated, not actual React build, authenticated session, real model, staging or production. Initial file:// navigation blocked by environment; corrected to set_content; final fixture succeeded.

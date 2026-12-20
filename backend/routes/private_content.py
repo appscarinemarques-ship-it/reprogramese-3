@@ -17,9 +17,16 @@ def validate_private_inventory():
     if {ext:sum(p.suffix == ext for p in files) for ext in ('.html','.js','.css')} != {'.html':12,'.js':13,'.css':12}:
         raise RuntimeError('Conteúdo exclusivo não preparado: execute npm run build antes de iniciar o backend em produção.')
 
-HEADERS = {'Cache-Control':'private, no-store, max-age=0', 'X-Content-Type-Options':'nosniff', 'Content-Security-Policy':"frame-ancestors 'self' https://*.emergentagent.com https://*.emergent.sh https://*.emergent.host", 'Referrer-Policy':'no-referrer'}
+HEADERS = {'Cache-Control':'private, no-store, max-age=0', 'X-Content-Type-Options':'nosniff', 'X-Frame-Options':'SAMEORIGIN', 'Referrer-Policy':'no-referrer'}
 
-async def require_paid(db, uid):
+async def require_paid(db, uid, filename=None):
+    from routes.freemium import enabled, tier
+    if enabled():
+        if await tier(db, uid) == 'premium':
+            return
+        if filename and filename.startswith('semana-1-'):
+            return
+        raise HTTPException(403, 'Conteúdo Premium')
     if access_required() and not (await status(db, uid))['active']:
         raise HTTPException(403, 'Assinatura ativa necessária')
 
@@ -39,7 +46,7 @@ async def weekly_asset(filename: str, request: Request):
     claims = read_grant(get_jwt_secret(), PURPOSE, request.cookies.get(COOKIE, ''))
     db = request.app.state.db
     uid = await validate_session(db, claims['sub'], claims['sid'], claims['session_iat'])
-    await require_paid(db, uid)
+    await require_paid(db, uid, filename)
     path = ROOT / filename
     if not path.is_file() or path.is_symlink():
         raise HTTPException(404, 'Conteúdo não encontrado')

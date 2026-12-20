@@ -26,7 +26,7 @@ def allowed_key(key: str, uid: str) -> bool:
     if key.startswith('rp-audio-v1:'):
         return re.fullmatch(rf"rp-audio-v1:{audio_scope(uid)}:[a-z0-9-]{{1,40}}", key) is not None
     patterns = (
-        rf"rp:v2:{encoded}:(?:nutriscan_history|nutriscan_today|receitas_favoritas|ponto_de_partida_v1|ultima_fase_celebrada_v1)",
+        rf"rp:v2:{encoded}:(?:nutriscan_history|nutriscan_today|receitas_favoritas|ponto_de_partida_v1|ultima_fase_celebrada_v1|cora_intro_v2)",
         rf"reprograme:planejamento-[a-z-]{{1,30}}:\d{{1,2}}:profile:{u}",
         rf"receitas_favoritas:profile:{u}",
         rf"reprograme:nutricao-guiada:v1:{u}:semana-\d{{1,2}}",
@@ -80,6 +80,8 @@ async def push(data: SyncPush, request: Request):
     for item in data.items:
         if not allowed_key(item.key, uid):
             raise HTTPException(400, "Chave não sincronizável.")
+        if item.key.endswith(":cora_intro_v2") and item.value != "yes":
+            raise HTTPException(400, "Apresentação inválida.")
         if item.key.endswith(":ultima_fase_celebrada_v1") and item.value not in ("3", "6", "9", "12"):
             raise HTTPException(400, "Fase inválida.")
     for item in data.items:

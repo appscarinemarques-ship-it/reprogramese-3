@@ -43,11 +43,11 @@ const STATES = {
 };
 
 export default function PagamentoStatusPage({ status = 'pendente' }) {
-  const {user, refreshSession} = useAuth();
+  const {user, isLoading} = useAuth();
   const [confirmed, setConfirmed] = useState(false);
   const [checking, setChecking] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const state = confirmed ? { ...STATES.pendente, eyebrow:'Assinatura ativa', title:'Acesso ativo confirmado.', text:'Sua assinatura está ativa. Você pode continuar sua jornada.', primary:'Abrir minha jornada', primaryHref:'/' } : STATES[status] || STATES.pendente;
+  const state = confirmed ? { ...STATES.pendente, eyebrow:'Assinatura ativa', title:'Acesso ativo confirmado.', text:'Sua conta tem acesso ativo. Isso não confirma isoladamente esta tentativa de pagamento. Você pode continuar sua jornada.', primary:'Abrir minha jornada', primaryHref:'/' } : STATES[status] || STATES.pendente;
   const Icon = state.icon;
   const location = useLocation();
   const { setPaymentResult } = usePayment();
@@ -83,7 +83,7 @@ export default function PagamentoStatusPage({ status = 'pendente' }) {
         <div className="access-icon" aria-hidden="true"><Icon size={34} strokeWidth={1.8} /></div>
         <span className="access-eyebrow">{state.eyebrow}</span>
         <h1 id="payment-status-title">{state.title}</h1>
-        <p>{state.text}</p>
+        <p>{state.text}</p>{isLoading && <p role="status">Verificando sua sessão…</p>}
         <div className="access-actions">
           <a className="access-primary" href={state.primaryHref}>{state.primary}<ArrowRight size={18} aria-hidden="true" /></a>
           {user && !confirmed && <button className="access-secondary" type="button" disabled={checking} onClick={() => setAttempt(n => n + 1)}>{checking ? "Verificando…" : "Verificar novamente"}</button>}

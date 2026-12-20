@@ -44,3 +44,5 @@
 .j12-first-step-badge{display:inline-block;margin:6px 0 0;padding:4px 10px;border-radius:999px;background:var(--rp-t1);color:var(--rp-plum);font-size:.78rem;font-weight:700}
 .j12-today-first-step .j12-home-recognition,.j12-today-first-step>.j12-today-grid~*{opacity:.55;transition:opacity .25s ease}
 .j12-today-first-step .j12-home-recognition:hover,.j12-today-first-step .j12-home-recognition:focus-within,.j12-today-first-step>.j12-today-grid~*:hover,.j12-today-first-step>.j12-today-grid~*:focus-within{opacity:1}
+
+@media(min-width:1000px){.j12-home-shortcuts-movement.j12-home-shortcuts-moment{grid-template-columns:repeat(3,minmax(0,1fr))}.j12-home-shortcuts-moment:not(.j12-home-shortcuts-movement){grid-template-columns:repeat(5,minmax(0,1fr))}}

@@ -1,0 +1,62 @@
+[
+  {
+    "path": "backend/routes/admin_access.py",
+    "before": null,
+    "after": "7e7a503de76cbe8d8455a1a78e069909629126f0d954836e286445a4210954ab"
+  },
+  {
+    "path": "backend/routes/admin.py",
+    "before": null,
+    "after": "f0a1337e3b11205598a204d0a61fff8970c616f8c031d8462911620080bb6cd4"
+  },
+  {
+    "path": "backend/routes/authz.py",
+    "before": "ab28f48d8fb39205ec5fb749201287ac5295575c2644cabd0fc848f9960f7c7d",
+    "after": "26f5908fb217edeb5d64577d9178262461d4025f18226560705a524b23b8b750"
+  },
+  {
+    "path": "backend/routes/community.py",
+    "before": "c0be461400421138382b60f5afc8707d7cc5bd891054c50363d420cc728bee6b",
+    "after": "0f5a2fa1690d92f2c2de7e435c9ac4c5538272cf0ee22b85e74d27dd6940bc79"
+  },
+  {
+    "path": "backend/routes/perfil.py",
+    "before": "983b6ed72bce3144446bbc8d2586dc79117fa3c8bdae9033fe83cd18117ec573",
+    "after": "ac753b5db49fd77e46fb4b147743b34ef42459c4cb7e7f5e429413e775abef72"
+  },
+  {
+    "path": "backend/server.py",
+    "before": "a1d5db4c4d3dafa693c9ca8c0e5f99c6c68f2ef81d84dbbd325bb8617f087fca",
+    "after": "ad902dad4e24903e103673e4464616ade2f45ad0977ff59532cd7901ba0115d7"
+  },
+  {
+    "path": "backend/tools/admin_smoke_local.py",
+    "before": null,
+    "after": "87cdd0a49f3fea4a58edfab9b3c98c12accc72bf83b85122499b7966c81846ac"
+  },
+  {
+    "path": "frontend/src/pages/AdminPage.jsx",
+    "before": null,
+    "after": "f6a77431958a575bc93b874d83f0c5fbba458df58950a18ba7ea00da013dbaa0"
+  },
+  {
+    "path": "frontend/src/pages/AdminPage.css",
+    "before": null,
+    "after": "775324eb03c4d8bd2ab2f3f6d46095a245c6d36c90e3d4d3e59bd5e618814848"
+  },
+  {
+    "path": "frontend/src/components/BetaFeedback.jsx",
+    "before": null,
+    "after": "48623dd768f87ca1054b7f00430a40539df5b23a9da27d6f59b23e82cdbea919"
+  },
+  {
+    "path": "frontend/src/components/MinhaContaPage.jsx",
+    "before": "f2d64c84e28fdd6ddc5c63083aa71e95e72914e7e7b96b185d004114c6bdf256",
+    "after": "9371c9d51654232fbb0d9c7b7348b28ed93de0a2ba0744f8157437c989757012"
+  },
+  {
+    "path": "frontend/src/App.js",
+    "before": "f8e52e9a1b1bb8a7f995ed13cdf98044b539035a82500d8f29fb146ec7446a34",
+    "after": "5d8f45a012684d66febef4682c62f1d3864681c2a65680e698c94349b688ace0"
+  }
+]

@@ -1,7 +1,9 @@
 import { mealThumbnail } from '@/utils/mealThumbnail';
 import { accountStorage } from '@/utils/accountStorage';
 import { migrateFavorites, resolveRecipeId } from '@/data/RecipeAliases';
-import { CATALOGO_RECEITAS } from '@/data/CatalogoReceitas';
+import {usePrivateCatalog,CatalogStatus} from '@/utils/privateCatalog';
+import {useAuth} from '@/context/AuthContext';
+import {useEssential} from '@/components/FreemiumOffer';
 import { AddToShoppingList } from '@/components/ShoppingList';
 import { useNavigate } from 'react-router-dom';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
@@ -23,9 +25,6 @@ import ReceitaMetodo4R from '@/components/ReceitaMetodo4R';
 import { useGamification } from '@/hooks/useGamification';
 
 // Importar dados e constantes de arquivos separados
-import { RECEITAS_FUNCIONAIS } from '@/data/ReceitasData';
-import { RECEITAS_WHEY } from '@/data/ReceitasWheyData';
-import { RECEITAS_PACOTE_NUTRIENTES } from '@/data/ReceitasPacoteNutrientes';
 import { CATEGORIAS, OBJETIVOS, OBJETIVOS_METABOLICOS, TIPOS_PREPARO, PROTOCOLOS, SINTOMAS } from '@/data/ReceitaConstants';
 import { SEMANA_FILTROS, getRecipeWeeks } from '@/data/ReceitaSemanas';
 
@@ -55,6 +54,8 @@ const readBibliotecaFilters = () => {
 };
 
 const NutricaoFuncionalTab = () => {
+  const privateCatalog=usePrivateCatalog();const catalog=privateCatalog.data;
+  const CATALOGO_RECEITAS=catalog.recipes;const token=useAuth()?.user?.token;const essential=useEssential();
   const [filtrosIniciais] = useState(readBibliotecaFilters);
   const [filtroSemana, setFiltroSemana] = useState(filtrosIniciais.filtroSemana);
   const [filtroCategoria, setFiltroCategoria] = useState(filtrosIniciais.filtroCategoria);
@@ -71,13 +72,16 @@ const NutricaoFuncionalTab = () => {
 
   // Buscar receitas da API
   useEffect(() => {
+    let alive=true;
+    setReceitasAPI([]);
     const fetchReceitas = async () => {
+      if(!token||essential){setLoadingReceitas(false);return;}
       try {
         setLoadingReceitas(true);
-        const response = await fetch(`${API_URL}/api/receitas/?limit=200`);
+        const response = await fetch(`${API_URL}/api/receitas/?limit=200`,{headers:{Authorization:`Bearer ${token}`},cache:"no-store"});
         if (response.ok) {
           const data = await response.json();
-          setReceitasAPI(data);
+          if(alive)setReceitasAPI(data);
         }
       } catch (error) {
         console.error('Erro ao buscar receitas:', error);
@@ -85,11 +89,11 @@ const NutricaoFuncionalTab = () => {
         setLoadingReceitas(false);
       }
     };
-    fetchReceitas();
-  }, []);
+    fetchReceitas();return()=>{alive=false;};
+  }, [token,essential]);
 
   // Combinar receitas hardcoded com receitas da API (TODAS AS RECEITAS)
-  const todasReceitas = [...CATALOGO_RECEITAS, ...receitasAPI.filter(r => !CATALOGO_RECEITAS.some(x => String(x.id) === resolveRecipeId(r.id)))];
+  const todasReceitas = [...CATALOGO_RECEITAS, ...(essential?[]:receitasAPI).filter(r => !CATALOGO_RECEITAS.some(x => String(x.id) === resolveRecipeId(r.id)))];
 
   // Escutar evento de navegação com filtro
   useEffect(() => {
@@ -162,6 +166,7 @@ const NutricaoFuncionalTab = () => {
     return matchSemana && matchCategoria && matchObjetivo && matchBusca && matchFavoritos;
   });
 
+  if(privateCatalog.loading||privateCatalog.error)return <CatalogStatus catalog={privateCatalog}/>;
   // Modal de receita
   if (receitaSelecionada) {
     const receita = todasReceitas.find(r => r.id === receitaSelecionada);

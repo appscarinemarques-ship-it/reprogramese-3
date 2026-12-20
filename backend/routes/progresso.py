@@ -46,6 +46,7 @@ async def dashboard(request: Request, response: Response):
     entries = await db.reprograme_progress.find(query, {"_id":0, "user_id":0}).sort("date",-1).to_list(90)
     daily = await db.reprograme_daily.find(query, {"_id":0,"date":1,"weight":1,"water_glasses":1,"wellbeing":1}).to_list(90)
     profile = await db.users.find_one({"user_id":uid}, {"_id":0,"perfil_saude.peso":1,"perfil_saude.peso_inicial":1,"configuracao_inicial.data_conclusao":1}) or {}
+    latest = await latest_weight_record(db,uid)
     meals = await db.reprograme_nutrition_meals.find(
         {"user_id":uid, "created_at":{"$gte":start.isoformat()}},
         {"_id":0,"id":1,"created_at":1,"calories":1,"protein":1}).to_list(None)
@@ -55,6 +56,7 @@ async def dashboard(request: Request, response: Response):
     summary = await journey_summary_for_user(request, uid)
     response.headers["Cache-Control"] = "private, no-store"
     return {"byWeek":summary["by_week"],"entries":entries,"daily":daily,"meals":meals,"today":end.isoformat(),
+            "current": latest or {"weight":(profile.get("perfil_saude") or {}).get("peso"),"date":None},
             "initial": {"weight":(profile.get("perfil_saude") or {}).get("peso_inicial") or (profile.get("perfil_saude") or {}).get("peso"),
                         "date":(profile.get("configuracao_inicial") or {}).get("data_conclusao")}}
 
@@ -80,24 +82,36 @@ async def save(day: date, data: Entry, request: Request):
             await collection.insert_one(row)
     except DuplicateKeyError:
         raise HTTPException(409, "Já existe um registro nesta data. Atualize o histórico.")
-    if values.get("weight"):
-        await sync_profile_weight(request.app.state.db, key["user_id"], day.isoformat(), values["weight"])
+    if values.get("weight") or data.revision:
+        await sync_profile_weight(request.app.state.db, key["user_id"])
     return {k:v for k,v in row.items() if k not in ("_id","user_id")}
 
 
-async def sync_profile_weight(db, uid, day_iso, weight):
-    """Peso unificado: o registro mais recente do Meu Progresso passa a ser o peso do perfil (o do cadastro fica em peso_inicial)."""
-    newer = await db.reprograme_progress.find_one({"user_id": uid, "date": {"$gt": day_iso}, "weight": {"$type": "number"}}, {"_id": 1})
-    if newer:
+async def latest_weight_record(db, uid):
+    query = {"user_id":uid,"weight":{"$type":"number","$gt":0}}
+    rows = []
+    for collection in (db.reprograme_daily, db.reprograme_progress):
+        record = await collection.find_one(query, {"_id":0,"weight":1,"date":1}, sort=[("date",-1)])
+        if record and isinstance(record.get("date"),str):
+            rows.append(record)
+    return max(reversed(rows), key=lambda row: row["date"], default=None)
+
+
+async def sync_profile_weight(db, uid):
+    """Preserve baseline; recompute after revision/deletion, including legacy daily records."""
+    await db.users.update_one({"user_id":uid,"perfil_saude.peso":{"$exists":True},"perfil_saude.peso_inicial":{"$exists":False}},
+                              [{"$set":{"perfil_saude.peso_inicial":"$perfil_saude.peso"}}])
+    user = await db.users.find_one({"user_id":uid},{"_id":0,"perfil_saude":1}) or {}
+    health = user.get("perfil_saude") or {}
+    latest = await latest_weight_record(db,uid)
+    weight = latest["weight"] if latest else health.get("peso_inicial")
+    if not isinstance(weight,(int,float)) or weight<=0:
         return
-    await db.users.update_one({"user_id": uid, "perfil_saude.peso": {"$exists": True}, "perfil_saude.peso_inicial": {"$exists": False}},
-                              [{"$set": {"perfil_saude.peso_inicial": "$perfil_saude.peso"}}])
-    user = await db.users.find_one({"user_id": uid}, {"_id": 0, "perfil_saude.altura": 1}) or {}
-    height = (user.get("perfil_saude") or {}).get("altura")
-    update = {"perfil_saude.peso": weight}
-    if isinstance(height, (int, float)) and height > 0:
-        update["perfil_saude.imc"] = round(weight / ((height / 100) ** 2), 1)
-    await db.users.update_one({"user_id": uid, "perfil_saude": {"$type": "object"}}, {"$set": update})
+    height = health.get("altura")
+    update = {"perfil_saude.peso":weight}
+    if isinstance(height,(int,float)) and height>0:
+        update["perfil_saude.imc"] = round(weight/((height/100)**2),1)
+    await db.users.update_one({"user_id":uid,"perfil_saude":{"$type":"object"}},{"$set":update})
 
 
 @router.delete("/{day}")
@@ -105,4 +119,5 @@ async def remove(day: date, revision: str, request: Request):
     result = await request.app.state.db.reprograme_progress.delete_one({**identity(request, day),"revision":revision})
     if not result.deleted_count:
         raise HTTPException(409, "Atualize o histórico antes de excluir.")
+    await sync_profile_weight(request.app.state.db, authenticated_user_id(request))
     return {"ok":True}

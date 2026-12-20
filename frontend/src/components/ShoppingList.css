@@ -300,3 +300,10 @@
 .week-shopping-actions{display:flex;flex-wrap:wrap;gap:8px}
 .week-shopping-actions a,.week-shopping-actions button{min-height:42px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;border:1.5px solid var(--rp-plum);background:transparent;color:var(--rp-plum);font-weight:600;font-size:.88rem;text-decoration:none;cursor:pointer}
 .week-shopping-actions a{background:var(--rp-plum);color:var(--rp-surface)}
+
+.rp-shopping-export{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center;width:100%;box-sizing:border-box}
+.rp-shopping-export>button,.rp-shopping-export>a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 12px!important;border-radius:9px!important;border:1px solid var(--rp-line,#d9cedf)!important;background:var(--rp-surface,#fff)!important;color:var(--rp-plum,#54354f)!important;font:inherit;font-size:.85rem!important;font-weight:650!important;text-decoration:none;cursor:pointer;white-space:normal;text-align:center;box-sizing:border-box}
+.rp-shopping-export>a{background:#38654b!important;color:white!important;border-color:#38654b!important}
+.rp-shopping-export>button:disabled{opacity:.6;cursor:wait}
+.rp-shopping-export>p{flex-basis:100%;margin:0;font-size:.8rem}
+@media(max-width:480px){.rp-shopping-export>button,.rp-shopping-export>a{flex:1 1 100%}}

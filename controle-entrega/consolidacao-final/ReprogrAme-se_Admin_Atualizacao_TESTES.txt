@@ -1,0 +1,28 @@
+PASS unauthenticated blocked
+PASS invalid signature blocked
+PASS ordinary account sharing admin email blocked
+PASS paid ordinary account blocked
+PASS revoked admin session blocked
+PASS admin without paid subscription admitted
+PASS admin route no-store
+PASS empty allowlist fails closed
+PASS ordinary admin write blocked
+PASS valid CRM stage write
+PASS invalid CRM stage rejected
+PASS invalid date rejected
+PASS invalid admin target rejected
+PASS ordinary community admin blocked
+PASS invalid community URL rejected
+PASS admin community update
+PASS no subscription no community invitation
+PASS settings validation
+PASS support settings update
+PASS support settings consumed by member
+PASS feedback submitted by member
+PASS feedback invalid category rejected
+PASS feedback hidden from regular account
+PASS admin feedback retrieval
+PASS dashboard calculation
+PASS AI usage actual counters
+PASS expiry stacks payments
+27 checks passed; simulated database/session store, no live Mongo.

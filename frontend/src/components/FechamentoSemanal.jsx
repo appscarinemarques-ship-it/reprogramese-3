@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CATALOGO_RECEITAS } from '@/data/CatalogoReceitas';
+import {usePrivateCatalog} from '@/utils/privateCatalog';
 import { readEditorialProgress } from '@/utils/editorialProgress';
 import { readNutritionScopedJson } from '@/utils/nutritionScopedStorage';
 import { readWeeklyReflection, saveWeeklyReflection } from '@/utils/weeklyReflection';
@@ -11,7 +11,7 @@ const slots = [
   ['snack', 'Lanche'],
   ['dinner', 'Jantar'],
 ];
-const recipeNames = new Map(CATALOGO_RECEITAS.map(recipe => [String(recipe.id), recipe.name]));
+
 const cardClass = 'rounded-2xl border border-[#e9e1ef] bg-white p-4 sm:p-5';
 const primaryClass = 'inline-flex min-h-11 items-center rounded-lg bg-[#5C3B87] px-4 py-2 font-semibold text-white';
 const fieldClass = 'min-h-20 w-full rounded-lg border border-[#d8cce2] p-3';
@@ -23,10 +23,12 @@ export default function FechamentoSemanal({ week, weekName, userScope, weekCompl
   const { completedDays } = readEditorialProgress(week);
   const completedCount = weekComplete ? 7 : completedDays.length;
   const planning = readNutritionScopedJson('reprograme:planejamento-livre:' + week, {}, userScope);
+  const {data:catalog}=usePrivateCatalog(Object.keys(planning).length>0);
+  const recipeNames=new Map(catalog.recipes.map(recipe=>[String(recipe.id),recipe.name]));
   const meals = slots.flatMap(([key, label]) => {
     const value = planning?.[key];
     return typeof value === 'string' || typeof value === 'number'
-      ? [[label, recipeNames.get(String(value)) || String(value)]]
+      ? [[label, recipeNames.get(String(value)) || 'Receita registrada']]
       : [];
   }).filter(([, name]) => name.trim());
 

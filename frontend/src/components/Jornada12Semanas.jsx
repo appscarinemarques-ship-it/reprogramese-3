@@ -1,3 +1,4 @@
+import {useEssential} from '@/components/FreemiumOffer';
 import React, { useEffect, useState } from 'react';
 import { ChevronRight, Sprout, Flower2, Dumbbell, Infinity, Moon, Waves, Layers, Activity, Heart, Droplet, Footprints, Brain, Users, Utensils, RefreshCw, Compass } from 'lucide-react';
 import './Jornada12Semanas.css';
@@ -28,6 +29,7 @@ const WEEKS = [
   { title: 'Autonomia e identidade', subtitle: 'Caber em mim mesma', description: 'Como montar o seu próprio sistema, com escolhas que façam sentido na vida real.' },
 ];
 export default function Jornada12Semanas({ onOpenWeek, onOpenToday, onOpenMoment, onReviewMoment, onOpenJourney, onOpenContinuity, onBrowseRecipes, onOpenFreePlan, onOpenNutriScan, onOpenStrategy, onOpenCora, onOpenProgress, onOpenLibrary, onOpenMovement, userScope = 'guest', view = 'jornada' }) {
+  const essential=useEssential();
   const [syncWarning, setSyncWarning] = useState(false);
   const storageKey = journeyProgressKey(userScope);
   const [progress, setProgress] = useState(() => readJourneyProgress(userScope));
@@ -146,7 +148,7 @@ export default function Jornada12Semanas({ onOpenWeek, onOpenToday, onOpenMoment
           <h2 id={`j12-feature-title-${phaseIndex}`}>{phase.name}</h2>
           <p className="j12-feature-lead">{['Antes de exigir mais de si, aprenda a cuidar melhor da sua base.','Comece a entender os sinais do seu corpo.','Construa recursos para continuar.','Leve suas escolhas para a vida real.'][phaseIndex]}</p>
           <p>{phase.description}</p>
-          <div className="j12-week-grid">{[0,1,2].map(offset => {const week=firstWeek+offset; const Icon=WEEK_ICONS[week-1]; const status=weekStatus(week); return <button type="button" key={week} onClick={() => onOpenWeek(week)} aria-label={`Abrir semana ${week}: ${WEEKS[week-1].title}`}><Icon size={34} strokeWidth={1.4}/><b>Semana {String(week).padStart(2,'0')}</b><span>{WEEKS[week-1].title}</span><small>{status==='done'?'Concluída':status==='current'?'Semana atual':'Consultar conteúdo'}</small></button>;})}</div>
+          <div className="j12-week-grid">{[0,1,2].map(offset => {const week=firstWeek+offset; const Icon=WEEK_ICONS[week-1]; const status=weekStatus(week); return <button type="button" key={week} onClick={() => onOpenWeek(week)} aria-label={`Abrir semana ${week}: ${WEEKS[week-1].title}`}><Icon size={34} strokeWidth={1.4}/><b>Semana {String(week).padStart(2,'0')}</b><span>{WEEKS[week-1].title}</span><small>{status==='done'?'Concluída':essential&&week>1?'Premium':status==='current'?'Semana atual':'Consultar conteúdo'}</small></button>;})}</div>
           <button type="button" className="j12-explore" onClick={() => onOpenWeek([firstWeek, firstWeek + 1, firstWeek + 2].includes(currentWeek) ? currentWeek : firstWeek)}>Explorar esta fase <ChevronRight size={19}/></button>
           <p className="j12-phase-progress">{phaseDone} de 3 semanas concluídas</p>
           {milestone.complete && <div className="j12-phase-complete" data-testid={`fase-concluida-${phaseIndex+1}`}>

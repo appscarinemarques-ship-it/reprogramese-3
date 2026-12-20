@@ -38,6 +38,9 @@ let webpackConfig = {
     },
     configure: (webpackConfig) => {
 
+      // Do not distribute source maps with the commercial web build.
+      if (!isDevServer) webpackConfig.devtool = false;
+
       // Add ignored patterns to reduce watched directories
         webpackConfig.watchOptions = {
           ...webpackConfig.watchOptions,

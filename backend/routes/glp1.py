@@ -122,9 +122,9 @@ async def get_summary(request: Request):
     ).sort("date", 1).limit(1).to_list(1)
     # Mesmo critério do Meu Progresso: data mais recente; no empate, o registro do Meu Progresso.
     latest = max([(str(r.get("date") or "")[:10], 0, r) for r in daily_rows] + [(str(r.get("date") or "")[:10], 1, r) for r in progress_rows], key=lambda x: (x[0], x[1]), default=(None, None, None))[2]
-    initial_weight = profile.get("peso_inicial") or v2_profile.get("weight_kg") or user_health.get("peso_inicial") or user_health.get("peso") or (first_progress[0]["weight"] if first_progress else None)
-    current_weight = (latest.get("weight") if latest else None) or profile.get("peso_atual") or v2_profile.get("weight_kg") or user_health.get("peso")
-    height_cm = profile.get("altura") or v2_profile.get("height_cm") or user_health.get("altura")
+    initial_weight = user_health.get("peso_inicial") or profile.get("peso_inicial") or v2_profile.get("weight_kg") or user_health.get("peso") or (first_progress[0]["weight"] if first_progress else None)
+    current_weight = (latest.get("weight") if latest else None) or user_health.get("peso") or profile.get("peso_atual") or v2_profile.get("weight_kg")
+    height_cm = user_health.get("altura") or profile.get("altura") or v2_profile.get("height_cm")
     initial_bmi = round(initial_weight / ((height_cm / 100) ** 2), 1) if isinstance(initial_weight, (int, float)) and isinstance(height_cm, (int, float)) and height_cm > 0 else None
     total_lost = round(initial_weight - current_weight, 1) if isinstance(initial_weight, (int, float)) and isinstance(current_weight, (int, float)) else None
     rows = await database.reprograme_glp1_applications.find(
@@ -141,10 +141,11 @@ async def get_summary(request: Request):
     return {
         "enabled": True,
         "health_consent": True,
-        "initial_weight": initial_weight,
-        "current_weight": current_weight,
-        "initial_bmi": initial_bmi,
-        "total_lost": total_lost,
+        "hide_weight": prefs.get("hide_weight") is True,
+        "initial_weight": None if prefs.get("hide_weight") else initial_weight,
+        "current_weight": None if prefs.get("hide_weight") else current_weight,
+        "initial_bmi": None if prefs.get("hide_weight") else initial_bmi,
+        "total_lost": None if prefs.get("hide_weight") else total_lost,
         "last_application": {"date": last.get("date"), "medication": last.get("medication")} if last else None,
         "next_application": next_application,
         "application_weekday": weekday,

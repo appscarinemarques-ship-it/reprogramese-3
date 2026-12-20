@@ -1,0 +1,201 @@
+{
+  "name": "ReprogrAme-se_Cora_2.1_Comportamento_Integrado",
+  "base": "reprogramese-2-main.zip",
+  "kind": "incremental",
+  "status": "codigo incremental; testes locais; homologacao pendente",
+  "replaces": [
+    "ReprogrAme-se_Cora_Interface.zip",
+    "ReprogrAme-se_Cora_2.0_Implementacao.zip",
+    "ReprogrAme-se_Nutricao_Ajuste_Pontual.zip",
+    "ReprogrAme-se_Nutricao_Receitas_e_Compras.zip"
+  ],
+  "preserve": [
+    "Landing V5",
+    "Nutrição Ajuste Pontual",
+    "Receitas e Compras",
+    "Admin Atualização"
+  ],
+  "integration": "python integration/integrar_cora.py",
+  "files": [
+    {
+      "path": "LEIA-ME.md",
+      "sha256": "dbd6269645087afc485316abe825b43c440e001d84732033ee484d90c3df2677"
+    },
+    {
+      "path": "TESTES.txt",
+      "sha256": "246fc76e28881a29ed884eb876b2c977954d86f0c4fafa4d6db34a807f794e51"
+    },
+    {
+      "path": "backend/data/cora_knowledge.generated.json",
+      "sha256": "97995b0a3920493b7afe7cc8609f6b632d6afc96d54e3afd3b615b26fd13ad38"
+    },
+    {
+      "path": "backend/data/cora_recipes.generated.json",
+      "sha256": "94e34f70e297450681ba7f7d69b7a5f3bb012463709cb694622bddd738f513ae"
+    },
+    {
+      "path": "backend/routes/account_sync.py",
+      "sha256": "989c7f302fa9b84923a76b0d77df4607d24b5282c4b82896a0332d70d48bdbe6"
+    },
+    {
+      "path": "backend/routes/cora.py",
+      "sha256": "ef5335f3acd4ee27c69ecd7c78aeb31e304c1d966fbab0058da8fadb5a61689e"
+    },
+    {
+      "path": "backend/routes/cora_admin.py",
+      "sha256": "09e44a3ab7a61eab50ee65f2fc37eb92f6c48835bd0480f5670e376324c1456c"
+    },
+    {
+      "path": "backend/routes/cora_knowledge.py",
+      "sha256": "ae892cf1e0e836a395812808f097d2e847d3ad42a11f29a2ec45ed0aeeaa59ad"
+    },
+    {
+      "path": "backend/routes/cora_personality.py",
+      "sha256": "6691e125e3740afd4f427b647a1eeaed319ca85ec511c4f290f6e86507deb26f"
+    },
+    {
+      "path": "backend/tests/test_cora_v2_unit.py",
+      "sha256": "c9ad64b37b19daa921509973a370d34f0f1eb2a699e980afa32aed3a33ac0592"
+    },
+    {
+      "path": "controle-entrega/cora-2.0/MATRIZ.md",
+      "sha256": "cfb6dd875a10ca338c2025242f9bbaa95238b19984873d1dda8915d093a2ccba"
+    },
+    {
+      "path": "controle-entrega/cora-2.0/cenarios.json",
+      "sha256": "6519286c205e8a5ac3f3025d53e273767f159978fd234a9d240c0df660476ab1"
+    },
+    {
+      "path": "frontend/public/branding/cora/acolhe.webp",
+      "sha256": "8d8307bdac67f65ff4e79f384736af1741d85461d6cd2f07605547df75bf15ed"
+    },
+    {
+      "path": "frontend/public/branding/cora/calma.webp",
+      "sha256": "581aac261eea77e06312fa1e697f90025be22a307f7fe8bb3c9581bcd43bdb14"
+    },
+    {
+      "path": "frontend/public/branding/cora/celebra.webp",
+      "sha256": "f8eec2a6ae4812cc766aeab4e58c0d3985d443db7b8b3054b35565f5426e494c"
+    },
+    {
+      "path": "frontend/public/branding/cora/cuida.webp",
+      "sha256": "4413f10ca1fdb89a5f58cc8fdda9973cae1812aaee9685ad402bd9f2276f7599"
+    },
+    {
+      "path": "frontend/public/branding/cora/reflete.webp",
+      "sha256": "45eed28416f5a578a80d1e2f02ffea8ec33250f691dfcf43f979888f96f13794"
+    },
+    {
+      "path": "frontend/src/components/BehaviorTools.css",
+      "sha256": "62ceab908f431e5240c2354daa3d04f50f68e413f390d77fc025ce12ee68452a"
+    },
+    {
+      "path": "frontend/src/components/BehaviorTools.jsx",
+      "sha256": "dfb67b13c2c54d82572d4989e81f4f1990ead79a01ffba5ac630295e95e63a8e"
+    },
+    {
+      "path": "frontend/src/components/CoraChat.jsx",
+      "sha256": "1763c2448352fc0ce882b21e3c51faf05d71a3a2478e34cd68823fb4d5ad87cb"
+    },
+    {
+      "path": "frontend/src/components/CoraHomeCard.jsx",
+      "sha256": "3961e8c7ce6f7c7a427e751bd1425844ca2a026030fe1fca40832be39f779a3f"
+    },
+    {
+      "path": "frontend/src/components/CoraMentorPanel.css",
+      "sha256": "aa19fd05ff3db93b8b0df823cb83cc3f75c9d48ac16de6d5940feb0346ce4e1c"
+    },
+    {
+      "path": "frontend/src/components/CoraMentorPanel.jsx",
+      "sha256": "56e3bb6ff716fe4576e6b0181b591c59fc78c6e5f10c0b5eb517df8c04f3b34b"
+    },
+    {
+      "path": "frontend/src/components/MeuPlanejamento.css",
+      "sha256": "05c159d367b99077947bb4d8da891074385736f91eafbb5aed63a5df80ce48cc"
+    },
+    {
+      "path": "frontend/src/components/MeuPlanejamento.jsx",
+      "sha256": "15f7085143082296e26d16b61a7cc5052ad3e4af45869db29ed35e08dab8d568"
+    },
+    {
+      "path": "frontend/src/components/ShoppingList.css",
+      "sha256": "78151a70346bdb8fe2a86c98cd38ab518ed83946e2ddf61b5cd1914874b8216a"
+    },
+    {
+      "path": "frontend/src/components/ShoppingList.jsx",
+      "sha256": "c460d77367a93d37fc1ffef9dbc833f9369493b7621e604bdb3ff68acbadb57a"
+    },
+    {
+      "path": "frontend/src/pages/CatalogoAlimentacaoFuncional.jsx",
+      "sha256": "c81da136da8b7bcae3366e46090f837156fa293ce457188bb6c30c59ad56c60f"
+    },
+    {
+      "path": "frontend/src/pages/CoraAdminPage.css",
+      "sha256": "989c4bbd9eff2f4a71931e430596a20d97734cfcfb80f38db6fe3dd1dadc53ca"
+    },
+    {
+      "path": "frontend/src/pages/CoraAdminPage.jsx",
+      "sha256": "3d4943bcc66fa37ec90f7730bcd4891fbd92d0d6f6140b614e45dadda0172875"
+    },
+    {
+      "path": "frontend/src/pages/MeuMomento.jsx",
+      "sha256": "39310ff62af34548d0b8ec6f3d4dd9cae90940835868013ec34a56e598bf5260"
+    },
+    {
+      "path": "frontend/src/pages/MeuProgresso.jsx",
+      "sha256": "d3e06ea8b6cb0c4bce151d3c2420267c5188cab73de88cdc840ac5630070f803"
+    },
+    {
+      "path": "frontend/src/pages/NutriScan.jsx",
+      "sha256": "0ce8771a04205b9b49b6f5dc65ecfb9928114c8fce574f90603c83050d350d04"
+    },
+    {
+      "path": "frontend/src/pages/NutricaoGuiadaSemanal.jsx",
+      "sha256": "47a40244126351a55a0c64810aebf7d6281b6fe77ca712465d124a2bc5124f83"
+    },
+    {
+      "path": "frontend/src/pages/NutricaoLivreSemanal.jsx",
+      "sha256": "c3c1819f002044de0f0b6ed9341e8f6bf9c8f1e60c291b06e8b6e735f79a5fe7"
+    },
+    {
+      "path": "frontend/src/pages/SemanaConteudo.jsx",
+      "sha256": "c0f17483d994ca1d8bd3e327473fecf69dcc37118f69ad46f26a0c963f61ebbe"
+    },
+    {
+      "path": "frontend/src/utils/accountSync.js",
+      "sha256": "280f5fccc15fb7f200a1ca523628eec98d6a20aba913876b7233220922d91164"
+    },
+    {
+      "path": "frontend/src/utils/behaviorTools.js",
+      "sha256": "b86e9dd38612ab9d6b76709e26912977c154ffe91cf91b2158c3f317cd0e4951"
+    },
+    {
+      "path": "frontend/src/utils/coraExperience.js",
+      "sha256": "b4f48d1961084f0e1d1801600e252871a7f1dbc0dd7be2956ba614cc9a54b9df"
+    },
+    {
+      "path": "frontend/src/utils/coraMentor.js",
+      "sha256": "46320c1a1656657f7ea09f0bd49caa9ddb47c538857316e21da70703b503abfa"
+    },
+    {
+      "path": "frontend/src/utils/coraPresentation.js",
+      "sha256": "2b1944ffeb6cdf9f8a4de43643d84d72efcecf1678de711c62b6c30d1c0a1f33"
+    },
+    {
+      "path": "frontend/src/utils/meuMomento.js",
+      "sha256": "8b93de85ccd71c6f821ecac8e800b0439ca6eb5c44b8f65312ae823c1e7096f1"
+    },
+    {
+      "path": "frontend/src/utils/shoppingExport.js",
+      "sha256": "b27648e9d58b5b49dfb839bdecc740d1c6859f371ba71f4609c2ffc8e8538ae7"
+    },
+    {
+      "path": "frontend/src/utils/shoppingList.js",
+      "sha256": "1d965cced9250a6a0c8829da1fe8357a8d1d069934bfc8bb66f642f45e3797d2"
+    },
+    {
+      "path": "integration/integrar_cora.py",
+      "sha256": "0ae2ec229a6bfbb75f832cb8114cc373755f878d20da7f15c04f9b5d0e7074b8"
+    }
+  ]
+}

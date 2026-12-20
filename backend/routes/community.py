@@ -8,10 +8,11 @@ import os
 import re
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, HTTPException, Request
-from pydantic import BaseModel
+from fastapi import APIRouter, HTTPException, Request, Response
+from pydantic import BaseModel, Field
 
 from routes.authz import authenticated_user_id
+from routes.admin_access import is_admin as _is_admin
 from routes.commercial import status as subscription_status
 
 router = APIRouter()
@@ -32,23 +33,18 @@ class AcceptPayload(BaseModel):
 class AdminPayload(BaseModel):
     url: str = ""
     enabled: bool = True
+    nutritionist_schedule: str | None = Field(default=None, max_length=1200)
 
 
 async def _settings(db):
     doc = await db.app_settings.find_one({"_id": SETTINGS_ID}) or {}
-    url = doc.get("url") or os.getenv("COMMUNITY_WHATSAPP_URL", "").strip()
-    return {"url": url if LINK_RE.match(url or "") else "", "enabled": doc.get("enabled", True)}
+    url = doc.get("url") if "url" in doc else os.getenv("COMMUNITY_WHATSAPP_URL", "").strip()
+    return {"url": url if LINK_RE.match(url or "") else "", "enabled": doc.get("enabled", True), "nutritionist_schedule": str(doc.get("nutritionist_schedule") or "")[:1200]}
 
 
 async def _active(db, uid):
     return (await subscription_status(db, uid))["active"]
 
-
-async def _is_admin(db, uid):
-    admins = {e.strip().lower() for e in os.getenv("ADMIN_EMAILS", "").split(",") if e.strip()}
-    user = await db.users.find_one({"user_id": uid}, {"email": 1})
-    email = (user or {}).get("email") or ""
-    return bool(email and email == email.lower() and email in admins)
 
 
 @router.get("/community/status")
@@ -60,6 +56,7 @@ async def community_status(request: Request):
     return {
         "available": bool(cfg["enabled"] and cfg["url"]) and await _active(db, uid),
         "rules_version": RULES_VERSION,
+        "nutritionist_schedule": cfg["nutritionist_schedule"],
         "accepted": member.get("rules_version") == RULES_VERSION,
         "invite_dismissed": bool(member.get("invite_dismissed_at")),
         "invite_opened": bool(member.get("invite_opened_at")),
@@ -97,7 +94,8 @@ async def community_dismiss(request: Request):
 
 
 @router.get("/admin/community")
-async def admin_get(request: Request):
+async def admin_get(request: Request, response: Response):
+    response.headers["Cache-Control"] = "private, no-store"
     db = request.app.state.db
     uid = authenticated_user_id(request)
     if not await _is_admin(db, uid):
@@ -108,7 +106,8 @@ async def admin_get(request: Request):
 
 
 @router.put("/admin/community")
-async def admin_put(data: AdminPayload, request: Request):
+async def admin_put(data: AdminPayload, request: Request, response: Response):
+    response.headers["Cache-Control"] = "private, no-store"
     db = request.app.state.db
     uid = authenticated_user_id(request)
     if not await _is_admin(db, uid):
@@ -116,7 +115,9 @@ async def admin_put(data: AdminPayload, request: Request):
     url = data.url.strip()
     if url and not LINK_RE.match(url):
         raise HTTPException(400, "Informe um link de convite do WhatsApp (https://chat.whatsapp.com/...).")
-    await db.app_settings.update_one(
-        {"_id": SETTINGS_ID}, {"$set": {"url": url, "enabled": data.enabled, "updated_at": now(), "updated_by": uid}}, upsert=True
-    )
+    fields={"url": url, "enabled": data.enabled, "updated_at": now(), "updated_by": uid}
+    if data.nutritionist_schedule is not None:
+        fields["nutritionist_schedule"]=data.nutritionist_schedule.strip()
+    await db.app_settings.update_one({"_id": SETTINGS_ID}, {"$set": fields}, upsert=True)
+    await db.admin_audit.insert_one({"actor": uid, "action": "community.update", "target": SETTINGS_ID, "at": now()})
     return await _settings(db)

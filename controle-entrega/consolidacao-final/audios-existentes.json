@@ -1,0 +1,47 @@
+[
+  {
+    "path": "backend/data/audiobooks/cerebro-fome/integral.mp3",
+    "bytes": 29322371,
+    "sha256": "27c37557ec132f85290112daec1cab7f6174e1333720694bffd1a121197ef282"
+  },
+  {
+    "path": "backend/data/audiobooks/cerebro-fome/a-fome-que-nao-vem-do-estomago-5308f68b010d1af4.mp3",
+    "bytes": 48094195,
+    "sha256": "5308f68b010d1af4e2f38cd9d607ac1a37b64fc48eb72ec6a45959f5db4d050d"
+  },
+  {
+    "path": "backend/data/audiobooks/musculos/integral-1eb452d8de55cb9f.m4b",
+    "bytes": 21945981,
+    "sha256": "1eb452d8de55cb9fce05db4fbd4887f0b58177a40b60e316706c6ebdded38bc7"
+  },
+  {
+    "path": "backend/data/audiobooks/caneta/integral-e8c4da3a602340d8.mp3",
+    "bytes": 19546629,
+    "sha256": "e8c4da3a602340d8f3c83b97a2c90a83222c117590f1fa11c7cbad62ecb59e99"
+  },
+  {
+    "path": "backend/data/audiobooks/prazer/integral-6c0fcb2d715d85ff.mp3",
+    "bytes": 42682605,
+    "sha256": "6c0fcb2d715d85ff34a6979a9004864b8566754e603e6196b07969ae252b52a9"
+  },
+  {
+    "path": "backend/data/audiobooks/pele/integral-b15b153068a5ac86.mp3",
+    "bytes": 16598637,
+    "sha256": "b15b153068a5ac86fa86a5a93b3d17a89b21b874681a21ced22fc445d06fe12a"
+  },
+  {
+    "path": "backend/data/audiobooks/cerebro-idade/integral-77ce9d3e9dea59a9.m4b",
+    "bytes": 13473872,
+    "sha256": "77ce9d3e9dea59a939bd67b554782550ad221f69cf06b135ea67cc323cb720cf"
+  },
+  {
+    "path": "backend/data/audiobooks/recomeco/integral-0c6a502bc0b3dacf.m4b",
+    "bytes": 24573530,
+    "sha256": "0c6a502bc0b3dacf83ac0ce86bdf3c8016ff0d8ce8306aeeb8f1eb424f778a4c"
+  },
+  {
+    "path": "backend/data/audiobooks/peso-invisivel/integral-864126f600d4a134.mp3",
+    "bytes": 33033710,
+    "sha256": "864126f600d4a1347d2496c7bdb391f08ecd40ca8e7342654407e29459deaa6c"
+  }
+]

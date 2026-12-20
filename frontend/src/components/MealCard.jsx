@@ -1,3 +1,4 @@
+import {hasRestrictions,suggestible,restrictionMessage} from '@/utils/foodRestrictions.mjs';
 import RecipeImage from '@/components/RecipeImage';
 import React, { useEffect, useRef, useCallback, useState } from 'react';
 import { ChevronDown, ChevronUp, ChevronRight, Sparkles, Sun, Coffee, Utensils, Apple, Moon, Star } from 'lucide-react';
@@ -29,7 +30,7 @@ const MealCard = ({
   receitasFavoritas = [],
   toggleFavorito,
   selectedOptionId,
-  onSelectOption
+  onSelectOption, foodProfile, foodUnavailable=false
 }) => {
   const expandedRef = useRef(null);
   const config = MEAL_CONFIG[mealKey];
@@ -43,6 +44,9 @@ const MealCard = ({
   const previewOption = options[previewIndex] || options[0];
   const selectedOption = options[selectedIndex] || options[0];
   const receitaPrincipal = previewOption?.receitaId ? getReceita(previewOption.receitaId) : null;
+  const selectedRecipe=selectedOption?.receitaId?getReceita(selectedOption.receitaId):null;
+  const restricted=hasRestrictions(foodProfile);
+  const canChoose=!foodUnavailable&&(!restricted||!!receitaPrincipal&&suggestible(receitaPrincipal,foodProfile));
   const touchStart = useRef(null);
   const getPoint = event => event.touches?.[0] || event.changedTouches?.[0] || event;
   const handleSwipeStart = event => {
@@ -141,7 +145,7 @@ const MealCard = ({
             color: '#5C3B87',
             margin: 0
           }}>
-            {selectedOption?.nome}
+            {selectedOption?.nome}{restricted&&<small style={{display:"block",color:"#7d4222"}}>{restrictionMessage(selectedRecipe,foodProfile)}</small>}
           </p>
         </div>
 
@@ -259,7 +263,8 @@ const MealCard = ({
             <button type="button" onClick={() => setPreviewIndex(current => Math.max(0, current - 1))} disabled={previewIndex === 0} style={{ flex: 1, padding: '.65rem', border: '1px solid #DED4ED', borderRadius: 9, background: '#fff', cursor: previewIndex === 0 ? 'not-allowed' : 'pointer' }}>← Anterior</button>
             <button type="button" onClick={() => setPreviewIndex(current => Math.min(options.length - 1, current + 1))} disabled={previewIndex === options.length - 1} style={{ flex: 1, padding: '.65rem', border: '1px solid #DED4ED', borderRadius: 9, background: '#fff', cursor: previewIndex === options.length - 1 ? 'not-allowed' : 'pointer' }}>Próxima →</button>
           </div>
-          {onSelectOption && <button type="button" onClick={() => onSelectOption(previewOption.id)} style={{ width: '100%', padding: '.8rem', marginBottom: '1rem', border: 0, borderRadius: 10, background: config.cor, color: '#fff', fontWeight: 700, cursor: 'pointer' }}>
+          {restricted&&<p style={{color:"#7d4222",fontSize:".9rem"}}>{restrictionMessage(receitaPrincipal,foodProfile)}</p>}
+          {onSelectOption && <button type="button" disabled={!canChoose} onClick={() => {if(canChoose)onSelectOption(previewOption.id);}} style={{ width: '100%', padding: '.8rem', marginBottom: '1rem', border: 0, borderRadius: 10, background: config.cor, color: '#fff', fontWeight: 700, cursor: 'pointer' }}>
             {selectedOption?.id === previewOption?.id ? 'Receita escolhida' : `Escolher ${previewOption?.nome}`}
           </button>}
 

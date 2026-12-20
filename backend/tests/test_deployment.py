@@ -14,7 +14,9 @@ def test_bad_production(override):
 
 def test_checkout_requires_homologation():
     with pytest.raises(RuntimeError): validate_deployment(BASE | PAY)
-    validate_deployment(BASE | PAY | {'COMMERCIAL_HOMOLOGATED':'true'})
+    with pytest.raises(RuntimeError): validate_deployment(BASE | PAY | {'COMMERCIAL_HOMOLOGATED':'true'})
+    legal = {'RP_LEGAL_VERSION':'1.0','RP_LEGAL_TERMS_URL':'https://app.example.com/docs/terms-v1','RP_LEGAL_PRIVACY_URL':'https://app.example.com/docs/privacy-v1','RP_LEGAL_APPROVED':'true'}
+    validate_deployment(BASE | PAY | {'COMMERCIAL_HOMOLOGATED':'true'} | legal)
 
 @pytest.mark.parametrize('override',[{'MP_WEBHOOK_SECRET':''},{'MP_ACCESS_TOKEN':''},{'MP_COLLECTOR_ID':'abc'},{'PUBLIC_APP_URL':'http://example.com'},{'PUBLIC_APP_URL':'https://example.com/path'}])
 def test_checkout_configuration(override):

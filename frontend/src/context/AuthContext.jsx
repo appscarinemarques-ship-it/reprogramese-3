@@ -20,6 +20,8 @@ async function request(path, body, token) {
     if (!response.ok) {
       const error = new Error(response.status === 401 ? 'Confira seu e-mail e senha ou entre novamente.' :
         response.status === 400 ? 'Confira o cadastro. Se já tem conta, faça login.' :
+        response.status === 409 ? 'Confira a versão dos documentos e confirme seu aceite.' :
+        response.status === 429 ? 'Muitas tentativas. Tente novamente mais tarde.' :
         'Não foi possível concluir. Tente novamente.');
       error.status = response.status;
       throw error;
@@ -35,6 +37,7 @@ function offlineUser(token) {
     if (!cached || cached.token !== token || isTokenExpired(token) || localStorage.getItem('menopausa_user_id') !== cached.user_id) return null;
     if (!cached.config || cached.subscription?.required && !cached.subscription?.active) return null;
     const expires = Date.parse(cached.subscription?.expires_at || '');
+    if(cached.subscription?.freemium_staging&&cached.subscription?.tier==='premium'&&Number.isFinite(expires)&&expires<=Date.now())return {...cached,subscription:{...cached.subscription,active:false,tier:'essencial'}};
     if (cached.subscription?.required && Number.isFinite(expires) && expires < Date.now()) return null; // assinatura vencida não abre offline
     return cached;
   } catch { return null; }
@@ -119,12 +122,15 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     if (!user) return;
     let pending = false;
+    let checkedTierAt=Date.now();
     const check = async () => {
       const token = getValidToken();
       if (!token) return forget();
       if (user.token !== token) return window.location.reload();
       const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-      if (pending || payload.exp * 1000 - Date.now() > 900000) return;
+      if (pending) return;
+      const checkTier=user.subscription?.freemium_staging&&(Date.now()-checkedTierAt>=60000 || (user.subscription.tier==='premium'&&Date.parse(user.subscription.expires_at||'')<=Date.now()));
+      if(payload.exp*1000-Date.now()>900000){if(checkTier){checkedTierAt=Date.now();pending=true;const epoch=generation.current;try{const me=await request('/api/auth/me',null,token);if(epoch===generation.current&&me.user_id===user.user_id&&me.subscription){const subscription=me.subscription;setUser(old=>{if(old?.user_id!==user.user_id)return old;const next={...old,subscription};try{localStorage.setItem('menopausa_user',JSON.stringify(next));}catch{}return next;});}}catch(err){if(epoch===generation.current&&err.status===401)forget();}finally{pending=false;}}return;}
       pending = true;
       const epoch = generation.current;
       try {
@@ -171,7 +177,7 @@ export function AuthProvider({ children }) {
   const value = {
     user, isLoading, isSubmitting, error, apiEnabled:true, isAuthenticated:!!user,
     login: ({email,password}) => submit('/api/auth/login',{email:email.trim(),senha:password}),
-    register: ({name,email,password}) => submit('/api/auth/registrar',{nome:name.trim(),email:email.trim(),senha:password}),
+    register: ({name,email,password,legalDocumentId,legalAccepted=false}) => submit('/api/auth/registrar',{nome:name.trim(),email:email.trim(),senha:password,legal_document_id:legalDocumentId||null,legal_accepted:legalAccepted}),
     resetEnabled: Boolean(resetEndpoint),
     requestPasswordReset: email => resetEndpoint ? submit(resetEndpoint,{email},true) : Promise.reject(new Error('Recuperação indisponível.')),
     refreshSession, logout

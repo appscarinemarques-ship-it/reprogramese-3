@@ -1,4 +1,8 @@
 from fastapi import APIRouter, HTTPException, Request, Response
+from starlette.concurrency import run_in_threadpool
+from routes.auth_throttle import throttle
+from routes.legal_documents import acceptance
+from pydantic import StrictBool
 from pydantic import BaseModel, EmailStr, Field
 from typing import Optional
 from datetime import datetime, timezone, timedelta
@@ -40,10 +44,12 @@ class UserRegister(BaseModel):
     email: EmailStr
     senha: str = Field(min_length=8)
     nome: Optional[str] = None
+    legal_document_id: Optional[str] = Field(default=None, max_length=64)
+    legal_accepted: StrictBool = False
 
 class UserLogin(BaseModel):
     email: EmailStr
-    senha: str
+    senha: str = Field(max_length=256)
 
 def hash_senha(senha: str) -> str:
     """Hash password with bcrypt"""
@@ -88,8 +94,10 @@ def verify_jwt_token(token: str) -> dict:
 # ============== ENDPOINTS ==============
 
 @router.post("/registrar")
-async def registrar_usuario(dados: UserRegister, response: Response):
+async def registrar_usuario(dados: UserRegister, response: Response, request: Request):
     """Registra novo usuário"""
+    await throttle(db, request, "register", dados.email)
+    legal_record = acceptance(dados.legal_document_id, dados.legal_accepted)
     try:
         # Verificar se email já existe
         usuario_existente = await db.users.find_one({"email": dados.email})
@@ -98,7 +106,7 @@ async def registrar_usuario(dados: UserRegister, response: Response):
         
         # Criar novo usuário
         user_id = str(uuid.uuid4())
-        senha_hash = hash_senha(dados.senha)
+        senha_hash = await run_in_threadpool(hash_senha, dados.senha)
         
         novo_usuario = {
             "user_id": user_id,
@@ -113,6 +121,8 @@ async def registrar_usuario(dados: UserRegister, response: Response):
             }
         }
         
+        if legal_record is not None:
+            novo_usuario["legal_acceptances"] = [legal_record]
         await db.users.insert_one(novo_usuario)
         
         # Criar token JWT
@@ -133,19 +143,20 @@ async def registrar_usuario(dados: UserRegister, response: Response):
         raise HTTPException(status_code=500, detail="Não foi possível realizar o cadastro.")
 
 @router.post("/login")
-async def login_usuario(dados: UserLogin, response: Response):
+async def login_usuario(dados: UserLogin, response: Response, request: Request):
     """Faz login do usuário"""
+    await throttle(db, request, "login", dados.email)
     try:
         usuario = await db.users.find_one({"email": dados.email}, {"_id": 0})
         
-        if not usuario or not verify_senha(dados.senha, usuario.get("senha_hash", "")):
+        if not usuario or not await run_in_threadpool(verify_senha, dados.senha, usuario.get("senha_hash", "")):
             raise HTTPException(status_code=401, detail="Email ou senha incorretos")
         
         # Migrate legacy hash to bcrypt if needed
         import hashlib
         legacy_hash = hashlib.sha256(dados.senha.encode()).hexdigest()
         if usuario.get("senha_hash") == legacy_hash:
-            new_hash = hash_senha(dados.senha)
+            new_hash = await run_in_threadpool(hash_senha, dados.senha)
             await db.users.update_one({"email": dados.email}, {"$set": {"senha_hash": new_hash}})
         
         token = create_jwt_token(usuario["user_id"], usuario["email"])
@@ -178,8 +189,12 @@ async def get_current_user(request: Request):
         
         from routes.commercial import status, access_required
         subscription = await status(db, user_id)
+        from routes.freemium import enabled, PRODUCT_POLICY
+        freemium = enabled()
         return {
-            "subscription": {**subscription, "required": access_required()},
+            "subscription": {**subscription, "required": access_required() and not freemium,
+                "freemium_staging": freemium,
+                **({"tier": "premium" if subscription["active"] else "essencial", "policy": PRODUCT_POLICY} if freemium else {})},
             "success": True,
             "user_id": usuario["user_id"],
             "email": usuario.get("email", ""),
@@ -296,7 +311,8 @@ class ResetConfirm(BaseModel):
     senha: str = Field(min_length=8)
 
 @router.post('/password-reset')
-async def password_reset(data: ResetRequest):
+async def password_reset(data: ResetRequest, request: Request):
+    await throttle(db, request, "reset", data.email)
     import secrets, hashlib, asyncio, smtplib, ssl
     from email.message import EmailMessage
     host=os.getenv('SMTP_HOST'); sender=os.getenv('SMTP_FROM'); origin=os.getenv('PUBLIC_APP_URL','').rstrip('/')
@@ -324,10 +340,11 @@ async def password_reset(data: ResetRequest):
     return {'success':True,'message':'Se houver uma conta, enviaremos instruções.'}
 
 @router.post('/password-reset/confirm')
-async def password_reset_confirm(data: ResetConfirm):
+async def password_reset_confirm(data: ResetConfirm, request: Request):
+    await throttle(db, request, "reset-confirm", data.token)
     import hashlib
     digest=hashlib.sha256(data.token.encode()).hexdigest()
     current=datetime.now(timezone.utc)
-    result=await db.users.update_one({'reset_digest':digest,'reset_expiry':{'$gt':current}}, {'$set':{'senha_hash':hash_senha(data.senha),'password_reset_at':current},'$unset':{'reset_digest':'','reset_expiry':''}})
+    result=await db.users.update_one({'reset_digest':digest,'reset_expiry':{'$gt':current}}, {'$set':{'senha_hash':await run_in_threadpool(hash_senha, data.senha),'password_reset_at':current},'$unset':{'reset_digest':'','reset_expiry':''}})
     if not result.modified_count: raise HTTPException(400,'Link inválido ou expirado.')
     return {'success':True}

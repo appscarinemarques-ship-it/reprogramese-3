@@ -29,7 +29,11 @@ async def access_for_user(request, user_id):
 async def library_access(request: Request):
     enabled, complete = await access(request)
     user_id = authenticated_user_id(request)
+    from routes.freemium import enabled as freemium_enabled, FREE_BOOK
+    free_book = FREE_BOOK if freemium_enabled() and not enabled else None
     return JSONResponse({'enabled': enabled, 'journey_complete': complete,
+        **({'free_book_ids': [free_book]} if free_book else {}),
+        'samples': public_samples() if freemium_enabled() else {},
         'progress_scope': hmac.new(media_key(), user_id.encode(), hashlib.sha256).hexdigest()[:32],
         'audiobooks': {bid: public_audio(bid) for bid in BOOKS if enabled and (BOOKS[bid]['release_policy'] != 'end_of_program' or complete) and audio_tracks(bid)}}, headers=NO_CACHE)
 
@@ -39,9 +43,11 @@ async def read_book(book_id: str, request: Request):
     book = BOOKS.get(book_id)
     if not book:
         raise HTTPException(404, 'Livro não encontrado.')
-    if not enabled:
+    from routes.freemium import enabled as freemium_enabled, FREE_BOOK
+    free_book = freemium_enabled() and book_id == FREE_BOOK
+    if not enabled and not free_book:
         raise HTTPException(403, 'Acervo ainda não liberado.')
-    if book['release_policy'] == 'end_of_program' and not complete:
+    if book['release_policy'] == 'end_of_program' and not complete and not free_book:
         raise HTTPException(403, 'Disponível após concluir as 12 semanas.')
     file = ROOT / book['file']
     if not file.is_file():
@@ -159,3 +165,23 @@ async def audio_stream(book_id: str, track_id: str, request: Request, ticket: st
     if status == 206:
         headers['Content-Range'] = f'bytes {start}-{end}/{size}'
     return StreamingResponse(chunks(), status_code=status, media_type='audio/mpeg' if path.suffix == '.mp3' else 'audio/mp4', headers=headers)
+
+# Samples are actual independent audio files, not a client-side timer over a full book.
+SAMPLE_ROOT=ROOT.parent/'audio_samples'
+def public_samples():
+    try:
+        records=json.loads((SAMPLE_ROOT/'catalog.json').read_text(encoding='utf-8'))
+        return {x['book_id']:{'title':x['title'],'duration':x['duration']} for x in records if x['book_id'] in {'peso-invisivel','cerebro-fome'} and (SAMPLE_ROOT/(x['book_id']+'.mp3')).is_file()}
+    except (OSError,ValueError,KeyError,TypeError):
+        return {}
+
+@router.get('/samples/{book_id}')
+async def sample_audio(book_id:str,request:Request):
+    authenticated_user_id(request)
+    from routes.freemium import enabled as freemium_enabled
+    if not freemium_enabled() or book_id not in public_samples():
+        raise HTTPException(404,'Amostra indisponível.')
+    file=SAMPLE_ROOT/(book_id+'.mp3')
+    if file.is_symlink():
+        raise HTTPException(404,'Amostra indisponível.')
+    return FileResponse(file,media_type='audio/mpeg',headers=NO_CACHE)

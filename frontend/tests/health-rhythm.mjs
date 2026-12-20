@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {nativeHealth,unionMinutes,sleepMinutes,trend,readRhythm} from '../src/utils/healthRhythm.mjs';
+const a='2026-12-18T22:00:00Z',b='2026-12-19T06:00:00Z';
+assert.equal(nativeHealth({isNativePlatform:()=>false}),null);
+const fake={isNativePlatform:()=>true,getPlatform:()=> 'android',Plugins:{Health:{}}};assert.equal(nativeHealth(fake),fake.Plugins.Health);
+assert.equal(unionMinutes([{startDate:a,endDate:b},{startDate:a,endDate:b}],a,b),480);
+assert.equal(unionMinutes([],a,b),null);
+assert.equal(sleepMinutes([{startDate:a,endDate:b,sleepState:'inBed'}],a,b),null);
+assert.equal(sleepMinutes([{startDate:a,endDate:b,sleepState:'asleep'}],a,b),480);
+assert.deepEqual(trend([{steps:null},{steps:100},{steps:300}],'steps'),{count:2,average:200});
+const mock={queryAggregated:async ({dataType})=>{if(dataType==='steps')return {samples:[{startDate:'2026-12-19T00:00:00Z',value:1234}]};throw Error('denied');},readSamples:async()=>({samples:[{startDate:a,endDate:b,sleepState:'asleep'}]}),queryWorkouts:async()=>({workouts:[]})};
+const result=await readRhythm(mock,{now:new Date('2026-12-19T15:00:00Z'),days:7});assert.equal(result.length,7);assert.equal(result.at(-1).steps,1234);assert.equal(result.at(-1).distance,null);assert.equal(result.at(-1).sleep,480);assert.equal(result.at(-1).exercise,null);
+console.log('12 assertions passed; mocked native bridge only.');

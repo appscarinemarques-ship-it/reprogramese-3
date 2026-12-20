@@ -1,0 +1,2 @@
+TypeScript parser: 252 frontend source files, 0 syntax errors. No full build.
+Python AST: 75 files, zero syntax errors.

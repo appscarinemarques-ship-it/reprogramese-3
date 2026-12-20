@@ -115,7 +115,9 @@ async def root():
     return {"message": "Hello World"}
 
 @api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
+async def create_status_check(input: StatusCheckCreate, request: Request):
+    from routes.admin_access import require_admin
+    await require_admin(request)
     status_dict = input.model_dump()
     status_obj = StatusCheck(**status_dict)
     
@@ -127,7 +129,9 @@ async def create_status_check(input: StatusCheckCreate):
     return status_obj
 
 @api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
+async def get_status_checks(request: Request):
+    from routes.admin_access import require_admin
+    await require_admin(request)
     # Exclude MongoDB's _id field from the query results
     status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
     
@@ -658,6 +662,11 @@ api_router.include_router(tts_router)
 from routes.auth import router as auth_router, set_db as set_auth_db
 set_auth_db(db)
 api_router.include_router(auth_router, prefix="/auth", tags=["auth"])
+from routes.privacy_requests import router as privacy_router, admin_router as privacy_admin_router
+api_router.include_router(privacy_router)
+api_router.include_router(privacy_admin_router)
+from routes.legal_documents import router as legal_documents_router
+api_router.include_router(legal_documents_router)
 
 # Import and include Receitas router
 from routes.receitas import router as receitas_router, set_db as set_receitas_db
@@ -760,8 +769,15 @@ from routes.commercial import router as commercial_router
 api_router.include_router(commercial_router)
 from routes.private_content import router as private_content_router
 api_router.include_router(private_content_router)
+from routes.private_recipes import router as private_recipes_router
+api_router.include_router(private_recipes_router)
 from routes.community import router as community_router
 api_router.include_router(community_router)
+from routes.admin import router as admin_router, feedback_router
+api_router.include_router(admin_router)
+api_router.include_router(feedback_router)
+from routes.freemium_metrics import router as freemium_analytics_router
+api_router.include_router(freemium_analytics_router)
 app.include_router(api_router)
 
 # Middleware para no-cache em endpoints de auth
@@ -796,8 +812,13 @@ async def validate_security_configuration_and_indexes():
     await db.commercial_orders.create_index("payment_id", unique=True, sparse=True)
     await db.commercial_orders.create_index([("user_id",1),("state",1)])
     await db.revoked_sessions.create_index("expires", expireAfterSeconds=0)
+    await db.auth_attempts.create_index("expires", expireAfterSeconds=0)
+    await db.freemium_analytics.create_index("expires", expireAfterSeconds=0)
+    await db.privacy_deletion_requests.create_index([("created_at", 1), ("_id", 1)])
     await db.reprograme_progress.create_index([("user_id", 1), ("date", -1)], unique=True)
     await db.account_sync.create_index("user_id")
+    from routes.query_indexes import ensure_query_indexes
+    await ensure_query_indexes(db)
     # Índices de apoio à consulta; não únicos para não falhar em bancos antigos
     # que possam conter duplicatas legadas. A aplicação também deduplica inserções.
     try:

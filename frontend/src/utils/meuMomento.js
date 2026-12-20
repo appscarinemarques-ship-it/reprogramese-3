@@ -14,7 +14,7 @@ export function getMomentEntry(search) {
   const week=Number(params.get('semana'));
   const valid=validWeek(week);
   const requested=params.get('ferramenta');
-  const tool=['quiz','hunger','thought','letter','adjust','plate'].includes(requested)?requested:'home';
+  const tool=['quiz','hunger','thought','letter','adjust','plate','map','wave','attention','cards','environment','continuity','reflection'].includes(requested)?requested:'home';
   const focus=params.get('foco');
   const view=params.get('visao');
   const validFocus=valid&&(weekAnchor(week,focus)||/^dia-[1-7]$/.test(focus||''));

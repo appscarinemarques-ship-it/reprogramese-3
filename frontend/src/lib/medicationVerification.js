@@ -1,3 +1,4 @@
+import {getValidToken} from '@/utils/sanitize';
 const normalize = value => String(value || '').normalize('NFKC').toUpperCase().replace(/^(LOTE|LOT|L)\s*[:#-]?/i, '').replace(/[\s._:/\\-]/g, '').trim();
 
 function unavailableResult(input) {
@@ -19,7 +20,8 @@ export async function verifyMedication(input) {
   try {
     const response = await fetch(`${apiUrl}/api/glp1-seguranca/verificar`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getValidToken()||''}` },
+      cache: 'no-store',
       body: JSON.stringify(input),
     });
     if (response.ok) return response.json();

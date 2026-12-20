@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { addRecipe, formatQty, itemText, shareText } from '@/utils/shoppingList';
 import './ShoppingList.css';
+import { downloadShoppingPDF } from '@/utils/shoppingExport';
 
 export const shoppingListStorageKey = (week = null) => {
   let id = 'guest';
@@ -34,6 +35,30 @@ function downloadTextFile(items) {
   link.download = 'lista-de-compras.txt';
   link.click();
   URL.revokeObjectURL(url);
+}
+
+// Shared export actions: identical in the guided, free and full shopping lists.
+export function ShoppingExportActions({ items, weekNumber = null }) {
+  const [status, setStatus] = useState('');
+  const [busy, setBusy] = useState(false);
+  if (!items.length) return null;
+  const text = shareText(items, weekNumber);
+  const pdf = async () => {
+    setBusy(true); setStatus('');
+    try { await downloadShoppingPDF(items, weekNumber); setStatus('PDF gerado. Confira seus arquivos baixados.'); }
+    catch { setStatus('Não foi possível gerar o PDF. Tente novamente.'); }
+    finally { setBusy(false); }
+  };
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); setStatus('Lista copiada.'); }
+    catch { window.prompt('Copie sua lista de compras:', text); }
+  };
+  return <div className="rp-shopping-export">
+    <button type="button" disabled={busy} onClick={pdf} data-testid="shopping-download-pdf">{busy ? 'Gerando PDF…' : 'Baixar PDF'}</button>
+    <a href={'https://wa.me/?text=' + encodeURIComponent(text)} data-testid="shopping-send-whatsapp">Enviar pelo WhatsApp</a>
+    <button type="button" onClick={copy}>Copiar lista</button>
+    {status && <p role="status">{status}</p>}
+  </div>;
 }
 
 export function AddToShoppingList({ recipe, weekNumber = null }) {
@@ -80,8 +105,8 @@ export function WeekShoppingList({ weekNumber, description }) {
         </li>)}</ul>
       </div>)}</div>
       <div className="week-shopping-actions">
-        <a href={'https://wa.me/?text=' + encodeURIComponent(shareText(items))} target="_blank" rel="noopener noreferrer" data-testid="week-shopping-whatsapp">Compartilhar pelo WhatsApp</a>
-        <button type="button" data-testid="week-shopping-edit" onClick={() => window.dispatchEvent(new CustomEvent('reprograme:open-shopping-list', { detail: { weekNumber } }))}>Editar, adicionar ou exportar</button>
+        <ShoppingExportActions items={items} weekNumber={weekNumber} />
+        <button type="button" data-testid="week-shopping-edit" onClick={() => window.dispatchEvent(new CustomEvent('reprograme:open-shopping-list', { detail: { weekNumber } }))}>Editar ou adicionar itens</button>
       </div>
     </>}
   </section>;
@@ -151,10 +176,9 @@ export default function ShoppingList() {
       <button type="button" className="shopping-list-close" onClick={() => setOpen(false)}>Fechar</button>
       <h2 className="shopping-list-title">Lista de compras</h2><label>Período <select value={week || ""} onChange={e=>{const w=Number(e.target.value)||null;setWeek(w);setItems(readShoppingList(w));setUndo(null);setPeople(1);}}><option value="">Lista geral</option>{Array.from({length:12},(_,i)=><option key={i+1} value={i+1}>Semana {i+1}</option>)}</select></label>
       <div className="shopping-progress"><strong>{checked} de {items.length} itens comprados</strong><progress max={items.length || 1} value={checked}/></div>
-      <a className="shopping-list-whatsapp" href={'https://wa.me/?text=' + encodeURIComponent(shareText(items))} target="_blank" rel="noopener noreferrer">Compartilhar pelo WhatsApp</a>
+      <ShoppingExportActions items={items} weekNumber={week} />
       <details><summary>Mais ações</summary><div className="shopping-list-toolbar">
         <button type="button" className="shopping-list-action" onClick={() => downloadTextFile(items)}>Exportar TXT</button>
-        <button type="button" className="shopping-list-action" onClick={() => window.print()}>Exportar PDF</button>
         <button type="button" className="shopping-list-action" onClick={copyList}>Copiar lista</button>
         <button type="button" className="shopping-list-action" onClick={shareList}>Compartilhar lista</button>
         <button type="button" className="shopping-list-action" onClick={() => { setUndo(items); update(items.map(i=>({...i,checked:false}))); }}>Desmarcar todos</button>

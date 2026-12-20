@@ -1,13 +1,14 @@
 /* Atualização e notificações do ReprogrAme-se. */
-const RELEASE = '2026.12.13.31-movimento';
+const RELEASE = '2026.12.19.freemium5';
 const RELEASE_QUERY = '_rp_release';
 const OLD_APP_CACHE = /^(?:menopausa-|reprograme-|static-v1$|dynamic-v1$)/;
-const APP_CACHE_PATH = /^(?:\/$|\/index\.html$|\/offline\.html$|\/static\/|\/semana-\d+(?:[/?._-]|$)|\/(?:weekly-storage|semana-navegacao)\.js$|\/nutricao-|\/(?:jejum-inteligente|meu-momento)(?:[/?]|$)|\/api\/(?:receitas|planejamento|cora)(?:\/|$))/;
+const APP_CACHE_PATH = /^(?:\/$|\/index\.html$|\/offline\.html$|\/static\/|\/semana-\d+(?:[/?._-]|$)|\/(?:weekly-storage|semana-navegacao)\.js$|\/nutricao-|\/(?:jejum-inteligente|meu-momento)(?:[/?]|$)|\/api\/(?:receitas|nutrition|planejamento|cora)(?:\/|$))/;
 
-const APP_SHELL_PATH = /^(?:\/$|\/(?:login|registo|recuperar-palavra-passe|recuperar-senha|nova-senha|minha-conta|fluxo-4d|nutricao|jejum-inteligente|meu-momento|glp1-seguranca|vendas|biblioteca|progresso)\/?$|\/(?:auth|pagamento)(?:\/|$)|\/semana-\d+(?:-[^/.]+)?\/?$|\/nutricao-(?:guiada|livre)(?:\/|$))/;
+const APP_SHELL_PATH = /^(?:\/$|\/(?:login|registo|recuperar-palavra-passe|recuperar-senha|nova-senha|minha-conta|fluxo-4d|planos|nutricao|jejum-inteligente|meu-momento|glp1-seguranca|vendas|biblioteca|progresso|meu-ritmo|documentos-legais|excluir-conta)\/?$|\/(?:auth|pagamento)(?:\/|$)|\/semana-\d+(?:-[^/.]+)?\/?$|\/nutricao-(?:guiada|livre)(?:\/|$))/;
 // Uso offline: shell + arquivos do app desta versão (receitas e planejamento ficam no aparelho).
 const OFFLINE_CACHE = 'rp-offline-' + RELEASE;
-const OFFLINE_ROUTE = /^(?:\/$|\/(?:fluxo-4d|nutricao|biblioteca)\/?$|\/nutricao-(?:guiada|livre)(?:\/|$))/;
+const OFFLINE_ROUTE = /^(?:\/$|\/(?:fluxo-4d|planos|nutricao|biblioteca)\/?$|\/nutricao-(?:guiada|livre)(?:\/|$))/;
+const RECIPE_IMAGE = /^\/(?:receitas(?:-[a-z0-9-]+)?|images\/receitas(?:-[a-z0-9-]+)?)\/[^?#]+\.(?:webp|png|jpe?g)$/i;
 const OFFLINE_ASSET = /^(?:\/static\/|\/(?:receitas|branding|icons|images|img|fonts)\/|\/[^/]+\.(?:webp|png|jpe?g|svg|ico|woff2?|css)$)/;
 const RELEASE_META = /<meta\s+name=["']?reprograme-release["']?\s+content=["']?([^"'\s/>]+)/i;
 
@@ -104,13 +105,16 @@ async function fetchNavigation(request) {
   }
 }
 
-async function cachedAsset(request) {
+async function cachedAsset(request, event) {
   const cache = await caches.open(OFFLINE_CACHE);
-  const hit = await cache.match(request, { ignoreSearch: true });
-  if (hit && new URL(request.url).pathname.startsWith('/static/')) return hit; // arquivos com hash: nunca mudam
+  const pathname = new URL(request.url).pathname;
+  const hit = await cache.match(request);
+  if (hit && (pathname.startsWith('/static/') || RECIPE_IMAGE.test(pathname))) return hit; // imagens públicas: cache da versão atual
   try {
     const response = await fetch(request);
-    if (response.ok && response.type === 'basic') cache.put(request, response.clone()).catch(() => {});
+    if (response.ok && response.type === 'basic' && (!RECIPE_IMAGE.test(pathname) || /^image\/(?:webp|png|jpeg)(?:;|$)/i.test(response.headers.get('content-type') || ''))) {
+      event.waitUntil(cache.put(request, response.clone()).catch(() => {})); // não aguarda a gravação antes de exibir
+    }
     return response;
   } catch {
     return hit || Response.error();
@@ -126,8 +130,8 @@ self.addEventListener('fetch', event => {
     event.respondWith(fetchNavigation(request));
   } else if (url.pathname.startsWith('/api/') || /^\/semana-\d+-.*\.(?:html|js|css)$/.test(url.pathname) || url.pathname.endsWith('.html') || url.pathname === '/release.json' || ['/weekly-storage.js', '/semana-navegacao.js'].includes(url.pathname)) {
     event.respondWith(fetch(request, { cache: 'no-store' }));
-  } else if (request.mode !== 'navigate' && OFFLINE_ASSET.test(url.pathname)) {
-    event.respondWith(cachedAsset(request));
+  } else if (request.mode !== 'navigate' && (OFFLINE_ASSET.test(url.pathname) || RECIPE_IMAGE.test(url.pathname))) {
+    event.respondWith(cachedAsset(request, event));
   }
 });
 

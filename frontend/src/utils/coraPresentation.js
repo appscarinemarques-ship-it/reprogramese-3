@@ -30,5 +30,5 @@ export function homeMentorCard({enabled=false,paused=false,mentor=null,now=new D
   // Avoid duplicating the task, phase, return or review CTA already present in the dashboard.
   const options=enabled&&!paused&&copy[mentor?.kind];
   if(!options)return {personalized:false,text:'Um espaço para adaptar os aprendizados à sua rotina, no seu ritmo.'};
-  return {personalized:true,text:options[now.getDate()%options.length]};
+  return {personalized:true,text:options[0]};
 }

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Home, Layers, Utensils, ScanLine, BarChart3, BookOpen, Pill, Clock, MoreHorizontal, Sun, Moon, SunMoon, UserRound } from 'lucide-react';
+import { Home, Layers, Footprints, Utensils, ScanLine, BarChart3, BookOpen, Pill, Clock, MoreHorizontal, Sun, Moon, SunMoon, UserRound } from 'lucide-react';
 import { fetchJourneySummary, includeEditorialProgress, mergeJourneyProgress, readJourneyProgress } from '@/utils/journeyProgress';
 import { LogoCompacto } from '@/components/Logo';
 import './GlobalNavigation.css';
@@ -16,7 +16,7 @@ export default function GlobalNavigation({ children, onLogout }) {
   const { pathname, search } = location;
   const section = new URLSearchParams(search).get('section');
   const nutrition = pathname.startsWith('/nutricao-') || section === 'alimentacao-funcional';
-  const enabled = pathname === '/minha-conta' || pathname === '/' || pathname === '/biblioteca' || pathname === '/progresso' || pathname === '/jejum-inteligente' || pathname === '/meu-momento' || /^\/(semana-\d+|nutricao-(guiada|livre)\/\d+|fluxo-4d|glp1-seguranca)$/.test(pathname);
+  const enabled = pathname === '/meu-ritmo' || pathname === '/minha-conta' || pathname === '/' || pathname === '/biblioteca' || pathname === '/progresso' || pathname === '/jejum-inteligente' || pathname === '/meu-momento' || /^\/(semana-\d+|nutricao-(guiada|livre)\/\d+|fluxo-4d|glp1-seguranca)$/.test(pathname);
   useEffect(() => { setMore(false); }, [pathname, search]);
   useEffect(() => {
     const root = document.documentElement;
@@ -51,6 +51,7 @@ export default function GlobalNavigation({ children, onLogout }) {
     ['Nutrição Estratégica', `/nutricao-livre/${semanaAtual}?view=strategy`, Utensils, nutrition || section === 'alimentacao-funcional'],
     ['NutriScan', '/fluxo-4d?section=nutriscan', ScanLine, section === 'nutriscan'],
     ['Meu Progresso', '/progresso', BarChart3, pathname === '/progresso'],
+    ['Meu Ritmo', '/meu-ritmo', Footprints, pathname === '/meu-ritmo'],
     ['Biblioteca', '/biblioteca', BookOpen, pathname === '/biblioteca'],
     ['Jejum Inteligente', '/jejum-inteligente', Clock, pathname === '/jejum-inteligente'],
     ['Acompanhamento das canetas emagrecedoras (GLP-1)', '/fluxo-4d?section=glp1', Pill, section === 'glp1' || pathname === '/glp1-seguranca'],

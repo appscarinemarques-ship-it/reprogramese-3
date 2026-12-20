@@ -1,198 +1,97 @@
-/**
- * CoraChat - Copiloto Metabólico Feminino
- * Assistente IA contextual com convite proativo e animação de digitação
- */
-import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { X, Send, Sparkles, Loader2 } from 'lucide-react';
-import { getValidToken } from '@/utils/sanitize';
-import { coraContext } from '@/utils/coraContext';
+import {useEssential} from '@/components/FreemiumOffer';
+import React,{useState,useEffect,useRef,useMemo} from 'react';
+import {X,ArrowRight,BookOpen,Settings,Send,ChevronDown} from 'lucide-react';
+import {useNavigate} from 'react-router-dom';
+import {getValidToken} from '@/utils/sanitize';
+import {accountStorage} from '@/utils/accountStorage';
+import {activeOwner,mentorAuthorized,localMentorSnapshot} from '@/utils/coraLocalSnapshot';
+import {mentorPreference} from '@/utils/coraMentor';
+import {homeMentorEnabled,mentorPaused,pauseMentor,MENTOR_CHANGED} from '@/utils/coraPresentation';
+import {coraContext} from '@/utils/coraContext';
+import {MOVEMENT_CHANGED} from '@/utils/movement';
+import recipeIds from '@/data/RecipeIds.generated.json';
+import {readJourneyProgress} from '@/utils/journeyProgress';
+import {readEditorialProgress} from '@/utils/editorialProgress';
+import {CORA_PRINCIPLES,coraInvitation,safeCoraDestination} from '@/utils/coraExperience';
 import CoraMentorPanel from './CoraMentorPanel';
+import Character from './CoraCharacter';
+import {presentCoraReply,motionState} from '@/utils/coraMotion';
 import './CoraMentorPanel.css';
-
-const CoraChat = ({
-  contextPage = 'home',
-  userData = null
-}) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [message, setMessage] = useState('');
-  const [conversation, setConversation] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [isTyping, setIsTyping] = useState(false);
-  const [shareJourney, setShareJourney] = useState(false);
-  const messageTimer = useRef(null);
-  const busyRef = useRef(false);
-  const mounted = useRef(true);
-  const requestController = useRef(null);
-  const requestGeneration = useRef(0);
-  const [mode, setMode] = useState('mentor');
-  const messagesEndRef = useRef(null);
-  const dialogRef = useRef(null);
-  const closeRef = useRef(null);
-  const fabRef = useRef(null);
-  const openerRef = useRef(null);
-  const API_URL = process.env.REACT_APP_BACKEND_URL || '';
-  const owner = userData?.user_id;
-  // Every Cora route requires the current account JWT. Never use a legacy or anonymous ID.
-  const authenticatedFetch = useCallback(async (path, body, signal) => {
-    const token = getValidToken();
-    if (!owner || !token || localStorage.getItem('menopausa_user_id') !== owner) throw new Error('Sessão indisponível');
-    return fetch(`${API_URL}/api/cora/${path}`, {
-      method: 'POST', cache: 'no-store', signal,
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify(body)
-    });
-  }, [API_URL, owner]);
-  useEffect(() => {
-    mounted.current = true;
-    return () => { mounted.current = false; requestGeneration.current++; clearTimeout(messageTimer.current); requestController.current?.abort(); };
-  }, []);
-
-  const quickActions = [
-    { id: 'entender_sintoma', label: 'Entender meu sintoma', icon: '🩺' },
-    { id: 'o_que_comer', label: 'O que comer hoje', icon: '🥗' },
-    { id: 'sem_energia', label: 'Estou sem energia', icon: '⚡' },
-    ...(shareJourney ? [{ id: 'jornada_hoje', label: 'Minha jornada de hoje', icon: '📖' }] : [])
-  ];
-
-  const getTimeOfDay = () => {
-    const hour = new Date().getHours();
-    if (hour >= 5 && hour < 12) return 'morning';
-    if (hour >= 12 && hour < 18) return 'afternoon';
-    return 'evening';
-  };
-
-  const buildContextPayload = () => coraContext({ userId: owner, consent: shareJourney, page: contextPage, timeOfDay: getTimeOfDay() });
-
-  // Show the actual reply immediately; no simulated typing or artificial delay.
-  const addMessageWithTyping = useCallback((content) => {
-    if (!mounted.current) return;
-    setIsTyping(false);
-    setConversation(prev => [...prev,{role:'assistant',content,timestamp:new Date().toISOString(),isTyping:false}]);
-    busyRef.current=false;
-  }, []);
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({behavior:'auto',block:'nearest'});
-  }, [conversation, isLoading]);
-  // Native modal: background inert, focus containment and Escape. No mobile keyboard on opening.
-  useEffect(()=>{
-    if(!isOpen)return;
-    const dialog=dialogRef.current;
-    if(!dialog)return;
-    if(!dialog.open)dialog.showModal();
-    closeRef.current?.focus({preventScroll:true});
-    const old=document.body.style.overflow;
-    document.body.style.overflow='hidden';
-    return()=>{
-      if(dialog.open)dialog.close();
-      document.body.style.overflow=old;
-      const opener=openerRef.current;
-      requestAnimationFrame(()=>{if(opener?.isConnected)opener.focus({preventScroll:true});else fabRef.current?.focus({preventScroll:true});});
-    };
-  },[isOpen]);
-
-  // Open guided mentoring by default; explicit opt-in for every AI session.
-  const resetAI = () => {
-    requestGeneration.current++;
-    requestController.current?.abort();
-    clearTimeout(messageTimer.current);
-    busyRef.current = false;
-    setIsLoading(false); setIsTyping(false); setShareJourney(false);
-    setMessage(''); setConversation([]);
-  };
-  const handleOpen = () => { openerRef.current=document.activeElement; resetAI(); setMode('mentor'); setIsOpen(true); };
-  const closeChat = () => { resetAI(); setMode('mentor'); setIsOpen(false); };
-  const changeMode = next => {
-    if(next===mode)return;
-    resetAI(); setMode(next);
-    if(next==='ai'){
-      const greeting = { morning: 'Bom dia', afternoon: 'Boa tarde', evening: 'Boa noite' }[getTimeOfDay()];
-      setConversation([{role:'assistant',content:`${greeting}! Como posso ajudar hoje?`,isTyping:false}]);
-    }
-  };
-
-  // The home shortcut opens the existing chat, not a second conversation.
-  useEffect(() => {
-    const openFromHome = () => { if (!isOpen) handleOpen(); };
-    window.addEventListener('reprograme:open-cora', openFromHome);
-    return () => window.removeEventListener('reprograme:open-cora', openFromHome);
-  });
-
-  const requestReply = async (text, actionId = null) => {
-    if (mode !== 'ai' || !text.trim() || busyRef.current || isLoading || isTyping || conversation.some(m => m.isTyping)) return;
-    busyRef.current = true;
-    const generation = ++requestGeneration.current;
-    const controller = new AbortController();
-    requestController.current = controller;
-    const timeout = setTimeout(() => controller.abort(), 30000);
-    const history = conversation.slice(-6).map(({ role, content }) => ({ role, content: content.slice(0, 4000) }));
-    setConversation(prev => [...prev, { role: 'user', content: text, timestamp: new Date().toISOString() }]);
-    setMessage('');
-    setIsLoading(true);
-    try {
-      const context = buildContextPayload();
-      const response = await authenticatedFetch(actionId ? 'quick-action' : 'chat', {
-        user_id: owner, ...(actionId ? { action: actionId } : { message: text }), context, conversation_history: history
-      }, controller.signal);
-      if (!response.ok) throw Object.assign(new Error('Cora indisponível'), { status: response.status });
-      const data = await response.json();
-      if (!mounted.current || generation !== requestGeneration.current || localStorage.getItem('menopausa_user_id') !== owner) return;
-      setIsLoading(false);
-      addMessageWithTyping(data.response);
-    } catch (error) {
-      if (!mounted.current || generation !== requestGeneration.current || localStorage.getItem('menopausa_user_id') !== owner) return;
-      setIsLoading(false);
-      addMessageWithTyping(error.status===429 ? 'O limite mensal de conversas com IA foi atingido. A mentoria guiada continua disponível, sem consumir tokens.' : [401,403].includes(error.status) ? 'Não consegui confirmar seu acesso. Confira sua sessão e assinatura.' : 'Não consegui responder agora. Você pode tentar novamente em instantes.');
-    } finally { clearTimeout(timeout); }
-  };
-  const sendMessage = text => requestReply(text);
-  const handleQuickAction = actionId => {
-    const action = quickActions.find(a => a.id === actionId);
-    if (action) requestReply(action.label, actionId);
-  };
-  const changeConsent = checked => {
-    setShareJourney(checked);
-    if (!checked) {
-      requestGeneration.current++;
-      requestController.current?.abort();
-      clearTimeout(messageTimer.current);
-      busyRef.current = false;
-      setIsLoading(false);
-      setIsTyping(false);
-      // Do not resend old contextual answers via conversation history after opt-out.
-      setConversation([{ role: 'assistant', content: 'Vamos continuar sem consultar sua jornada. Como posso ajudar?', isTyping: false }]);
-      setMessage('');
-    }
-  };
-
-  const handleKeyPress = (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      sendMessage(message);
-    }
-  };
-
-  return <>
-    {!isOpen&&<div className="cora-fab-wrap"><button type="button" ref={fabRef} className="cora-fab" onClick={handleOpen} aria-label="Abrir Cora" aria-haspopup="dialog" data-testid="cora-fab"><Sparkles size={25} aria-hidden="true"/></button></div>}
-    {isOpen&&<dialog ref={dialogRef} className="cora-dialog" data-testid="cora-modal" aria-labelledby="cora-dialog-title" onCancel={e=>{e.preventDefault();closeChat();}}>
-      <header className="cora-header"><span className="cora-header-icon"><Sparkles size={23} aria-hidden="true"/></span><div className="cora-header-copy"><h2 id="cora-dialog-title">Cora</h2><p>Sua mentora de hábitos</p></div><button type="button" className="cora-close" ref={closeRef} onClick={closeChat} aria-label="Fechar Cora" data-testid="cora-close"><X size={21} aria-hidden="true"/></button></header>
-      <div className="cora-mode" role="group" aria-label="Modo de acompanhamento">
-        <button type="button" aria-pressed={mode==='mentor'} onClick={()=>changeMode('mentor')}>Mentoria guiada</button>
-        <button type="button" aria-pressed={mode==='ai'} onClick={()=>changeMode('ai')}>Conversar com IA</button>
-      </div>
-      <div className="cora-body">
-        {mode==='mentor'?<CoraMentorPanel owner={owner} onNavigate={closeChat}/>:<>
-          <details className="cora-mentor-consent cora-ai-consent"><summary>Privacidade da conversa com IA</summary><label><input type="checkbox" checked={shareJourney} onChange={e=>changeConsent(e.target.checked)} disabled={!shareJourney && (isLoading || isTyping || conversation.some(m => m.isTyping))} data-testid="cora-share-journey"/><span><strong>Usar minha jornada nesta conversa</strong><small>Compartilha semana, dia e atividade com a IA. Não envia automaticamente relatos, medidas ou medicamentos. Desativar limpa este chat, não os envios anteriores.</small></span></label></details>
-          <p className="cora-ai-notice">Mensagens são enviadas ao serviço de IA. Evite dados pessoais desnecessários. Cora não substitui profissionais.</p>
-          <div className="cora-quick-actions" aria-label="Sugestões de conversa">{quickActions.map(action=><button type="button" key={action.id} onClick={()=>handleQuickAction(action.id)} disabled={isLoading || isTyping || conversation.some(m=>m.isTyping)} data-testid={`cora-action-${action.id}`}>{action.label}</button>)}</div>
-          <div className="cora-ai-messages" role="log" aria-label="Conversa com IA" aria-live="polite">
-            {conversation.map((msg,idx)=><p key={idx} className={'cora-mentor-'+msg.role}>{msg.content}</p>)}
-            {isLoading&&<p role="status" className="cora-loading"><Loader2 size={16} aria-hidden="true"/> Preparando resposta…</p>}
-            <div ref={messagesEndRef}/>
-          </div>
-        </>}
-      </div>
-      {mode==='ai'&&<form className="cora-composer" onSubmit={e=>{e.preventDefault();sendMessage(message);}}><input aria-label="Sua pergunta para Cora" type="text" value={message} onChange={e=>setMessage(e.target.value)} onKeyDown={e=>{if(e.nativeEvent.isComposing)return;handleKeyPress(e);}} placeholder="Digite sua pergunta…" maxLength={4000} disabled={isLoading || isTyping || conversation.some(m=>m.isTyping)} data-testid="cora-input"/><button type="submit" disabled={isLoading || isTyping || conversation.some(m=>m.isTyping)||!message.trim()} aria-label="Enviar mensagem" data-testid="cora-send"><Send size={19} aria-hidden="true"/></button></form>}
-    </dialog>}
-  </>;
-};
-export default CoraChat;
+const API=process.env.REACT_APP_BACKEND_URL||'';
+const INTRO='cora_intro_v2';
+const EMPTY={rotina:'',preferencias:'',dificuldades:'',funciona:'',objetivos:''};
+const FIELDS={rotina:'Minha rotina',preferencias:'Minhas preferências',dificuldades:'Minhas dificuldades',funciona:'O que funciona comigo',objetivos:'Meus objetivos'};
+const timeOfDay=()=>{const h=new Date().getHours();return h>=5&&h<12?'morning':h>=12&&h<18?'afternoon':'evening';};
+const localIntro=owner=>{try{return mentorAuthorized(owner)&&accountStorage.getItem(INTRO)==='yes';}catch{return false;}};
+const validRecipe=dest=>typeof dest==='string'&&dest.startsWith('recipe:')&&recipeIds.includes(dest.slice(7));
+const canUse=owner=>Boolean(owner&&mentorAuthorized(owner));
+// A retrospective uses only confirmed local activity records, never an inferred emotion.
+function WeeklyRetrospective({owner}) {
+ const [notice,setNotice]=useState('');
+ const [week,setWeek]=useState(()=>{const p=readJourneyProgress(owner);return p.completedWeeks.at(-1)||p.currentWeek;});
+ const [note,setNote]=useState('');
+ useEffect(()=>{try{setNote(accountStorage.getItem('cora_week_reflection_v1:'+week)||'');}catch{setNote('');}setNotice('');},[week]);
+ if(!mentorAuthorized(owner)||!mentorPreference(owner,accountStorage,activeOwner))return null;
+ const progress=readEditorialProgress(week);const count=progress.completedDays.length;
+ const save=()=>{try{if(!mentorAuthorized(owner))return;accountStorage.setItem('cora_week_reflection_v1:'+week,note.trim().slice(0,500));setNotice('Aprendizado guardado neste aparelho.');}catch{setNotice('Não foi possível guardar.');}};
+ return <section className="cora-encounter"><div className="cora-kicker">UM OLHAR SOBRE SUA SEMANA</div><h3>O que vale a pena levar adiante?</h3><label>Semana <select value={week} onChange={e=>setWeek(Number(e.target.value))}>{Array.from({length:12},(_,i)=>i+1).map(w=><option key={w} value={w}>Semana {w}</option>)}</select></label><p>{count?`Nesta semana, há ${count} de 7 dias de atividades concluídos nos seus registros deste aparelho. O que ajudou você a encontrar espaço para essas atividades?`:'Ainda não encontrei dias concluídos desta semana neste aparelho. Isso não significa que você não tenha feito mudanças. O que gostaria de experimentar ou retomar?'}</p><label>Um aprendizado que quero guardar<textarea rows={3} maxLength={500} value={note} onChange={e=>{setNote(e.target.value);setNotice('');}}/></label><button type="button" className="cora-text-action" onClick={save}>Guardar aprendizado</button><button type="button" className="cora-text-action" onClick={()=>{try{accountStorage.removeItem('cora_week_reflection_v1:'+week);setNote('');setNotice('Aprendizado excluído.');}catch{setNotice('Não foi possível excluir.');}}}>Excluir aprendizado</button><p role="status">{notice}</p><small>Registro opcional neste aparelho; não enviado à IA.</small></section>;
+}
+export default function CoraChat({contextPage='home',userData=null}){
+ const essential=useEssential();
+ const owner=userData?.user_id;const navigate=useNavigate();
+ const [freeExperience,setFreeExperience]=useState(null);
+ const [opened,setOpened]=useState(false),[introduced,setIntroduced]=useState(()=>localIntro(owner)),[intro,setIntro]=useState(false);
+ const [revision,setRevision]=useState(0),[draft,setDraft]=useState(''),[turns,setTurns]=useState([]),[stage,setStage]=useState(''),[expression,setExpression]=useState('acolhe');
+ const [reveal,setReveal]=useState(null),[historyOpen,setHistoryOpen]=useState(false),[seenInvitation,setSeenInvitation]=useState('');
+ const [privacy,setPrivacy]=useState(false),[allowAI,setAllowAI]=useState(false),[shareJourney,setShareJourney]=useState(false),[shareMemory,setShareMemory]=useState(false);
+ const [notes,setNotes]=useState({...EMPTY}),[memoryOpen,setMemoryOpen]=useState(false),[memoryBusy,setMemoryBusy]=useState(false),[memoryError,setMemoryError]=useState(''),[memoryLoaded,setMemoryLoaded]=useState(false);
+ const [memoryDirty,setMemoryDirty]=useState(false),[memoryNotice,setMemoryNotice]=useState('');
+ const dialog=useRef(null),close=useRef(null),launcher=useRef(null),opener=useRef(null),input=useRef(null),latest=useRef(null),generation=useRef(0),active=useRef(null),memoryController=useRef(null),busy=useRef(false),alive=useRef(true);
+ const localEnabled=canUse(owner)&&mentorPreference(owner,accountStorage,activeOwner);
+ const enabled=localEnabled&&homeMentorEnabled(owner,accountStorage,activeOwner);
+ const paused=canUse(owner)&&mentorPaused(owner,accountStorage,activeOwner);
+ const mentor=useMemo(()=>localEnabled?localMentorSnapshot(owner):null,[owner,localEnabled,revision,contextPage]);
+ const invitation=coraInvitation({introduced,enabled,paused,mentor:enabled&&!paused?mentor:null,page:contextPage});
+ const privateGreeting=mentor?.text||(paused?'Que bom encontrar você por aqui.':invitation.text);
+ const invitationKey=`${contextPage}:${introduced}:${invitation.expression}:${invitation.text}`;const quiet=paused||seenInvitation===invitationKey;
+ useEffect(()=>{alive.current=true;const refresh=()=>{setRevision(v=>v+1);setIntroduced(localIntro(owner));};for(const event of [MENTOR_CHANGED,'storage','rp:account-sync-pulled','nutriscan:meal-registered','focus','shopping-list-v7',MOVEMENT_CHANGED])window.addEventListener(event,refresh);return()=>{alive.current=false;active.current?.abort();memoryController.current?.abort();for(const event of [MENTOR_CHANGED,'storage','rp:account-sync-pulled','nutriscan:meal-registered','focus','shopping-list-v7',MOVEMENT_CHANGED])window.removeEventListener(event,refresh);};},[]);
+ const cancel=()=>{generation.current++;active.current?.abort();busy.current=false;setStage('');setReveal(null);};
+ const resetConversation=()=>{cancel();setTurns([]);setDraft('');};
+ const open=()=>{if(!canUse(owner))return;opener.current=document.activeElement;setIntro(!localIntro(owner));setSeenInvitation(invitationKey);setOpened(true);if(!turns.length)setExpression(invitation.expression);};
+ const shut=()=>{if(stage==='waiting'){const pending=turns.at(-1);if(pending?.role==='user'){setDraft(pending.content);setTurns(old=>old.slice(0,-1));}}cancel();memoryController.current?.abort();setMemoryBusy(false);setPrivacy(false);setHistoryOpen(false);setOpened(false);};
+ const endEncounter=()=>{memoryController.current?.abort();setMemoryBusy(false);resetConversation();setAllowAI(false);setShareJourney(false);setShareMemory(false);setNotes({...EMPTY});setMemoryLoaded(false);setMemoryDirty(false);setMemoryOpen(false);setMemoryError('');setMemoryNotice('');setPrivacy(false);setHistoryOpen(false);};
+ useEffect(()=>{const handler=e=>{if(!canUse(owner))return;if(!opened)open();if(e.detail?.preferences===true){setIntro(false);setPrivacy(true);}if(typeof e.detail?.draft==='string'&&!busy.current)setDraft(e.detail.draft.slice(0,4000));};window.addEventListener('reprograme:open-cora',handler);return()=>window.removeEventListener('reprograme:open-cora',handler);});
+ useEffect(()=>{if(!opened||!dialog.current)return;const d=dialog.current;if(!d.open)d.showModal();close.current?.focus({preventScroll:true});const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{if(d.open)d.close();document.body.style.overflow=old;requestAnimationFrame(()=>{if(opener.current?.isConnected)opener.current.focus({preventScroll:true});else launcher.current?.focus({preventScroll:true});});};},[opened]);
+ const finishIntro=()=>{try{accountStorage.setItem(INTRO,'yes');setIntroduced(true);setIntro(false);const next=coraInvitation({introduced:true,enabled,paused,mentor:enabled&&!paused?mentor:null,page:contextPage});setSeenInvitation(`${contextPage}:true:${next.expression}:${next.text}`);}catch{setIntro(false);}};
+ const request=async(path,{method='POST',body,signal}={})=>{const token=getValidToken();if(!canUse(owner)||!token)throw Object.assign(Error('Sessão indisponível'),{status:401});const r=await fetch(`${API}/api/cora/${path}`,{method,signal,cache:'no-store',headers:{Authorization:`Bearer ${token}`,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});if(!r.ok)throw Object.assign(Error('Não foi possível concluir'),{status:r.status});const data=await r.json();if(!canUse(owner))throw Object.assign(Error('Conta alterada'),{status:401});return data;};
+ useEffect(()=>{if(!essential||!opened)return;let current=true;request('free-experiences',{method:'GET'}).then(data=>{if(current)setFreeExperience(data);}).catch(()=>{if(current)setFreeExperience(null);});return()=>{current=false;};},[essential,opened,owner,stage]);
+ const freeInvitation=freeExperience?.configured&&freeExperience.remaining>0?(freeExperience.remaining>=3?'Se quiser, me conte o que deseja mudar e o que costuma dificultar esse caminho.':freeExperience.remaining===2?'Que situação da sua rotina merece um olhar mais atento hoje?': 'O que você percebeu sobre seus hábitos até aqui? Podemos pensar em um próximo passo possível.') : null;
+ const memoryRequest=async(method)=>{if(memoryBusy)return;const c=new AbortController();memoryController.current?.abort();memoryController.current=c;setMemoryBusy(true);setMemoryError('');setMemoryNotice('');try{const data=await request('memory',{method,signal:c.signal,...(method==='PUT'?{body:notes}:{})});if(!alive.current||c.signal.aborted)return;setNotes(method==='DELETE'?{...EMPTY}:{...EMPTY,...data.notes});setMemoryLoaded(true);setMemoryDirty(false);if(method==='DELETE'){setShareMemory(false);resetConversation();setMemoryNotice('Anotações excluídas.');}if(method==='PUT'){resetConversation();setMemoryNotice('Anotações guardadas na sua conta.');}}catch(e){if(!c.signal.aborted&&alive.current)setMemoryError('Não consegui acessar suas anotações. Tente novamente.');}finally{if(!c.signal.aborted&&alive.current)setMemoryBusy(false);}};
+ const toggleMemory=()=>{const next=!memoryOpen;setMemoryOpen(next);if(next&&!memoryLoaded)memoryRequest('GET');};
+ const go=destination=>{if(!safeCoraDestination(destination)&&destination!=='shopping-list'&&!validRecipe(destination))return;shut();if(validRecipe(destination)){let week=1;try{week=readJourneyProgress(owner).currentWeek||1;}catch{}navigate(`/nutricao-livre/${week}?view=alimentacao&receita=${encodeURIComponent(destination.slice(7))}`);}else if(destination==='shopping-list'){let week=1;try{week=readJourneyProgress(owner).currentWeek||1;}catch{}window.dispatchEvent(new CustomEvent('reprograme:open-shopping-list',{detail:{weekNumber:week}}));}else if(destination==='/nutricao?tab=planejador'){let week=1;try{week=readJourneyProgress(owner).currentWeek||1;}catch{}navigate(`/nutricao-livre/${week}?view=planning`);}else navigate(destination);};
+ const send=async(text=draft)=>{const value=text.trim();if(!value||busy.current||!canUse(owner))return;if(!allowAI){setDraft(value);document.querySelector('.cora-consent-inline input')?.focus();return;}busy.current=true;const id=++generation.current,c=new AbortController();active.current=c;const timeout=setTimeout(()=>c.abort(),33000);const history=turns.filter(t=>t.role==='user'||t.role==='assistant').slice(-16).map(t=>({role:t.role,content:t.content.slice(0,4000)}));setTurns(old=>[...old,{role:'user',content:value}].slice(-32));setDraft('');setExpression('reflete');setStage('waiting');
+ try{const context=coraContext({userId:owner,consent:shareJourney,page:contextPage,timeOfDay:timeOfDay()});const data=await request('chat',{body:{user_id:owner,message:value,context,share_memory:shareMemory&&memoryLoaded&&!memoryDirty,conversation_history:history},signal:c.signal});if(id!==generation.current||!alive.current)return;if(!data||typeof data.response!=='string')throw Error('Resposta indisponível');clearTimeout(timeout);const response=data.response;const nextExpression=['calma','acolhe','reflete','celebra','cuida'].includes(data.expression)?data.expression:'calma';const resources=(Array.isArray(data.resources)?data.resources:[]).filter(r=>r&&typeof r.label==='string'&&(safeCoraDestination(r.destination)||r.destination==='shopping-list'||validRecipe(r.destination)));
+ const reduce=Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);const animate=nextExpression!=='cuida'&&!reduce&&!document.hidden;
+ if(animate){setReveal({id,text:''});setStage('writing');}
+ setExpression(nextExpression);setTurns(old=>[...old,{role:'assistant',content:response,resources,id}].slice(-32));
+ if(animate)await presentCoraReply(response,{signal:c.signal,onFrame:text=>{if(id===generation.current&&alive.current)setReveal({id,text});}});
+ if(id===generation.current&&alive.current)setReveal(null);}
+ catch(e){if(id!==generation.current||!alive.current)return;setExpression('cuida');const content=e.status===429?'O limite de orientações personalizadas disponível para sua conta foi atingido. Seus registros e conteúdos liberados continuam acessíveis.':[401,403].includes(e.status)?'Não consegui confirmar seu acesso. Confira sua sessão.':'Não consegui preparar uma orientação agora. Sua mensagem continua aqui; você pode tentar novamente.';setTurns(old=>[...(old.at(-1)?.role==='user'?old.slice(0,-1):old),{role:'notice',content}].slice(-32));setDraft(value);}
+ finally{clearTimeout(timeout);if(id===generation.current&&alive.current){busy.current=false;setStage('');setReveal(null);}}};
+ useEffect(()=>{if(turns.length||stage)latest.current?.scrollIntoView({block:'nearest',behavior:'auto'});},[turns,stage,reveal?.text]);
+ const rate=async(index,helpful)=>{if(turns[index]?.rated||turns[index]?.rating)return;setTurns(old=>old.map((t,i)=>i===index?{...t,rating:true}:t));try{await request('feedback',{body:{helpful}});setTurns(old=>old.map((t,i)=>i===index?{...t,rated:true}:t));}catch{setTurns(old=>old.map((t,i)=>i===index?{...t,rateError:true,rating:false}:t));}};
+ const pause=()=>{if(canUse(owner)&&pauseMentor(owner,accountStorage,activeOwner)){window.dispatchEvent(new Event(MENTOR_CHANGED));setRevision(v=>v+1);}};
+ if(!canUse(owner))return null;
+ return <>
+ {!opened&&<aside className="cora-presence" data-testid="cora-presence" data-revision={revision}><button ref={launcher} type="button" className={'cora-launch '+(quiet?'cora-launch-quiet':'')} onClick={open} aria-haspopup="dialog" aria-label="Abrir Cora, sua mentora ReprogrAme-se" data-testid="cora-fab"><Character expression={quiet?'calma':invitation.expression}/><span className="cora-invitation"><strong>cora.</strong>{!quiet&&<small>{invitation.text}</small>}</span></button>{!paused&&<button type="button" className="cora-pause-invite" onClick={pause} aria-label="Pausar convites da Cora por sete dias" title="Agora não"><X size={14}/></button>}</aside>}
+ {opened&&<dialog ref={dialog} className="cora-dialog cora-experience" aria-labelledby="cora-dialog-title" data-testid="cora-modal" onCancel={e=>{e.preventDefault();shut();}}>
+ <header className="cora-header"><Character expression={motionState(stage,expression)}/><div className="cora-header-copy"><h2 id="cora-dialog-title">cora.</h2><p>{stage==='waiting'?'Pensando na sua orientação…':stage==='writing'?'Escrevendo…':'Sua mentora ReprogrAme-se'}</p></div><button type="button" onClick={()=>{setPrivacy(v=>!v);setIntro(false);}} className="cora-close" aria-label="Privacidade e personalização" aria-expanded={privacy}><Settings size={19}/></button><button type="button" ref={close} className="cora-close" aria-label="Fechar Cora" onClick={shut} data-testid="cora-close"><X size={22}/></button></header>
+ <div className="cora-body">
+ {intro?<section className="cora-intro"><h3>Olá, eu sou a Cora!</h3><p>Vou acompanhar você no ReprogrAme-se, ajudando a compreender seus hábitos e encontrar caminhos que façam sentido na sua vida.</p><small>Sou uma mentora digital autoral, apoiada por inteligência artificial.</small><button className="cora-primary" type="button" onClick={finishIntro}>Vamos nos conhecer? <ArrowRight size={17}/></button><details className="cora-story"><summary>Conheça minha história</summary><p>Nasci do conhecimento que deu origem ao ReprogrAme-se. Meu nome carrega quatro princípios:</p><dl>{CORA_PRINCIPLES.map(([l,t,d])=><div key={l}><dt><b>{l}</b><span>{t}</span></dt><dd>{d}</dd></div>)}</dl><p>Minha missão não é decidir por você. É ajudar você a compreender, escolher e construir seu próprio caminho.</p></details></section>:<>
+  {privacy&&<details className="cora-identity" open={privacy} onToggle={e=>{if(privacy&&!e.currentTarget.open)setPrivacy(false);}}><summary>Privacidade e personalização</summary><CoraMentorPanel owner={owner} preferencesOnly/><p>Cora é uma mentora digital autoral apoiada por IA. Ao conversar, suas mensagens são enviadas ao serviço de IA. Evite dados pessoais desnecessários. O acompanhamento é educativo, não substitui profissionais de saúde.</p><label><input type="checkbox" checked={allowAI} onChange={e=>{setAllowAI(e.target.checked);if(!e.target.checked){resetConversation();setShareJourney(false);setShareMemory(false);}}}/> Concordo em enviar minhas mensagens ao serviço de IA nesta visita.</label><label><input data-testid="cora-share-journey" type="checkbox" disabled={!allowAI} checked={shareJourney} onChange={e=>{resetConversation();setShareJourney(e.target.checked);}}/> Usar minha semana, dia e atividade atual nas orientações.</label><button className="cora-text-action" type="button" onClick={toggleMemory}>O que Cora conhece sobre mim <ChevronDown size={16}/></button>{memoryOpen&&<section className="cora-memory"><p>Guarde apenas o que quiser lembrar em outros aparelhos. Não inclua diagnósticos, doses ou informações íntimas desnecessárias. Estas anotações ficam na sua conta e só são enviadas à IA com sua autorização. Não guardamos automaticamente a conversa.</p>{memoryBusy&&!memoryLoaded&&<p role="status">Consultando suas anotações…</p>}{memoryError&&<p role="alert">{memoryError}</p>}{memoryNotice&&<p role="status">{memoryNotice}</p>}{!memoryLoaded&&!memoryBusy&&<button type="button" onClick={()=>memoryRequest('GET')}>Tentar novamente</button>}{memoryLoaded&&<>{Object.entries(FIELDS).map(([k,label])=><label key={k}>{label}<textarea rows={2} maxLength={350} disabled={memoryBusy} value={notes[k]} onChange={e=>{setNotes(v=>({...v,[k]:e.target.value}));setMemoryDirty(true);setShareMemory(false);resetConversation();}}/></label>)}<button type="button" className="cora-primary" disabled={memoryBusy||!memoryDirty} onClick={()=>memoryRequest('PUT')}>Guardar minhas anotações</button><button type="button" className="cora-text-action" disabled={memoryBusy} onClick={()=>memoryRequest('DELETE')}>Excluir minhas anotações</button><label><input type="checkbox" disabled={!allowAI||memoryDirty||memoryBusy} checked={shareMemory} onChange={e=>{resetConversation();setShareMemory(e.target.checked);}}/> Considerar minhas anotações salvas nesta conversa.</label></>}</section>}<p className="cora-small">Desativar a autorização limpa a conversa atual, mas não apaga mensagens anteriormente enviadas ao serviço de IA.</p><button type="button" className="cora-text-action" onClick={()=>setIntro(true)}>Conhecer o significado de Cora</button><button type="button" className="cora-text-action" onClick={endEncounter}>Encerrar e limpar esta conversa</button></details>}
+ {privacy&&<details className="cora-identity cora-shortcuts"><summary>Meus recursos e aprendizados</summary><WeeklyRetrospective owner={owner}/><div className="cora-topics">{[['Minha jornada','/fluxo-4d?section=home'],['Receitas','/fluxo-4d?section=alimentacao-funcional'],['Meu planejamento','/nutricao?tab=planejador'],['Lista de compras','shopping-list'],['Minha evolução','/progresso'],['Meu Ritmo','/meu-ritmo'],['Ouvir ou ler','/biblioteca'],['Meu Momento','/meu-momento'],['Mapa de gatilhos','/meu-momento?ferramenta=map'],['Estratégias de retomada','/meu-momento?ferramenta=cards'],['Plano de continuidade','/meu-momento?ferramenta=continuity'],['NutriScan','/fluxo-4d?section=nutriscan']].map(([label,dest])=><button key={dest} type="button" onClick={()=>go(dest)}>{label}</button>)}</div></details>}<section className="cora-reflection" aria-label="Conversa com Cora">{turns.length===0&&<div className="cora-natural-greeting"><p>{privateGreeting}</p>{essential&&freeInvitation&&<p>{freeInvitation}</p>}{mentor?.actions?.find(a=>safeCoraDestination(a.destination))&&<button className="cora-text-action" type="button" onClick={()=>go(mentor.actions.find(a=>safeCoraDestination(a.destination)).destination)}>{mentor.actions.find(a=>safeCoraDestination(a.destination)).label} <ArrowRight size={15}/></button>}</div>}{turns.length>4&&<button className="cora-text-action" type="button" onClick={()=>setHistoryOpen(v=>!v)}>{historyOpen?'Mostrar só o encontro recente':'Rever esta conversa'}</button>}{turns.map((t,i)=>(historyOpen||i>=turns.length-4)&&<article key={i} className={'cora-entry cora-entry-'+t.role}><span className="cora-entry-name">{t.role==='user'?'Você':t.role==='notice'?'Aviso':'cora.'}</span>{reveal?.id===t.id&&stage==='writing'?<><p aria-hidden="true">{reveal.text}<span className="cora-write-caret">▍</span></p><p className="cora-visually-hidden">{t.content}</p></>:<p>{t.content}</p>}{(stage!=='writing'||reveal?.id!==t.id)&&t.resources?.map((r,j)=><button type="button" className="cora-resource" key={j} onClick={()=>go(r.destination)}><BookOpen size={17}/>{r.label}<ArrowRight size={16}/></button>)}{t.role==='assistant'&&(stage!=='writing'||reveal?.id!==t.id)&&<details className="cora-rating"><summary>Avaliar orientação</summary>{t.rated?<small>Obrigada pelo retorno.</small>:<><small>Essa orientação foi útil?</small><button type="button" disabled={t.rating} onClick={()=>rate(i,true)}>Sim</button><button type="button" disabled={t.rating} onClick={()=>rate(i,false)}>Não muito</button>{t.rateError&&<small>Não consegui guardar sua avaliação.</small>}</>}</details>}</article>)}{stage==='waiting'&&<div className="cora-thinking-dots" role="status" aria-label="Preparando sua orientação"><i/><i/><i/></div>}{stage==='writing'&&<span className="cora-visually-hidden" role="status">Apresentando a resposta recebida.</span>}<div ref={latest}/></section></>}
+ </div>
+ {essential&&!intro&&<p className="cora-small">{freeExperience?.essential?`${freeExperience.remaining} de 3 tentativas gratuitas restantes.${freeExperience.configured?'':' A IA não está disponível nesta configuração.'}`:'Seu plano inclui até 3 tentativas de orientação personalizada por IA, por conta, quando disponíveis.'} As atividades e reflexões sem IA continuam acessíveis.</p>}{!intro&&!allowAI&&<div className="cora-consent-inline"><label><input type="checkbox" checked={allowAI} onChange={e=>setAllowAI(e.target.checked)}/> Aceito conversar com a Cora usando IA nesta visita.</label><small>Suas mensagens serão enviadas ao serviço de IA. Apoio educativo, não clínico. <button type="button" onClick={()=>setPrivacy(true)}>Privacidade</button></small></div>}{!intro&&<form className="cora-composer cora-journal-composer" onSubmit={e=>{e.preventDefault();send();}}><label htmlFor="cora-reflection-input" className="cora-visually-hidden">Compartilhar uma reflexão</label><textarea id="cora-reflection-input" ref={input} value={draft} onChange={e=>setDraft(e.target.value)} rows={2} maxLength={4000} placeholder="Me conte, com suas palavras…" data-testid="cora-input" disabled={!!stage}/><button type="submit" aria-label="Compartilhar com Cora" disabled={!!stage||!draft.trim()} data-testid="cora-send"><Send size={19}/></button></form>}
+ </dialog>}
+ </>;
+}
